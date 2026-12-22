@@ -86,16 +86,12 @@ Uma variante é sempre uma cópia em `homebrew`. O original fica em um banco abe
 
 | Tabela | Uso |
 |---|---|
-| `personagem` | identidade, espécie, antecedente, XP, atributos base, PV atuais e temporários, estado de morte |
-| `personagem_classe` | classe, subclasse, nível, ordem de entrada |
-| `personagem_nivel` | escolhas de cada nível: PV, talento, magias, perícias |
-| `personagem_proficiencia` | tipo, valor, origem |
-| `personagem_magia` | magia, origem, preparada, sempre preparada |
-| `personagem_recurso` | recurso, máximo, gasto, recarga |
-| `inventario_item` | item, quantidade, equipado, sintonizado, cargas, recipiente |
-| `personagem_versao` | instantâneo e descrição da mudança |
+| `personagem` | nome, jogador, campanha, `ficha` (JSON), `estado` (JSON), datas e exclusão |
 
-Valores derivados, como CA e bônus de ataque, são calculados pelo motor e não são gravados como verdade.
+- `ficha`: nível, XP, classe, subclasse, espécie, antecedente, atributos base, `escolhas` (uma lista por vaga, como `classe.pericias`), PV jogados, inventário, moedas, ajustes e textos.
+- `estado`: PV, temporários, Dados de Vida, espaços e recursos gastos, morte, condições, exaustão, Concentração e Inspiração. `pv_atual` vazio quer dizer PV cheio.
+
+Os esquemas estão em `app/schemas/personagem.py` (D-26). Valores derivados, como CA e bônus de ataque, são calculados pelo motor e não são gravados. As mudanças da ficha vão para `historico`.
 
 ### Campanhas
 

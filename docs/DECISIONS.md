@@ -123,3 +123,19 @@ O PDF é digitalizado, e o OCR dele troca números e pula trechos. As correçõe
 ### D-24. O papel de cada linha digitalizada vem da imagem
 
 O OCR do PDF não informa fonte. A importação mede a tinta de cada linha (altura, espessura, fundo) e dá a ela uma fonte fictícia. O resto do caminho é o mesmo dos livros com texto nativo, sem dependência nova.
+
+### D-25. Livro dos Monstros fora do escopo por enquanto
+
+Pedido de Gab em 22/12/2026, para concentrar o trabalho nas fichas e na consulta. O Bestiário saiu do menu, e o aplicativo só pede o Livro do Jogador e o do Mestre. O PDF e o que já foi lido ficam guardados fora do repositório. Volta quando Gab pedir.
+
+### D-26. Personagem em uma tabela, com ficha e estado em JSON
+
+O plano previa oito tabelas. A ficha é sempre lida e gravada inteira pelo motor, e nada consulta seus pedaços em separado. `ficha` guarda as escolhas e `estado` o que muda no jogo, os dois validados por esquema. Números calculados nunca são gravados. O histórico registra mudanças da ficha e descansos, não cada ponto de dano.
+
+### D-27. Efeitos de características em Python, e não em dados
+
+O texto do livro não traz efeitos em forma que a máquina leia. Cada característica automatizada é uma função curta em `efeitos.py`, ligada ao nome do registro. O que não tem função aparece como texto, com aviso.
+
+### D-28. O motor segue o livro importado
+
+Quando o texto em português difere do que se conhece da edição em inglês, vale o texto importado, e a diferença vai para PROGRESS.md. Exemplo: Acerto Crítico contra quem está com 0 PV dobra o dano (p. 28).

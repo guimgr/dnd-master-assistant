@@ -4,9 +4,18 @@
 
 ## Situação
 
-Fases 0, 1, 2A e 2B concluídas. Falta usar o aplicativo no Windows de quem vai jogar.
+Fases 0, 1, 2A e 2B concluídas. Fase 3 utilizável; falta a multiclasse. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
 
 ## Concluído
+
+**Fase 3 (sem multiclasse)**
+
+- Motor de regras com as 12 classes, 48 subclasses, 10 espécies, 16 antecedentes e os talentos, do nível 1 ao 20. Ver RULES_ENGINE.md.
+- Criador em 8 etapas, com motivo para cada opção indisponível e lista do que falta.
+- Ficha de jogo: PV, morte, descansos, espaços, recursos, condições, Concentração, inventário, moedas, ajustes, XP e subida de nível. Cada número mostra a conta e a página.
+- Exportar, importar, imprimir, lixeira e histórico.
+- 230 testes do backend e 28 da interface.
+- Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
 
@@ -33,6 +42,7 @@ Fases 0, 1, 2A e 2B concluídas. Falta usar o aplicativo no Windows de quem vai 
 | Testes automáticos | Passam em Linux e no Windows do GitHub Actions |
 | `instalar.bat` e `iniciar.bat` | Executados no Windows do GitHub Actions; o servidor abre e entrega a interface |
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
+| Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. **Não houve comparação com fichas feitas à mão por uma pessoa** |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -43,7 +53,10 @@ Nada.
 ## Próximas tarefas
 
 1. Usar o aplicativo e a importação em um Windows.
-2. Fase 2C: Livro dos Monstros, com o arquivo de maior resolução.
+2. Comparar uma ficha com a de um personagem real da mesa.
+3. Multiclasse.
+
+Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
 ## Problemas conhecidos
 
@@ -51,12 +64,14 @@ Nada.
 |---|---|
 | Cada pausa ao digitar gera uma linha completa no histórico | O banco cresce mais que o necessário com notas longas. Agrupar edições próximas antes da Fase 5 |
 | Backups não são apagados automaticamente | Ocupam espaço; política de retenção na Fase 7 |
-| Duas abas editando a mesma campanha | Vale a última gravação em cada campo |
-| Números do MM | Leitura dupla e revisão na Fase 2C |
+| Duas abas editando a mesma campanha ou ficha | Vale a última gravação em cada campo |
+| Características só em texto | 190 das 416 características de classe, subclasse e espécie não mudam a ficha, e 152 mudam só em parte. A ficha avisa em cada uma |
+| Acerto Crítico com 0 PV | O livro em português manda dobrar o dano (p. 28), e a ficha faz isso. Vale conferir com a edição oficial |
+| Kit de Explorador do Druida | O livro não traz esse item na tabela; entra no inventário sem peso |
 | Condição "Imobilizado" no PHB e "agarrado" nos outros | A busca já trata os dois como iguais. Glossário completo ao importar os outros livros (D-04) |
 
 ## Dependências
 
 - Para usar: Python 3.12+, Node.js 22.12+. O instalador da Fase 7 vai dispensar os dois.
-- Para importar o PHB e o DMG: PyMuPDF, já em `requirements.txt`. Para o MM: a definir na 2C.
+- Para importar o PHB e o DMG: PyMuPDF, já em `requirements.txt`.
 - Para a Fase 6: Ollama e a configuração do computador de uso.

@@ -9,8 +9,10 @@ Fase 1 Fundação
   └─ Fase 2 Base de conhecimento
        ├─ 2A PHB ──► Fase 3 Regras e fichas ──┐
        ├─ 2B DMG ──► encontros, itens, bastiões ├─► Fase 5 ─► Fase 6 ─► Fase 7
-       └─ 2C MM  ──► Fase 4 Bestiário e combate┘
+       └─ 2C MM (pausada) ──► Fase 4 ─────────┘
 ```
+
+A 2C está pausada por decisão de Gab em 22/12/2026 (D-25). A parte da Fase 4 que depende do bestiário espera junto; o combate entre personagens e criaturas digitadas não depende dela.
 
 A busca textual da Fase 2 já entrega consulta de regras sem IA.
 
@@ -36,7 +38,7 @@ Pronta quando:
 
 **2A. PHB (concluída em 22/12/2026):** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
 **2B. DMG (concluída em 22/12/2026):** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
-**2C. MM:** índice, introdução, criaturas, listas do apêndice B, a partir do arquivo de maior resolução.
+**2C. MM (pausada, fora do escopo atual):** índice, introdução, criaturas, listas do apêndice B, a partir do arquivo de maior resolução.
 
 Inclui a tela de revisão com a imagem da página e a Biblioteca de regras com busca textual.
 
@@ -52,14 +54,13 @@ Pronta quando:
 
 Ordem: atributos e proficiência; CA e PV; ataques; magias; descansos e recursos; progressão; multiclasse; condições. Depois, o criador em 12 etapas, inventário e exportação.
 
-A primeira fatia é um Guerreiro de nível 1 completo, da criação à ficha. Em seguida, um conjurador. As outras classes entram depois que as duas funcionarem.
-
 Pronta quando:
-- As 12 classes vão do nível 1 ao 20 com testes de progressão.
-- Cada regra automatizada tem teste e referência de página.
-- Cada número da ficha mostra de onde veio.
-- Características que o motor não calcula estão listadas e sinalizadas na ficha.
-- Exportar e importar uma ficha preserva todos os dados.
+- [x] As 12 classes vão do nível 1 ao 20 com testes de progressão.
+- [x] Cada regra automatizada tem teste e referência de página.
+- [x] Cada número da ficha mostra de onde veio.
+- [x] Características que o motor não calcula estão sinalizadas na ficha.
+- [x] Exportar e importar uma ficha preserva todos os dados.
+- [ ] Multiclasse.
 
 ## Fase 4. Bestiário, encontros e combate
 

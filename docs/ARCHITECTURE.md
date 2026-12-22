@@ -95,19 +95,21 @@ Pacote Python puro. Recebe um estado imutável e devolve um resultado com o rast
 Resultado(
     valor=17,
     parcelas=[
-        Parcela("Base da armadura", 14, fonte=Ref("phb", pagina_impressa=...)),
-        Parcela("Modificador de Destreza", 2, fonte=Ref("phb", pagina_impressa=...)),
-        Parcela("Regra da campanha", 1, fonte=Homebrew("...")),
+        Parcela("Base da armadura", 14, Ref("phb", ...)),
+        Parcela("Modificador de Destreza", 2, Ref("phb", ...)),
+        Parcela("Ajuste: anel do mestre", 1),
     ],
 )
 ```
 
-- **Efeitos declarativos.** Características, itens, magias e condições produzem efeitos (`somar`, `definir_minimo`, `conceder_vantagem`, `conceder_resistencia`), com condição de ativação e fonte. O motor resolve empilhamento e exceções.
-- **Efeitos não automatizáveis** ficam como texto exibido no momento certo. O sistema declara que não os calculou.
-- **Regras como dados.** Tabelas de nível, espaços de magia e provisão de XP vêm de `conhecimento.db`, e não de constantes no código.
-- **Regras de campanha.** Cada campanha tem um conjunto explícito de substituições. O rastro mostra quando uma delas foi aplicada.
-- **Dados aleatórios** entram por um gerador injetado, o que permite testes reproduzíveis e rolagens feitas à mesa.
+- **Efeitos.** Cada característica automatizada é uma função em `efeitos.py`, ligada ao nome do registro (D-27).
+- **Efeitos não automatizáveis** ficam como texto. O sistema declara que não os calculou.
+- **Regras como dados.** Tabelas de nível, magias e equipamento vêm de `conhecimento.db`.
+- **Ajustes manuais** entram como parcela própria, com o motivo escrito pela pessoa.
+- **Dados** são jogados na tela ou digitados; o motor só recebe o resultado.
 - **Disponibilidade explicada.** As validações devolvem o motivo ("requer Força 13; você tem 11"), usado pelo criador de personagens.
+
+O que é calculado está em RULES_ENGINE.md.
 
 ## Combate
 
@@ -134,7 +136,7 @@ Sem trecho que sustente a resposta, o assistente diz que não encontrou a regra.
 
 - Organização por funcionalidade em `features/`, com os tipos gerados do OpenAPI do backend.
 - Estado do servidor com TanStack Query. Estado local só onde for necessário, a começar pelo combate.
-- Barra lateral com os 17 itens da especificação. As telas de sessão e combate têm um modo focado, com busca global por atalho.
+- Barra lateral com os itens da especificação, menos o Bestiário (D-25). A biblioteca abre por cima de qualquer tela com Ctrl+K. As telas de sessão e combate têm um modo focado, com busca global por atalho.
 - Tema claro e escuro por variáveis CSS. A identidade medieval fica em molduras e títulos; tabelas e números usam fonte neutra.
 - Todo dado oficial mostra livro e página. Homebrew, sugestão da IA e conteúdo não revisado têm selos diferentes.
 

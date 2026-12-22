@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu computador, e o uso não depende de internet depois da instalação.
 
-**Situação:** Fase 2B. Já é possível consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, além de criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
+**Situação:** Fase 3. Já é possível criar personagens do nível 1 ao 20 e usar a ficha durante o jogo, consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
 
 ## Instalar no Windows
 
@@ -17,7 +17,20 @@ Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu com
 3. Execute `importar_livros.bat`. Também dá para arrastar um PDF para cima desse arquivo.
 4. Abra **Biblioteca de regras** no aplicativo.
 
-A importação pode ser repetida: suas conferências e correções são mantidas. O Livro dos Monstros ainda não é importado.
+A importação pode ser repetida: suas conferências e correções são mantidas. O aplicativo usa só esses dois livros por enquanto.
+
+## Criar e usar um personagem
+
+Precisa do Livro do Jogador importado.
+
+1. Em **Personagens**, clique em **Novo personagem** e siga as etapas. O número ao lado de cada etapa diz quantas escolhas faltam. A ficha pode ser usada incompleta.
+2. Na ficha, clique em qualquer número sublinhado para ver a conta e a página do livro.
+3. **Consultar regras** (ou Ctrl+K) abre a biblioteca por cima da ficha. O botão de informação ao lado de uma opção abre o texto dela.
+4. **Subir de nível** soma os Pontos de Vida e leva à próxima escolha.
+5. Itens mágicos, regras da mesa e o que a ficha não calcula entram na aba **Ajustes**. Características marcadas com "Aplique na mesa" não mudam os números.
+6. **Exportar** gera um arquivo que outra pessoa pode importar.
+
+Ainda não há multiclasse.
 
 ## Encerrar e atualizar
 

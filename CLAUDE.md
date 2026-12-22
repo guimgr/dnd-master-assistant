@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). React e FastAPI, SQLite, IA opcional via Ollama. Windows primeiro.
 
-**Fase atual:** 2A e 2B concluídas (Livro do Jogador, Livro do Mestre e Biblioteca de regras). Próxima: 2C, Livro dos Monstros. Veja `docs/PROGRESS.md`.
+**Fase atual:** 3, fichas de personagem, com a Biblioteca de regras para consulta. Falta a multiclasse. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
 
 ## Leia antes de trabalhar
 
@@ -14,9 +14,8 @@ Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). Reac
 | Componentes e limites | `docs/ARCHITECTURE.md` |
 | Esquema de dados | `docs/DATABASE.md` |
 | Qualidade e limites dos PDFs | `docs/SOURCE_COVERAGE.md` |
+| O que o motor de regras calcula | `docs/RULES_ENGINE.md` |
 | Por que cada escolha foi feita | `docs/DECISIONS.md` |
-
-`docs/RULES_ENGINE.md` será criado na Fase 3.
 
 ## Fontes
 
@@ -26,7 +25,7 @@ Página do PDF = página impressa + deslocamento. Cite sempre a página impressa
 |---|---|---|---|
 | `phb` | Livro do Jogador 2024 (tradução não oficial) | 6 | Títulos em glifos `U+F7xx` |
 | `dmg` | Livro do Mestre 2024 | 1 | Digitalizado; o OCR troca números. As correções ficam em `data/livros/dmg.json.gz` (D-23) |
-| `mm` | Livro dos Monstros 2025 | 3 | Fotos sem texto; nenhum número é confiável sem conferência. Use o arquivo **sem** `_compressed` no nome |
+| `mm` | Livro dos Monstros 2025 (fora do escopo por enquanto) | 3 | Fotos sem texto; nenhum número é confiável sem conferência. Use o arquivo **sem** `_compressed` no nome |
 
 Registros do livro têm situação `extraido`, `consistente`, `validado` ou `rejeitado`. Só uma pessoa muda para as duas últimas.
 

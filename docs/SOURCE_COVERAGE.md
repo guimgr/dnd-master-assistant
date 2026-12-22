@@ -2,6 +2,8 @@
 
 Análise de 22/12/2026, feita sobre os arquivos enviados. As contagens vêm dos próprios arquivos. Onde a medição é parcial, o texto diz.
 
+> O Livro dos Monstros está fora do escopo por enquanto (D-25). O que está escrito aqui sobre ele vale para quando voltar.
+
 O Livro dos Monstros foi trocado no mesmo dia por uma versão de maior resolução. Os números abaixo já são dela; a comparação com o primeiro arquivo está na seção do livro.
 
 ## Resumo
