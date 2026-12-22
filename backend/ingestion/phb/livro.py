@@ -2,11 +2,13 @@
 
 import re
 
+from ingestion.conferencia import apply_decisions
 from ingestion.estrutura import build_tree
 from ingestion.fichas import read_stat_block
 from ingestion.layout import Box, build_blocks, read_page
 from ingestion.livro import Book, ImportedPage, Source
 from ingestion.pdf import Page, PdfBook
+from ingestion.phb.conferencias import DECISIONS
 from ingestion.phb.estilo import (
     FIRST_PAGE,
     FOOTER_TOP,
@@ -56,6 +58,7 @@ def read(pages: list[Page]) -> Book:
     ]
     records = extract(root, stat_blocks)
     problems += validate(root, records)
+    problems += apply_decisions(records, DECISIONS)
     return Book(
         code=CODE,
         title=TITLE,

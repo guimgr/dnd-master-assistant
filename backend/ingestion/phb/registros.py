@@ -29,6 +29,7 @@ FEAT = re.compile(
 PRICE = re.compile(r"^(?P<name>.+?) \((?P<price>[\d.]+ P[CPEOL]|[Vv]aria)\)$")
 # Na tabela, só a posição mostra que estas linhas são tipos de sela.
 SADDLES = {"Exótica", "Militar", "Viagem"}
+SCROLLS = "Pergaminho Mágico (Truque, 30 PO; 1º Círculo, 50 PO)"
 
 
 def extract(root: Section, stat_blocks: list[tuple[Section, StatBlock]]) -> list[Record]:
@@ -241,6 +242,7 @@ def _equipment(root: Section) -> Iterator[Record]:
 
     listed = {_item_id(row[0]): row for row in tables["Equipamento de Aventura"][1].rows}
     described = set()
+    scrolls = root.find(SCROLLS)
     for section in chapter.walk():
         match = PRICE.match(section.title)
         if not match:
@@ -281,7 +283,9 @@ def _equipment(root: Section) -> Iterator[Record]:
             }
             data["custo_pc"] = money(data["custo"])
             record = _row_record(name, section, table, Equipamento(**data), row)
-            if table.title == "Equipamento de Aventura":
+            if name.startswith("Pergaminho Mágico ("):
+                record.blocks += scrolls.blocks  # Uma descrição serve aos dois.
+            elif table.title == "Equipamento de Aventura":
                 record.problems.append(("descricao", "ausente", "descrição do item no capítulo 6"))
             yield record
 
@@ -289,6 +293,8 @@ def _equipment(root: Section) -> Iterator[Record]:
 def _item_id(name: str) -> str:
     """O mesmo item aparece como "Pote, Ferro" na tabela e "Pote de Ferro" na descrição."""
     words = slug(re.sub(r" \(.*", "", plain(name))).split("-")
+    if words == ["roupas", "fantasia"]:
+        return "fantasia"  # Mesmo item, com o mesmo preço, nas p. 222 e 224.
     return "-".join(word for word in words if word not in ("de", "da", "do", "para"))
 
 

@@ -96,7 +96,8 @@ Conferências feitas:
 - Todo número de cada registro existe nas páginas de onde ele veio.
 - O rodapé confere com o deslocamento em todas as páginas em que o número foi lido.
 - 50 registros sorteados (semente 20261222) foram comparados com a imagem da página, sem erro encontrado. A comparação foi feita pelo Claude; não substitui a conferência humana.
-- 36 registros têm divergências entre duas partes do próprio livro. Exemplos: Consagrar é Abjuração no texto e Evocação na lista (p. 257); os PV do Tigre não batem com a fórmula (p. 358); a Saca custa 1 PP no texto e 1 PC na tabela. Elas aparecem em Biblioteca de regras > Divergências para revisar.
+- 36 registros tinham divergências entre duas partes do próprio livro. Relendo o livro a pedido de Gab (22/12/2026), 31 foram resolvidos. Cada decisão cita a página, está em `backend/ingestion/phb/conferencias.py` e aparece no registro como nota, sem mudar o texto do livro. Exemplo: o Tigre tem 30 (4d10 + 8) PV, e não 4d10 + 6.
+- 5 continuam pendentes, porque o livro diz as duas coisas e nada desempata: a escola de Consagrar (p. 257), Esfera Flamejante (p. 278), Favor Divino (p. 282) e Manto do Cruzado (p. 302), e o preço da Saca (1 PP na p. 228, 1 PC na p. 222). Aparecem em Biblioteca de regras > Divergências para revisar.
 - Três nomes mudam entre a lista e o texto: Tempestade Radiante de Jallazar, Tocado pela Sombra e Tocado pelas Fadas.
 
 Fora da importação: ficha de personagem em branco (p. 34-35), mapa dos planos (p. 345), créditos e índice remissivo.

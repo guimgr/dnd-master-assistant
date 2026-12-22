@@ -32,7 +32,7 @@ def test_counts_match_the_book(book):
         "magia": 391,
         "condicao": 15,
         "glossario": 139,
-        "equipamento": 200,
+        "equipamento": 199,
         "criatura": 66,
     }
 
@@ -66,3 +66,15 @@ def test_known_values(book):
     assert fireball.classes == ["Feiticeiro", "Mago"]
     wizard = records["phb:classe:mago"]  # Livro do Jogador, p. 146
     assert wizard.dado_vida == 6 and len(wizard.progressao.linhas) == 20
+
+
+def test_only_what_the_book_does_not_settle_is_pending(book):
+    pending = {(record.name, field) for record in book.records for field, *_ in record.problems}
+    assert pending == {
+        ("Consagrar", "escola"),
+        ("Esfera Flamejante", "escola"),
+        ("Favor Divino", "escola"),
+        ("Manto do Cruzado", "escola"),
+        ("Saca", "custo"),
+    }
+    assert not [problem for problem in book.problems if "decisão" in problem]
