@@ -28,6 +28,10 @@ jobs:
           $saida = cmd /c "importar_livros.bat < nul" | Out-String
           if ($saida -notmatch 'Nenhum PDF encontrado') { throw $saida }
           Start-Process iniciar.bat -ArgumentList '--sem-navegador'
-          Invoke-RestMethod http://127.0.0.1:8765/api/situacao -MaximumRetryCount 20 -RetryIntervalSec 1
+          foreach ($tentativa in 1..30) {
+            Start-Sleep 1
+            if (Test-Connection 127.0.0.1 -TcpPort 8765) { break }
+          }
+          Invoke-RestMethod http://127.0.0.1:8765/api/situacao
           $pagina = Invoke-WebRequest http://127.0.0.1:8765/regras
           if ($pagina.Content -notmatch '<div id="root">') { throw 'A interface não abriu.' }
