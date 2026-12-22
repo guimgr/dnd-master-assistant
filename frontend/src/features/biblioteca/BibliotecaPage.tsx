@@ -51,11 +51,11 @@ export function BibliotecaPage() {
 
 function HowToImport({ pasta }: { pasta: string }) {
   return (
-    <Panel title="Importe o Livro do Jogador">
-      <p className="mb-3">A busca usa o seu próprio PDF. Nada sai deste computador.</p>
+    <Panel title="Importe seus livros">
+      <p className="mb-3">A busca usa os seus próprios PDFs. Nada sai deste computador.</p>
       <ol className="list-decimal space-y-2 pl-5">
         <li>
-          Copie o PDF do Livro do Jogador para a pasta <code className="break-all">{pasta}</code>
+          Copie os PDFs do Livro do Jogador e do Livro do Mestre para a pasta <code className="break-all">{pasta}</code>
         </li>
         <li>
           Abra a pasta do aplicativo e dê dois cliques em <strong>importar_livros.bat</strong>.
@@ -209,7 +209,7 @@ function Browse({ biblioteca }: { biblioteca: Biblioteca }) {
                 count && (
                   <li key={categoria}>
                     <Link
-                      to={`/regras/registros?categoria=${categoria}`}
+                      to={`/regras/registros?livro=${livro.codigo}&categoria=${categoria}`}
                       className="flex min-h-10 items-center justify-between rounded-md border border-borda px-3 py-2 hover:border-destaque"
                     >
                       {plural} <span className="text-sm text-suave">{count}</span>

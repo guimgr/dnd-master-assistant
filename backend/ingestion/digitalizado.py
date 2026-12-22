@@ -33,7 +33,7 @@ OPENING = re.compile(r"^((?:[A-ZÀ-Ú“\"(][^.!?]{1,60}))([.!?]) (?=[A-ZÀ-Ú�
 # Campos que ocupam uma linha própria nas fichas.
 FIELD_LABEL = re.compile(
     r"^(?:Gatilho|Duração|Classe de Armadura|Pontos de Vida|Pré-requisitos?|Ordem|Contratados?"
-    r"|Espaço da Instalação):(?= )"
+    r"|Espaço(?: da Instalação)?):(?= )"
 )
 SMALL_WORDS = {
     "a", "à", "ao", "aos", "as", "às", "com", "como", "da", "das", "de", "do", "dos", "e", "em",
@@ -73,10 +73,7 @@ def interpret(page: Page, image: Raster) -> Page:
     lines = [line for line in page.lines if line.text.strip()]
     roles = [_role(line, image) for line in lines]
     straight = _straighten(lines)
-    result = [
-        restyled(line, role)
-        for line, role in zip(straight, roles, strict=True)
-    ]
+    result = [restyled(line, role) for line, role in zip(straight, roles, strict=True)]
     boxes = [
         box for line, role in zip(lines, roles, strict=True)
         if role in (TABLE_TITLE, HEADINGS[3], HEADINGS[4]) and (box := _sidebar(line.box, image))
@@ -163,7 +160,9 @@ def _measure(box: Rect, image: Raster) -> Ink:
         dark = [r + g + b < DARK for r, g, b in zip(row[::3], row[1::3], row[2::3], strict=True)]
         rows.append(dark)
         total += sum(dark)
-        strokes += sum(now and not before for before, now in zip([False, *dark], dark, strict=False))
+        strokes += sum(
+            now and not before for before, now in zip([False, *dark], dark, strict=False)
+        )
         red += sum(r - g for r, g, on in zip(row[::3], row[1::3], dark, strict=True) if on)
     heights, current = [], []
     for column in [*zip(*rows, strict=True), ()]:

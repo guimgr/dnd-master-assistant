@@ -10,9 +10,11 @@ const PAGE_SIZE = 50;
 export function RegistrosPage() {
   const [params, setParams] = useSearchParams();
   const categoria = params.get('categoria') ?? '';
+  const livro = params.get('livro') ?? '';
   const divergentes = params.has('divergentes');
   const start = Number(params.get('inicio')) || 0;
   const { data, error, isPending, refetch } = useRegistros({
+    livro,
     categoria,
     apenas_divergentes: divergentes,
     inicio: start,

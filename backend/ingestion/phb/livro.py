@@ -5,7 +5,7 @@ import re
 from ingestion.estrutura import build_tree
 from ingestion.fichas import read_stat_block
 from ingestion.layout import Box, build_blocks, read_page
-from ingestion.livro import Book, ImportedPage
+from ingestion.livro import Book, ImportedPage, Source
 from ingestion.pdf import Page, PdfBook
 from ingestion.phb.estilo import (
     FIRST_PAGE,
@@ -29,6 +29,10 @@ def recognizes(pdf: PdfBook) -> bool:
         return False
     text = " ".join(line.text for line in pdf.page(FIRST_PAGE).lines)
     return "Bem-vindo à Aventura" in text
+
+
+def read_source(source: Source) -> Book:
+    return read(list(source.pdf.pages()))
 
 
 def read(pages: list[Page]) -> Book:

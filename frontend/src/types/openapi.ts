@@ -539,7 +539,7 @@ export interface components {
              * Categoria
              * @enum {string}
              */
-            categoria: "antecedente" | "classe" | "condicao" | "criatura" | "equipamento" | "especie" | "glossario" | "magia" | "opcao_classe" | "subclasse" | "talento";
+            categoria: "antecedente" | "armadilha" | "bencao" | "classe" | "condicao" | "contagio" | "criatura" | "equipamento" | "equipamento_cerco" | "especie" | "glossario" | "instalacao_bastiao" | "item_magico" | "magia" | "opcao_classe" | "perigo" | "subclasse" | "talento" | "veneno";
             referencia: components["schemas"]["Referencia"];
             /**
              * Situacao
@@ -581,7 +581,7 @@ export interface components {
              * Categoria
              * @enum {string}
              */
-            categoria: "antecedente" | "classe" | "condicao" | "criatura" | "equipamento" | "especie" | "glossario" | "magia" | "opcao_classe" | "subclasse" | "talento";
+            categoria: "antecedente" | "armadilha" | "bencao" | "classe" | "condicao" | "contagio" | "criatura" | "equipamento" | "equipamento_cerco" | "especie" | "glossario" | "instalacao_bastiao" | "item_magico" | "magia" | "opcao_classe" | "perigo" | "subclasse" | "talento" | "veneno";
             referencia: components["schemas"]["Referencia"];
             /**
              * Situacao

@@ -6,17 +6,26 @@ from pydantic import BaseModel, ConfigDict, Field
 
 Categoria = Literal[
     "antecedente",
+    "armadilha",
+    "bencao",
     "classe",
     "condicao",
+    "contagio",
     "criatura",
     "equipamento",
+    "equipamento_cerco",
     "especie",
     "glossario",
+    "instalacao_bastiao",
+    "item_magico",
     "magia",
     "opcao_classe",
+    "perigo",
     "subclasse",
     "talento",
+    "veneno",
 ]
+Raridade = Literal["Comum", "Incomum", "Raro", "Muito raro", "Lendário", "Artefato"]
 Atributo = Literal["Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"]
 Escola = Literal[
     "Abjuração",
@@ -177,16 +186,85 @@ class Criatura(Modelo):
     acoes: list[AcaoCriatura]
 
 
+# Livro do Mestre
+
+
+class ItemMagico(Modelo):
+    categoria: Literal[
+        "Anel", "Arma", "Armadura", "Cajado", "Cetro", "Item maravilhoso", "Pergaminho", "Poção",
+        "Varinha",
+    ]  # fmt: skip
+    subtipo: str | None
+    # Vazio quando o livro diz "raridade variável".
+    raridades: list[Raridade]
+    raridade_texto: str
+    sintonizacao: bool
+    sintonizacao_requisito: str | None
+
+
+class InstalacaoBastiao(Modelo):
+    nivel: int = Field(ge=1, le=20)
+    pre_requisito: str | None
+    espaco: Literal["Apertado", "Espaçoso", "Vasto"]
+    contratados: str
+    ordem: str
+
+
+class Gravidade(Modelo):
+    gravidade: Literal["mortal", "incômoda"]
+    nivel_minimo: int = Field(ge=1, le=20)
+    nivel_maximo: int = Field(ge=1, le=20)
+
+
+class Armadilha(Modelo):
+    gravidades: list[Gravidade] = Field(min_length=1)
+    gatilho: str
+    duracao: str
+
+
+class Perigo(Modelo):
+    gravidades: list[Gravidade] = Field(min_length=1)
+
+
+class Veneno(Modelo):
+    tipo: Literal["contato", "ferimento", "inalação", "ingestão"]
+    custo: str
+    custo_pc: int
+
+
+class EquipamentoCerco(Modelo):
+    tamanho: str
+    classe_armadura: int
+    pontos_vida: int
+    acoes: list[Traco]
+
+
+class Bencao(Modelo):
+    tipo: Literal["bênção", "mercê"]
+
+
+class Contagio(Modelo):
+    efeitos: list[Traco]
+
+
 CONTENT_MODELS: dict[Categoria, type[Modelo]] = {
     "antecedente": Antecedente,
+    "armadilha": Armadilha,
+    "bencao": Bencao,
     "classe": Classe,
     "condicao": Glossario,
+    "contagio": Contagio,
     "criatura": Criatura,
     "equipamento": Equipamento,
+    "equipamento_cerco": EquipamentoCerco,
     "especie": Especie,
     "glossario": Glossario,
+    "instalacao_bastiao": InstalacaoBastiao,
+    "item_magico": ItemMagico,
     "magia": Magia,
     "opcao_classe": OpcaoClasse,
+    "perigo": Perigo,
     "subclasse": Subclasse,
     "talento": Talento,
+    "veneno": Veneno,
 }

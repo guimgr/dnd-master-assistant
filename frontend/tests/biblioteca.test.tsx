@@ -90,6 +90,20 @@ test('a busca mostra livro, página e trecho destacado', async () => {
   expect(screen.getByRole('status').textContent).toContain('Nenhum texto tem todas as palavras');
 });
 
+test('a lista de uma categoria mostra só o livro escolhido', async () => {
+  const calls = mockApi({
+    'GET /biblioteca': biblioteca,
+    'GET /biblioteca/registros?livro=phb&categoria=magia&inicio=0': {
+      total: 1,
+      registros: [registro],
+    },
+  });
+  renderApp('/regras');
+  await userEvent.click(await screen.findByRole('link', { name: 'Magias 2' }));
+  expect(await screen.findByRole('link', { name: /Chuva de Queijo/ })).toBeTruthy();
+  expect(calls.at(-1)?.path).toContain('livro=phb');
+});
+
 test('corrige o campo da divergência e depois confirma', async () => {
   const calls = mockApi({
     [`GET ${RECORD}`]: registro,

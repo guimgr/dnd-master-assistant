@@ -51,6 +51,7 @@ export interface FiltroBusca {
 }
 
 export interface FiltroRegistros {
+  livro?: string;
   categoria?: string;
   apenas_divergentes?: boolean;
   inicio?: number;

@@ -10,7 +10,9 @@ from functools import lru_cache
 
 FACES = (3, 4, 6, 8, 10, 12, 20, 100)
 DIE = re.compile(r"(?<![\w])([\dTtIilÍíJ|]{0,3})[dD]([\diIlLTOoZzYjJº]{1,6})(?![\wà-ú])")
-LETTERS = str.maketrans({c: "1" for c in "TtIilÍíJ|LYj"} | {c: "0" for c in "Ooº"} | {"Z": "2", "z": "2"})
+LETTERS = str.maketrans(
+    {c: "1" for c in "TtIilÍíJ|LYj"} | {c: "0" for c in "Ooº"} | {"Z": "2", "z": "2"}
+)
 READINGS = ("11", "17", "1", "7", "12")  # O que costuma virar "N", "W", "n" e parecidos
 MAX_CHANGE = 1.4
 
@@ -21,7 +23,12 @@ def fix_dice(text: str) -> str:
     def repaired(match: re.Match[str]) -> str:
         count = match[1].translate(LETTERS)
         faces = _faces(match[2])
-        if faces is None or not (count or match[0][0] == "d") or not re.search(r"\d", match[0]) and not count:
+        if (
+            faces is None
+            or not (count or match[0][0] == "d")
+            or not re.search(r"\d", match[0])
+            and not count
+        ):
             return match[0]
         if count.startswith("11") and len(count) > 1:
             count = count[1:]
@@ -34,7 +41,11 @@ def _faces(text: str) -> int | None:
     digits = text.translate(LETTERS)
     if digits.startswith("0"):
         return None
-    for candidate in (digits, re.sub(r"1+", "1", digits), re.sub(r"0+", "0", re.sub(r"1+", "1", digits))):
+    for candidate in (
+        digits,
+        re.sub(r"1+", "1", digits),
+        re.sub(r"0+", "0", re.sub(r"1+", "1", digits)),
+    ):
         if int(candidate) in FACES:
             return int(candidate)
     return None
@@ -112,8 +123,6 @@ def _distance(a: str, b: str) -> int:
     for i, left in enumerate(a, 1):
         current = [i]
         for j, right in enumerate(b, 1):
-            current.append(
-                min(previous[j] + 1, current[-1] + 1, previous[j - 1] + (left != right))
-            )
+            current.append(min(previous[j] + 1, current[-1] + 1, previous[j - 1] + (left != right)))
         previous = current
     return previous[-1]

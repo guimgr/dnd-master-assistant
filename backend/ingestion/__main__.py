@@ -9,12 +9,13 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from app.core.config import get_settings
+from ingestion.dmg import livro as dmg
 from ingestion.gravacao import save
-from ingestion.livro import Book
+from ingestion.livro import Book, Source
 from ingestion.pdf import PdfBook
 from ingestion.phb import livro as phb
 
-READERS = [phb]
+READERS = [phb, dmg]
 
 
 def main() -> int:
@@ -51,12 +52,13 @@ def import_book(path: Path) -> bool:
     try:
         reader = next((item for item in READERS if item.recognizes(pdf)), None)
         if reader is None:
-            print("  Livro não reconhecido. Por enquanto, só o Livro do Jogador é importado.")
+            print("  Livro não reconhecido. São aceitos o Livro do Jogador e o Livro do Mestre.")
             return False
         print("  Lendo o texto...")
-        book: Book = reader.read(list(pdf.pages()))
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        book: Book = reader.read_source(Source(pdf, path, digest, settings.books_dir))
         print("  Gravando...")
-        save(book, hashlib.sha256(path.read_bytes()).hexdigest(), settings.knowledge_path)
+        save(book, digest, settings.knowledge_path)
         print("  Gerando as imagens das páginas...")
         render_pages(path, len(pdf), settings.pages_dir / book.code)
     finally:

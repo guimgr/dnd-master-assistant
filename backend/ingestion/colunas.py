@@ -239,9 +239,7 @@ def _columns_of(rows: list[list[Line]], limit: int | None = None) -> list[Rect]:
                 continue
             if touching:
                 old = touching[0]
-                columns[columns.index(old)] = Rect(
-                    min(old.x0, box.x0), 0, max(old.x1, box.x1), 0
-                )
+                columns[columns.index(old)] = Rect(min(old.x0, box.x0), 0, max(old.x1, box.x1), 0)
             else:
                 columns.append(Rect(box.x0, 0, box.x1, 0))
     return sorted(columns, key=lambda column: column.x0)

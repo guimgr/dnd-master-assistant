@@ -2,9 +2,15 @@
 
 import re
 from dataclasses import replace
-from pathlib import Path
 
-from ingestion.colunas import COLUMN_SLACK, COLUMN_WIDTH, Placed, finish_tables, left_margin, read_columns
+from ingestion.colunas import (
+    COLUMN_SLACK,
+    COLUMN_WIDTH,
+    Placed,
+    finish_tables,
+    left_margin,
+    read_columns,
+)
 from ingestion.digitalizado import HEADINGS, SIZES, interpret_book, restyled
 from ingestion.dmg.estilo import (
     CHAPTER_BOTTOM,
@@ -22,8 +28,8 @@ from ingestion.dmg.registros import extract
 from ingestion.dmg.validacao import CROSS_CHECKED, validate
 from ingestion.estrutura import Section, build_tree
 from ingestion.layout import SENTENCE_END, Block, Box, Heading, Paragraph, Table, build_blocks
-from ingestion.leitura import Reading
-from ingestion.livro import Book, ImportedPage
+from ingestion.leitura import Reading, load_reading
+from ingestion.livro import Book, ImportedPage, Source
 from ingestion.numeros import fix_dice
 from ingestion.pdf import Line, Page, PdfBook, Rect, Span
 from ingestion.texto import Vocabulary, join, plain
@@ -35,7 +41,8 @@ PAGE_COUNT = 385
 
 # "Item maravilhoso, raro (requer sintonização)", "Veneno de contato" e outras classificações.
 KIND = re.compile(
-    r"^((Anel|Arma|Armadura|Bastão|Cajado|Cetro|Item maravilhoso|Pergaminho|Poção|Varinha)\b.*,(?: |$)"
+    r"^((Anel|Arma|Armadura|Bastão|Cajado|Cetro|Item maravilhoso|Pergaminho|Poção|Varinha)\b"
+    r".*,(?: |$)"
     r"|Veneno de |Presente sobrenatural|Contágio |Armadilha |Perigo |Objeto |Instalação de )"
 )
 KIND_OPEN = re.compile(r"(,| ou| muito| armadilha| perigo| incômodo)$")
@@ -52,8 +59,10 @@ def recognizes(pdf: PdfBook) -> bool:
     return "escudo do DM" in text
 
 
-def load(path: Path, pdf: PdfBook) -> list[Page]:
-    return interpret_book(path, len(pdf))
+def read_source(source: Source) -> Book:
+    """Sem o arquivo de leitura conferida o livro também entra, mas com mais erros do OCR."""
+    reading = load_reading(source.readings_dir, CODE, source.sha256)
+    return read(interpret_book(source.path, len(source.pdf)), reading)
 
 
 def read(pages: list[Page], reading: Reading | None = None) -> Book:
@@ -64,7 +73,9 @@ def read(pages: list[Page], reading: Reading | None = None) -> Book:
     records = extract(root, reading.creatures)
     problems = validate(root, records)
     if not checked:
-        problems.insert(0, "sem o arquivo de leitura conferida: tabelas e números com mais erros")
+        problems.insert(
+            0, f"sem {CODE}.json.gz feito para este PDF: tabelas e números com mais erros"
+        )
     return Book(
         code=CODE,
         title=TITLE,

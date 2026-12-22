@@ -1,9 +1,21 @@
 """Resultado da leitura de um livro, igual para todos os livros."""
 
 from dataclasses import dataclass
+from pathlib import Path
 
 from ingestion.estrutura import Section
+from ingestion.pdf import PdfBook
 from ingestion.registro import Record
+
+
+@dataclass
+class Source:
+    """O PDF aberto e o que cada leitor pode precisar além dele."""
+
+    pdf: PdfBook
+    path: Path
+    sha256: str
+    readings_dir: Path
 
 
 @dataclass

@@ -1,7 +1,7 @@
 """Leitura conferida: correções do texto digitalizado, feitas olhando as páginas.
 
-O arquivo fica em data/leituras, fora do Git, porque contém texto do livro. Ele vale só para o
-PDF cuja soma SHA-256 está escrita nele, e a importação funciona sem ele, com mais erros.
+O arquivo fica em data/livros, junto do PDF e fora do Git, porque contém texto do livro. Ele vale
+só para o PDF cuja soma SHA-256 está escrita nele. A importação funciona sem ele, com mais erros.
 """
 
 import gzip
@@ -9,7 +9,17 @@ import json
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from ingestion.digitalizado import BODY, HEADINGS, LEAD, LINE_HEIGHT, TABLE_TITLE, mark_openings, restyled, split_opening
+from ingestion.digitalizado import (
+    BODY,
+    FIELD,
+    HEADINGS,
+    LEAD,
+    LINE_HEIGHT,
+    TABLE_TITLE,
+    mark_openings,
+    restyled,
+    split_opening,
+)
 from ingestion.layout import Block, Box, Heading, Paragraph, Table
 from ingestion.pdf import Line, Page, Rect, Span
 
@@ -68,7 +78,7 @@ class Reading:
 
 def _with_text(line: Line, text: str) -> Line:
     main = line.main
-    font = BODY if main.font == LEAD else main.font
+    font = BODY if main.font in (LEAD, FIELD) else main.font
     return replace(line, spans=(replace(main, text=text, font=font, box=line.box),))
 
 
