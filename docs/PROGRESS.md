@@ -4,7 +4,7 @@
 
 ## Situação
 
-Fases 0, 1 e 2A concluídas. Falta abrir o aplicativo em um Windows de uso real.
+Fases 0, 1 e 2A concluídas. Falta importar o livro no Windows de quem vai usar.
 
 ## Concluído
 
@@ -25,10 +25,10 @@ Fases 0, 1 e 2A concluídas. Falta abrir o aplicativo em um Windows de uso real.
 | Item | Situação |
 |---|---|
 | Testes automáticos | Passam em Linux e no Windows do GitHub Actions |
-| `instalar.bat` | Executado no Windows do GitHub Actions |
+| `instalar.bat` e `iniciar.bat` | Executados no Windows do GitHub Actions; o servidor abre e entrega a interface |
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
 | Registros contra a página | 50 sorteados, sem erro encontrado; não houve conferência humana |
-| `iniciar.bat` e `importar_livros.bat` | **Não executados em Windows** |
+| `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
 ## Em desenvolvimento
 

@@ -26,7 +26,7 @@ A busca textual da Fase 2 já entrega consulta de regras sem IA.
 Entregas: repositório, backend e frontend mínimos, `campanhas.db` com Alembic, barra lateral completa, temas, logs, backup manual e testes automáticos.
 
 Pronta quando:
-- [ ] Um comando instala e outro inicia o app no Windows. *`instalar.bat` e os testes passam no Windows do GitHub Actions; falta abrir com `iniciar.bat`.*
+- [x] Um comando instala e outro inicia o app no Windows. *Verificado no Windows do GitHub Actions.*
 - [x] Uma campanha criada na tela continua lá após reiniciar.
 - [x] Um backup é restaurado com sucesso em um teste.
 - [x] O teste de arquitetura impede `rules_engine` de importar banco ou IA.
