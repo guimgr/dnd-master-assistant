@@ -69,6 +69,17 @@ class Page:
     fills: tuple[Fill, ...] = field(default=())
 
 
+@dataclass(frozen=True)
+class Raster:
+    """Imagem da página em RGB, com 8 bits por canal."""
+
+    width: int
+    height: int
+    stride: int
+    samples: bytes
+    scale: float
+
+
 def fix_glyphs(text: str) -> str:
     """Os títulos em versalete usam códigos privados: U+F7xx equivale a U+00xx."""
     return "".join(chr(ord(char) - 0xF700) if ord(char) in PRIVATE_USE else char for char in text)
@@ -89,7 +100,7 @@ class PdfBook:
             number=number,
             width=page.rect.width,
             height=page.rect.height,
-            lines=tuple(_lines(page)),
+            lines=tuple(_lines(page, page.mediabox.x0, -page.mediabox.y0)),
             fills=tuple(_fills(page)),
         )
 
@@ -99,11 +110,20 @@ class PdfBook:
     def render(self, number: int, target: Path, dpi: int = 110) -> None:
         self._document[number - 1].get_pixmap(dpi=dpi).save(target, jpg_quality=80)
 
+    def raster(self, number: int, dpi: int = 150) -> Raster:
+        image = self._document[number - 1].get_pixmap(dpi=dpi, colorspace=pymupdf.csRGB)
+        return Raster(image.width, image.height, image.stride, image.samples, dpi / 72)
+
     def close(self) -> None:
         self._document.close()
 
 
-def _lines(page: pymupdf.Page) -> Iterator[Line]:
+def _lines(page: pymupdf.Page, dx: float, dy: float) -> Iterator[Line]:
+    """O texto vem na origem do papel; a imagem, na do recorte. dx e dy levam um ao outro."""
+
+    def rect(box: tuple[float, float, float, float]) -> Rect:
+        return Rect(box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy)
+
     flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
     for block in page.get_text("dict", flags=flags)["blocks"]:
         for line in block.get("lines", []):
@@ -116,12 +136,12 @@ def _lines(page: pymupdf.Page) -> Iterator[Line]:
                     font=span["font"].split("+")[-1],
                     size=round(span["size"], 1),
                     color=span["color"],
-                    box=Rect(*span["bbox"]),
+                    box=rect(span["bbox"]),
                 )
                 for span in line["spans"]
             )
             if any(span.text.strip() for span in spans):
-                yield Line(spans, Rect(*line["bbox"]))
+                yield Line(spans, rect(line["bbox"]))
 
 
 def _fills(page: pymupdf.Page) -> Iterator[Fill]:

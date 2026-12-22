@@ -10,6 +10,7 @@ from ingestion.texto import Run, Vocabulary, join, markdown, plain, runs
 TABLE_COLORS = {"d3dee5", "e9edf4"}
 SIDEBAR_COLOR = "dccdc6"
 STAT_BLOCK_COLOR = "fbf9f7"
+OCR_FIELD = "Ocr-Bold"
 
 BULLET = re.compile(r"^\s*[•·●]\s*")
 SENTENCE_END = re.compile(r"[.!?:;…”\"')\]]\s*$")
@@ -61,6 +62,8 @@ class Style:
     heading_level: Callable[[Line], int | None]
     is_noise: Callable[[Line, Page], bool]
     split_at_heading: Callable[[Page, int], bool]
+    # Distância até a próxima linha quando a frase ficou aberta.
+    open_gap: float = 3.2
 
 
 @dataclass
@@ -487,10 +490,12 @@ class _Builder:
         indent = line.box.x0 - self.column_start(page, line.box.x0)
         if _opens_field(line) or (finished and _is_bold(line) and indent < 3):
             return False
+        if self.first.spans[0].font == OCR_FIELD and same_page:
+            return line.box.x0 - self.first.box.x0 > 3
         if not same_page or line.box.y0 < self.last.box.y0:
             # Nova coluna ou página: continua se a frase ficou aberta ou se há recuo de lista.
             return not finished or (self.kind == "item" and indent > 5)
-        if line.box.y0 - self.last.box.y1 > 3.2:
+        if line.box.y0 - self.last.box.y1 > (3.2 if finished else self.style.open_gap):
             return False
         if self.kind == "item":
             return line.box.x0 - self.first.box.x0 > 3
@@ -507,12 +512,14 @@ class _Builder:
 
 def _opens_field(line: Line) -> bool:
     """Campos como "Alcance:" começam sempre em linha própria."""
+    if line.spans[0].font == OCR_FIELD:
+        return True
     return line.main.font == "ScalaSans-BoldLF" and line.main.text.rstrip()[-1:] in (":", ".")
 
 
 def _family(line: Line) -> str:
     font = line.main.font
-    return "Scala" if font.startswith("Scala") else font[:4]
+    return "Scala" if font.startswith("Scala") else font.split("-")[0][:4]
 
 
 def _is_bold(line: Line) -> bool:
