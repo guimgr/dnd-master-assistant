@@ -208,7 +208,9 @@ def mark_openings(lines: list[Line]) -> list[Line]:
         field = FIELD_LABEL.match(line.text) if line.main.font == BODY else None
         if field:
             line = split_opening(line, field.end(), FIELD)
-        elif match and _is_title(match[1]) and _starts_paragraph(lines, index):
+        elif match and (
+            _is_title(match[1]) and _starts_paragraph(lines, index) or _hangs(lines, index)
+        ):
             line = split_opening(line, match.end(2))
         result.append(line)
     return result
@@ -225,6 +227,16 @@ def _is_title(text: str) -> bool:
     return len(words) <= 9 and all(
         word.lower() in SMALL_WORDS or not word[:1].islower() for word in words
     )
+
+
+def _hangs(lines: list[Line], index: int) -> bool:
+    """Só as listas com abertura em negrito têm a primeira linha saliente."""
+    box = lines[index].box
+    below = [
+        line.box for line in lines
+        if 5 < line.box.y1 - box.y1 < 15 and -3 < line.box.x0 - box.x0 < 20
+    ]  # fmt: skip
+    return len(below) == 1 and 5 < below[0].x0 - box.x0 < 13
 
 
 def _starts_paragraph(lines: list[Line], index: int) -> bool:

@@ -8,7 +8,7 @@ SMALL = {
     "pelo", "pelos", "por", "que", "se", "sem", "sob", "sobre", "um", "uma",
 }  # fmt: skip
 ACRONYMS = {"CA", "CD", "D&D", "DM", "ND", "PC", "PL", "PO", "PP", "PV", "XP"}
-FIXED = {"DMS": "DMs", "PNJ": "PNJ", "PNJS": "PNJs", "PN)": "PNJ", "PN]": "PNJ"}
+FIXED = {"CDS": "CDs", "DMS": "DMs", "PNJ": "PNJ", "PNJS": "PNJs", "PN)": "PNJ", "PN]": "PNJ"}
 
 
 def title_case(text: str) -> str:
@@ -26,7 +26,8 @@ def title_case(text: str) -> str:
             word = lower if lower in SMALL and not opens else _capitalize(lower)
         result.append(word)
         opens = word[-1] in ":?!."
-    return " ".join(result)
+    # A primeira letra do alfabeto não é o artigo.
+    return " ".join(result).replace(" de a a Z", " de A a Z")
 
 
 def _capitalize(word: str) -> str:

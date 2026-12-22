@@ -35,7 +35,7 @@ PAGE_COUNT = 385
 
 # "Item maravilhoso, raro (requer sintonização)", "Veneno de contato" e outras classificações.
 KIND = re.compile(
-    r"^((Anel|Arma|Armadura|Bastão|Cajado|Cetro|Item maravilhoso|Pergaminho|Poção|Varinha)\b.*, "
+    r"^((Anel|Arma|Armadura|Bastão|Cajado|Cetro|Item maravilhoso|Pergaminho|Poção|Varinha)\b.*,(?: |$)"
     r"|Veneno de |Presente sobrenatural|Contágio |Armadilha |Perigo |Objeto |Instalação de )"
 )
 KIND_OPEN = re.compile(r"(,| ou| muito| armadilha| perigo| incômodo)$")
@@ -152,7 +152,7 @@ def _mark_kinds(lines: list[Line]) -> list[Line]:
 
 def _kind_continues(text: str, following: str) -> bool:
     is_open = text.count("(") > text.count(")") or KIND_OPEN.search(text.rstrip())
-    return bool(is_open) or following.startswith(("(+", "(requer"))
+    return bool(is_open) or following.startswith(("(+", "(requer", "(bronze"))
 
 
 def _below_heading(line: Line, lines: list[Line]) -> bool:
@@ -169,6 +169,8 @@ def _finish(blocks: list[Block], vocabulary: Vocabulary) -> list[Block]:
     for block in blocks:
         if isinstance(block, Heading):
             block.text = title_case(block.text)
+        elif isinstance(block, Table) and block.title.isupper():
+            block.title = title_case(block.title)
         elif isinstance(block, Paragraph):
             block.text = fix_dice(block.text)
             previous = _open_paragraph(result, block)
