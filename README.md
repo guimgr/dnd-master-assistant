@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu computador, e o uso não depende de internet depois da instalação.
 
-**Situação:** Fase 2A. Já é possível consultar as regras do Livro do Jogador, com livro e página, além de criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
+**Situação:** Fase 2B. Já é possível consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, além de criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
 
 ## Instalar no Windows
 
@@ -10,13 +10,14 @@ Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu com
 2. Execute `instalar.bat`. Essa etapa usa internet.
 3. Execute `iniciar.bat`. O aplicativo abre no navegador.
 
-## Importar o Livro do Jogador
+## Importar os livros
 
-1. Copie o seu PDF para a pasta `data\livros`, dentro da pasta do aplicativo. Crie a pasta se ela não existir.
-2. Execute `importar_livros.bat`. Também dá para arrastar o PDF para cima desse arquivo.
-3. Abra **Biblioteca de regras** no aplicativo.
+1. Copie os seus PDFs do Livro do Jogador e do Livro do Mestre para a pasta `data\livros`, dentro da pasta do aplicativo. Crie a pasta se ela não existir.
+2. Copie `dmg.json.gz` para a mesma pasta. Ele traz as correções do texto digitalizado do Livro do Mestre e só vale para o PDF com que foi feito. Sem ele a importação funciona, com mais erros.
+3. Execute `importar_livros.bat`. Também dá para arrastar um PDF para cima desse arquivo.
+4. Abra **Biblioteca de regras** no aplicativo.
 
-A importação pode ser repetida: suas conferências e correções são mantidas. O Livro do Mestre e o Livro dos Monstros ainda não são importados.
+A importação pode ser repetida: suas conferências e correções são mantidas. O Livro dos Monstros ainda não é importado.
 
 ## Encerrar e atualizar
 

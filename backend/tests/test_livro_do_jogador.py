@@ -68,13 +68,11 @@ def test_known_values(book):
     assert wizard.dado_vida == 6 and len(wizard.progressao.linhas) == 20
 
 
-def test_only_what_the_book_does_not_settle_is_pending(book):
-    pending = {(record.name, field) for record in book.records for field, *_ in record.problems}
-    assert pending == {
-        ("Consagrar", "escola"),
-        ("Esfera Flamejante", "escola"),
-        ("Favor Divino", "escola"),
-        ("Manto do Cruzado", "escola"),
-        ("Saca", "custo"),
-    }
+def test_every_difference_was_settled(book):
+    assert not [record.key for record in book.records if record.problems]
     assert not [problem for problem in book.problems if "decisão" in problem]
+
+
+def test_sack_costs_what_the_table_says(book):
+    sack = next(record for record in book.records if record.key == "phb:equipamento:saca")
+    assert (sack.content.custo, sack.content.custo_pc) == ("1 PC", 1)  # p. 222

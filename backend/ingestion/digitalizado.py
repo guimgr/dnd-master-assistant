@@ -218,11 +218,11 @@ def mark_openings(lines: list[Line]) -> list[Line]:
 def split_opening(line: Line, position: int, font: str = LEAD) -> Line:
     text = line.text
     opening = replace(line.main, text=text[:position], font=font)
-    return replace(line, spans=(opening, replace(line.main, text=text[position:])))
+    return replace(line, spans=(opening, replace(line.main, text=text[position:], font=BODY)))
 
 
 def _is_title(text: str) -> bool:
-    words = text.split()
+    words = re.sub(r" \([^)]*\)$", "", text).split()  # "Agilidade (muito rara)"
     return len(words) <= 9 and all(
         word.lower() in SMALL_WORDS or not word[:1].islower() for word in words
     )

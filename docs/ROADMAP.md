@@ -35,12 +35,12 @@ Pronta quando:
 ## Fase 2. Base de conhecimento
 
 **2A. PHB (concluída em 22/12/2026):** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
-**2B. DMG:** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
+**2B. DMG (concluída em 22/12/2026):** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
 **2C. MM:** índice, introdução, criaturas, listas do apêndice B, a partir do arquivo de maior resolução.
 
 Inclui a tela de revisão com a imagem da página e a Biblioteca de regras com busca textual.
 
-Situação da 2A: contagens conferidas; amostra de 50 registros comparada com as páginas sem erro; toda busca traz livro, seção e página.
+Situação da 2A e da 2B: contagens conferidas; amostras de 50 e 48 registros comparadas com as páginas; toda busca traz livro, seção e página.
 
 Pronta quando:
 - As contagens batem com os índices dos livros: 12 classes, 48 subclasses, 75 talentos, 391 magias, 29 instalações.

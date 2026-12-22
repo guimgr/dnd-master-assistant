@@ -79,7 +79,7 @@ Problemas de extração:
 
 ### Resultado da importação (Fase 2A)
 
-1.030 registros, em 22/12/2026:
+1.029 registros, em 22/12/2026:
 
 | Categoria | Registros |
 |---|---|
@@ -88,7 +88,7 @@ Problemas de extração:
 | Espécies, antecedentes, talentos | 10, 16, 75 |
 | Magias | 391 |
 | Condições, outros verbetes do glossário | 15, 139 |
-| Equipamentos | 200 |
+| Equipamentos | 199 |
 | Criaturas | 66 (51 do apêndice B e 15 em magias e classes) |
 
 Conferências feitas:
@@ -97,7 +97,7 @@ Conferências feitas:
 - O rodapé confere com o deslocamento em todas as páginas em que o número foi lido.
 - 50 registros sorteados (semente 20261222) foram comparados com a imagem da página, sem erro encontrado. A comparação foi feita pelo Claude; não substitui a conferência humana.
 - 36 registros tinham divergências entre duas partes do próprio livro. Relendo o livro a pedido de Gab (22/12/2026), 31 foram resolvidos. Cada decisão cita a página, está em `backend/ingestion/phb/conferencias.py` e aparece no registro como nota, sem mudar o texto do livro. Exemplo: o Tigre tem 30 (4d10 + 8) PV, e não 4d10 + 6.
-- 5 continuam pendentes, porque o livro diz as duas coisas e nada desempata: a escola de Consagrar (p. 257), Esfera Flamejante (p. 278), Favor Divino (p. 282) e Manto do Cruzado (p. 302), e o preço da Saca (1 PP na p. 228, 1 PC na p. 222). Aparecem em Biblioteca de regras > Divergências para revisar.
+- Nas outras 5 o livro diz as duas coisas, e Gab escolheu (22/12/2026): a escola de Consagrar, Esfera Flamejante, Favor Divino e Manto do Cruzado é a do texto; a Saca custa 1 PC, como na tabela (p. 222).
 - Três nomes mudam entre a lista e o texto: Tempestade Radiante de Jallazar, Tocado pela Sombra e Tocado pelas Fadas.
 
 Fora da importação: ficha de personagem em branco (p. 34-35), mapa dos planos (p. 345), créditos e índice remissivo.
@@ -124,7 +124,7 @@ Registros contados:
 
 | Categoria | Encontrados |
 |---|---|
-| Itens mágicos | 313 verbetes com linha de categoria e raridade (estimativa, a confirmar com o índice) |
+| Itens mágicos | 350 verbetes |
 | Instalações especiais de bastião | 29, na tabela da p. 337 |
 
 O texto corrido está bom. O risco está nos números das tabelas. Exemplos confirmados na imagem:
@@ -136,7 +136,37 @@ O texto corrido está bom. O risco está nos números das tabelas. Exemplos conf
 | Mesma página, título do passo | 3º Passo | "5º Passo" |
 | Mesma página | ND 0 | "ND O" |
 
-Refazer o OCR só da tabela da p. 115 manteve os erros nos níveis 11 e 12 e criou outro (11.700 lido como 11.706). Toda tabela numérica do DMG terá checagem de faixa e revisão humana.
+Refazer o OCR só da tabela da p. 115 manteve os erros nos níveis 11 e 12 e criou outro (11.700 lido como 11.706). Por isso as 242 tabelas foram comparadas com a imagem da página.
+
+### Resultado da importação (Fase 2B)
+
+457 registros, em 22/12/2026, além de todo o texto e das tabelas, que entram na busca:
+
+| Categoria | Registros |
+|---|---|
+| Itens mágicos | 350 |
+| Instalações especiais de bastião | 29 |
+| Armas de fogo e explosivos | 15 |
+| Venenos | 14 |
+| Bênçãos e mercês | 14 |
+| Perigos | 12 |
+| Equipamento de cerco | 10 |
+| Armadilhas | 8 |
+| Contágios mágicos | 3 |
+| Criaturas (fichas dentro de itens) | 2 |
+
+Conferências feitas, todas pelo Claude; não substituem a conferência humana:
+
+- As 242 tabelas foram comparadas com a imagem. As faixas de cada tabela de sorteio cobrem o dado inteiro.
+- O texto foi lido por dois OCRs, e os números diferentes foram decididos pela imagem.
+- A raridade de cada item sorteável bate com as tabelas de tesouro. Nível, pré-requisito e ordem das instalações batem com a tabela da p. 337.
+- 48 registros sorteados foram comparados com a imagem, sem número errado. Apareceram um "O" no lugar de "0", procurado e corrigido no livro todo, e aberturas sem destaque.
+
+Limites:
+
+- O itálico dos nomes de magias e itens no meio do texto não é recuperado.
+- Alguns títulos em negrito que ocupam duas linhas aparecem como texto comum.
+- As correções estão em `dmg.json.gz` e valem só para este PDF (D-23).
 
 Os mapas do apêndice B (p. 365-379) e as planilhas em branco são imagens e serão tratados como tal.
 

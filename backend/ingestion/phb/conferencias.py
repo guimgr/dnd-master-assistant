@@ -1,4 +1,8 @@
-"""Divergências do Livro do Jogador que o próprio livro resolve. As páginas são as impressas."""
+"""Divergências do Livro do Jogador já resolvidas. As páginas são as impressas.
+
+O próprio livro esclarece quase todas. Nas últimas cinco ele diz as duas coisas, e a escolha é de
+Gab (22/12/2026).
+"""
 
 from ingestion.conferencia import Decision
 
@@ -7,6 +11,11 @@ MARKERS = (
     "dizer componente Material específico (p. 62)."
 )
 MODIFIER = "O modificador vem do valor do atributo (tabela Modificadores de Atributo, p. 10)."
+
+
+def _school(name: str, read: str, listed: str) -> Decision:
+    reason = f"O livro diz as duas coisas: {read} no texto e {listed}. Gab decidiu usar o texto."
+    return Decision(f"phb:magia:{name}", "escola", read, reason)
 
 
 def _feature(name: str, level: int, read: str, reason: str) -> Decision:
@@ -85,4 +94,14 @@ DECISIONS = [
         "A fórmula impressa (p. 358) dá 28. Quatro dados com Constituição +2 somam 8, e "
         "30 (4d10 + 8) é também o que está no Livro dos Monstros (p. 371).",
         {"pontos_vida": "30 (4d10 + 8)"}),
+    _school("consagrar", "Abjuração", "Evocação na lista do Clérigo (p. 84)"),
+    _school(
+        "esfera-flamejante", "Invocação",
+        "Evocação nas listas do Druida, do Feiticeiro e do Mago (p. 95, 107 e 150)"),
+    _school("favor-divino", "Transmutação", "Evocação na lista do Paladino (p. 170)"),
+    _school("manto-do-cruzado", "Evocação", "Transmutação na lista do Paladino (p. 170)"),
+    Decision("phb:equipamento:saca", "custo", "1 PP",
+        "O livro diz as duas coisas: 1 PP no texto (p. 228) e 1 PC na tabela (p. 222). Gab decidiu "
+        "usar a tabela.",
+        {"custo": "1 PC", "custo_pc": 1}),
 ]  # fmt: skip

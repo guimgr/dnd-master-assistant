@@ -85,7 +85,7 @@ Exceção legítima às regras acima vira pendência de revisão, e não correç
 
 A tela de revisão mostra a imagem da página ao lado dos campos, com os campos suspeitos em destaque.
 
-Na 2A, `consistente` vale para classes, antecedentes, talentos, magias e criaturas, comparados com listas ou contas do próprio livro. As outras categorias ficam em `extraido`, porque não há segunda fonte para comparar. Uma conferência humana vale enquanto o conteúdo do registro não mudar; se uma nova importação o mudar, ela é pedida de novo.
+`consistente` vale para classes, antecedentes, talentos, magias e criaturas do PHB e para itens mágicos e instalações de bastião do DMG, comparados com listas ou contas do próprio livro. As outras categorias ficam em `extraido`, porque não há segunda fonte para comparar. Uma conferência humana vale enquanto o conteúdo do registro não mudar; se uma nova importação o mudar, ela é pedida de novo.
 
 ## Motor de regras
 

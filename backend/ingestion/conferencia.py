@@ -1,7 +1,7 @@
-"""Divergências resolvidas relendo o livro.
+"""Divergências resolvidas relendo o livro ou por escolha de quem usa o aplicativo.
 
-Cada decisão cita a página que a sustenta e aparece no registro como uma nota, separada do texto
-do livro. O que o livro não resolve continua pendente para a pessoa decidir no aplicativo.
+Cada decisão cita as páginas e aparece no registro como uma nota, separada do texto do livro. O que
+ninguém decidiu continua pendente no aplicativo.
 """
 
 from collections.abc import Iterable

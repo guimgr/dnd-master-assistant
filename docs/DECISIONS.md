@@ -113,3 +113,13 @@ O aplicativo mostra a página ao lado do texto sem precisar do PDF nem do PyMuPD
 ### D-22. Divergências do próprio livro não são corrigidas sozinhas
 
 Quando duas partes do livro discordam, o registro mostra as duas leituras e espera a decisão da pessoa.
+
+A pedido de Gab (22/12/2026), a importação resolve as que o próprio livro esclarece em outra página. Cada decisão fica em `conferencias.py`, cita a página, vale só para o valor lido e aparece no registro como nota. O que o livro não esclarece espera a escolha da pessoa, que é registrada no mesmo arquivo. No Livro do Jogador, Gab já decidiu as cinco que restavam.
+
+### D-23. Leitura conferida do Livro do Mestre em arquivo separado
+
+O PDF é digitalizado, e o OCR dele troca números e pula trechos. As correções feitas olhando as páginas ficam em `data/livros/dmg.json.gz`, que contém texto do livro e por isso não entra no Git. O arquivo só vale para o PDF com a mesma soma SHA-256. Sem ele a importação funciona, com mais erros.
+
+### D-24. O papel de cada linha digitalizada vem da imagem
+
+O OCR do PDF não informa fonte. A importação mede a tinta de cada linha (altura, espessura, fundo) e dá a ela uma fonte fictícia. O resto do caminho é o mesmo dos livros com texto nativo, sem dependência nova.
