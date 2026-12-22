@@ -4,9 +4,11 @@ from typing import Annotated
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
+from app.rules_engine.catalogo import Catalogo
 from app.services.backups import BackupService
 from app.services.biblioteca import BibliotecaService
 from app.services.campanhas import CampanhaService
+from app.services.personagens import PersonagemService
 
 
 def get_session(request: Request) -> Iterator[Session]:
@@ -30,6 +32,22 @@ def get_biblioteca(
     )
 
 
+def get_catalogo(
+    request: Request, session: Annotated[Session, Depends(get_session, scope="function")]
+) -> Catalogo:
+    return request.app.state.catalogo.load(session)
+
+
+CatalogoDep = Annotated[Catalogo, Depends(get_catalogo)]
+
+
+def get_personagens(
+    session: Annotated[Session, Depends(get_session, scope="function")], catalogo: CatalogoDep
+) -> PersonagemService:
+    return PersonagemService(session, catalogo)
+
+
+Personagens = Annotated[PersonagemService, Depends(get_personagens)]
 BibliotecaDep = Annotated[BibliotecaService, Depends(get_biblioteca)]
 Campanhas = Annotated[CampanhaService, Depends(get_campanhas)]
 Backups = Annotated[BackupService, Depends(get_backups)]

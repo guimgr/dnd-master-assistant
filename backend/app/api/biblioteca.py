@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Query
 from fastapi.responses import FileResponse
 
-from app.api.dependencies import BibliotecaDep
+from app.api.dependencies import BibliotecaDep, CatalogoDep
 from app.schemas.biblioteca import (
     Biblioteca,
     CorrecaoGravar,
@@ -14,6 +14,8 @@ from app.schemas.biblioteca import (
     RevisaoGravar,
     SecaoDetalhe,
 )
+from app.schemas.personagem import EquipamentoLista, MagiaLista
+from app.services.catalogo import list_equipment, list_spells
 
 router = APIRouter(prefix="/biblioteca", tags=["biblioteca"])
 
@@ -24,6 +26,16 @@ Inicio = Annotated[int, Query(ge=0)]
 @router.get("", response_model=Biblioteca)
 def get_biblioteca(biblioteca: BibliotecaDep):
     return biblioteca.overview()
+
+
+@router.get("/magias", response_model=list[MagiaLista])
+def list_magias(catalogo: CatalogoDep):
+    return list_spells(catalogo)
+
+
+@router.get("/equipamentos", response_model=list[EquipamentoLista])
+def list_equipamentos(catalogo: CatalogoDep):
+    return list_equipment(catalogo)
 
 
 @router.get("/busca", response_model=PaginaBusca)

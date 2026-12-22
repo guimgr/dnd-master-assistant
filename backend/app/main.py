@@ -10,13 +10,14 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import __version__
-from app.api import biblioteca, campanhas, sistema
+from app.api import biblioteca, campanhas, personagens, sistema
 from app.core.config import Settings, get_settings
 from app.core.database import Database
 from app.core.errors import AppError
 from app.core.knowledge import KnowledgeDatabase
 from app.core.logging import configure_logging
 from app.services.backups import BackupService
+from app.services.catalogo import CatalogoLoader
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +37,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         configure_logging(settings.log_dir, settings.log_level)
         app.state.settings = settings
         app.state.knowledge = KnowledgeDatabase(settings.knowledge_path)
+        app.state.catalogo = CatalogoLoader(app.state.knowledge)
         app.state.database = Database(settings.database_path)
         app.state.backups = BackupService(app.state.database, settings.backup_dir)
         app.state.backups.migrate()
@@ -80,6 +82,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(biblioteca.router, prefix="/api")
     app.include_router(campanhas.router, prefix="/api")
+    app.include_router(personagens.router, prefix="/api")
     app.include_router(sistema.router, prefix="/api")
     _serve_frontend(app, settings.frontend_dist)
     return app

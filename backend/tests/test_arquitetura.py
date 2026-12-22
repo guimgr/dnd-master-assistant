@@ -24,6 +24,7 @@ ENGINE_ALLOWED = {
     "re",
     "types",
     "typing",
+    "unicodedata",
 }
 
 

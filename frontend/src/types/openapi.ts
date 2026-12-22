@@ -21,6 +21,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/biblioteca/magias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Magias */
+        get: operations["list_magias_api_biblioteca_magias_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/equipamentos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Equipamentos */
+        get: operations["list_equipamentos_api_biblioteca_equipamentos_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/biblioteca/busca": {
         parameters: {
             query?: never;
@@ -216,6 +250,162 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/personagens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Personagens */
+        get: operations["list_personagens_api_personagens_get"];
+        put?: never;
+        /** Create Personagem */
+        post: operations["create_personagem_api_personagens_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/opcoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Creation Options */
+        get: operations["list_creation_options_api_personagens_opcoes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Personagem */
+        post: operations["import_personagem_api_personagens_importar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Personagem */
+        get: operations["get_personagem_api_personagens__personagem_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Personagem */
+        delete: operations["delete_personagem_api_personagens__personagem_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Personagem */
+        patch: operations["update_personagem_api_personagens__personagem_id__patch"];
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Personagem */
+        post: operations["restore_personagem_api_personagens__personagem_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}/pv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Hit Points */
+        post: operations["change_hit_points_api_personagens__personagem_id__pv_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}/descanso": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rest */
+        post: operations["rest_api_personagens__personagem_id__descanso_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}/equipamento-inicial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Equipment */
+        post: operations["receive_equipment_api_personagens__personagem_id__equipamento_inicial_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}/exportar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Personagem */
+        get: operations["export_personagem_api_personagens__personagem_id__exportar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/situacao": {
         parameters: {
             query?: never;
@@ -272,6 +462,55 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AjusteManual */
+        AjusteManual: {
+            /**
+             * Alvo
+             * @enum {string}
+             */
+            alvo: "ataque" | "ataque_magia" | "atributo:Carisma" | "atributo:Constituição" | "atributo:Destreza" | "atributo:Força" | "atributo:Inteligência" | "atributo:Sabedoria" | "ca" | "cd_magia" | "dano" | "deslocamento" | "iniciativa" | "percepcao_passiva" | "pericia:Acrobacia" | "pericia:Arcanismo" | "pericia:Atletismo" | "pericia:Atuação" | "pericia:Enganação" | "pericia:Furtividade" | "pericia:História" | "pericia:Intimidação" | "pericia:Intuição" | "pericia:Investigação" | "pericia:Lidar com Animais" | "pericia:Medicina" | "pericia:Natureza" | "pericia:Percepção" | "pericia:Persuasão" | "pericia:Prestidigitação" | "pericia:Religião" | "pericia:Sobrevivência" | "pericias" | "pv" | "salvaguarda:Carisma" | "salvaguarda:Constituição" | "salvaguarda:Destreza" | "salvaguarda:Força" | "salvaguarda:Inteligência" | "salvaguarda:Sabedoria" | "salvaguardas";
+            /** Valor */
+            valor: number;
+            /**
+             * Motivo
+             * @default
+             */
+            motivo: string;
+        };
+        /** Ataque */
+        Ataque: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Chave */
+            chave: string | null;
+            bonus: components["schemas"]["Resultado"];
+            /** Dano */
+            dano: string;
+            bonus_dano: components["schemas"]["Resultado"];
+            /** Tipo Dano */
+            tipo_dano: string;
+            /** Alcance */
+            alcance: string;
+            /** Propriedades */
+            propriedades: string[];
+            /** Maestria */
+            maestria: string | null;
+            /** Notas */
+            notas: string[];
+        };
+        /** AtributoFicha */
+        AtributoFicha: {
+            /** Nome */
+            nome: string;
+            valor: components["schemas"]["Resultado"];
+            /** Modificador */
+            modificador: number;
+            salvaguarda: components["schemas"]["Resultado"];
+            /** Proficiente */
+            proficiente: boolean;
+        };
         /** Backup */
         Backup: {
             /** Nome */
@@ -307,6 +546,82 @@ export interface components {
              * @description Registros com divergência ainda sem revisão.
              */
             divergencias: number;
+        };
+        /** Calculo */
+        Calculo: {
+            /** Nivel */
+            nivel: number;
+            /** Xp Minimo */
+            xp_minimo: number;
+            /** Xp Proximo */
+            xp_proximo: number | null;
+            /** Classe */
+            classe: string | null;
+            /** Subclasse */
+            subclasse: string | null;
+            /** Especie */
+            especie: string | null;
+            /** Antecedente */
+            antecedente: string | null;
+            /** Tamanho */
+            tamanho: string | null;
+            bonus_proficiencia: components["schemas"]["Resultado"];
+            /** Atributos */
+            atributos: components["schemas"]["AtributoFicha"][];
+            /** Pericias */
+            pericias: components["schemas"]["PericiaFicha"][];
+            percepcao_passiva: components["schemas"]["Resultado"];
+            pontos_vida: components["schemas"]["Resultado"];
+            /** Dado Vida */
+            dado_vida: number | null;
+            classe_armadura: components["schemas"]["Resultado"];
+            iniciativa: components["schemas"]["Resultado"];
+            deslocamento: components["schemas"]["Resultado"];
+            /** Outros Deslocamentos */
+            outros_deslocamentos: string[];
+            /** Sentidos */
+            sentidos: string[];
+            /** Resistencias */
+            resistencias: string[];
+            /** Ataques */
+            ataques: components["schemas"]["Ataque"][];
+            /** Ataques Por Acao */
+            ataques_por_acao: number;
+            /** Conjuracoes */
+            conjuracoes: components["schemas"]["Conjuracao"][];
+            /** Espacos */
+            espacos: components["schemas"]["EspacoMagia"][];
+            pacto: components["schemas"]["EspacoMagia"] | null;
+            /** Magias */
+            magias: components["schemas"]["MagiaFicha"][];
+            /** Recursos */
+            recursos: components["schemas"]["Recurso"][];
+            /** Armas */
+            armas: components["schemas"]["Treinamento"][];
+            /** Armaduras */
+            armaduras: components["schemas"]["Treinamento"][];
+            /** Ferramentas */
+            ferramentas: components["schemas"]["Treinamento"][];
+            /** Idiomas */
+            idiomas: components["schemas"]["Treinamento"][];
+            /** Caracteristicas */
+            caracteristicas: components["schemas"]["Caracteristica"][];
+            /** Peso */
+            peso: number;
+            /** Capacidade Carga */
+            capacidade_carga: number;
+            /** Alertas */
+            alertas: string[];
+            /** Sugestao Atributos */
+            sugestao_atributos: {
+                [key: string]: number;
+            } | null;
+            /** Escolhas */
+            escolhas: components["schemas"]["Escolha"][];
+            /** Pendencias */
+            pendencias: components["schemas"]["Pendencia"][];
+            /** Inspiracao No Descanso */
+            inspiracao_no_descanso: boolean;
         };
         /** CampanhaCriar */
         CampanhaCriar: {
@@ -409,6 +724,31 @@ export interface components {
             /** Valor */
             valor: string | number | boolean | null;
         };
+        /** Caracteristica */
+        Caracteristica: {
+            /** Nome */
+            nome: string;
+            /** Nivel */
+            nivel: number | null;
+            /** Origem */
+            origem: string;
+            /** Chave */
+            chave: string;
+            /** Texto */
+            texto: string;
+            ref: components["schemas"]["Ref"];
+            /** Situacao */
+            situacao: string;
+        };
+        /** Conjuracao */
+        Conjuracao: {
+            /** Origem */
+            origem: string;
+            /** Atributo */
+            atributo: string;
+            cd: components["schemas"]["Resultado"];
+            ataque: components["schemas"]["Resultado"];
+        };
         /** CorrecaoGravar */
         CorrecaoGravar: {
             /** Campo */
@@ -437,10 +777,324 @@ export interface components {
              */
             atual: boolean;
         };
+        /** Descansar */
+        Descansar: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "curto" | "longo";
+            /**
+             * Dados
+             * @default []
+             */
+            dados: number[];
+        };
+        /** EquipamentoLista */
+        EquipamentoLista: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Pagina */
+            pagina: number;
+            /** Tipo */
+            tipo: string;
+            /** Custo */
+            custo: string | null;
+            /** Custo Pc */
+            custo_pc: number | null;
+            /** Peso */
+            peso: string | null;
+            /** Dano */
+            dano: string | null;
+            /** Tipo Dano */
+            tipo_dano: string | null;
+            /** Propriedades */
+            propriedades: string[];
+            /** Maestria */
+            maestria: string | null;
+            /** Classe Armadura */
+            classe_armadura: string | null;
+            /** Forca Minima */
+            forca_minima: number | null;
+            /** Desvantagem Furtividade */
+            desvantagem_furtividade: boolean;
+            /** Rejeitado */
+            rejeitado: boolean;
+        };
+        /** Escolha */
+        Escolha: {
+            /** Id */
+            id: string;
+            /** Etapa */
+            etapa: string;
+            /** Titulo */
+            titulo: string;
+            /** Quantidade */
+            quantidade: number;
+            /** Selecionadas */
+            selecionadas: string[];
+            /** Opcoes */
+            opcoes: components["schemas"]["Opcao"][] | null;
+            magias: components["schemas"]["FiltroMagias"] | null;
+            /** Ajuda */
+            ajuda: string;
+            ref: components["schemas"]["Ref"] | null;
+            /** Opcional */
+            opcional: boolean;
+            /** Problemas */
+            problemas: string[];
+        };
+        /** EspacoMagia */
+        EspacoMagia: {
+            /** Circulo */
+            circulo: number;
+            /** Total */
+            total: number;
+        };
+        /** EstadoDados */
+        EstadoDados: {
+            /** Pv Atual */
+            pv_atual?: number | null;
+            /**
+             * Pv Temporarios
+             * @default 0
+             */
+            pv_temporarios: number;
+            /**
+             * Dados Vida Gastos
+             * @default 0
+             */
+            dados_vida_gastos: number;
+            /**
+             * Espacos Gastos
+             * @default {}
+             */
+            espacos_gastos: {
+                [key: string]: number;
+            };
+            /**
+             * Pacto Gastos
+             * @default 0
+             */
+            pacto_gastos: number;
+            /**
+             * Recursos Gastos
+             * @default {}
+             */
+            recursos_gastos: {
+                [key: string]: number;
+            };
+            /**
+             * Sucessos Morte
+             * @default 0
+             */
+            sucessos_morte: number;
+            /**
+             * Falhas Morte
+             * @default 0
+             */
+            falhas_morte: number;
+            /**
+             * Morto
+             * @default false
+             */
+            morto: boolean;
+            /**
+             * Inspiracao
+             * @default false
+             */
+            inspiracao: boolean;
+            /**
+             * Exaustao
+             * @default 0
+             */
+            exaustao: number;
+            /**
+             * Condicoes
+             * @default []
+             */
+            condicoes: string[];
+            /** Concentracao */
+            concentracao?: string | null;
+        };
+        /** FichaDados */
+        FichaDados: {
+            /**
+             * Versao
+             * @default 1
+             * @constant
+             */
+            versao: 1;
+            /**
+             * Nivel
+             * @default 1
+             */
+            nivel: number;
+            /**
+             * Xp
+             * @default 0
+             */
+            xp: number;
+            /** Classe */
+            classe?: string | null;
+            /** Subclasse */
+            subclasse?: string | null;
+            /** Especie */
+            especie?: string | null;
+            /** Antecedente */
+            antecedente?: string | null;
+            /**
+             * Metodo Atributos
+             * @default padrao
+             * @enum {string}
+             */
+            metodo_atributos: "padrao" | "pontos" | "rolagem" | "manual";
+            /**
+             * Atributos
+             * @default {}
+             */
+            atributos: {
+                [key: string]: number | null;
+            };
+            /**
+             * Rolagens
+             * @default []
+             */
+            rolagens: number[];
+            /**
+             * Escolhas
+             * @default {}
+             */
+            escolhas: {
+                [key: string]: string[];
+            };
+            /**
+             * Pv Rolados
+             * @default {}
+             */
+            pv_rolados: {
+                [key: string]: number;
+            };
+            /**
+             * Inventario
+             * @default []
+             */
+            inventario: components["schemas"]["ItemInventario"][];
+            /**
+             * Ajustes
+             * @default []
+             */
+            ajustes: components["schemas"]["AjusteManual"][];
+            /**
+             * Equipamento Recebido
+             * @default false
+             */
+            equipamento_recebido: boolean;
+            /**
+             * @default {
+             *       "pc": 0,
+             *       "pp": 0,
+             *       "pe": 0,
+             *       "po": 0,
+             *       "pl": 0
+             *     }
+             */
+            moedas: components["schemas"]["Moedas"];
+            /**
+             * Moedas Iniciais Po
+             * @default 0
+             */
+            moedas_iniciais_po: number;
+            /**
+             * Alinhamento
+             * @default
+             */
+            alinhamento: string;
+            /**
+             * Aparencia
+             * @default
+             */
+            aparencia: string;
+            /**
+             * Personalidade
+             * @default
+             */
+            personalidade: string;
+            /**
+             * Historia
+             * @default
+             */
+            historia: string;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
+        /**
+         * FiltroMagias
+         * @description Regra que uma magia precisa cumprir. Lista vazia quer dizer sem restrição.
+         */
+        FiltroMagias: {
+            /** Circulo Minimo */
+            circulo_minimo: number;
+            /** Circulo Maximo */
+            circulo_maximo: number;
+            /** Classes */
+            classes?: string[];
+            /** Escolas */
+            escolas?: string[];
+            /** Chaves */
+            chaves?: string[] | null;
+            /** Excluidas */
+            excluidas?: string[];
+            /**
+             * Ritual
+             * @default false
+             */
+            ritual: boolean;
+            /**
+             * Acao
+             * @default false
+             */
+            acao: boolean;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ItemInventario */
+        ItemInventario: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Chave */
+            chave?: string | null;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /**
+             * Equipado
+             * @default false
+             */
+            equipado: boolean;
+            /**
+             * Origem
+             * @default manual
+             * @enum {string}
+             */
+            origem: "inicial" | "manual";
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
         };
         /** ItemSumario */
         ItemSumario: {
@@ -477,6 +1131,145 @@ export interface components {
             /** Problemas */
             problemas: string[];
         };
+        /** MagiaFicha */
+        MagiaFicha: {
+            /** Nome */
+            nome: string;
+            /** Chave */
+            chave: string | null;
+            /** Circulo */
+            circulo: number | null;
+            /** Origem */
+            origem: string;
+            /** Atributo */
+            atributo: string | null;
+            /** Preparo */
+            preparo: string;
+        };
+        /** MagiaLista */
+        MagiaLista: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Pagina */
+            pagina: number;
+            /** Circulo */
+            circulo: number;
+            /** Escola */
+            escola: string;
+            /** Classes */
+            classes: string[];
+            /** Tempo Conjuracao */
+            tempo_conjuracao: string;
+            /** Ritual */
+            ritual: boolean;
+            /** Alcance */
+            alcance: string;
+            /** Componentes */
+            componentes: string;
+            /** Duracao */
+            duracao: string;
+            /** Concentracao */
+            concentracao: boolean;
+            /** Rejeitado */
+            rejeitado: boolean;
+        };
+        /** Moedas */
+        Moedas: {
+            /**
+             * Pc
+             * @default 0
+             */
+            pc: number;
+            /**
+             * Pp
+             * @default 0
+             */
+            pp: number;
+            /**
+             * Pe
+             * @default 0
+             */
+            pe: number;
+            /**
+             * Po
+             * @default 0
+             */
+            po: number;
+            /**
+             * Pl
+             * @default 0
+             */
+            pl: number;
+        };
+        /** MudarPV */
+        MudarPV: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "dano" | "cura" | "temporarios";
+            /** Valor */
+            valor: number;
+            /**
+             * Critico
+             * @default false
+             */
+            critico: boolean;
+        };
+        /** Opcao */
+        Opcao: {
+            /** Valor */
+            valor: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Disponivel
+             * @default true
+             */
+            disponivel: boolean;
+            /** Motivo */
+            motivo?: string | null;
+            /**
+             * Detalhe
+             * @default
+             */
+            detalhe: string;
+            /**
+             * Repetivel
+             * @default false
+             */
+            repetivel: boolean;
+        };
+        /** OpcaoCriacao */
+        OpcaoCriacao: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Pagina */
+            pagina: number;
+            /** Resumo */
+            resumo: {
+                [key: string]: string;
+            };
+            /** Classe */
+            classe?: string | null;
+            /** Rejeitado */
+            rejeitado: boolean;
+        };
+        /** OpcoesCriacao */
+        OpcoesCriacao: {
+            /** Classes */
+            classes: components["schemas"]["OpcaoCriacao"][];
+            /** Subclasses */
+            subclasses: components["schemas"]["OpcaoCriacao"][];
+            /** Especies */
+            especies: components["schemas"]["OpcaoCriacao"][];
+            /** Antecedentes */
+            antecedentes: components["schemas"]["OpcaoCriacao"][];
+        };
         /** PaginaBusca */
         PaginaBusca: {
             /** Total */
@@ -496,6 +1289,24 @@ export interface components {
             /** Registros */
             registros: components["schemas"]["RegistroResumo"][];
         };
+        /**
+         * Parcela
+         * @description Um pedaço de um número da ficha. Sem referência quando não vem de um livro.
+         */
+        Parcela: {
+            /** Nome */
+            nome: string;
+            /** Valor */
+            valor: number;
+            ref?: components["schemas"]["Ref"] | null;
+        };
+        /** Pendencia */
+        Pendencia: {
+            /** Etapa */
+            etapa: string;
+            /** Texto */
+            texto: string;
+        };
         /** PendenciaLida */
         PendenciaLida: {
             /** Campo */
@@ -504,6 +1315,180 @@ export interface components {
             valor_lido: string;
             /** Valor Esperado */
             valor_esperado: string;
+        };
+        /** PericiaFicha */
+        PericiaFicha: {
+            /** Nome */
+            nome: string;
+            /** Atributo */
+            atributo: string;
+            total: components["schemas"]["Resultado"];
+            /** Grau */
+            grau: string;
+        };
+        /** PersonagemCriar */
+        PersonagemCriar: {
+            /** Nome */
+            nome: string;
+            /**
+             * Jogador
+             * @default
+             */
+            jogador: string;
+            /** Campanha Id */
+            campanha_id?: string | null;
+        };
+        /** PersonagemDetalhe */
+        PersonagemDetalhe: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Jogador */
+            jogador: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            ficha: components["schemas"]["FichaDados"];
+            estado: components["schemas"]["EstadoDados"];
+            calculo: components["schemas"]["Calculo"];
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+        };
+        /**
+         * PersonagemEditar
+         * @description Campos ausentes não mudam. Em `ficha` e `estado` vale o mesmo, campo a campo.
+         *
+         *     `atributos`, `escolhas`, `moedas`, `espacos_gastos` e `recursos_gastos` são mesclados chave a
+         *     chave. Valor vazio ou zero remove a chave.
+         */
+        PersonagemEditar: {
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /**
+             * Jogador
+             * @default
+             */
+            jogador: string;
+            /** Campanha Id */
+            campanha_id?: string | null;
+            /**
+             * @default {
+             *       "versao": 1,
+             *       "nivel": 1,
+             *       "xp": 0,
+             *       "metodo_atributos": "padrao",
+             *       "atributos": {},
+             *       "rolagens": [],
+             *       "escolhas": {},
+             *       "pv_rolados": {},
+             *       "inventario": [],
+             *       "ajustes": [],
+             *       "equipamento_recebido": false,
+             *       "moedas": {
+             *         "pc": 0,
+             *         "pe": 0,
+             *         "pl": 0,
+             *         "po": 0,
+             *         "pp": 0
+             *       },
+             *       "moedas_iniciais_po": 0,
+             *       "alinhamento": "",
+             *       "aparencia": "",
+             *       "personalidade": "",
+             *       "historia": "",
+             *       "notas": ""
+             *     }
+             */
+            ficha: components["schemas"]["FichaDados"];
+            /**
+             * @default {
+             *       "pv_temporarios": 0,
+             *       "dados_vida_gastos": 0,
+             *       "espacos_gastos": {},
+             *       "pacto_gastos": 0,
+             *       "recursos_gastos": {},
+             *       "sucessos_morte": 0,
+             *       "falhas_morte": 0,
+             *       "morto": false,
+             *       "inspiracao": false,
+             *       "exaustao": 0,
+             *       "condicoes": []
+             *     }
+             */
+            estado: components["schemas"]["EstadoDados"];
+        };
+        /** PersonagemExportado */
+        PersonagemExportado: {
+            /**
+             * Formato
+             * @default dnd-master-assistant/personagem
+             * @constant
+             */
+            formato: "dnd-master-assistant/personagem";
+            /**
+             * Versao
+             * @default 1
+             * @constant
+             */
+            versao: 1;
+            /** Nome */
+            nome: string;
+            /**
+             * Jogador
+             * @default
+             */
+            jogador: string;
+            ficha: components["schemas"]["FichaDados"];
+            estado: components["schemas"]["EstadoDados"];
+        };
+        /** PersonagemResumo */
+        PersonagemResumo: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Jogador */
+            jogador: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            /** Campanha */
+            campanha: string | null;
+            /** Nivel */
+            nivel: number;
+            /** Classe */
+            classe: string | null;
+            /** Subclasse */
+            subclasse: string | null;
+            /** Especie */
+            especie: string | null;
+            /** Pv Atual */
+            pv_atual: number;
+            /** Pv Maximo */
+            pv_maximo: number;
+            /** Classe Armadura */
+            classe_armadura: number;
+            /** Pendencias */
+            pendencias: number;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
         };
         /** Quadro */
         Quadro: {
@@ -516,6 +1501,35 @@ export interface components {
             titulo: string;
             /** Blocos */
             blocos: (components["schemas"]["Texto"] | components["schemas"]["Tabela"] | components["schemas"]["Quadro"])[];
+        };
+        /** ReceberEquipamento */
+        ReceberEquipamento: {
+            /**
+             * Refazer
+             * @default false
+             */
+            refazer: boolean;
+        };
+        /** Recurso */
+        Recurso: {
+            /** Nome */
+            nome: string;
+            /** Maximo */
+            maximo: number;
+            /** Recarga */
+            recarga: string;
+            /** Detalhe */
+            detalhe: string;
+            /** Origem */
+            origem: string;
+            ref: components["schemas"]["Ref"];
+        };
+        /** Ref */
+        Ref: {
+            /** Livro */
+            livro: string;
+            /** Pagina */
+            pagina: number;
         };
         /**
          * Referencia
@@ -590,6 +1604,13 @@ export interface components {
             situacao: "extraido" | "consistente" | "validado" | "rejeitado";
             /** Divergencias */
             divergencias: number;
+        };
+        /** Resultado */
+        Resultado: {
+            /** Valor */
+            valor: number;
+            /** Parcelas */
+            parcelas: components["schemas"]["Parcela"][];
         };
         /** ResultadoBusca */
         ResultadoBusca: {
@@ -687,6 +1708,13 @@ export interface components {
             /** Destaque */
             destaque: boolean;
         };
+        /** Treinamento */
+        Treinamento: {
+            /** Nome */
+            nome: string;
+            /** Origem */
+            origem: string;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -725,6 +1753,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Biblioteca"];
+                };
+            };
+        };
+    };
+    list_magias_api_biblioteca_magias_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MagiaLista"][];
+                };
+            };
+        };
+    };
+    list_equipamentos_api_biblioteca_equipamentos_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipamentoLista"][];
                 };
             };
         };
@@ -1235,6 +2303,387 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CampanhaDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_personagens_api_personagens_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemResumo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_personagem_api_personagens_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonagemCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_creation_options_api_personagens_opcoes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpcoesCriacao"];
+                };
+            };
+        };
+    };
+    import_personagem_api_personagens_importar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonagemExportado"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_personagem_api_personagens__personagem_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_personagem_api_personagens__personagem_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_personagem_api_personagens__personagem_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonagemEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_personagem_api_personagens__personagem_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_hit_points_api_personagens__personagem_id__pv_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MudarPV"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rest_api_personagens__personagem_id__descanso_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Descansar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receive_equipment_api_personagens__personagem_id__equipamento_inicial_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceberEquipamento"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_personagem_api_personagens__personagem_id__exportar_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemExportado"];
                 };
             };
             /** @description Validation Error */
