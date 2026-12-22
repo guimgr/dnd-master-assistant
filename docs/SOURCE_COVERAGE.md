@@ -1,0 +1,176 @@
+# Cobertura das fontes
+
+Análise de 22/12/2026, feita sobre os arquivos enviados. As contagens vêm dos próprios arquivos. Onde a medição é parcial, o texto diz.
+
+## Resumo
+
+| | Livro do Jogador (PHB) | Livro do Mestre (DMG) | Livro dos Monstros (MM) |
+|---|---|---|---|
+| Edição, segundo o próprio livro | Versão 2024 | Versão 2024 | "Versão 2025" (p. 4) |
+| Tradução | Não oficial, da equipe Heróis Anônimos, 6ª edição, 13/08/2025 | Oficial, Wizards of the Coast | Oficial, Wizards of the Coast |
+| Páginas no PDF | 397 | 385 | 391 |
+| Última página impressa | 384 | 384 | 384 |
+| Página do PDF | impressa + 6 | impressa + 1 | impressa + 3 |
+| Tipo | Texto nativo | Digitalizado a 150 dpi, com OCR embutido | Fotografias a cerca de 72 dpi, sem texto |
+| Palavras extraíveis hoje | 204.888 | 207.750 | 1.130, só nas p. 12-13 |
+| Conteúdo ausente | Nada encontrado | Nada encontrado | Nada encontrado |
+| Pronto para uso automático | Sim, com ajustes | Texto sim; tabelas exigem conferência | **Não** |
+
+**O obstáculo principal é a resolução do Livro dos Monstros.** O arquivo passou por um compressor que reduziu cada página a cerca de 595 × 780 pixels. O texto continua legível para uma pessoa, mas o OCR troca muitos números.
+
+## Integridade
+
+| Arquivo | SHA-256 |
+|---|---|
+| PHB | `55f530ae733992d95cf6c7a000b86b40a2166e98292347e76db4693941f7236c` |
+| DMG | `72fbcb3fd920662b1b33a28e3157bfc53ce0ad400cd9ccdaed286d9ce259fef6` |
+| MM | `f0fb3f1c788eccc9deb7c7de065f0d6a8979ca95819e5d52f5aa4050cc9bfcae` |
+
+O nome do PHB na especificação (`dampd-5e---livro-do-jogador-2024.pdf`) difere do arquivo enviado. A identificação usará o SHA-256 e a página de créditos.
+
+### Como a presença das páginas foi verificada
+
+- **PHB:** o número impresso lido confere com a página do PDF em 356 páginas. As demais são capas, ilustrações ou páginas em que o número não foi lido.
+- **DMG:** em uma amostra de 64 páginas (uma a cada seis), o número foi lido e conferiu em 36; nas outras, a leitura do rodapé falhou. As aberturas de capítulo, o sumário e a última página (384, fim do índice remissivo) seguem o mesmo deslocamento.
+- **MM:** 144 das 194 entradas do índice que o OCR conseguiu ler foram encontradas na página esperada; as falhas examinadas eram erros de leitura do índice. As duas últimas páginas pares foram conferidas a olho (382 e 384).
+- **Repetições:** nenhuma página de texto idêntica no PHB e no DMG. No MM, os dois pares visualmente parecidos são criaturas diferentes.
+
+A conferência página a página será repetida pelo importador na Fase 2, e uma falha lá bloqueará a importação.
+
+## Livro do Jogador
+
+| Parte | Início (impressa / PDF) |
+|---|---|
+| Introdução | 4 / 10 |
+| 1. Jogando o Jogo | 6 / 12 |
+| 2. Criação de Personagens | 32 / 38 |
+| 3. Classes de Personagem | 48 / 54 |
+| 4. Origens dos Personagens | 176 / 182 |
+| 5. Talentos | 198 / 204 |
+| 6. Equipamento | 212 / 218 |
+| 7. Magias | 234 / 240 |
+| Apêndice A. O Multiverso | 344 / 350 |
+| Apêndice B. Estatísticas de Criaturas | 346 / 352 |
+| Apêndice C. Glossário de Regras | 360 / 366 |
+| Índice remissivo | 378 / 384 |
+
+Registros contados:
+
+| Categoria | Encontrados |
+|---|---|
+| Classes | 12 |
+| Subclasses | 48 (4 por classe) |
+| Espécies | 10 |
+| Antecedentes | 16 |
+| Talentos | 75 (10 de origem, 43 gerais, 10 de estilo de luta, 12 dádivas épicas) |
+| Magias | 391 |
+| Condições | 15 |
+| Fichas de criatura no apêndice B | 51 linhas de ND |
+
+Problemas de extração:
+
+1. **Títulos em versalete** em 26 páginas usam glifos `U+F7xx`. Uma extração comum lê "Acólito" como "A". A conversão é direta (subtrair `0xF700`) e foi testada: não sobrou nenhum glifo desse tipo.
+2. **Duas colunas e tabelas lado a lado** saem intercaladas na extração simples. A extração com posição preserva as tabelas de classe testadas.
+3. **Letras capitulares** se separam da palavra ("B" e "árbaros").
+4. **A ficha de personagem em branco** (a partir da p. 35) sai como rótulos soltos. É um formulário, não uma regra, e ficará fora da extração.
+
+## Livro do Mestre
+
+| Parte | Início (impressa / PDF) |
+|---|---|
+| 1. O Básico | 4 / 5 |
+| 2. Conduzindo o Jogo | 20 / 21 |
+| 3. Caixa de Ferramentas do DM | 50 / 51 |
+| 4. Criando Aventuras | 104 / 105 |
+| 5. Criando Campanhas | 126 / 127 |
+| 6. Cosmologia | 172 / 173 |
+| 7. Tesouro | 212 / 213 |
+| 8. Bastiões | 332 / 333 |
+| Apêndice A. Glossário do Conhecimento | 354 / 355 |
+| Apêndice B. Mapas | 365 / 366 |
+| Índice remissivo | 380 / 381 |
+
+As páginas de início incluem a ilustração de abertura, quando há uma.
+
+Registros contados:
+
+| Categoria | Encontrados |
+|---|---|
+| Itens mágicos | 313 verbetes com linha de categoria e raridade (estimativa, a confirmar com o índice) |
+| Instalações especiais de bastião | 29, na tabela da p. 337 |
+
+O texto corrido está bom. O risco está nos números das tabelas. Exemplos confirmados na imagem:
+
+| Onde | Impresso | Lido pelo OCR |
+|---|---|---|
+| Provisão de XP por Personagem (p. 115), nível | 11 e 12 | "W" e "2" |
+| Provisão de XP (p. 115), nível 11, dificuldade alta | 4.100 | "4100" |
+| Mesma página, título do passo | 3º Passo | "5º Passo" |
+| Mesma página | ND 0 | "ND O" |
+
+Refazer o OCR só da tabela da p. 115 manteve os erros nos níveis 11 e 12 e criou outro (11.700 lido como 11.706). Toda tabela numérica do DMG terá checagem de faixa e revisão humana.
+
+Os mapas do apêndice B (p. 365-379) e as planilhas em branco são imagens e serão tratados como tal.
+
+## Livro dos Monstros
+
+| Parte | Início (impressa / PDF) |
+|---|---|
+| Índice de blocos de estatísticas | 3 / 6 |
+| Introdução | 5 / 8 |
+| Monstros de A a Z | 10 / 13 |
+| Apêndice A. Animais | 348 / 351 |
+| Apêndice B. Listas de Monstros | 374 / 377 |
+
+O livro afirma ter mais de 500 blocos de estatísticas (p. 4).
+
+### Teste de OCR nas 391 páginas
+
+Tesseract em português, com imagem ampliada quatro vezes:
+
+| Medida | Resultado |
+|---|---|
+| Confiança mediana por página com texto | 84,6 de 100 |
+| Palavras com confiança abaixo de 60 (mediana) | 12% |
+| Linhas de PV encontradas | 432 |
+| Linhas de PV bem formadas | 106, cerca de 1 em cada 4 |
+| Dessas, com PV igual à média da fórmula | 98 |
+| Linhas de ND encontradas | 396, das quais 335 bem formadas |
+
+Exemplo na p. 57: `PV 65 (10d8 + 20)` foi lido como `Pv 65 (1048 + 20)`. O texto narrativo é aproveitável para busca. Os números não são.
+
+### Caminhos
+
+1. **Obter o arquivo sem compressão.** É o melhor caminho. A mesma extração deve ser repetida nele antes de qualquer revisão manual.
+2. **Seguir com o arquivo atual.** Leitura dupla por OCR e por um modelo de visão, checagens aritméticas e revisão humana do que divergir. É viável porque as páginas são legíveis, mas a fila de revisão será grande.
+
+O apêndice B do PHB repete parte dos animais em texto nativo e servirá de gabarito para medir a qualidade da leitura.
+
+## Diferenças de terminologia
+
+O PHB usa outra tradução, e alguns termos de regra não coincidem com os livros oficiais:
+
+| PHB | DMG e MM |
+|---|---|
+| Condição **Imobilizado** | Condição **agarrado** |
+| Mestre | DM |
+| Coluna "SG" na ficha | Coluna "SALV" |
+| Termos de regra com maiúscula | Termos de regra com minúscula |
+
+O caso de "Imobilizado" é o mais importante. Sem um glossário, uma habilidade do MM que deixa o alvo "agarrado" não encontraria a condição descrita no PHB. A lista completa será levantada na Fase 2.
+
+## Mapa entre módulos e fontes
+
+| Módulo | Fonte principal | Pode começar com os arquivos atuais? |
+|---|---|---|
+| Fichas, magias, equipamento, condições | PHB | Sim |
+| Itens mágicos, tesouro, bastiões, ferramentas | DMG | Sim, com revisão das tabelas |
+| Construtor de encontros | DMG, p. 114-115; XP do MM | Cálculo sim; criaturas dependem do MM |
+| Bestiário e combate com monstros | MM | Só com as fichas do PHB ou após resolver o MM |
+| Consulta de regras | Os três | Sim; MM com ressalva em cada resposta |
+
+## Limites desta análise
+
+- As contagens usam padrões de texto. O importador vai confrontá-las com os índices.
+- Não foi feita leitura integral das 1.173 páginas.
+- Não foi comparado o texto da tradução não oficial com o original em inglês.

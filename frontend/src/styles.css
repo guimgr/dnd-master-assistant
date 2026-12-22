@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@fontsource/cinzel/600.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --cor-fundo: #f4ecdc;
+  --cor-painel: #fdf9f0;
+  --cor-borda: #d3c2a0;
+  --cor-texto: #2c2118;
+  --cor-suave: #6b5a46;
+  --cor-destaque: #7a2323;
+  --cor-sobre-destaque: #fff8ea;
+  --cor-perigo: #a3241c;
+}
+
+.dark {
+  color-scheme: dark;
+  --cor-fundo: #191512;
+  --cor-painel: #241e19;
+  --cor-borda: #4b3e30;
+  --cor-texto: #efe5d3;
+  --cor-suave: #b9a88f;
+  --cor-destaque: #d9a441;
+  --cor-sobre-destaque: #21180b;
+  --cor-perigo: #f0857a;
+}
+
+@theme inline {
+  --color-fundo: var(--cor-fundo);
+  --color-painel: var(--cor-painel);
+  --color-borda: var(--cor-borda);
+  --color-texto: var(--cor-texto);
+  --color-suave: var(--cor-suave);
+  --color-destaque: var(--cor-destaque);
+  --color-sobre-destaque: var(--cor-sobre-destaque);
+  --color-perigo: var(--cor-perigo);
+  --font-titulo: 'Cinzel', Georgia, serif;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}

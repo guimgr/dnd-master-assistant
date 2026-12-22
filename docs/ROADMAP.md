@@ -1,0 +1,110 @@
+# Roteiro
+
+Cada fase termina com algo utilizável e com critérios verificáveis. Uma fase só é considerada pronta quando todos os critérios passam.
+
+## Dependências
+
+```text
+Fase 1 Fundação
+  └─ Fase 2 Base de conhecimento
+       ├─ 2A PHB ──► Fase 3 Regras e fichas ──┐
+       ├─ 2B DMG ──► encontros, itens, bastiões ├─► Fase 5 ─► Fase 6 ─► Fase 7
+       └─ 2C MM  ──► Fase 4 Bestiário e combate┘
+```
+
+A busca textual da Fase 2 já entrega consulta de regras sem IA.
+
+## Fase 0. Análise das fontes
+
+- [x] Inspecionar os três PDFs e confirmar as edições
+- [x] Medir a qualidade da extração e procurar conteúdo ausente
+- [x] Relatório de cobertura, arquitetura e esquema de dados
+- [ ] Aprovação do plano
+
+## Fase 1. Fundação
+
+Entregas: repositório, backend e frontend mínimos, `campanhas.db` com Alembic, barra lateral completa, temas, logs, backup manual e testes automáticos.
+
+Pronta quando:
+- Um comando instala e outro inicia o app no Windows.
+- Uma campanha criada na tela continua lá após reiniciar.
+- Um backup é restaurado com sucesso em um teste.
+- O teste de arquitetura impede `rules_engine` de importar banco ou IA.
+- `.gitignore` bloqueia PDFs, bancos e `.env`, com teste.
+
+## Fase 2. Base de conhecimento
+
+**2A. PHB:** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
+**2B. DMG:** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
+**2C. MM:** índice, introdução, criaturas, listas do apêndice B. Depende de D-01.
+
+Inclui a tela de revisão com a imagem da página e a Biblioteca de regras com busca textual.
+
+Pronta quando:
+- As contagens batem com os índices dos livros: 12 classes, 48 subclasses, 75 talentos, 391 magias, 29 instalações.
+- Uma amostra aleatória de 50 registros por livro é conferida contra a página. Meta: nenhum erro numérico nos registros `consistente` ou `validado`.
+- Toda busca devolve livro, seção e página impressa corretos.
+- Nenhum registro do MM sem revisão aparece como `validado`.
+
+## Fase 3. Motor de regras e fichas
+
+Ordem: atributos e proficiência; CA e PV; ataques; magias; descansos e recursos; progressão; multiclasse; condições. Depois, o criador em 12 etapas, inventário e exportação.
+
+A primeira fatia é um Guerreiro de nível 1 completo, da criação à ficha. Em seguida, um conjurador. As outras classes entram depois que as duas funcionarem.
+
+Pronta quando:
+- As 12 classes vão do nível 1 ao 20 com testes de progressão.
+- Cada regra automatizada tem teste e referência de página.
+- Cada número da ficha mostra de onde veio.
+- Características que o motor não calcula estão listadas e sinalizadas na ficha.
+- Exportar e importar uma ficha preserva todos os dados.
+
+## Fase 4. Bestiário, encontros e combate
+
+Pronta quando:
+- Todos os filtros pedidos funcionam, e variantes nunca alteram o original.
+- Os três exemplos de encontro do DMG (p. 115) são reproduzidos exatamente.
+- Um combate com 6 personagens e 12 criaturas roda com instâncias independentes.
+- Desfazer e refazer funcionam para todos os tipos de evento.
+- Fechar o app no meio do combate não perde o estado.
+
+## Fase 5. Ferramentas do mestre
+
+Ordem: campanhas e relações; sessões; PNJs; aventuras; tesouros e itens; bastiões; armadilhas, viagens, perseguições e geradores.
+
+Pronta quando:
+- Dados de mestre nunca aparecem na visão de jogador, com teste por tipo de entidade.
+- Sorteios em tabelas oficiais e geração criativa têm selos diferentes.
+- Um turno de bastião completo é resolvido e registrado para cada tipo de ordem.
+
+## Fase 6. Inteligência artificial
+
+Ordem: embeddings e busca híbrida; consultor de regras; narrativo; criação; combate.
+
+Antes de escolher modelos, um conjunto de pelo menos 100 perguntas com resposta e página conhecidas.
+
+Pronta quando:
+- O trecho correto está entre os 5 primeiros em 90% das perguntas do conjunto.
+- Toda citação aponta para um trecho que existe e foi enviado ao modelo.
+- Perguntas sem resposta nos livros recebem "não encontrei".
+- Nenhuma alteração é gravada sem confirmação.
+- Com o Ollama desligado, o restante do app funciona.
+
+## Fase 7. Finalização
+
+Desempenho, revisão de interface e acessibilidade, backup automático, instalador e manual.
+
+Pronta quando:
+- O instalador funciona em um Windows limpo, sem Python nem Node.
+- Os critérios de sucesso da seção 27 da especificação passam em um roteiro completo.
+
+## Riscos
+
+| Risco | Efeito | Resposta |
+|---|---|---|
+| Números errados no MM | Combate e encontros incorretos | D-01, checagens, selo de revisão |
+| Tabelas do DMG com erro de OCR | Tesouros e encontros incorretos | Checagem de faixas e revisão de cada tabela numérica |
+| Interações de classe difíceis de automatizar | Ficha incorreta | Efeitos declarativos, lista pública do que não é automatizado |
+| Termos diferentes entre livros | Ligações quebradas | Glossário (D-04) |
+| Modelo local fraco em português | Respostas ruins | Conjunto de avaliação, respostas só com citação |
+| Escopo grande | Fases sem fim | Fatias pequenas e critérios fechados por fase |

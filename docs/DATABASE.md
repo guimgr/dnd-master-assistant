@@ -1,0 +1,134 @@
+# Banco de dados
+
+Status: esquema proposto na Fase 0. Os nomes podem mudar na implementação; as regras gerais, não.
+
+## Regras gerais
+
+- SQLite em modo WAL, chaves estrangeiras ligadas, acesso por SQLAlchemy.
+- Tipos compatíveis com PostgreSQL: UUID em texto, datas em UTC, JSON validado por Pydantic.
+- Coluna própria para o que é filtrado, ordenado ou calculado. JSON para estruturas aninhadas que só são lidas em conjunto.
+- Dois arquivos, sem chave estrangeira entre eles. A ligação usa a `chave` estável do registro, por exemplo `mm:criatura:aranha-gigante`.
+- Medidas no sistema métrico, como nos livros. Dinheiro em peças de cobre, como inteiro.
+
+## `conhecimento.db`
+
+### Proveniência
+
+| Tabela | Campos principais |
+|---|---|
+| `livro` | `codigo` (phb, dmg, mm), título, edição, `origem_traducao`, `sha256`, páginas, `deslocamento_pagina` |
+| `pagina` | livro, `pagina_pdf`, `pagina_impressa`, tipo, método de extração, confiança, texto |
+| `secao` | livro, seção-mãe, título, nível, página inicial e final |
+| `trecho` | seção, texto, página inicial e final, tokens |
+| `trecho_fts` | tabela virtual FTS5, sem acentos |
+| `trecho_vetor` | tabela virtual sqlite-vec, com modelo e dimensão |
+| `execucao_importacao` | versão do pipeline, início, fim, resultado, relatório |
+
+### Registro comum
+
+Toda entidade extraída tem uma linha em `registro`:
+
+| Campo | Uso |
+|---|---|
+| `id`, `chave` | identificador interno e chave estável |
+| `nome`, `nome_normalizado` | exibição e busca |
+| `categoria` | magia, criatura, item_magico, classe, talento, condicao, regra... |
+| `livro_id`, `edicao`, `secao_id` | origem |
+| `pagina_impressa`, `pagina_pdf` | referência citável e localização no arquivo |
+| `natureza` | regra, regra_opcional, orientacao, tabela |
+| `conteudo` | JSON validado pelo esquema da categoria |
+| `status_validacao`, `confianca` | ver ARCHITECTURE.md |
+| `versao_extrator` | reprodutibilidade |
+
+`registro_alias` guarda nomes alternativos. `registro_relacao` guarda ligações, como magia que aplica condição. `pendencia` guarda cada checagem que falhou, com campo, valor lido e valor esperado.
+
+### Tabelas por categoria
+
+| Tabela | Colunas além de `registro` |
+|---|---|
+| `magia` | círculo, escola, tempo, alcance, componentes V/S/M, custo do material, duração, concentração, ritual, salvaguarda, tipo de ataque, dano, cura, escalonamento |
+| `magia_classe` | magia, classe |
+| `classe`, `subclasse` | dado de vida, atributos primários, salvaguardas, tipo de conjuração, nível da subclasse |
+| `progressao_classe` | classe, nível, bônus de proficiência, colunas específicas em JSON |
+| `caracteristica` | dono (classe, subclasse, espécie, talento), nível, texto, efeitos, recurso e recarga |
+| `especie`, `antecedente`, `talento` | traços; atributos, talento e perícias do antecedente; categoria e pré-requisitos do talento |
+| `equipamento` | tipo, custo, peso, dano, propriedades, maestria, CA, requisito de Força |
+| `item_magico` | categoria, raridade, sintonização e requisito, cargas, recarga, maldição, senciência, efeitos |
+| `criatura` | tamanho, tipo, rótulos, alinhamento, CA, iniciativa, PV, fórmula de PV, seis atributos, seis salvaguardas, ND, XP, BP, sentidos, idiomas |
+| `criatura_deslocamento`, `criatura_defesa`, `criatura_habitat` | uma linha por valor, para os filtros |
+| `criatura_acao` | seção (traço, ação, bônus, reação, lendária), nome, texto, bônus de ataque, dano, CD, uso, recarga |
+| `criatura_covil` | efeitos regionais e alterações de XP ou usos no covil |
+| `instalacao_bastiao` | nível, pré-requisito, espaço, ordens, contratados, efeitos |
+| `tabela_oficial`, `tabela_linha` | dado, faixa mínima e máxima, resultado |
+| `parametro_regra` | nome, chave (como nível), valor: XP por nível, provisão de XP, espaços de magia |
+
+Uma tabela oficial só é usada em sorteio se as faixas cobrirem o dado inteiro, sem buracos nem sobreposição.
+
+## `campanhas.db`
+
+### Conteúdo próprio e correções
+
+| Tabela | Uso |
+|---|---|
+| `homebrew` | mesma estrutura de `registro`, com `derivado_de` apontando para a chave original |
+| `correcao` | chave, campo, valor original, valor corrigido, motivo, data |
+| `favorito`, `configuracao` | preferências |
+
+Uma variante é sempre uma cópia em `homebrew`. O original fica em um banco aberto só para leitura.
+
+### Personagens
+
+| Tabela | Uso |
+|---|---|
+| `personagem` | identidade, espécie, antecedente, XP, atributos base, PV atuais e temporários, estado de morte |
+| `personagem_classe` | classe, subclasse, nível, ordem de entrada |
+| `personagem_nivel` | escolhas de cada nível: PV, talento, magias, perícias |
+| `personagem_proficiencia` | tipo, valor, origem |
+| `personagem_magia` | magia, origem, preparada, sempre preparada |
+| `personagem_recurso` | recurso, máximo, gasto, recarga |
+| `inventario_item` | item, quantidade, equipado, sintonizado, cargas, recipiente |
+| `personagem_versao` | instantâneo e descrição da mudança |
+
+Valores derivados, como CA e bônus de ataque, são calculados pelo motor e não são gravados como verdade.
+
+### Campanhas
+
+| Tabela | Uso |
+|---|---|
+| `campanha`, `campanha_regra` | dados gerais; substituições explícitas de regra, com justificativa |
+| `jogador`, `campanha_personagem` | participação |
+| `entidade` | base comum: tipo, nome, resumo, notas, visibilidade |
+| `pnj`, `faccao`, `localizacao`, `missao`, `aventura`, `evento` | detalhes, com `entidade_id` |
+| `relacao` | entidade de origem, tipo, entidade de destino, descrição, visibilidade, período |
+| `conhecimento_pnj` | PNJ, fato, grau de certeza, como soube |
+| `sessao`, `cena`, `pista`, `registro_sessao` | preparação e acompanhamento |
+| `recompensa`, `renome` | tesouro distribuído e reputação por facção |
+| `calendario`, `data_campanha` | calendário configurável |
+
+Visibilidade: `mestre`, `grupo` ou `personagem:<id>`. O padrão é `mestre`.
+
+### Encontros e combate
+
+| Tabela | Uso |
+|---|---|
+| `encontro`, `encontro_criatura` | composição e quantidade |
+| `combate` | encontro, rodada, turno, ponteiro do último evento ativo |
+| `combatente` | instância própria: origem, cópia congelada das estatísticas, iniciativa, ordem |
+| `combate_evento` | sequência, tipo, dados, desfeito |
+| `combate_instantaneo` | estado completo a cada N eventos |
+
+A cópia congelada evita que uma correção no bestiário mude um combate em andamento.
+
+### Bastiões
+
+`bastiao`, `bastiao_instalacao`, `bastiao_turno`, `bastiao_ordem`, `bastiao_evento`, `bastiao_defensor`. Bastiões combinados usam `bastiao_grupo`, porque cada um mantém suas instalações e ordens (DMG, p. 334).
+
+### IA e auditoria
+
+`conversa`, `mensagem`, `citacao`, `proposta_ia` (alteração sugerida, estado pendente, aceita ou recusada) e `historico` (entidade, campo, antes, depois, autor, data).
+
+## Migrações e backup
+
+- Alembic apenas em `campanhas.db`. `conhecimento.db` é recriado quando o esquema muda.
+- Backup automático antes de migrar. A migração é testada em uma cópia de banco da versão anterior.
+- O backup leva `campanhas.db` e os anexos. `conhecimento.db` pode ser refeito a partir dos PDFs.

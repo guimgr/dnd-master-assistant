@@ -1,0 +1,20 @@
+# Conteúdo dos livros e dados privados: nunca versionar
+*.pdf
+*.db
+*.db-*
+*.sqlite*
+/knowledge/
+/data/
+.env
+.env.*
+!.env.example
+
+# Ambientes e builds
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+*.log

@@ -1,0 +1,699 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "D&D 5.5e Master Assistant",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/campanhas": {
+      "get": {
+        "tags": [
+          "campanhas"
+        ],
+        "summary": "List Campanhas",
+        "operationId": "list_campanhas_api_campanhas_get",
+        "parameters": [
+          {
+            "name": "excluidas",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidas"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CampanhaResumo"
+                  },
+                  "title": "Response List Campanhas Api Campanhas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "campanhas"
+        ],
+        "summary": "Create Campanha",
+        "operationId": "create_campanha_api_campanhas_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampanhaCriar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampanhaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}": {
+      "get": {
+        "tags": [
+          "campanhas"
+        ],
+        "summary": "Get Campanha",
+        "operationId": "get_campanha_api_campanhas__campanha_id__get",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampanhaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "campanhas"
+        ],
+        "summary": "Update Campanha",
+        "operationId": "update_campanha_api_campanhas__campanha_id__patch",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampanhaEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampanhaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "campanhas"
+        ],
+        "summary": "Delete Campanha",
+        "operationId": "delete_campanha_api_campanhas__campanha_id__delete",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampanhaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}/restaurar": {
+      "post": {
+        "tags": [
+          "campanhas"
+        ],
+        "summary": "Restore Campanha",
+        "operationId": "restore_campanha_api_campanhas__campanha_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampanhaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/situacao": {
+      "get": {
+        "tags": [
+          "sistema"
+        ],
+        "summary": "Get Situacao",
+        "operationId": "get_situacao_api_situacao_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Situacao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backups": {
+      "get": {
+        "tags": [
+          "sistema"
+        ],
+        "summary": "List Backups",
+        "operationId": "list_backups_api_backups_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Backup"
+                  },
+                  "type": "array",
+                  "title": "Response List Backups Api Backups Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sistema"
+        ],
+        "summary": "Create Backup",
+        "operationId": "create_backup_api_backups_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Backup"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backups/{nome}/restaurar": {
+      "post": {
+        "tags": [
+          "sistema"
+        ],
+        "summary": "Restore Backup",
+        "operationId": "restore_backup_api_backups__nome__restaurar_post",
+        "parameters": [
+          {
+            "name": "nome",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Nome"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackupRestaurado"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Backup": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "motivo": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "migracao",
+              "restauracao"
+            ],
+            "title": "Motivo"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "tamanho_bytes": {
+            "type": "integer",
+            "title": "Tamanho Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "motivo",
+          "criado_em",
+          "tamanho_bytes"
+        ],
+        "title": "Backup"
+      },
+      "BackupRestaurado": {
+        "properties": {
+          "restaurado": {
+            "type": "string",
+            "title": "Restaurado"
+          },
+          "backup_anterior": {
+            "type": "string",
+            "title": "Backup Anterior"
+          }
+        },
+        "type": "object",
+        "required": [
+          "restaurado",
+          "backup_anterior"
+        ],
+        "title": "BackupRestaurado"
+      },
+      "CampanhaCriar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Descricao",
+            "default": ""
+          },
+          "cenario": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Cenario",
+            "default": ""
+          },
+          "notas_mestre": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Notas Mestre",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "CampanhaCriar"
+      },
+      "CampanhaDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "cenario": {
+            "type": "string",
+            "title": "Cenario"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "notas_mestre": {
+            "type": "string",
+            "title": "Notas Mestre"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "descricao",
+          "cenario",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em",
+          "notas_mestre"
+        ],
+        "title": "CampanhaDetalhe"
+      },
+      "CampanhaEditar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome",
+            "default": ""
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Descricao",
+            "default": ""
+          },
+          "cenario": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Cenario",
+            "default": ""
+          },
+          "notas_mestre": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Notas Mestre",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CampanhaEditar",
+        "description": "Campos ausentes não são alterados."
+      },
+      "CampanhaResumo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "cenario": {
+            "type": "string",
+            "title": "Cenario"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "descricao",
+          "cenario",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "CampanhaResumo"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Situacao": {
+        "properties": {
+          "aplicativo": {
+            "type": "string",
+            "const": "dnd-master-assistant",
+            "title": "Aplicativo",
+            "default": "dnd-master-assistant"
+          },
+          "versao": {
+            "type": "string",
+            "title": "Versao"
+          },
+          "revisao_banco": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revisao Banco"
+          },
+          "pasta_dados": {
+            "type": "string",
+            "title": "Pasta Dados"
+          }
+        },
+        "type": "object",
+        "required": [
+          "versao",
+          "revisao_banco",
+          "pasta_dados"
+        ],
+        "title": "Situacao"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
