@@ -23,6 +23,11 @@ export const useRegistros = (filtro: FiltroRegistros) =>
     placeholderData: keepPreviousData,
   });
 
+export const useMagias = () => useQuery({ queryKey: [ROOT, 'magias'], queryFn: api.biblioteca.magias });
+
+export const useEquipamentos = () =>
+  useQuery({ queryKey: [ROOT, 'equipamentos'], queryFn: api.biblioteca.equipamentos });
+
 export const useRegistro = (chave: string) =>
   useQuery({ queryKey: recordKey(chave), queryFn: () => api.biblioteca.registro(chave) });
 

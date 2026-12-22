@@ -7,7 +7,6 @@ import {
   Gem,
   House,
   Map,
-  PawPrint,
   ScrollText,
   Settings,
   Shield,
@@ -29,12 +28,7 @@ export interface NavItem {
 
 export const NAVIGATION: NavItem[] = [
   { path: '/', label: 'Painel inicial', icon: House },
-  {
-    path: '/personagens',
-    label: 'Personagens',
-    icon: UserRound,
-    planned: { phase: 3, summary: 'Criação de fichas em etapas, evolução do nível 1 ao 20, inventário e magias.' },
-  },
+  { path: '/personagens', label: 'Personagens', icon: UserRound },
   { path: '/campanhas', label: 'Campanhas', icon: ScrollText },
   {
     path: '/sessoes',
@@ -60,24 +54,8 @@ export const NAVIGATION: NavItem[] = [
     icon: Skull,
     planned: { phase: 4, summary: 'Montagem de encontros com a provisão de XP do Livro do Mestre de 2024.' },
   },
-  {
-    path: '/bestiario',
-    label: 'Bestiário',
-    icon: PawPrint,
-    planned: { phase: 4, summary: 'Criaturas pesquisáveis, com filtros, comparação e variantes próprias.' },
-  },
-  {
-    path: '/magias',
-    label: 'Magias',
-    icon: Sparkles,
-    planned: { phase: 3, summary: 'Lista de magias com filtros por classe, círculo e escola.' },
-  },
-  {
-    path: '/equipamentos',
-    label: 'Equipamentos',
-    icon: Shield,
-    planned: { phase: 3, summary: 'Armas, armaduras, ferramentas e outros itens.' },
-  },
+  { path: '/magias', label: 'Magias', icon: Sparkles },
+  { path: '/equipamentos', label: 'Equipamentos', icon: Shield },
   {
     path: '/itens-magicos',
     label: 'Itens mágicos',

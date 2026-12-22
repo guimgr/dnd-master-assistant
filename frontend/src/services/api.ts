@@ -7,9 +7,19 @@ import type {
   CampanhaEditar,
   CampanhaResumo,
   CorrecaoGravar,
+  Descansar,
+  EquipamentoLista,
   ItemSumario,
+  MagiaLista,
+  MudarPV,
+  OpcoesCriacao,
   PaginaBusca,
   PaginaRegistros,
+  PersonagemCriar,
+  PersonagemDetalhe,
+  PersonagemEditar,
+  PersonagemExportado,
+  PersonagemResumo,
   RegistroDetalhe,
   RevisaoGravar,
   SecaoDetalhe,
@@ -35,6 +45,8 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
 }
 
 const campanha = (id: string) => `/campanhas/${encodeURIComponent(id)}`;
+
+const personagem = (id: string) => `/personagens/${encodeURIComponent(id)}`;
 
 const registro = (chave: string) => `/biblioteca/registros/${encodeURIComponent(chave)}`;
 
@@ -67,7 +79,25 @@ export const api = {
     excluir: (id: string) => request<CampanhaDetalhe>(campanha(id), 'DELETE'),
     restaurar: (id: string) => request<CampanhaDetalhe>(`${campanha(id)}/restaurar`, 'POST'),
   },
+  personagens: {
+    listar: (excluidos: boolean) => request<PersonagemResumo[]>(`/personagens?excluidos=${excluidos}`),
+    opcoes: () => request<OpcoesCriacao>('/personagens/opcoes'),
+    abrir: (id: string) => request<PersonagemDetalhe>(personagem(id)),
+    criar: (data: PersonagemCriar) => request<PersonagemDetalhe>('/personagens', 'POST', data),
+    editar: (id: string, data: PersonagemEditar) => request<PersonagemDetalhe>(personagem(id), 'PATCH', data),
+    excluir: (id: string) => request<PersonagemDetalhe>(personagem(id), 'DELETE'),
+    restaurar: (id: string) => request<PersonagemDetalhe>(`${personagem(id)}/restaurar`, 'POST'),
+    pv: (id: string, data: MudarPV) => request<PersonagemDetalhe>(`${personagem(id)}/pv`, 'POST', data),
+    descansar: (id: string, data: Descansar) =>
+      request<PersonagemDetalhe>(`${personagem(id)}/descanso`, 'POST', data),
+    receberEquipamento: (id: string, refazer: boolean) =>
+      request<PersonagemDetalhe>(`${personagem(id)}/equipamento-inicial`, 'POST', { refazer }),
+    exportar: (id: string) => request<PersonagemExportado>(`${personagem(id)}/exportar`),
+    importar: (data: unknown) => request<PersonagemDetalhe>('/personagens/importar', 'POST', data),
+  },
   biblioteca: {
+    magias: () => request<MagiaLista[]>('/biblioteca/magias'),
+    equipamentos: () => request<EquipamentoLista[]>('/biblioteca/equipamentos'),
     situacao: () => request<Biblioteca>('/biblioteca'),
     buscar: (filtro: FiltroBusca) => request<PaginaBusca>(`/biblioteca/busca${query({ ...filtro })}`),
     registros: (filtro: FiltroRegistros) => request<PaginaRegistros>(`/biblioteca/registros${query({ ...filtro })}`),

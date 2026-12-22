@@ -14,13 +14,13 @@ afterEach(() => {
   document.documentElement.className = '';
 });
 
-test('a barra lateral tem os 17 módulos da especificação', () => {
-  mockApi({ [LIST]: [] });
+test('a barra lateral tem os módulos atuais, sem o Bestiário', () => {
+  mockApi({ [LIST]: [], 'GET /personagens?excluidos=false': [] });
   renderApp('/');
   const links = within(screen.getByRole('navigation', { name: 'Principal' })).getAllByRole('link');
   expect(links.map((link) => link.textContent)).toEqual([
-    'Painel inicial', 'Personagens', 'Campanhas', 'Sessões', 'Aventuras', 'Combate', 'Encontros', 'Bestiário',
-    'Magias', 'Equipamentos', 'Itens mágicos', 'PNJs', 'Bastiões', 'Ferramentas do mestre', 'Biblioteca de regras',
+    'Painel inicial', 'Personagens', 'Campanhas', 'Sessões', 'Aventuras', 'Combate', 'Encontros', 'Magias',
+    'Equipamentos', 'Itens mágicos', 'PNJs', 'Bastiões', 'Ferramentas do mestre', 'Biblioteca de regras',
     'Assistente IA', 'Configurações',
   ]);
 });

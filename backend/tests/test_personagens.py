@@ -114,6 +114,16 @@ def test_hit_points_and_rests(api, pessoa):
     assert longo["estado"]["exaustao"] == 0
 
 
+def test_full_hit_points_follow_the_maximum(api, pessoa):
+    url = f"{URL}/{pessoa['id']}"
+    api.post(f"{url}/pv", json={"tipo": "dano", "valor": 5})
+    ferido = editar(api, pessoa["id"], ficha={"nivel": 2})
+    assert ferido["estado"]["pv_atual"] == 12
+    api.post(f"{url}/pv", json={"tipo": "cura", "valor": 99})
+    cheio = editar(api, pessoa["id"], ficha={"nivel": 3})
+    assert cheio["estado"]["pv_atual"] == cheio["calculo"]["pontos_vida"]["valor"]
+
+
 def test_third_failure_kills_and_can_be_undone(api, pessoa):
     morto = editar(api, pessoa["id"], estado={"pv_atual": 0, "falhas_morte": 3})
     assert morto["estado"]["morto"]

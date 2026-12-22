@@ -1,5 +1,5 @@
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
@@ -128,7 +128,7 @@ class PersonagemService:
             state = jogo.curar(state, maximum, data.valor)
         else:
             state = jogo.receber_temporarios(state, data.valor)
-        personagem.estado = asdict(state)
+        personagem.estado = _stored(state, maximum)
         self._session.flush()
         return self._detail(personagem)
 
@@ -143,7 +143,7 @@ class PersonagemService:
                 state = jogo.descanso_longo(state, sheet)
         except jogo.DescansoInvalido as error:
             raise ConflictError(str(error)) from error
-        personagem.estado = asdict(state)
+        personagem.estado = _stored(state, int(sheet.pontos_vida.valor))
         self._record(personagem, "descansar", before, personagem.estado)
         self._session.flush()
         return self._detail(personagem)
@@ -339,6 +339,12 @@ class PersonagemService:
                 depois=depois,
             )
         )
+
+
+def _stored(state: Estado, maximum: int) -> dict:
+    """PV cheio fica vazio no banco, para continuar cheio quando o máximo mudar."""
+    full = state.pv_atual is not None and state.pv_atual >= maximum
+    return asdict(replace(state, pv_atual=None) if full else state)
 
 
 def _sheet(data: FichaDados) -> Ficha:

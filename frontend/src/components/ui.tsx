@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 
 const VARIANTS = {
   principal: 'bg-destaque text-sobre-destaque hover:opacity-90',
@@ -55,6 +55,67 @@ export function Field({
   );
 }
 
+export function Select({
+  label,
+  hint,
+  children,
+  ...props
+}: { label: string; hint?: string } & Omit<ComponentProps<'select'>, 'id'>) {
+  const id = useId();
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-medium">
+        {label}
+      </label>
+      <select id={id} className={`${CONTROL} min-h-10`} aria-describedby={hint ? `${id}-nota` : undefined} {...props}>
+        {children}
+      </select>
+      {hint && (
+        <p id={`${id}-nota`} className="text-sm text-suave">
+          {hint}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Número que só é gravado ao sair do campo ou apertar Enter. */
+export function NumberInput({
+  value,
+  min = 0,
+  max = 9999,
+  onCommit,
+  className = '',
+  ...props
+}: {
+  value: number;
+  min?: number;
+  max?: number;
+  onCommit: (value: number) => void;
+} & Omit<ComponentProps<'input'>, 'value' | 'min' | 'max' | 'type' | 'onChange'>) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    const parsed = Number(draft?.replace(',', '.'));
+    if (draft !== null && draft.trim() !== '' && Number.isFinite(parsed)) {
+      const next = Math.min(max, Math.max(min, Math.round(parsed)));
+      if (next !== value) onCommit(next);
+    }
+    setDraft(null);
+  };
+  return (
+    <input
+      inputMode="numeric"
+      className={`min-h-10 rounded-md border border-borda bg-painel px-2 py-1 text-center ${className}`}
+      value={draft ?? String(value)}
+      onFocus={(event) => event.target.select()}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={commit}
+      onKeyDown={(event) => event.key === 'Enter' && commit()}
+      {...props}
+    />
+  );
+}
+
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-borda pb-4">
@@ -94,11 +155,13 @@ export function Dialog({
   title,
   open,
   onClose,
+  wide = false,
   children,
 }: {
   title: string;
   open: boolean;
   onClose: () => void;
+  wide?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -114,7 +177,7 @@ export function Dialog({
       ref={ref}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-borda bg-painel p-6 text-texto backdrop:bg-black/60"
+      className={`m-auto ${wide ? 'w-[min(56rem,calc(100vw-2rem))]' : 'w-[min(32rem,calc(100vw-2rem))]'} rounded-lg border border-borda bg-painel p-6 text-texto backdrop:bg-black/60`}
     >
       <h2 id={titleId} className="mb-4 text-xl">
         {title}

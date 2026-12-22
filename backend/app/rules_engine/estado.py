@@ -32,8 +32,9 @@ def sofrer_dano(estado: Estado, maximo: int, dano: int, *, critico: bool = False
             estado, pv_atual=novo, morto=estado.morto or morreu, concentracao=concentracao,
             sucessos_morte=0, falhas_morte=0,
         )  # fmt: skip
-    falhas = min(3, estado.falhas_morte + (2 if critico else 1))
-    morreu = falhas == 3 or restante >= maximo
+    # O livro em português manda dobrar o dano do Acerto Crítico, e não contar duas falhas (p. 28).
+    falhas = min(3, estado.falhas_morte + 1)
+    morreu = falhas == 3 or restante * (2 if critico else 1) >= maximo
     return replace(estado, falhas_morte=falhas, sucessos_morte=0 if estado.sucessos_morte == 3
                    else estado.sucessos_morte, morto=estado.morto or morreu)  # fmt: skip
 

@@ -1,12 +1,14 @@
-import { Menu, X } from 'lucide-react';
+import { BookOpenText, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
+import { useConsulta } from '@/features/biblioteca/Consulta';
 import { NAVIGATION } from '@/navegacao';
 
 export function Layout() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { buscar } = useConsulta();
 
   useEffect(() => {
     setOpen(false);
@@ -14,14 +16,14 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] print:block">
       <a
         href="#conteudo"
         className="sr-only z-10 rounded bg-destaque p-2 text-sobre-destaque focus:not-sr-only focus:absolute"
       >
         Ir para o conteúdo
       </a>
-      <div className="border-b border-borda bg-painel lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
+      <div className="border-b border-borda bg-painel print:hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between px-4 py-3">
           <p className="font-titulo text-lg leading-tight text-destaque">Master Assistant</p>
           <button
@@ -33,6 +35,17 @@ export function Layout() {
             onClick={() => setOpen(!open)}
           >
             {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          </button>
+        </div>
+        <div className="px-2 pb-3">
+          <button
+            type="button"
+            onClick={buscar}
+            className="flex w-full items-center gap-3 rounded-md border border-borda px-3 py-2 text-sm hover:border-destaque"
+          >
+            <BookOpenText aria-hidden className="size-4 shrink-0" />
+            Consultar regras
+            <kbd className="ml-auto hidden text-xs text-suave lg:inline">Ctrl K</kbd>
           </button>
         </div>
         <nav
@@ -62,7 +75,7 @@ export function Layout() {
           </ul>
         </nav>
       </div>
-      <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-5xl p-4 outline-none sm:p-8">
+      <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-5xl p-4 outline-none sm:p-8 print:max-w-none print:p-0">
         <Outlet />
       </main>
     </div>

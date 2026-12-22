@@ -377,7 +377,9 @@ def test_massive_damage_kills():
 def test_damage_at_zero_counts_as_failures():
     caido = Estado(pv_atual=0, concentracao=None)
     assert jogo.sofrer_dano(caido, 12, 1).falhas_morte == 1
-    assert jogo.sofrer_dano(caido, 12, 1, critico=True).falhas_morte == 2
+    # p. 28: o Acerto Crítico dobra o dano, e chegar ao PV máximo mata.
+    assert jogo.sofrer_dano(caido, 12, 1, critico=True).falhas_morte == 1
+    assert jogo.sofrer_dano(caido, 12, 6, critico=True).morto
     assert jogo.sofrer_dano(replace(caido, falhas_morte=2), 12, 1).morto
     assert jogo.sofrer_dano(caido, 12, 12).morto
 

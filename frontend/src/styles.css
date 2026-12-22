@@ -27,6 +27,28 @@
   --cor-perigo: #f0857a;
 }
 
+/* No papel vale sempre o tema claro, sem o fundo de pergaminho. */
+@media print {
+  .dark {
+    color-scheme: light;
+    --cor-borda: #d3c2a0;
+    --cor-texto: #2c2118;
+    --cor-suave: #6b5a46;
+    --cor-destaque: #7a2323;
+    --cor-sobre-destaque: #fff8ea;
+    --cor-perigo: #a3241c;
+  }
+  :root,
+  .dark {
+    --cor-fundo: #fff;
+    --cor-painel: #fff;
+  }
+  tr,
+  li {
+    break-inside: avoid;
+  }
+}
+
 @theme inline {
   --color-fundo: var(--cor-fundo);
   --color-painel: var(--cor-painel);

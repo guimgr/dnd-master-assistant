@@ -9,6 +9,12 @@ import { SecaoPage } from '@/features/biblioteca/SecaoPage';
 import { SumarioPage } from '@/features/biblioteca/SumarioPage';
 import { CampanhaPage } from '@/features/campanhas/CampanhaPage';
 import { CampanhasPage } from '@/features/campanhas/CampanhasPage';
+import { ConsultaProvider } from '@/features/biblioteca/Consulta';
+import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
+import { MagiasPage } from '@/features/biblioteca/MagiasPage';
+import { CriarPage } from '@/features/personagens/CriarPage';
+import { FichaPage } from '@/features/personagens/FichaPage';
+import { PersonagensPage } from '@/features/personagens/PersonagensPage';
 import { NAVIGATION } from '@/navegacao';
 import { ConfiguracoesPage } from '@/pages/ConfiguracoesPage';
 import { PainelPage } from '@/pages/PainelPage';
@@ -17,8 +23,19 @@ import { PrevistoPage } from '@/pages/PrevistoPage';
 export function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route
+        element={
+          <ConsultaProvider>
+            <Layout />
+          </ConsultaProvider>
+        }
+      >
         <Route index element={<PainelPage />} />
+        <Route path="personagens" element={<PersonagensPage />} />
+        <Route path="personagens/:id" element={<FichaPage />} />
+        <Route path="personagens/:id/criar" element={<CriarPage />} />
+        <Route path="magias" element={<MagiasPage />} />
+        <Route path="equipamentos" element={<EquipamentosPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />
         <Route path="campanhas/:id" element={<CampanhaPage />} />
         <Route path="regras" element={<BibliotecaPage />} />
