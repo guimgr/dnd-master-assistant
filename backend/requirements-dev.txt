@@ -77,6 +77,10 @@ pydantic-settings==2.16.4
     #   dnd-master-assistant (pyproject.toml)
 pygments==2.21.1
     # via pytest
+pymupdf==1.28.2
+    # via
+    #   -c requirements.txt
+    #   dnd-master-assistant (pyproject.toml)
 pytest==9.2.0
     # via dnd-master-assistant (pyproject.toml:dev)
 python-dotenv==1.2.4

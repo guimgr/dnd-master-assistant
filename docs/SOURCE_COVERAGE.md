@@ -77,6 +77,30 @@ Problemas de extração:
 3. **Letras capitulares** se separam da palavra ("B" e "árbaros").
 4. **A ficha de personagem em branco** (a partir da p. 35) sai como rótulos soltos. É um formulário, não uma regra, e ficará fora da extração.
 
+### Resultado da importação (Fase 2A)
+
+1.030 registros, em 22/12/2026:
+
+| Categoria | Registros |
+|---|---|
+| Classes, subclasses | 12, 48 |
+| Opções de classe (invocações, metamagia, manobras) | 58 |
+| Espécies, antecedentes, talentos | 10, 16, 75 |
+| Magias | 391 |
+| Condições, outros verbetes do glossário | 15, 139 |
+| Equipamentos | 200 |
+| Criaturas | 66 (51 do apêndice B e 15 em magias e classes) |
+
+Conferências feitas:
+
+- Todo número de cada registro existe nas páginas de onde ele veio.
+- O rodapé confere com o deslocamento em todas as páginas em que o número foi lido.
+- 50 registros sorteados (semente 20261222) foram comparados com a imagem da página, sem erro encontrado. A comparação foi feita pelo Claude; não substitui a conferência humana.
+- 36 registros têm divergências entre duas partes do próprio livro. Exemplos: Consagrar é Abjuração no texto e Evocação na lista (p. 257); os PV do Tigre não batem com a fórmula (p. 358); a Saca custa 1 PP no texto e 1 PC na tabela. Elas aparecem em Biblioteca de regras > Divergências para revisar.
+- Três nomes mudam entre a lista e o texto: Tempestade Radiante de Jallazar, Tocado pela Sombra e Tocado pelas Fadas.
+
+Fora da importação: ficha de personagem em branco (p. 34-35), mapa dos planos (p. 345), créditos e índice remissivo.
+
 ## Livro do Mestre
 
 | Parte | Início (impressa / PDF) |

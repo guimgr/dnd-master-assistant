@@ -1,10 +1,18 @@
 import type {
   Backup,
   BackupRestaurado,
+  Biblioteca,
   CampanhaCriar,
   CampanhaDetalhe,
   CampanhaEditar,
   CampanhaResumo,
+  CorrecaoGravar,
+  ItemSumario,
+  PaginaBusca,
+  PaginaRegistros,
+  RegistroDetalhe,
+  RevisaoGravar,
+  SecaoDetalhe,
   Situacao,
 } from '@/types';
 
@@ -28,6 +36,26 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
 
 const campanha = (id: string) => `/campanhas/${encodeURIComponent(id)}`;
 
+const registro = (chave: string) => `/biblioteca/registros/${encodeURIComponent(chave)}`;
+
+/** Monta a parte "?a=1&b=2" só com os filtros preenchidos. */
+function query(params: Record<string, string | number | boolean | undefined>) {
+  const filled = Object.entries(params).filter(([, value]) => value !== undefined && value !== '' && value !== false);
+  return filled.length ? `?${new URLSearchParams(filled.map(([key, value]) => [key, String(value)]))}` : '';
+}
+
+export interface FiltroBusca {
+  q: string;
+  categoria?: string;
+  inicio?: number;
+}
+
+export interface FiltroRegistros {
+  categoria?: string;
+  apenas_divergentes?: boolean;
+  inicio?: number;
+}
+
 export const api = {
   situacao: () => request<Situacao>('/situacao'),
   campanhas: {
@@ -37,6 +65,21 @@ export const api = {
     editar: (id: string, data: CampanhaEditar) => request<CampanhaDetalhe>(campanha(id), 'PATCH', data),
     excluir: (id: string) => request<CampanhaDetalhe>(campanha(id), 'DELETE'),
     restaurar: (id: string) => request<CampanhaDetalhe>(`${campanha(id)}/restaurar`, 'POST'),
+  },
+  biblioteca: {
+    situacao: () => request<Biblioteca>('/biblioteca'),
+    buscar: (filtro: FiltroBusca) => request<PaginaBusca>(`/biblioteca/busca${query({ ...filtro })}`),
+    registros: (filtro: FiltroRegistros) => request<PaginaRegistros>(`/biblioteca/registros${query({ ...filtro })}`),
+    registro: (chave: string) => request<RegistroDetalhe>(registro(chave)),
+    secao: (id: string) => request<SecaoDetalhe>(`/biblioteca/secoes/${encodeURIComponent(id)}`),
+    sumario: (livro: string) => request<ItemSumario[]>(`/biblioteca/livros/${encodeURIComponent(livro)}/sumario`),
+    revisar: (chave: string, data: RevisaoGravar) =>
+      request<RegistroDetalhe>(`${registro(chave)}/revisao`, 'PUT', data),
+    desfazerRevisao: (chave: string) => request<RegistroDetalhe>(`${registro(chave)}/revisao`, 'DELETE'),
+    corrigir: (chave: string, data: CorrecaoGravar) =>
+      request<RegistroDetalhe>(`${registro(chave)}/correcoes`, 'PUT', data),
+    desfazerCorrecao: (chave: string, campo: string) =>
+      request<RegistroDetalhe>(`${registro(chave)}/correcoes${query({ campo })}`, 'DELETE'),
   },
   backups: {
     listar: () => request<Backup[]>('/backups'),

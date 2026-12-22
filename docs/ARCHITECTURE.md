@@ -1,6 +1,6 @@
 # Arquitetura
 
-Status: aprovada em 22/12/2026. Implementado até agora: API, `campanhas.db`, backup e a base da interface. O que existe de fato está em [PROGRESS.md](PROGRESS.md).
+Status: aprovada em 22/12/2026. Implementado até agora: API, os dois bancos, backup, importação do PHB e a Biblioteca de regras. O que existe de fato está em [PROGRESS.md](PROGRESS.md).
 As razões de cada escolha estão em [DECISIONS.md](DECISIONS.md); os códigos `D-xx` apontam para lá.
 
 ## Visão geral
@@ -35,7 +35,17 @@ Reimportar um livro nunca toca nos dados do usuário. As correções manuais fic
 
 ## Pipeline de importação
 
-Ferramenta de linha de comando independente, com cada etapa gravando seu resultado em `knowledge/`. Assim é possível repetir uma etapa sem refazer as anteriores.
+Ferramenta de linha de comando independente: `python -m ingestion`, ou `importar_livros.bat`. Lê os PDFs de `data/livros`, grava em `conhecimento.db` e gera as imagens em `data/paginas/<livro>/`. O PHB leva menos de um minuto, então as etapas rodam em sequência, sem arquivos intermediários. Eles só entram se o OCR do MM exigir.
+
+| Módulo | Papel |
+|---|---|
+| `pdf.py` | Único que usa o PyMuPDF. Entrega linhas, fontes e áreas pintadas |
+| `texto.py`, `layout.py` | Hifenização, ordem de leitura, parágrafos, tabelas e quadros |
+| `estrutura.py`, `fichas.py` | Árvore de seções; fichas de criatura e suas contas |
+| `phb/` | Tipografia, registros e checagens próprias do Livro do Jogador |
+| `gravacao.py` | Troca só as linhas do livro importado |
+
+O aplicativo nunca importa este pacote, e um teste garante isso. As etapas planejadas para os três livros:
 
 | Etapa | Entrada e saída | Observação vinda da análise |
 |---|---|---|
@@ -74,6 +84,8 @@ Checagens automáticas de um bloco de estatísticas:
 Exceção legítima às regras acima vira pendência de revisão, e não correção automática.
 
 A tela de revisão mostra a imagem da página ao lado dos campos, com os campos suspeitos em destaque.
+
+Na 2A, `consistente` vale para classes, antecedentes, talentos, magias e criaturas, comparados com listas ou contas do próprio livro. As outras categorias ficam em `extraido`, porque não há segunda fonte para comparar. Uma conferência humana vale enquanto o conteúdo do registro não mudar; se uma nova importação o mudar, ela é pedida de novo.
 
 ## Motor de regras
 
@@ -141,4 +153,4 @@ A da especificação, com três ajustes:
 - `backend/app/rules_engine/`: sem dependências de outros módulos do app.
 - `docs/ESPECIFICACAO.md`: o CLAUDE.md original, preservado na íntegra.
 
-`knowledge/`, `data/`, `*.pdf`, `*.db` e `.env` ficam no `.gitignore` desde o primeiro commit.
+`data/`, `*.pdf`, `*.db` e `.env` ficam no `.gitignore` desde o primeiro commit.

@@ -1,6 +1,11 @@
 # Banco de dados
 
-Status: esquema aprovado. Criadas até agora: `campanha` e `historico` (migração 0001). As outras tabelas entram com seus módulos.
+Status: esquema aprovado. As outras tabelas entram com seus módulos. Criadas até agora:
+
+- `campanhas.db`: `campanha`, `historico` (migração 0001), `revisao` e `correcao` (migração 0002).
+- `conhecimento.db`: `livro`, `pagina`, `secao`, `registro`, `pendencia` e o índice FTS5 `busca`. A versão do formato fica em `PRAGMA user_version`; se ela mudar, basta importar de novo.
+
+Diferenças em relação ao plano abaixo, explicadas em D-19: os campos por categoria ficam em `registro.conteudo` até que um filtro precise de coluna própria, `busca` substitui `trecho_fts`, e `trecho` e `trecho_vetor` entram na Fase 6.
 
 ## Regras gerais
 
@@ -72,6 +77,7 @@ Uma tabela oficial só é usada em sorteio se as faixas cobrirem o dado inteiro,
 |---|---|
 | `homebrew` | mesma estrutura de `registro`, com `derivado_de` apontando para a chave original |
 | `correcao` | chave, campo, valor original, valor corrigido, motivo, data |
+| `revisao` | chave, decisão (`validado` ou `rejeitado`), observação e `impressao_digital` do conteúdo conferido |
 | `favorito`, `configuracao` | preferências |
 
 Uma variante é sempre uma cópia em `homebrew`. O original fica em um banco aberto só para leitura.

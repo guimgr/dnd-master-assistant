@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). React e FastAPI, SQLite, IA opcional via Ollama. Windows primeiro.
 
-**Fase atual:** 1 implementada, com a verificação no Windows pendente. Próxima: 2, base de conhecimento. Veja `docs/PROGRESS.md`.
+**Fase atual:** 2A concluída (Livro do Jogador e Biblioteca de regras). Próxima: 2B, Livro do Mestre. Veja `docs/PROGRESS.md`.
 
 ## Leia antes de trabalhar
 
@@ -27,6 +27,8 @@ Página do PDF = página impressa + deslocamento. Cite sempre a página impressa
 | `phb` | Livro do Jogador 2024 (tradução não oficial) | 6 | Títulos em glifos `U+F7xx` |
 | `dmg` | Livro do Mestre 2024 | 1 | Dígitos trocados em tabelas |
 | `mm` | Livro dos Monstros 2025 | 3 | Fotos sem texto; nenhum número é confiável sem conferência. Use o arquivo **sem** `_compressed` no nome |
+
+Registros do livro têm situação `extraido`, `consistente`, `validado` ou `rejeitado`. Só uma pessoa muda para as duas últimas.
 
 ## Regras inegociáveis
 
@@ -58,6 +60,7 @@ Use o Python de `backend/.venv` (`Scripts\python.exe` no Windows, `bin/python` n
 | Tarefa | Comando |
 |---|---|
 | Instalar com ferramentas de teste | `python scripts/instalar.py --dev` |
+| Importar livros de `data/livros` | em `backend/`: `python -m ingestion` |
 | Iniciar | em `backend/`: `python -m app --sem-navegador` |
 | Testes do backend | em `backend/`: `python -m pytest` |
 | Estilo do backend | em `backend/`: `python -m ruff check .` |

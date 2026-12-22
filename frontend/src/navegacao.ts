@@ -58,7 +58,7 @@ export const NAVIGATION: NavItem[] = [
     path: '/encontros',
     label: 'Encontros',
     icon: Skull,
-    planned: { phase: 4, summary: 'Montagem de encontros com o provisão de XP do Livro do Mestre de 2024.' },
+    planned: { phase: 4, summary: 'Montagem de encontros com a provisão de XP do Livro do Mestre de 2024.' },
   },
   {
     path: '/bestiario',
@@ -102,12 +102,7 @@ export const NAVIGATION: NavItem[] = [
     icon: Dices,
     planned: { phase: 5, summary: 'Dados, geradores, armadilhas, viagens e perseguições.' },
   },
-  {
-    path: '/regras',
-    label: 'Biblioteca de regras',
-    icon: BookOpen,
-    planned: { phase: 2, summary: 'Busca nos três livros, com livro e página em cada resultado.' },
-  },
+  { path: '/regras', label: 'Biblioteca de regras', icon: BookOpen },
   {
     path: '/assistente',
     label: 'Assistente IA',

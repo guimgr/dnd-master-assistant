@@ -4,21 +4,19 @@
 
 ## Situação
 
-Fase 0 concluída e plano aprovado. Fase 1 implementada; falta executar os instaladores em um Windows.
+Fases 0, 1 e 2A concluídas. Falta abrir o aplicativo em um Windows de uso real.
 
 ## Concluído
 
-**Fase 1**
+**Fase 2A**
 
-- API local com FastAPI, restrita a `127.0.0.1`, com proteção contra escrita por outros sites.
-- `campanhas.db` com migrações, histórico de alterações e lixeira.
-- Backup manual, backup automático antes de migrar e restauração reversível.
-- Interface com os 17 módulos no menu. Funcionam: Painel inicial, Campanhas e Configurações.
-- Salvamento automático das campanhas, com aviso e nova tentativa em caso de falha.
-- Temas claro, escuro e igual ao do sistema. Layout para telas pequenas.
-- Registro de erros em `data/logs/app.log`.
-- `instalar.bat` e `iniciar.bat`.
-- 40 testes do backend e 11 da interface.
+- Importação do Livro do Jogador (`importar_livros.bat`): 1.030 registros, árvore de seções e imagens das páginas.
+- Checagens automáticas e lista de divergências do próprio livro.
+- Biblioteca de regras: busca textual com livro, seção e página; navegação por categoria e sumário; página do livro ao lado do texto.
+- Conferência e correção de registros, com histórico. Nova importação mantém as decisões.
+- 103 testes do backend (7 só rodam com o PDF presente) e 15 da interface.
+
+**Fase 1:** API local, campanhas, histórico, lixeira, backups, 17 módulos no menu, temas, registro de erros e instaladores.
 
 **Fase 0:** ver SOURCE_COVERAGE.md.
 
@@ -26,11 +24,11 @@ Fase 0 concluída e plano aprovado. Fase 1 implementada; falta executar os insta
 
 | Item | Situação |
 |---|---|
-| Testes automáticos | Passam em Linux |
-| Instalação a partir de uma cópia limpa | Funciona em Linux |
-| Criar, reiniciar, fazer backup, excluir e restaurar no Chrome | Funciona, sem erros no console e sem acesso à internet |
-| `instalar.bat` e `iniciar.bat` | **Não executados em Windows** |
-| Testes no GitHub Actions (Windows) | Configurados; rodam quando houver repositório |
+| Testes automáticos | Passam em Linux e no Windows do GitHub Actions |
+| `instalar.bat` | Executado no Windows do GitHub Actions |
+| Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
+| Registros contra a página | 50 sorteados, sem erro encontrado; não houve conferência humana |
+| `iniciar.bat` e `importar_livros.bat` | **Não executados em Windows** |
 
 ## Em desenvolvimento
 
@@ -38,11 +36,10 @@ Nada.
 
 ## Próximas tarefas
 
-1. Executar o aplicativo em um Windows.
-2. Criar o repositório privado no GitHub.
-3. Fase 2A: importador e registros do Livro do Jogador.
-4. Fase 2B: Livro do Mestre.
-5. Fase 2C: Livro dos Monstros, com o arquivo de maior resolução.
+1. Usar o aplicativo e a importação em um Windows.
+2. Revisar as 36 divergências do Livro do Jogador.
+3. Fase 2B: Livro do Mestre.
+4. Fase 2C: Livro dos Monstros, com o arquivo de maior resolução.
 
 ## Problemas conhecidos
 
@@ -53,10 +50,11 @@ Nada.
 | Duas abas editando a mesma campanha | Vale a última gravação em cada campo |
 | Dígitos trocados em tabelas do DMG | Revisão obrigatória na Fase 2B |
 | Números do MM | Leitura dupla e revisão na Fase 2C |
-| Condição "Imobilizado" no PHB e "agarrado" nos outros | Glossário na Fase 2 (D-04) |
+| Condição "Imobilizado" no PHB e "agarrado" nos outros | A busca já trata os dois como iguais. Glossário completo ao importar os outros livros (D-04) |
+| Fantasia aparece como dois equipamentos | O livro usa nomes diferentes na tabela e no texto; está entre as divergências |
 
 ## Dependências
 
 - Para usar: Python 3.12+, Node.js 22.12+. O instalador da Fase 7 vai dispensar os dois.
-- Para o importador, na Fase 2: PyMuPDF e Tesseract com português.
+- Para importar o PHB: PyMuPDF, já em `requirements.txt`. Para o DMG e o MM: Tesseract com português.
 - Para a Fase 6: Ollama e a configuração do computador de uso.

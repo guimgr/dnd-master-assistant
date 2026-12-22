@@ -87,7 +87,7 @@ def test_pending_migration_creates_backup_first(settings, monkeypatch):
     with TestClient(app, base_url="http://127.0.0.1") as client:
         client.post("/api/campanhas", json={"nome": "Antiga"})
         assert client.get("/api/backups").json() == []
-        monkeypatch.setattr("app.services.backups.head_revision", lambda: "0002")
+        monkeypatch.setattr("app.services.backups.head_revision", lambda: "9999")
         client.app.state.backups.migrate()
         assert [item["motivo"] for item in client.get("/api/backups").json()] == ["migracao"]
 

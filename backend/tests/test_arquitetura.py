@@ -61,6 +61,20 @@ def test_isolation_check_detects_violations(tmp_path, line):
     assert forbidden_engine_imports(path)
 
 
+def test_app_does_not_use_the_importer():
+    """O PyMuPDF e a leitura dos PDFs ficam só no programa de importação."""
+    for path in APP.rglob("*.py"):
+        roots = {name.split(".")[0] for name in imports(path)}
+        assert not roots & {"ingestion", "pymupdf", "fitz"}, path
+
+
+def test_only_one_module_knows_pymupdf():
+    users = [
+        p.name for p in (ROOT / "backend" / "ingestion").rglob("*.py") if "pymupdf" in imports(p)
+    ]
+    assert users == ["pdf.py"]
+
+
 @pytest.mark.skipif(shutil.which("git") is None, reason="git não instalado")
 @pytest.mark.parametrize(
     ("path", "ignored"),
@@ -68,6 +82,8 @@ def test_isolation_check_detects_violations(tmp_path, line):
         ("LIVRO DO JOGADOR.pdf", True),
         ("knowledge/extracted/phb.json", True),
         ("data/database/campanhas.db", True),
+        ("data/database/conhecimento.db", True),
+        ("data/paginas/phb/010.jpg", True),
         ("backend/campanhas.db-wal", True),
         (".env", True),
         (".env.example", False),

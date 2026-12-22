@@ -5,6 +5,592 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/biblioteca": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Get Biblioteca",
+        "operationId": "get_biblioteca_api_biblioteca_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Biblioteca"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/busca": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Search",
+        "operationId": "search_api_biblioteca_busca_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "livro",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Livro"
+            }
+          },
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categoria"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limite"
+            }
+          },
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Inicio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaBusca"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/registros": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "List Registros",
+        "operationId": "list_registros_api_biblioteca_registros_get",
+        "parameters": [
+          {
+            "name": "livro",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Livro"
+            }
+          },
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categoria"
+            }
+          },
+          {
+            "name": "apenas_divergentes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Apenas Divergentes"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limite"
+            }
+          },
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Inicio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaRegistros"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/registros/{chave}": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Get Registro",
+        "operationId": "get_registro_api_biblioteca_registros__chave__get",
+        "parameters": [
+          {
+            "name": "chave",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Chave"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/registros/{chave}/revisao": {
+      "put": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Save Revisao",
+        "operationId": "save_revisao_api_biblioteca_registros__chave__revisao_put",
+        "parameters": [
+          {
+            "name": "chave",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Chave"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisaoGravar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Delete Revisao",
+        "operationId": "delete_revisao_api_biblioteca_registros__chave__revisao_delete",
+        "parameters": [
+          {
+            "name": "chave",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Chave"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/registros/{chave}/correcoes": {
+      "put": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Save Correcao",
+        "operationId": "save_correcao_api_biblioteca_registros__chave__correcoes_put",
+        "parameters": [
+          {
+            "name": "chave",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Chave"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrecaoGravar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Delete Correcao",
+        "operationId": "delete_correcao_api_biblioteca_registros__chave__correcoes_delete",
+        "parameters": [
+          {
+            "name": "chave",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Chave"
+            }
+          },
+          {
+            "name": "campo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/secoes/{secao_id}": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Get Secao",
+        "operationId": "get_secao_api_biblioteca_secoes__secao_id__get",
+        "parameters": [
+          {
+            "name": "secao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Secao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/livros/{livro}/sumario": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Get Sumario",
+        "operationId": "get_sumario_api_biblioteca_livros__livro__sumario_get",
+        "parameters": [
+          {
+            "name": "livro",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Livro"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemSumario"
+                  },
+                  "title": "Response Get Sumario Api Biblioteca Livros  Livro  Sumario Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/biblioteca/livros/{livro}/paginas/{pagina}": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "Get Pagina",
+        "description": "Imagem da página impressa, para conferir com o livro.",
+        "operationId": "get_pagina_api_biblioteca_livros__livro__paginas__pagina__get",
+        "parameters": [
+          {
+            "name": "livro",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Livro"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pagina"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/campanhas": {
       "get": {
         "tags": [
@@ -427,6 +1013,33 @@
         ],
         "title": "BackupRestaurado"
       },
+      "Biblioteca": {
+        "properties": {
+          "livros": {
+            "items": {
+              "$ref": "#/components/schemas/LivroImportado"
+            },
+            "type": "array",
+            "title": "Livros"
+          },
+          "pasta_livros": {
+            "type": "string",
+            "title": "Pasta Livros"
+          },
+          "divergencias": {
+            "type": "integer",
+            "title": "Divergencias",
+            "description": "Registros com divergência ainda sem revisão."
+          }
+        },
+        "type": "object",
+        "required": [
+          "livros",
+          "pasta_livros",
+          "divergencias"
+        ],
+        "title": "Biblioteca"
+      },
       "CampanhaCriar": {
         "properties": {
           "nome": {
@@ -605,6 +1218,135 @@
         ],
         "title": "CampanhaResumo"
       },
+      "CampoEditavel": {
+        "properties": {
+          "campo": {
+            "type": "string",
+            "title": "Campo"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campo",
+          "valor"
+        ],
+        "title": "CampoEditavel"
+      },
+      "CorrecaoGravar": {
+        "properties": {
+          "campo": {
+            "type": "string",
+            "title": "Campo"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor"
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Motivo",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "campo",
+          "valor"
+        ],
+        "title": "CorrecaoGravar"
+      },
+      "CorrecaoLida": {
+        "properties": {
+          "campo": {
+            "type": "string",
+            "title": "Campo"
+          },
+          "valor_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Original"
+          },
+          "valor_corrigido": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Corrigido"
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo"
+          },
+          "atual": {
+            "type": "boolean",
+            "title": "Atual",
+            "description": "Falso quando o livro foi lido de novo e o valor mudou."
+          }
+        },
+        "type": "object",
+        "required": [
+          "campo",
+          "valor_original",
+          "valor_corrigido",
+          "motivo",
+          "atual"
+        ],
+        "title": "CorrecaoLida"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -617,6 +1359,609 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "ItemSumario": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "secao_mae_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secao Mae Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "nivel": {
+            "type": "integer",
+            "title": "Nivel"
+          },
+          "pagina": {
+            "type": "integer",
+            "title": "Pagina"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "secao_mae_id",
+          "titulo",
+          "nivel",
+          "pagina"
+        ],
+        "title": "ItemSumario"
+      },
+      "LivroImportado": {
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "edicao": {
+            "type": "string",
+            "title": "Edicao"
+          },
+          "origem_traducao": {
+            "type": "string",
+            "title": "Origem Traducao"
+          },
+          "importado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Importado Em"
+          },
+          "registros": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Registros"
+          },
+          "problemas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problemas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "codigo",
+          "titulo",
+          "edicao",
+          "origem_traducao",
+          "importado_em",
+          "registros",
+          "problemas"
+        ],
+        "title": "LivroImportado"
+      },
+      "PaginaBusca": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "aproximada": {
+            "type": "boolean",
+            "title": "Aproximada",
+            "description": "Nenhum texto tem todas as palavras; mostra parciais."
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoBusca"
+            },
+            "type": "array",
+            "title": "Resultados"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "aproximada",
+          "resultados"
+        ],
+        "title": "PaginaBusca"
+      },
+      "PaginaRegistros": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "registros": {
+            "items": {
+              "$ref": "#/components/schemas/RegistroResumo"
+            },
+            "type": "array",
+            "title": "Registros"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "registros"
+        ],
+        "title": "PaginaRegistros"
+      },
+      "PendenciaLida": {
+        "properties": {
+          "campo": {
+            "type": "string",
+            "title": "Campo"
+          },
+          "valor_lido": {
+            "type": "string",
+            "title": "Valor Lido"
+          },
+          "valor_esperado": {
+            "type": "string",
+            "title": "Valor Esperado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campo",
+          "valor_lido",
+          "valor_esperado"
+        ],
+        "title": "PendenciaLida"
+      },
+      "Quadro": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "quadro",
+            "title": "Tipo",
+            "default": "quadro"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "blocos": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Texto"
+                },
+                {
+                  "$ref": "#/components/schemas/Tabela"
+                },
+                {
+                  "$ref": "#/components/schemas/Quadro"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "tipo",
+                "mapping": {
+                  "item": "#/components/schemas/Texto",
+                  "paragrafo": "#/components/schemas/Texto",
+                  "quadro": "#/components/schemas/Quadro",
+                  "tabela": "#/components/schemas/Tabela",
+                  "titulo": "#/components/schemas/Texto"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Blocos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titulo",
+          "blocos"
+        ],
+        "title": "Quadro"
+      },
+      "Referencia": {
+        "properties": {
+          "livro": {
+            "type": "string",
+            "title": "Livro"
+          },
+          "livro_titulo": {
+            "type": "string",
+            "title": "Livro Titulo"
+          },
+          "pagina": {
+            "type": "integer",
+            "title": "Pagina"
+          }
+        },
+        "type": "object",
+        "required": [
+          "livro",
+          "livro_titulo",
+          "pagina"
+        ],
+        "title": "Referencia",
+        "description": "Onde está no livro. A página é a impressa."
+      },
+      "RegistroDetalhe": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "antecedente",
+              "classe",
+              "condicao",
+              "criatura",
+              "equipamento",
+              "especie",
+              "glossario",
+              "magia",
+              "opcao_classe",
+              "subclasse",
+              "talento"
+            ],
+            "title": "Categoria"
+          },
+          "referencia": {
+            "$ref": "#/components/schemas/Referencia"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "extraido",
+              "consistente",
+              "validado",
+              "rejeitado"
+            ],
+            "title": "Situacao"
+          },
+          "divergencias": {
+            "type": "integer",
+            "title": "Divergencias"
+          },
+          "caminho": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caminho"
+          },
+          "secao_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secao Id"
+          },
+          "natureza": {
+            "type": "string",
+            "title": "Natureza"
+          },
+          "conteudo": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Conteudo"
+          },
+          "blocos": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Texto"
+                },
+                {
+                  "$ref": "#/components/schemas/Tabela"
+                },
+                {
+                  "$ref": "#/components/schemas/Quadro"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "tipo",
+                "mapping": {
+                  "item": "#/components/schemas/Texto",
+                  "paragrafo": "#/components/schemas/Texto",
+                  "quadro": "#/components/schemas/Quadro",
+                  "tabela": "#/components/schemas/Tabela",
+                  "titulo": "#/components/schemas/Texto"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Blocos"
+          },
+          "pendencias": {
+            "items": {
+              "$ref": "#/components/schemas/PendenciaLida"
+            },
+            "type": "array",
+            "title": "Pendencias"
+          },
+          "correcoes": {
+            "items": {
+              "$ref": "#/components/schemas/CorrecaoLida"
+            },
+            "type": "array",
+            "title": "Correcoes"
+          },
+          "campos": {
+            "items": {
+              "$ref": "#/components/schemas/CampoEditavel"
+            },
+            "type": "array",
+            "title": "Campos"
+          },
+          "observacao": {
+            "type": "string",
+            "title": "Observacao"
+          },
+          "revisao_desatualizada": {
+            "type": "boolean",
+            "title": "Revisao Desatualizada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "categoria",
+          "referencia",
+          "situacao",
+          "divergencias",
+          "caminho",
+          "secao_id",
+          "natureza",
+          "conteudo",
+          "blocos",
+          "pendencias",
+          "correcoes",
+          "campos",
+          "observacao",
+          "revisao_desatualizada"
+        ],
+        "title": "RegistroDetalhe"
+      },
+      "RegistroResumo": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "antecedente",
+              "classe",
+              "condicao",
+              "criatura",
+              "equipamento",
+              "especie",
+              "glossario",
+              "magia",
+              "opcao_classe",
+              "subclasse",
+              "talento"
+            ],
+            "title": "Categoria"
+          },
+          "referencia": {
+            "$ref": "#/components/schemas/Referencia"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "extraido",
+              "consistente",
+              "validado",
+              "rejeitado"
+            ],
+            "title": "Situacao"
+          },
+          "divergencias": {
+            "type": "integer",
+            "title": "Divergencias"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "categoria",
+          "referencia",
+          "situacao",
+          "divergencias"
+        ],
+        "title": "RegistroResumo"
+      },
+      "ResultadoBusca": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "registro",
+              "secao"
+            ],
+            "title": "Tipo"
+          },
+          "referencia_id": {
+            "type": "string",
+            "title": "Referencia Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "categoria": {
+            "type": "string",
+            "title": "Categoria"
+          },
+          "caminho": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caminho"
+          },
+          "referencia": {
+            "$ref": "#/components/schemas/Referencia"
+          },
+          "situacao": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "extraido",
+                  "consistente",
+                  "validado",
+                  "rejeitado"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Situacao"
+          },
+          "trecho": {
+            "items": {
+              "$ref": "#/components/schemas/TrechoBusca"
+            },
+            "type": "array",
+            "title": "Trecho"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "referencia_id",
+          "titulo",
+          "categoria",
+          "caminho",
+          "referencia",
+          "situacao",
+          "trecho"
+        ],
+        "title": "ResultadoBusca"
+      },
+      "RevisaoGravar": {
+        "properties": {
+          "decisao": {
+            "type": "string",
+            "enum": [
+              "validado",
+              "rejeitado"
+            ],
+            "title": "Decisao"
+          },
+          "observacao": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Observacao",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decisao"
+        ],
+        "title": "RevisaoGravar"
+      },
+      "SecaoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "caminho": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caminho"
+          },
+          "referencia": {
+            "$ref": "#/components/schemas/Referencia"
+          },
+          "pagina_fim": {
+            "type": "integer",
+            "title": "Pagina Fim"
+          },
+          "blocos": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Texto"
+                },
+                {
+                  "$ref": "#/components/schemas/Tabela"
+                },
+                {
+                  "$ref": "#/components/schemas/Quadro"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "tipo",
+                "mapping": {
+                  "item": "#/components/schemas/Texto",
+                  "paragrafo": "#/components/schemas/Texto",
+                  "quadro": "#/components/schemas/Quadro",
+                  "tabela": "#/components/schemas/Tabela",
+                  "titulo": "#/components/schemas/Texto"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Blocos"
+          },
+          "filhas": {
+            "items": {
+              "$ref": "#/components/schemas/ItemSumario"
+            },
+            "type": "array",
+            "title": "Filhas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titulo",
+          "caminho",
+          "referencia",
+          "pagina_fim",
+          "blocos",
+          "filhas"
+        ],
+        "title": "SecaoDetalhe"
       },
       "Situacao": {
         "properties": {
@@ -653,6 +1998,87 @@
           "pasta_dados"
         ],
         "title": "Situacao"
+      },
+      "Tabela": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "tabela",
+            "title": "Tipo",
+            "default": "tabela"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "colunas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Colunas"
+          },
+          "linhas": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Linhas"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titulo",
+          "colunas",
+          "linhas"
+        ],
+        "title": "Tabela"
+      },
+      "Texto": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "paragrafo",
+              "item",
+              "titulo"
+            ],
+            "title": "Tipo"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "texto"
+        ],
+        "title": "Texto"
+      },
+      "TrechoBusca": {
+        "properties": {
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "destaque": {
+            "type": "boolean",
+            "title": "Destaque"
+          }
+        },
+        "type": "object",
+        "required": [
+          "texto",
+          "destaque"
+        ],
+        "title": "TrechoBusca"
       },
       "ValidationError": {
         "properties": {

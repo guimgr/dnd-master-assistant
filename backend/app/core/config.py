@@ -19,6 +19,19 @@ class Settings(BaseSettings):
         return self._data_root / "database" / "campanhas.db"
 
     @property
+    def knowledge_path(self) -> Path:
+        return self._data_root / "database" / "conhecimento.db"
+
+    @property
+    def books_dir(self) -> Path:
+        return self._data_root / "livros"
+
+    @property
+    def pages_dir(self) -> Path:
+        """Imagens das páginas, geradas pela importação."""
+        return self._data_root / "paginas"
+
+    @property
     def backup_dir(self) -> Path:
         return self._data_root / "backups"
 
@@ -32,7 +45,7 @@ class Settings(BaseSettings):
         return self.data_dir if self.data_dir.is_absolute() else ROOT / self.data_dir
 
     def create_directories(self) -> None:
-        for path in (self.database_path.parent, self.backup_dir, self.log_dir):
+        for path in (self.database_path.parent, self.books_dir, self.backup_dir, self.log_dir):
             path.mkdir(parents=True, exist_ok=True)
 
 

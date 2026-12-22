@@ -26,7 +26,7 @@ A busca textual da Fase 2 já entrega consulta de regras sem IA.
 Entregas: repositório, backend e frontend mínimos, `campanhas.db` com Alembic, barra lateral completa, temas, logs, backup manual e testes automáticos.
 
 Pronta quando:
-- [ ] Um comando instala e outro inicia o app no Windows. *Testado em Linux; falta executar em um Windows.*
+- [ ] Um comando instala e outro inicia o app no Windows. *`instalar.bat` e os testes passam no Windows do GitHub Actions; falta abrir com `iniciar.bat`.*
 - [x] Uma campanha criada na tela continua lá após reiniciar.
 - [x] Um backup é restaurado com sucesso em um teste.
 - [x] O teste de arquitetura impede `rules_engine` de importar banco ou IA.
@@ -34,11 +34,13 @@ Pronta quando:
 
 ## Fase 2. Base de conhecimento
 
-**2A. PHB:** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
+**2A. PHB (concluída em 22/12/2026):** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
 **2B. DMG:** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
 **2C. MM:** índice, introdução, criaturas, listas do apêndice B, a partir do arquivo de maior resolução.
 
 Inclui a tela de revisão com a imagem da página e a Biblioteca de regras com busca textual.
+
+Situação da 2A: contagens conferidas; amostra de 50 registros comparada com as páginas sem erro; toda busca traz livro, seção e página.
 
 Pronta quando:
 - As contagens batem com os índices dos livros: 12 classes, 48 subclasses, 75 talentos, 391 magias, 29 instalações.

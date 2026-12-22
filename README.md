@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu computador, e o uso não depende de internet depois da instalação.
 
-**Situação:** Fase 1 (fundação). Já é possível criar e editar campanhas, usar a lixeira, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
+**Situação:** Fase 2A. Já é possível consultar as regras do Livro do Jogador, com livro e página, além de criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
 
 ## Instalar no Windows
 
@@ -10,13 +10,25 @@ Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu com
 2. Execute `instalar.bat`. Essa etapa usa internet.
 3. Execute `iniciar.bat`. O aplicativo abre no navegador.
 
+## Importar o Livro do Jogador
+
+1. Copie o seu PDF para a pasta `data\livros`, dentro da pasta do aplicativo. Crie a pasta se ela não existir.
+2. Execute `importar_livros.bat`. Também dá para arrastar o PDF para cima desse arquivo.
+3. Abra **Biblioteca de regras** no aplicativo.
+
+A importação pode ser repetida: suas conferências e correções são mantidas. O Livro do Mestre e o Livro dos Monstros ainda não são importados.
+
+## Encerrar e atualizar
+
 Para encerrar, feche a janela preta. Depois de atualizar os arquivos do aplicativo, execute `instalar.bat` outra vez.
 
 ## Onde ficam os dados
 
 | Pasta | Conteúdo |
 |---|---|
-| `data/database/` | Banco com campanhas e histórico |
+| `data/database/` | Campanhas e correções (`campanhas.db`) e conteúdo dos livros (`conhecimento.db`) |
+| `data/livros/` | Seus PDFs |
+| `data/paginas/` | Imagens das páginas, geradas na importação |
 | `data/backups/` | Backups |
 | `data/logs/` | Registro de erros |
 
@@ -31,6 +43,7 @@ cd frontend && npm run dev            interface com recarga automática
 
 cd backend  && python -m pytest       testes do backend
 cd frontend && npm test               testes da interface
+cd backend  && python -m ingestion    importa os PDFs de data/livros
 python scripts/gerar_tipos.py         após mudar rotas ou esquemas da API
 ```
 

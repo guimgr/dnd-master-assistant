@@ -93,3 +93,23 @@ A restauração copia o backup para dentro do banco aberto, pela API do SQLite. 
 ### D-17. Porta 8765
 
 Evita conflito com a porta 8000, comum em outros programas. Pode ser alterada em `.env`.
+
+### D-18. PyMuPDF só na importação
+
+PyMuPDF dá posição, fonte e áreas pintadas, que são o que separa colunas, tabelas e fichas. A licença é AGPL: serve ao uso pessoal, mas distribuir o aplicativo exigiria abrir o código ou trocar a biblioteca. Por isso ela fica em um único módulo, `ingestion/pdf.py`. Entra em `requirements.txt` para que a pessoa instale tudo de uma vez.
+
+### D-19. Conteúdo por categoria em JSON, por enquanto
+
+`registro.conteudo` é validado por um esquema Pydantic por categoria. As tabelas próprias (magia, criatura e outras) entram quando houver filtros e cálculos que precisem delas, nas Fases 3 e 4. Trechos e vetores ficam para a Fase 6, quando o modelo de embeddings for escolhido.
+
+### D-20. Conferências e correções em `campanhas.db`
+
+`conhecimento.db` pode ser refeito a qualquer momento; decisões da pessoa, não. Cada conferência guarda a impressão digital do conteúdo visto. Uma correção guarda o valor original e só é aplicada enquanto ele for o mesmo. O texto do livro aparece sempre como foi impresso.
+
+### D-21. Imagens das páginas geradas na importação
+
+O aplicativo mostra a página ao lado do texto sem precisar do PDF nem do PyMuPDF. Custa cerca de 90 MB por livro.
+
+### D-22. Divergências do próprio livro não são corrigidas sozinhas
+
+Quando duas partes do livro discordam, o registro mostra as duas leituras e espera a decisão da pessoa.

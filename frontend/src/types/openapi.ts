@@ -4,6 +4,164 @@
  */
 
 export interface paths {
+    "/api/biblioteca": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Biblioteca */
+        get: operations["get_biblioteca_api_biblioteca_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/busca": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search */
+        get: operations["search_api_biblioteca_busca_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/registros": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Registros */
+        get: operations["list_registros_api_biblioteca_registros_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/registros/{chave}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Registro */
+        get: operations["get_registro_api_biblioteca_registros__chave__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/registros/{chave}/revisao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Revisao */
+        put: operations["save_revisao_api_biblioteca_registros__chave__revisao_put"];
+        post?: never;
+        /** Delete Revisao */
+        delete: operations["delete_revisao_api_biblioteca_registros__chave__revisao_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/registros/{chave}/correcoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Correcao */
+        put: operations["save_correcao_api_biblioteca_registros__chave__correcoes_put"];
+        post?: never;
+        /** Delete Correcao */
+        delete: operations["delete_correcao_api_biblioteca_registros__chave__correcoes_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/secoes/{secao_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Secao */
+        get: operations["get_secao_api_biblioteca_secoes__secao_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/livros/{livro}/sumario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sumario */
+        get: operations["get_sumario_api_biblioteca_livros__livro__sumario_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/biblioteca/livros/{livro}/paginas/{pagina}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pagina
+         * @description Imagem da página impressa, para conferir com o livro.
+         */
+        get: operations["get_pagina_api_biblioteca_livros__livro__paginas__pagina__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/campanhas": {
         parameters: {
             query?: never;
@@ -138,6 +296,18 @@ export interface components {
             /** Backup Anterior */
             backup_anterior: string;
         };
+        /** Biblioteca */
+        Biblioteca: {
+            /** Livros */
+            livros: components["schemas"]["LivroImportado"][];
+            /** Pasta Livros */
+            pasta_livros: string;
+            /**
+             * Divergencias
+             * @description Registros com divergência ainda sem revisão.
+             */
+            divergencias: number;
+        };
         /** CampanhaCriar */
         CampanhaCriar: {
             /** Nome */
@@ -232,10 +402,244 @@ export interface components {
             /** Excluido Em */
             excluido_em: string | null;
         };
+        /** CampoEditavel */
+        CampoEditavel: {
+            /** Campo */
+            campo: string;
+            /** Valor */
+            valor: string | number | boolean | null;
+        };
+        /** CorrecaoGravar */
+        CorrecaoGravar: {
+            /** Campo */
+            campo: string;
+            /** Valor */
+            valor: string | number | boolean | null;
+            /**
+             * Motivo
+             * @default
+             */
+            motivo: string;
+        };
+        /** CorrecaoLida */
+        CorrecaoLida: {
+            /** Campo */
+            campo: string;
+            /** Valor Original */
+            valor_original: string | number | boolean | null;
+            /** Valor Corrigido */
+            valor_corrigido: string | number | boolean | null;
+            /** Motivo */
+            motivo: string;
+            /**
+             * Atual
+             * @description Falso quando o livro foi lido de novo e o valor mudou.
+             */
+            atual: boolean;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ItemSumario */
+        ItemSumario: {
+            /** Id */
+            id: number;
+            /** Secao Mae Id */
+            secao_mae_id: number | null;
+            /** Titulo */
+            titulo: string;
+            /** Nivel */
+            nivel: number;
+            /** Pagina */
+            pagina: number;
+        };
+        /** LivroImportado */
+        LivroImportado: {
+            /** Codigo */
+            codigo: string;
+            /** Titulo */
+            titulo: string;
+            /** Edicao */
+            edicao: string;
+            /** Origem Traducao */
+            origem_traducao: string;
+            /**
+             * Importado Em
+             * Format: date-time
+             */
+            importado_em: string;
+            /** Registros */
+            registros: {
+                [key: string]: number;
+            };
+            /** Problemas */
+            problemas: string[];
+        };
+        /** PaginaBusca */
+        PaginaBusca: {
+            /** Total */
+            total: number;
+            /**
+             * Aproximada
+             * @description Nenhum texto tem todas as palavras; mostra parciais.
+             */
+            aproximada: boolean;
+            /** Resultados */
+            resultados: components["schemas"]["ResultadoBusca"][];
+        };
+        /** PaginaRegistros */
+        PaginaRegistros: {
+            /** Total */
+            total: number;
+            /** Registros */
+            registros: components["schemas"]["RegistroResumo"][];
+        };
+        /** PendenciaLida */
+        PendenciaLida: {
+            /** Campo */
+            campo: string;
+            /** Valor Lido */
+            valor_lido: string;
+            /** Valor Esperado */
+            valor_esperado: string;
+        };
+        /** Quadro */
+        Quadro: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "quadro";
+            /** Titulo */
+            titulo: string;
+            /** Blocos */
+            blocos: (components["schemas"]["Texto"] | components["schemas"]["Tabela"] | components["schemas"]["Quadro"])[];
+        };
+        /**
+         * Referencia
+         * @description Onde está no livro. A página é a impressa.
+         */
+        Referencia: {
+            /** Livro */
+            livro: string;
+            /** Livro Titulo */
+            livro_titulo: string;
+            /** Pagina */
+            pagina: number;
+        };
+        /** RegistroDetalhe */
+        RegistroDetalhe: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Categoria
+             * @enum {string}
+             */
+            categoria: "antecedente" | "classe" | "condicao" | "criatura" | "equipamento" | "especie" | "glossario" | "magia" | "opcao_classe" | "subclasse" | "talento";
+            referencia: components["schemas"]["Referencia"];
+            /**
+             * Situacao
+             * @enum {string}
+             */
+            situacao: "extraido" | "consistente" | "validado" | "rejeitado";
+            /** Divergencias */
+            divergencias: number;
+            /** Caminho */
+            caminho: string[];
+            /** Secao Id */
+            secao_id: number | null;
+            /** Natureza */
+            natureza: string;
+            /** Conteudo */
+            conteudo: {
+                [key: string]: unknown;
+            };
+            /** Blocos */
+            blocos: (components["schemas"]["Texto"] | components["schemas"]["Tabela"] | components["schemas"]["Quadro"])[];
+            /** Pendencias */
+            pendencias: components["schemas"]["PendenciaLida"][];
+            /** Correcoes */
+            correcoes: components["schemas"]["CorrecaoLida"][];
+            /** Campos */
+            campos: components["schemas"]["CampoEditavel"][];
+            /** Observacao */
+            observacao: string;
+            /** Revisao Desatualizada */
+            revisao_desatualizada: boolean;
+        };
+        /** RegistroResumo */
+        RegistroResumo: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Categoria
+             * @enum {string}
+             */
+            categoria: "antecedente" | "classe" | "condicao" | "criatura" | "equipamento" | "especie" | "glossario" | "magia" | "opcao_classe" | "subclasse" | "talento";
+            referencia: components["schemas"]["Referencia"];
+            /**
+             * Situacao
+             * @enum {string}
+             */
+            situacao: "extraido" | "consistente" | "validado" | "rejeitado";
+            /** Divergencias */
+            divergencias: number;
+        };
+        /** ResultadoBusca */
+        ResultadoBusca: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "registro" | "secao";
+            /** Referencia Id */
+            referencia_id: string;
+            /** Titulo */
+            titulo: string;
+            /** Categoria */
+            categoria: string;
+            /** Caminho */
+            caminho: string[];
+            referencia: components["schemas"]["Referencia"];
+            /** Situacao */
+            situacao: ("extraido" | "consistente" | "validado" | "rejeitado") | null;
+            /** Trecho */
+            trecho: components["schemas"]["TrechoBusca"][];
+        };
+        /** RevisaoGravar */
+        RevisaoGravar: {
+            /**
+             * Decisao
+             * @enum {string}
+             */
+            decisao: "validado" | "rejeitado";
+            /**
+             * Observacao
+             * @default
+             */
+            observacao: string;
+        };
+        /** SecaoDetalhe */
+        SecaoDetalhe: {
+            /** Id */
+            id: number;
+            /** Titulo */
+            titulo: string;
+            /** Caminho */
+            caminho: string[];
+            referencia: components["schemas"]["Referencia"];
+            /** Pagina Fim */
+            pagina_fim: number;
+            /** Blocos */
+            blocos: (components["schemas"]["Texto"] | components["schemas"]["Tabela"] | components["schemas"]["Quadro"])[];
+            /** Filhas */
+            filhas: components["schemas"]["ItemSumario"][];
         };
         /** Situacao */
         Situacao: {
@@ -251,6 +655,37 @@ export interface components {
             revisao_banco: string | null;
             /** Pasta Dados */
             pasta_dados: string;
+        };
+        /** Tabela */
+        Tabela: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "tabela";
+            /** Titulo */
+            titulo: string;
+            /** Colunas */
+            colunas: string[];
+            /** Linhas */
+            linhas: string[][];
+        };
+        /** Texto */
+        Texto: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "item" | "paragrafo" | "titulo";
+            /** Texto */
+            texto: string;
+        };
+        /** TrechoBusca */
+        TrechoBusca: {
+            /** Texto */
+            texto: string;
+            /** Destaque */
+            destaque: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -274,6 +709,353 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_biblioteca_api_biblioteca_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Biblioteca"];
+                };
+            };
+        };
+    };
+    search_api_biblioteca_busca_get: {
+        parameters: {
+            query: {
+                q: string;
+                livro?: string | null;
+                categoria?: string | null;
+                limite?: number;
+                inicio?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginaBusca"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_registros_api_biblioteca_registros_get: {
+        parameters: {
+            query?: {
+                livro?: string | null;
+                categoria?: string | null;
+                apenas_divergentes?: boolean;
+                limite?: number;
+                inicio?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginaRegistros"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_registro_api_biblioteca_registros__chave__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chave: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistroDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_revisao_api_biblioteca_registros__chave__revisao_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chave: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisaoGravar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistroDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_revisao_api_biblioteca_registros__chave__revisao_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chave: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistroDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_correcao_api_biblioteca_registros__chave__correcoes_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chave: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrecaoGravar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistroDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_correcao_api_biblioteca_registros__chave__correcoes_delete: {
+        parameters: {
+            query: {
+                campo: string;
+            };
+            header?: never;
+            path: {
+                chave: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistroDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_secao_api_biblioteca_secoes__secao_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                secao_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SecaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sumario_api_biblioteca_livros__livro__sumario_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                livro: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemSumario"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pagina_api_biblioteca_livros__livro__paginas__pagina__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                livro: string;
+                pagina: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_campanhas_api_campanhas_get: {
         parameters: {
             query?: {

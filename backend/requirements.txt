@@ -32,6 +32,8 @@ pydantic-core==2.50.5
     # via pydantic
 pydantic-settings==2.16.4
     # via dnd-master-assistant (pyproject.toml)
+pymupdf==1.28.2
+    # via dnd-master-assistant (pyproject.toml)
 python-dotenv==1.2.4
     # via pydantic-settings
 sqlalchemy==2.1.10
