@@ -13,7 +13,7 @@ Fases 0, 1, 2A e 2B concluídas. Falta usar o aplicativo no Windows de quem vai 
 - Importação do Livro do Mestre digitalizado: 457 registros, 242 tabelas e o texto completo na busca.
 - Correções do OCR em `dmg.json.gz`, entregue à parte, fora do Git.
 - As 36 divergências do Livro do Jogador foram resolvidas: 31 relendo o livro e 5 por escolha de Gab. Cada uma aparece como nota no registro.
-- 149 testes do backend e 16 da interface. Os que leem os PDFs só rodam com eles em `data/livros`.
+- 150 testes do backend e 16 da interface. Os que leem os PDFs só rodam com eles em `data/livros`.
 
 **Fase 2A**
 
