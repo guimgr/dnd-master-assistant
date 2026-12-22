@@ -34,14 +34,27 @@
 | Espaços de magia e pacto | tabelas das classes |
 | CD de magia e ataque mágico | 40 |
 | Dano, dano maciço, salvaguardas contra a morte, PV temporários | 28-29 |
+| Multiclasse: pré-requisitos, proficiências, espaços de magia | 44-45 e página de cada classe |
 | Descanso Curto e Longo | 365-366 |
 | Exaustão | 368 |
 
 Com cada subclasse e espécie no nível 20, são 416 características: 74 calculadas, 152 parciais e 190 em texto. Uma característica é `texto` quando depende da situação da mesa, como Vantagem contra um tipo de alvo.
 
+## Multiclasse
+
+`ficha.classe` é a inicial. `outras_classes` diz em quais níveis do personagem cada classe extra subiu, e o motor percorre os níveis nessa ordem. Dentro de `m.na_classe(...)`, `m.nivel` é o nível naquela classe; fora, é o total. As vagas de uma classe extra levam o nome dela (`mago/magias.truques`).
+
+- O pré-requisito é conferido com os atributos do momento em que a pessoa entrou na classe. O que falta vira pendência, não bloqueio.
+- As magias são preparadas por classe, como se fosse a única. Os espaços vêm da tabela da p. 45; com uma só classe de Conjuração, da tabela dela. O pacto do Bruxo fica à parte.
+- Ataque Extra não soma, e vale uma só fórmula de CA, a maior.
+
+Interpretações, porque o livro não detalha:
+
+- Usos de uma característica que existe em duas classes, como Canalizar Divindade, são contados em separado.
+- Níveis de Guardião e Paladino são somados antes de dividir por dois; os de Cavaleiro Místico e Trapaceiro Arcano, antes de dividir por três.
+
 ## O que não é calculado
 
-- Multiclasse.
 - Itens mágicos. Entram como ajuste manual.
 - Condições, exceto Exaustão. Ficam só marcadas.
 - Formas do Druida, companheiros e criaturas convocadas.

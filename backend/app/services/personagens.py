@@ -14,7 +14,7 @@ from app.rules_engine.base import ATRIBUTOS, XP_POR_NIVEL
 from app.rules_engine.catalogo import Catalogo, Registro
 from app.rules_engine.equipamento import pacote_inicial
 from app.rules_engine.ficha import calcular, montar
-from app.rules_engine.tipos import Ajuste, Calculo, Estado, Ficha, Item
+from app.rules_engine.tipos import Ajuste, Calculo, Estado, Ficha, Item, OutraClasse
 from app.schemas.personagem import (
     ALVOS_DE_AJUSTE,
     Descansar,
@@ -138,7 +138,9 @@ class PersonagemService:
         state, sheet = self._play(personagem)
         try:
             if data.tipo == "curto":
-                state = jogo.descanso_curto(state, sheet, data.dados)
+                state = jogo.descanso_curto(
+                    state, sheet, [(item.lados, item.resultado) for item in data.dados]
+                )
             else:
                 state = jogo.descanso_longo(state, sheet)
         except jogo.DescansoInvalido as error:
@@ -251,8 +253,14 @@ class PersonagemService:
         before: dict[str, Any],
         after: dict[str, Any],
     ) -> None:
-        old = personagem.ficha
+        # Completa os campos que não existiam quando a ficha foi gravada.
+        old = FichaDados(**personagem.ficha).model_dump(mode="json")
         new = _merge(old, sent)
+        if "outras_classes" not in sent:
+            # A classe que virou a inicial deixa de ser uma das outras.
+            new["outras_classes"] = [
+                item for item in new["outras_classes"] if item["classe"] != new["classe"]
+            ]
         if new["classe"] != old["classe"] and "subclasse" not in sent:
             new["subclasse"] = None
         for field, prefixes in ESCOLHAS_DEPENDENTES.items():
@@ -262,6 +270,8 @@ class PersonagemService:
                     for slot, values in new["escolhas"].items()
                     if not slot.startswith(prefixes) or slot in sent.get("escolhas", {})
                 }
+        _drop_other_class_choices(old, new)
+        _drop_moved_hit_dice(old, new)
         if new["nivel"] != old["nivel"]:
             # O XP acompanha o nível para cima, nunca para baixo do que o nível exige.
             new["xp"] = max(new["xp"], XP_POR_NIVEL[new["nivel"] - 1])
@@ -286,7 +296,7 @@ class PersonagemService:
         return False
 
     def _play(self, personagem: Personagem) -> tuple[Estado, Calculo]:
-        state = Estado(**personagem.estado)
+        state = Estado(**EstadoDados(**personagem.estado).model_dump())
         sheet = calcular(
             _sheet(FichaDados(**personagem.ficha)), self._catalogo, exaustao=state.exaustao
         )
@@ -316,8 +326,7 @@ class PersonagemService:
             campanha_id=personagem.campanha_id,
             campanha=campanha,
             nivel=sheet.nivel,
-            classe=sheet.classe,
-            subclasse=sheet.subclasse,
+            classes=sheet.classes,
             especie=sheet.especie,
             pv_atual=state.pv_atual or 0,
             pv_maximo=int(sheet.pontos_vida.valor),
@@ -352,6 +361,7 @@ def _sheet(data: FichaDados) -> Ficha:
         nivel=data.nivel,
         classe=data.classe,
         subclasse=data.subclasse,
+        outras_classes=[OutraClasse(**item.model_dump()) for item in data.outras_classes],
         especie=data.especie,
         antecedente=data.antecedente,
         metodo_atributos=data.metodo_atributos,
@@ -373,6 +383,41 @@ def _merge(old: dict[str, Any], sent: dict[str, Any]) -> dict[str, Any]:
     for field in MESCLADOS & sent.keys():
         new[field] = {key: value for key, value in (old[field] | sent[field]).items() if value}
     return new
+
+
+def _drop_other_class_choices(old: dict[str, Any], new: dict[str, Any]) -> None:
+    """Sair de uma classe, ou trocar a subclasse dela, descarta as escolhas que dependiam disso."""
+    current = {item["classe"]: item for item in new["outras_classes"]}
+    for item in old["outras_classes"]:
+        prefix = f"{item['classe'].rsplit(':', 1)[1]}/"
+        after = current.get(item["classe"])
+        if after is None:
+            gone = (prefix,)
+        elif after["subclasse"] != item["subclasse"]:
+            gone = tuple(f"{prefix}{part}" for part in ESCOLHAS_DEPENDENTES["subclasse"])
+        else:
+            continue
+        new["escolhas"] = {
+            slot: values for slot, values in new["escolhas"].items() if not slot.startswith(gone)
+        }
+
+
+def _drop_moved_hit_dice(old: dict[str, Any], new: dict[str, Any]) -> None:
+    """Um resultado jogado vale para o dado da classe daquele nível."""
+
+    def owner(sheet: dict[str, Any], level: str) -> str | None:
+        return next(
+            (i["classe"] for i in sheet["outras_classes"] if int(level) in i["niveis"]),
+            sheet["classe"],
+        )
+
+    new["pv_rolados"] = {
+        level: value
+        for level, value in new["pv_rolados"].items()
+        if level not in old["pv_rolados"]
+        or value != old["pv_rolados"][level]
+        or owner(old, level) == owner(new, level)
+    }
 
 
 def _validated(model: type[BaseModel], data: dict[str, Any]) -> dict[str, Any]:

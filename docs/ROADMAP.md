@@ -60,7 +60,7 @@ Pronta quando:
 - [x] Cada número da ficha mostra de onde veio.
 - [x] Características que o motor não calcula estão sinalizadas na ficha.
 - [x] Exportar e importar uma ficha preserva todos os dados.
-- [ ] Multiclasse.
+- [x] Multiclasse.
 
 ## Fase 4. Bestiário, encontros e combate
 

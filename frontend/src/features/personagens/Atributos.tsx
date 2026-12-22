@@ -87,7 +87,7 @@ export function AtributosEtapa() {
       )}
       {metodo === 'padrao' && calculo.sugestao_atributos && (
         <Button onClick={() => ficha({ atributos: calculo.sugestao_atributos as Valores })}>
-          Usar a sugestão do livro para {calculo.classe}
+          Usar a sugestão do livro para {calculo.classes[0]?.nome}
         </Button>
       )}
 

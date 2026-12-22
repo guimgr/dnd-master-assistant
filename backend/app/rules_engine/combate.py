@@ -78,18 +78,9 @@ def _sem_armadura(m: Montagem, veste: Vestimenta, destreza: int) -> list[Parcela
     """As fórmulas não se somam. Fica a maior."""
     base = [Parcela("Sem armadura", 10, phb(40)), Parcela("Destreza", destreza, phb(40))]
     formulas = [base]
-    for marca in sorted(m.marcas):
-        if not marca.startswith("defesa:"):
-            continue
-        _, atributo, *resto = marca.split(":")
-        if resto and veste.escudo:
-            continue
-        fonte = next(
-            item
-            for item in m.caracteristicas
-            if item.nome in ("Defesa sem Armadura", "Resiliência Dracônica", "Ginga Fascinante")
-        )
-        formulas.append([*base, Parcela(f"{atributo} ({fonte.nome})", m.mod(atributo), fonte.ref)])
+    for atributo, sem_escudo, nome, ref in m.defesas:
+        if not (sem_escudo and veste.escudo):
+            formulas.append([*base, Parcela(f"{atributo} ({nome})", m.mod(atributo), ref)])
     return max(formulas, key=lambda itens: sum(item.valor for item in itens))
 
 
@@ -118,7 +109,7 @@ def _com_arma(m: Montagem, veste: Vestimenta, arma: Registro) -> Ataque:
     distancia = "à Distância" in dados["tipo"]
     marcial_leve = "Marciais" in dados["tipo"] and "Leve" in propriedades
     de_monge = (
-        "artes_marciais" in m.marcas
+        "artes_marciais" in m.dados
         and not distancia
         and ("Simples" in dados["tipo"] or marcial_leve)
         and _livre(veste)
@@ -148,15 +139,15 @@ def _com_arma(m: Montagem, veste: Vestimenta, arma: Registro) -> Ataque:
     if "Arremesso" in propriedades and "phb:talento:combate-com-armas-de-arremesso" in m.talentos:
         notas.append("Combate com Armas de Arremesso: +2 no dano ao arremessar.")
     dado = dados["dano"]
-    if de_monge and _lados(m.coluna("Artes Marciais")) > _lados(dado):
-        dado = m.coluna("Artes Marciais").lower()
+    if de_monge and _lados(m.dados["artes_marciais"]) > _lados(dado):
+        dado = m.dados["artes_marciais"].lower()
         dado = dado if dado[0].isdigit() else f"1{dado}"
     for item in dados["propriedades"]:
         if item.startswith("Versátil") and (maior := re.search(r"\((.+)\)", item)):
             if _lados(maior[1]) > _lados(dado):
                 notas.append(f"Com as duas mãos: {maior[1]}.")
-    if "ataque_furtivo" in m.marcas and (distancia or "Acuidade" in propriedades):
-        notas.append(f"Ataque Furtivo: +{m.coluna('Ataque Furtivo').lower()} uma vez por turno.")
+    if "ataque_furtivo" in m.dados and (distancia or "Acuidade" in propriedades):
+        notas.append(f"Ataque Furtivo: +{m.dados['ataque_furtivo'].lower()} uma vez por turno.")
     exigido = "Destreza" if distancia else "Força"
     if "Pesada" in propriedades and m.valor(exigido) < 13:
         notas.append(f"Desvantagem: arma Pesada com {exigido} menor que 13 (p. 214).")
@@ -191,12 +182,12 @@ def _desarmado(m: Montagem, veste: Vestimenta) -> Ataque:
         dados.append("1d4")
     if "phb:talento:combate-desarmado" in m.talentos:
         dados.append("1d8" if not veste.armas and not veste.escudo else "1d6")
-    if _livre(veste) and "artes_marciais" in m.marcas:
-        dados.append(m.coluna("Artes Marciais").lower())
+    if _livre(veste) and "artes_marciais" in m.dados:
+        dados.append(m.dados["artes_marciais"].lower())
         if m.mod("Destreza") > m.mod("Força"):
             atributo_ataque = atributo_dano = "Destreza"
-    if _livre(veste) and "danca" in m.marcas:
-        dados.append(m.coluna("Dados de Inspiração").lower())
+    if _livre(veste) and "danca" in m.dados:
+        dados.append(m.dados["danca"].lower())
         atributo_dano = "Destreza"
         if m.mod("Destreza") > m.mod("Força"):
             atributo_ataque = "Destreza"

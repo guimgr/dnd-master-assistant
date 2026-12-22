@@ -26,10 +26,21 @@ class Ajuste:
 
 
 @dataclass(frozen=True)
+class OutraClasse:
+    """Classe de multiclasse. `niveis` são os níveis do personagem ganhos nela, do 2 em diante."""
+
+    classe: str
+    subclasse: str | None = None
+    niveis: list[int] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class Ficha:
     nivel: int = 1
+    # A classe do nível 1. Fica com todos os níveis que não estão em `outras_classes`.
     classe: str | None = None
     subclasse: str | None = None
+    outras_classes: list[OutraClasse] = field(default_factory=list)
     especie: str | None = None
     antecedente: str | None = None
     metodo_atributos: str = "padrao"
@@ -48,7 +59,8 @@ class Estado:
 
     pv_atual: int | None = None
     pv_temporarios: int = 0
-    dados_vida_gastos: int = 0
+    # Lados do dado, como "10", e quantos já foram gastos.
+    dados_vida_gastos: dict[str, int] = field(default_factory=dict)
     espacos_gastos: dict[str, int] = field(default_factory=dict)
     pacto_gastos: int = 0
     recursos_gastos: dict[str, int] = field(default_factory=dict)
@@ -179,6 +191,8 @@ class MagiaFicha:
     atributo: str | None
     # sempre, escolhida ou grimorio (está no livro, mas não preparada)
     preparo: str
+    # Classe que deu a magia. Vazio para espécie e talentos.
+    classe: str | None = None
 
 
 @dataclass(frozen=True)
@@ -200,12 +214,37 @@ class Treinamento:
 
 
 @dataclass(frozen=True)
+class ClasseFicha:
+    chave: str
+    nome: str
+    nivel: int
+    subclasse: str | None
+    dado_vida: int
+
+
+@dataclass(frozen=True)
+class NovaClasse:
+    """Classe em que dá para entrar no próximo nível. `motivo` diz o que falta."""
+
+    chave: str
+    nome: str
+    dado_vida: int
+    motivo: str | None
+
+
+@dataclass(frozen=True)
+class DadosVida:
+    lados: int
+    total: int
+
+
+@dataclass(frozen=True)
 class Calculo:
     nivel: int
     xp_minimo: int
     xp_proximo: int | None
-    classe: str | None
-    subclasse: str | None
+    # A primeira é a classe inicial.
+    classes: list[ClasseFicha]
     especie: str | None
     antecedente: str | None
     tamanho: str | None
@@ -214,7 +253,7 @@ class Calculo:
     pericias: list[PericiaFicha]
     percepcao_passiva: Resultado
     pontos_vida: Resultado
-    dado_vida: int | None
+    dados_vida: list[DadosVida]
     classe_armadura: Resultado
     iniciativa: Resultado
     deslocamento: Resultado
@@ -237,6 +276,8 @@ class Calculo:
     capacidade_carga: float
     alertas: list[str]
     sugestao_atributos: dict[str, int] | None
+    # Classes em que a pessoa pode ou não entrar ao subir de nível, com o motivo.
+    novas_classes: list[NovaClasse]
     escolhas: list[Escolha]
     pendencias: list[Pendencia]
     # Descanso Longo concede Inspiração Heroica (traço Eficiente).

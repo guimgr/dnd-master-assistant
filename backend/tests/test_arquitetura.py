@@ -13,6 +13,7 @@ ENGINE_ALLOWED = {
     "__future__",
     "abc",
     "collections",
+    "contextlib",
     "dataclasses",
     "enum",
     "fractions",

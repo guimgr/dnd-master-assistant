@@ -30,7 +30,7 @@ Precisa do Livro do Jogador importado.
 5. Itens mágicos, regras da mesa e o que a ficha não calcula entram na aba **Ajustes**. Características marcadas com "Aplique na mesa" não mudam os números.
 6. **Exportar** gera um arquivo que outra pessoa pode importar.
 
-Ainda não há multiclasse.
+Para multiclasse, divida os níveis na etapa Classe do criador ou escolha a classe ao subir de nível.
 
 ## Encerrar e atualizar
 

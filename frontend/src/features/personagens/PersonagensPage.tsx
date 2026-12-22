@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Button, Dialog, ErrorMessage, Field, Loading, PageHeader, Panel } from '@/components/ui';
 import { formatDate, plural } from '@/services/formato';
 import type { PersonagemResumo } from '@/types';
+import { descreverClasses } from './niveis';
 import { useCriarPersonagem, useImportarPersonagem, usePersonagens, useRestaurarPersonagem } from './queries';
 
 export function PersonagensPage() {
@@ -50,8 +51,8 @@ export function PersonagensPage() {
   );
 }
 
-export const descreverPersonagem = ({ classe, nivel, subclasse, especie }: PersonagemResumo) =>
-  [classe ? `${classe} ${nivel}` : `Nível ${nivel}`, subclasse, especie].filter(Boolean).join(' · ');
+export const descreverPersonagem = ({ classes, nivel, especie }: PersonagemResumo) =>
+  [descreverClasses(classes, nivel), especie].filter(Boolean).join(' · ');
 
 export function PersonagemGrid({ personagens }: { personagens: PersonagemResumo[] }) {
   return (

@@ -1813,27 +1813,12 @@
             ],
             "title": "Xp Proximo"
           },
-          "classe": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Classe"
-          },
-          "subclasse": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Subclasse"
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ClasseFicha"
+            },
+            "type": "array",
+            "title": "Classes"
           },
           "especie": {
             "anyOf": [
@@ -1891,16 +1876,12 @@
           "pontos_vida": {
             "$ref": "#/components/schemas/Resultado"
           },
-          "dado_vida": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dado Vida"
+          "dados_vida": {
+            "items": {
+              "$ref": "#/components/schemas/DadosVida"
+            },
+            "type": "array",
+            "title": "Dados Vida"
           },
           "classe_armadura": {
             "$ref": "#/components/schemas/Resultado"
@@ -2045,6 +2026,13 @@
             ],
             "title": "Sugestao Atributos"
           },
+          "novas_classes": {
+            "items": {
+              "$ref": "#/components/schemas/NovaClasse"
+            },
+            "type": "array",
+            "title": "Novas Classes"
+          },
           "escolhas": {
             "items": {
               "$ref": "#/components/schemas/Escolha"
@@ -2069,8 +2057,7 @@
           "nivel",
           "xp_minimo",
           "xp_proximo",
-          "classe",
-          "subclasse",
+          "classes",
           "especie",
           "antecedente",
           "tamanho",
@@ -2079,7 +2066,7 @@
           "pericias",
           "percepcao_passiva",
           "pontos_vida",
-          "dado_vida",
+          "dados_vida",
           "classe_armadura",
           "iniciativa",
           "deslocamento",
@@ -2102,6 +2089,7 @@
           "capacidade_carga",
           "alertas",
           "sugestao_atributos",
+          "novas_classes",
           "escolhas",
           "pendencias",
           "inspiracao_no_descanso"
@@ -2366,6 +2354,46 @@
         ],
         "title": "Caracteristica"
       },
+      "ClasseFicha": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "nivel": {
+            "type": "integer",
+            "title": "Nivel"
+          },
+          "subclasse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subclasse"
+          },
+          "dado_vida": {
+            "type": "integer",
+            "title": "Dado Vida"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "nivel",
+          "subclasse",
+          "dado_vida"
+        ],
+        "title": "ClasseFicha"
+      },
       "Conjuracao": {
         "properties": {
           "origem": {
@@ -2490,6 +2518,47 @@
         ],
         "title": "CorrecaoLida"
       },
+      "DadoJogado": {
+        "properties": {
+          "lados": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 4.0,
+            "title": "Lados"
+          },
+          "resultado": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Resultado"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lados",
+          "resultado"
+        ],
+        "title": "DadoJogado"
+      },
+      "DadosVida": {
+        "properties": {
+          "lados": {
+            "type": "integer",
+            "title": "Lados"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lados",
+          "total"
+        ],
+        "title": "DadosVida"
+      },
       "Descansar": {
         "properties": {
           "tipo": {
@@ -2502,7 +2571,7 @@
           },
           "dados": {
             "items": {
-              "type": "integer"
+              "$ref": "#/components/schemas/DadoJogado"
             },
             "type": "array",
             "maxItems": 20,
@@ -2791,11 +2860,16 @@
             "default": 0
           },
           "dados_vida_gastos": {
-            "type": "integer",
-            "maximum": 20.0,
-            "minimum": 0.0,
+            "patternProperties": {
+              "^\\d{1,2}$": {
+                "type": "integer",
+                "maximum": 999.0,
+                "minimum": 0.0
+              }
+            },
+            "type": "object",
             "title": "Dados Vida Gastos",
-            "default": 0
+            "default": {}
           },
           "espacos_gastos": {
             "patternProperties": {
@@ -2932,6 +3006,15 @@
               }
             ],
             "title": "Subclasse"
+          },
+          "outras_classes": {
+            "items": {
+              "$ref": "#/components/schemas/OutraClasse"
+            },
+            "type": "array",
+            "maxItems": 11,
+            "title": "Outras Classes",
+            "default": []
           },
           "especie": {
             "anyOf": [
@@ -3384,6 +3467,17 @@
           "preparo": {
             "type": "string",
             "title": "Preparo"
+          },
+          "classe": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Classe"
           }
         },
         "type": "object",
@@ -3546,6 +3640,42 @@
         ],
         "title": "MudarPV"
       },
+      "NovaClasse": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "dado_vida": {
+            "type": "integer",
+            "title": "Dado Vida"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motivo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "dado_vida",
+          "motivo"
+        ],
+        "title": "NovaClasse",
+        "description": "Classe em que dá para entrar no próximo nível. `motivo` diz o que falta."
+      },
       "Opcao": {
         "properties": {
           "valor": {
@@ -3676,6 +3806,46 @@
           "antecedentes"
         ],
         "title": "OpcoesCriacao"
+      },
+      "OutraClasse": {
+        "properties": {
+          "classe": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Classe"
+          },
+          "subclasse": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subclasse"
+          },
+          "niveis": {
+            "items": {
+              "type": "integer",
+              "maximum": 20.0,
+              "minimum": 2.0
+            },
+            "type": "array",
+            "maxItems": 19,
+            "minItems": 1,
+            "title": "Niveis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "classe",
+          "niveis"
+        ],
+        "title": "OutraClasse",
+        "description": "Multiclasse. `niveis` são os níveis do personagem ganhos nesta classe."
       },
       "PaginaBusca": {
         "properties": {
@@ -3961,6 +4131,7 @@
               "versao": 1,
               "nivel": 1,
               "xp": 0,
+              "outras_classes": [],
               "metodo_atributos": "padrao",
               "atributos": {},
               "rolagens": [],
@@ -3988,7 +4159,7 @@
             "$ref": "#/components/schemas/EstadoDados",
             "default": {
               "pv_temporarios": 0,
-              "dados_vida_gastos": 0,
+              "dados_vida_gastos": {},
               "espacos_gastos": {},
               "pacto_gastos": 0,
               "recursos_gastos": {},
@@ -4088,27 +4259,12 @@
             "type": "integer",
             "title": "Nivel"
           },
-          "classe": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Classe"
-          },
-          "subclasse": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Subclasse"
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ClasseFicha"
+            },
+            "type": "array",
+            "title": "Classes"
           },
           "especie": {
             "anyOf": [
@@ -4163,8 +4319,7 @@
           "campanha_id",
           "campanha",
           "nivel",
-          "classe",
-          "subclasse",
+          "classes",
           "especie",
           "pv_atual",
           "pv_maximo",

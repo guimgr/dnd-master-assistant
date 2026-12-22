@@ -24,6 +24,7 @@ export type PersonagemCriar = Pick<Schemas['PersonagemCriar'], 'nome'> & Partial
 export type Ficha = PersonagemDetalhe['ficha'];
 export type Estado = PersonagemDetalhe['estado'];
 export type Calculo = PersonagemDetalhe['calculo'];
+export type ClasseFicha = Schemas['ClasseFicha'];
 export interface PersonagemEditar {
   nome?: string;
   jogador?: string;

@@ -31,7 +31,6 @@ export function Vida() {
     event.preventDefault();
     aplicar('dano');
   };
-  const dadosRestantes = calculo.nivel - (estado.dados_vida_gastos ?? 0);
 
   return (
     <Panel title="Pontos de Vida">
@@ -107,8 +106,13 @@ export function Vida() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-borda pt-4">
         <p className="text-sm">
-          Dados de Vida: <strong>{dadosRestantes}</strong> de {calculo.nivel}
-          {calculo.dado_vida && ` (d${calculo.dado_vida})`}
+          Dados de Vida:{' '}
+          {calculo.dados_vida.map(({ lados, total }, index) => (
+            <span key={lados}>
+              {index > 0 && ' · '}
+              <strong>{total - (estado.dados_vida_gastos?.[lados] ?? 0)}</strong> de {total} (d{lados})
+            </span>
+          ))}
         </p>
         <div className="flex gap-2 print:hidden">
           <Button disabled={atual < 1 || estado.morto} onClick={() => setDescanso('curto')}>
@@ -210,37 +214,50 @@ const Contagem = ({ label, valor }: { label: string; valor: number }) => (
 function DescansoCurto({ onClose }: { onClose: () => void }) {
   const { personagem, alterarEEsperar, gravando } = useFicha();
   const { calculo, estado } = personagem;
-  const [dados, setDados] = useState<number[]>([]);
+  const [dados, setDados] = useState<{ lados: number; resultado: number }[]>([]);
   const [erro, setErro] = useState<Error | null>(null);
-  const restantes = calculo.nivel - (estado.dados_vida_gastos ?? 0) - dados.length;
-  const lados = calculo.dado_vida ?? 0;
+  const tipos = calculo.dados_vida.map(({ lados, total }) => ({
+    lados,
+    restantes:
+      total - (estado.dados_vida_gastos?.[lados] ?? 0) - dados.filter((dado) => dado.lados === lados).length,
+  }));
   const constituicao = calculo.atributos.find(({ nome }) => nome === 'Constituição')?.modificador ?? 0;
-  const cura = dados.reduce((soma, dado) => soma + Math.max(1, dado + constituicao), 0);
+  const cura = dados.reduce((soma, dado) => soma + Math.max(1, dado.resultado + constituicao), 0);
   const terminar = () =>
     alterarEEsperar({ acao: 'descansar', tipo: 'curto', dados }).then(onClose, (error: Error) => setErro(error));
   return (
     <div className="space-y-4">
       <p>
-        Gaste Dados de Vida para se curar. Cada um cura d{lados} {formatSigned(constituicao)} (Constituição), no mínimo
-        1. {plural(restantes, 'dado disponível', 'dados disponíveis')}.
+        Gaste Dados de Vida para se curar. Cada um cura o resultado {formatSigned(constituicao)} (Constituição), no
+        mínimo 1.
       </p>
-      <Button disabled={restantes <= 0 || !lados} onClick={() => setDados([...dados, rolar(lados)])}>
-        <Dices aria-hidden className="size-4" /> Gastar um d{lados}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        {tipos.map(({ lados, restantes }) => (
+          <Button
+            key={lados}
+            disabled={restantes <= 0}
+            onClick={() => setDados([...dados, { lados, resultado: rolar(lados) }])}
+          >
+            <Dices aria-hidden className="size-4" /> Gastar um d{lados} ({plural(restantes, 'resta', 'restam')})
+          </Button>
+        ))}
+      </div>
       {dados.length > 0 && (
         <>
           <p className="text-sm text-suave">Jogou na mesa? Troque o resultado abaixo.</p>
           <div className="flex flex-wrap gap-2">
             {dados.map((dado, index) => (
-              <NumberInput
-                key={index}
-                aria-label={`Resultado do dado ${index + 1}`}
-                className="w-16"
-                min={1}
-                max={lados}
-                value={dado}
-                onCommit={(novo) => setDados(dados.with(index, novo))}
-              />
+              <label key={index} className="flex items-center gap-1 text-sm">
+                d{dado.lados}
+                <NumberInput
+                  aria-label={`Resultado do dado ${index + 1}`}
+                  className="w-16"
+                  min={1}
+                  max={dado.lados}
+                  value={dado.resultado}
+                  onCommit={(resultado) => setDados(dados.with(index, { ...dado, resultado }))}
+                />
+              </label>
             ))}
           </div>
           <p role="status">

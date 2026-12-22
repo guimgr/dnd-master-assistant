@@ -4,17 +4,18 @@
 
 ## Situação
 
-Fases 0, 1, 2A e 2B concluídas. Fase 3 utilizável; falta a multiclasse. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
+Fases 0, 1, 2A e 2B concluídas. Fase 3 pronta para uso, com multiclasse. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
 
 ## Concluído
 
-**Fase 3 (sem multiclasse)**
+**Fase 3**
 
 - Motor de regras com as 12 classes, 48 subclasses, 10 espécies, 16 antecedentes e os talentos, do nível 1 ao 20. Ver RULES_ENGINE.md.
 - Criador em 8 etapas, com motivo para cada opção indisponível e lista do que falta.
 - Ficha de jogo: PV, morte, descansos, espaços, recursos, condições, Concentração, inventário, moedas, ajustes, XP e subida de nível. Cada número mostra a conta e a página.
 - Exportar, importar, imprimir, lixeira e histórico.
-- 230 testes do backend e 28 da interface.
+- Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
+- 253 testes do backend e 31 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -42,7 +43,7 @@ Fases 0, 1, 2A e 2B concluídas. Fase 3 utilizável; falta a multiclasse. O Livr
 | Testes automáticos | Passam em Linux e no Windows do GitHub Actions |
 | `instalar.bat` e `iniciar.bat` | Executados no Windows do GitHub Actions; o servidor abre e entrega a interface |
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
-| Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. **Não houve comparação com fichas feitas à mão por uma pessoa** |
+| Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. Multiclasse: as 66 duplas de classes completadas pelo motor, o exemplo do livro (p. 45) e um Guardião/Feiticeiro montado, descansado e com nível novo pela tela. **Não houve comparação com fichas feitas à mão por uma pessoa** |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -54,7 +55,6 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Multiclasse.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 

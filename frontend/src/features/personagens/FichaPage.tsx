@@ -14,6 +14,7 @@ import { etapaDaPendencia } from './CriarPage';
 import { Detalhes } from './Detalhes';
 import { Inventario } from './Inventario';
 import { MagiasAba } from './MagiasAba';
+import { descreverClasses } from './niveis';
 import { Numero } from './partes';
 import { useExcluirPersonagem, usePersonagem, useRestaurarPersonagem } from './queries';
 import { SubirNivel } from './SubirNivel';
@@ -169,8 +170,7 @@ function Cabecalho() {
       </PageHeader>
       <p className="-mt-3 mb-4 text-suave">
         {[
-          calculo.classe ? `${calculo.classe} ${calculo.nivel}` : `Nível ${calculo.nivel}`,
-          calculo.subclasse,
+          descreverClasses(calculo.classes, calculo.nivel),
           calculo.especie,
           calculo.antecedente,
           calculo.tamanho && `Tamanho ${calculo.tamanho}`,

@@ -55,7 +55,8 @@ def test_create_edit_and_list(api, pessoa):
     assert pessoa["calculo"]["pontos_vida"]["valor"] == 12 + 2 + 1 + 2
     assert [p["etapa"] for p in pessoa["calculo"]["pendencias"]] == ["equipamento"]
     (resumo,) = api.get(URL).json()
-    assert (resumo["classe"], resumo["nivel"], resumo["pv_maximo"]) == ("Bárbaro", 1, 17)
+    (classe,) = resumo["classes"]
+    assert (classe["nome"], resumo["nivel"], resumo["pv_maximo"]) == ("Bárbaro", 1, 17)
 
 
 def test_partial_edits_do_not_erase_other_choices(api, pessoa):
@@ -105,10 +106,11 @@ def test_hit_points_and_rests(api, pessoa):
     ferido = api.post(f"{url}/pv", json={"tipo": "dano", "valor": 10}).json()
     assert ferido["estado"]["pv_atual"] == 7
     editar(api, pessoa["id"], estado={"recursos_gastos": {"Fúria": 2}, "exaustao": 1})
-    curto = api.post(f"{url}/descanso", json={"tipo": "curto", "dados": [3]}).json()
+    corpo = {"tipo": "curto", "dados": [{"lados": 12, "resultado": 3}]}
+    curto = api.post(f"{url}/descanso", json=corpo).json()
     assert curto["estado"]["pv_atual"] == 7 + 3 + 2
     assert curto["estado"]["recursos_gastos"] == {"Fúria": 1}
-    assert api.post(f"{url}/descanso", json={"tipo": "curto", "dados": [3]}).status_code == 409
+    assert api.post(f"{url}/descanso", json=corpo).status_code == 409
     longo = api.post(f"{url}/descanso", json={"tipo": "longo"}).json()
     assert longo["estado"]["pv_atual"] == 17
     assert longo["estado"]["exaustao"] == 0
@@ -185,3 +187,54 @@ def test_creation_options_and_full_lists(api):
     assert next(m for m in magias if m["nome"] == "Faisca")["componentes"] == "V"
     itens = api.get("/api/biblioteca/equipamentos").json()
     assert next(i for i in itens if i["nome"] == "Chapa")["desvantagem_furtividade"]
+
+
+MAGO = {"classe": "phb:classe:mago", "subclasse": None, "niveis": [2]}
+
+
+def test_multiclass_choices_follow_the_class(api, pessoa):
+    ficha = {
+        "nivel": 3,
+        "outras_classes": [MAGO],
+        "pv_rolados": {"2": 5, "3": 9},
+        "escolhas": {"mago/magias.truques": ["phb:magia:faisca"]},
+    }
+    depois = editar(api, pessoa["id"], ficha=ficha)
+    assert [i["nivel"] for i in depois["calculo"]["classes"]] == [2, 1]
+    assert depois["ficha"]["pv_rolados"] == {"2": 5, "3": 9}
+    # Trocar a posse do nível descarta só o dado daquele nível.
+    trocado = editar(api, pessoa["id"], ficha={"outras_classes": [MAGO | {"niveis": [2, 3]}]})
+    assert trocado["ficha"]["pv_rolados"] == {"2": 5}
+    assert "mago/magias.truques" in trocado["ficha"]["escolhas"]
+    sem = editar(api, pessoa["id"], ficha={"outras_classes": []})
+    assert "mago/magias.truques" not in sem["ficha"]["escolhas"]
+    assert sem["ficha"]["escolhas"]["classe.pericias"] == ["Atletismo", "Religião"]
+
+
+def test_other_class_can_become_the_first(api, pessoa):
+    editar(api, pessoa["id"], ficha={"nivel": 2, "outras_classes": [MAGO]})
+    depois = editar(api, pessoa["id"], ficha={"classe": "phb:classe:mago"})
+    assert depois["ficha"]["outras_classes"] == []
+
+
+@pytest.mark.parametrize(
+    "outras",
+    [
+        [MAGO | {"classe": "phb:classe:barbaro"}],
+        [MAGO, MAGO | {"niveis": [3]}],
+        [MAGO, {"classe": "phb:classe:monge", "niveis": [2]}],
+        [MAGO | {"niveis": [1]}],
+        [MAGO | {"niveis": []}],
+    ],
+)
+def test_invalid_multiclass_is_refused(api, pessoa, outras):
+    corpo = {"ficha": {"nivel": 3, "outras_classes": outras}}
+    assert api.patch(f"{URL}/{pessoa['id']}", json=corpo).status_code in (400, 422)
+
+
+def test_sheet_exported_before_multiclass_still_opens(api, pessoa):
+    arquivo = api.get(f"{URL}/{pessoa['id']}/exportar").json()
+    del arquivo["ficha"]["outras_classes"]
+    arquivo["estado"]["dados_vida_gastos"] = 1
+    importado = api.post(f"{URL}/importar", json=arquivo).json()
+    assert importado["estado"]["dados_vida_gastos"] == {"12": 1}

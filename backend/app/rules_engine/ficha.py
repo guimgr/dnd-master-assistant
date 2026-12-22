@@ -28,22 +28,27 @@ from app.rules_engine.efeitos import (
     ler_sentidos,
     pericias_da_classe,
     treinos_da_classe,
+    treinos_multiclasse,
 )
 from app.rules_engine.equipamento import opcoes_de_pacote, peso_kg
 from app.rules_engine.magias import escolher_invocacoes, escolher_magias, espacos_de_magia
-from app.rules_engine.montagem import Montagem
+from app.rules_engine.montagem import ClasseMontada, Montagem
 from app.rules_engine.tipos import (
     AtributoFicha,
     Calculo,
     Caracteristica,
+    ClasseFicha,
     Conjuracao,
+    DadosVida,
     Ficha,
+    NovaClasse,
     Opcao,
     Pendencia,
     PericiaFicha,
 )
 
-NIVEL_SUBCLASSE = 3
+# p. 44
+MINIMO_MULTICLASSE = 13
 # Características que só anunciam uma escolha feita em outro lugar.
 GANHA_TALENTO = re.compile(r"Aumento no Valor de Atributo|Dádiva Épica")
 SO_ANUNCIO = re.compile(rf"^({GANHA_TALENTO.pattern}|Subclasse d|Característica d)")
@@ -59,15 +64,16 @@ def montar(ficha: Ficha, catalogo: Catalogo) -> Montagem:
     _conferir_atributos(m)
     _antecedente(m)
     _especie(m)
-    _classe(m)
+    _classes(m)
     escolher_idiomas(m, "idiomas", 2, "todos os personagens", phb(37), raros=False)
-    escolher_magias(m)
-    escolher_invocacoes(m)
+    for classe in m.classes:
+        with m.na_classe(classe):
+            escolher_magias(m)
+            escolher_invocacoes(m)
     # O ajuste de atributo entra antes das contas que usam modificadores.
     for nome in ATRIBUTOS:
         m.atributos[nome] += m.ajustes(f"atributo:{nome}")
-    for concluir in m.ao_final:
-        concluir()
+    m.concluir()
     m.caracteristicas = [
         replace(item, situacao="parcial")
         if item.situacao == "texto" and (item.chave, item.nome) in m.lidas
@@ -177,55 +183,102 @@ def _especie(m: Montagem) -> None:
 # Classe, nível a nível
 
 
-def _classe(m: Montagem) -> None:
-    classe = m.classe
-    if classe is None:
+def _classes(m: Montagem) -> None:
+    if not m.classes:
         m.pendencias.append(Pendencia("classe", "Escolha uma classe."))
         return
-    m.ganhar_salvaguardas(classe.dados["salvaguardas"], classe.nome, classe.ref)
-    treinos_da_classe(m)
-    quantidade, nomes = pericias_da_classe(m)
-    escolhidas = m.escolher(
-        "classe.pericias", "proficiencias", f"Perícias de {classe.nome}", quantidade,
-        m.opcoes_pericia(nomes), ref=classe.ref,
-    )  # fmt: skip
-    m.ganhar_pericias(escolhidas, classe.nome, classe.ref)
-    m.escolher(
-        "classe.equipamento", "equipamento", f"Equipamento de {classe.nome}", 1,
-        opcoes_de_pacote(classe.dados["equipamento_inicial"]), ref=classe.ref,
-        opcional=m.ficha.equipamento_recebido,
-    )  # fmt: skip
-    _abrir_subclasse(m)
-    for nivel in range(1, m.nivel + 1):
+    por_nivel = {nivel: classe for classe in m.classes for nivel in classe.niveis}
+    for nivel in range(1, m.nivel_total + 1):
         m.nivel_atual = nivel
-        for registro in filter(None, (classe, m.subclasse)):
-            for item in registro.dados["caracteristicas"]:
-                if item["nivel"] == nivel and not SO_ANUNCIO.match(item["nome"]):
-                    _ganhar_caracteristica(m, registro, item["nome"], item["texto"], nivel)
-        marcos = m.coluna("Características", "Características de Classe", nivel=nivel)
-        if GANHA_TALENTO.search(marcos):
-            id = f"nivel.{nivel}.talento"
-            for chave in m.escolher(
-                id, "talentos", f"Talento do nível {nivel}", 1, m.opcoes_talento(),
-                ajuda="Aumento no Valor de Atributo ou outro talento cujos pré-requisitos você"
-                " cumpra.",
-                ref=classe.ref,
-            ):  # fmt: skip
-                adquirir_talento(m, id, chave, f"nível {nivel}")
+        classe = por_nivel[nivel]
+        nivel_na_classe = classe.niveis.index(nivel) + 1
+        if nivel_na_classe == 1 and nivel > 1:
+            _conferir_multiclasse(m, classe)
+        with m.na_classe(classe):
+            if nivel_na_classe == 1:
+                _entrar_na_classe(m, inicial=nivel == 1)
+            _subir_na_classe(m, nivel_na_classe)
 
 
-def _abrir_subclasse(m: Montagem) -> None:
-    if m.nivel < NIVEL_SUBCLASSE:
-        return
-    subclasse = m.catalogo.abrir(m.ficha.subclasse, "subclasse")
-    if subclasse is None:
-        m.pendencias.append(Pendencia("classe", f"Escolha uma subclasse de {m.classe.nome}."))
-    elif subclasse.dados["classe"] != m.classe.nome:
-        m.pendencias.append(
-            Pendencia("classe", f"{subclasse.nome} não é uma subclasse de {m.classe.nome}.")
-        )
+def _entrar_na_classe(m: Montagem, *, inicial: bool) -> None:
+    classe = m.classe
+    if inicial:
+        m.ganhar_salvaguardas(classe.dados["salvaguardas"], classe.nome, classe.ref)
+        treinos_da_classe(m)
+        quantidade, nomes = pericias_da_classe(m)
+        escolhidas = m.escolher(
+            "classe.pericias", "proficiencias", f"Perícias de {classe.nome}", quantidade,
+            m.opcoes_pericia(nomes), ref=classe.ref,
+        )  # fmt: skip
+        m.ganhar_pericias(escolhidas, classe.nome, classe.ref)
+        m.escolher(
+            "classe.equipamento", "equipamento", f"Equipamento de {classe.nome}", 1,
+            opcoes_de_pacote(classe.dados["equipamento_inicial"]), ref=classe.ref,
+            opcional=m.ficha.equipamento_recebido,
+        )  # fmt: skip
     else:
-        m.subclasse = subclasse
+        treinos_multiclasse(m)
+    m.abrir_subclasse()
+
+
+def _subir_na_classe(m: Montagem, nivel: int) -> None:
+    for registro in filter(None, (m.classe, m.subclasse)):
+        for item in registro.dados["caracteristicas"]:
+            if item["nivel"] == nivel and not SO_ANUNCIO.match(item["nome"]):
+                _ganhar_caracteristica(m, registro, item["nome"], item["texto"], nivel)
+    marcos = m.coluna("Características", "Características de Classe", nivel=nivel)
+    if GANHA_TALENTO.search(marcos):
+        id = m.id(f"nivel.{nivel}.talento")
+        origem = f"{m.classe.nome}, nível {nivel}" if m.multiclasse else f"nível {nivel}"
+        for chave in m.escolher(
+            id, "talentos", f"Talento do nível {nivel}", 1, m.opcoes_talento(),
+            ajuda="Aumento no Valor de Atributo ou outro talento cujos pré-requisitos você"
+            " cumpra.",
+            ref=m.classe.ref,
+        ):  # fmt: skip
+            adquirir_talento(m, id, chave, origem)
+
+
+# Multiclasse: Livro do Jogador, p. 44
+
+
+def _falta_atributo_primario(m: Montagem, classe: Registro) -> str | None:
+    """13 no atributo primário. "Força ou Destreza" aceita um dos dois; "e" exige ambos."""
+    texto = classe.dados["atributo_primario"]
+    nomes = [nome for nome in ATRIBUTOS if nome in texto]
+    faltam = [nome for nome in nomes if m.valor(nome) < MINIMO_MULTICLASSE]
+    if not faltam or (" ou " in texto and len(faltam) < len(nomes)):
+        return None
+    atuais = ", ".join(f"{nome} {m.valor(nome)}" for nome in faltam)
+    return f"{classe.nome} pede {texto} {MINIMO_MULTICLASSE} (você tem {atuais})"
+
+
+def _conferir_multiclasse(m: Montagem, nova: ClasseMontada) -> None:
+    """Vale o atributo que a pessoa tinha ao entrar na classe."""
+    atuais = [item.registro for item in m.classes if item.niveis[0] < nova.niveis[0]]
+    for registro in (*atuais, nova.registro):
+        if falta := _falta_atributo_primario(m, registro):
+            texto = f"Multiclasse com {nova.nome} no nível {nova.niveis[0]}: {falta}."
+            if all(item.texto != texto for item in m.pendencias):
+                m.pendencias.append(Pendencia("classe", texto))
+
+
+def _novas_classes(m: Montagem) -> list[NovaClasse]:
+    atuais = [item.registro for item in m.classes]
+    faltas = [falta for item in atuais if (falta := _falta_atributo_primario(m, item))]
+    opcoes = []
+    for registro in m.catalogo.listar("classe") if atuais else []:
+        if registro in atuais:
+            continue
+        proprias = [*faltas, _falta_atributo_primario(m, registro)]
+        motivo = "; ".join(filter(None, proprias))
+        opcoes.append(
+            NovaClasse(
+                registro.chave, registro.nome, registro.dados["dado_vida"],
+                f"{motivo}." if motivo else None,
+            )
+        )  # fmt: skip
+    return opcoes
 
 
 def _ganhar_caracteristica(
@@ -243,7 +296,7 @@ def _ganhar_caracteristica(
     ler_sentidos(m, c)
     if not registro.chave.endswith("circulo-da-terra") or "Terreno" not in texto:
         ler_magias(m, c, m.atributo_conjuracao)
-    m.ao_final.append(lambda: ler_recurso(m, c))
+    m.adiar(lambda: ler_recurso(m, c))
 
 
 # Números finais
@@ -299,8 +352,13 @@ def _derivar(m: Montagem, exaustao: int) -> Calculo:
         nivel=m.nivel,
         xp_minimo=XP_POR_NIVEL[m.nivel - 1],
         xp_proximo=proximo,
-        classe=m.classe and m.classe.nome,
-        subclasse=m.subclasse and m.subclasse.nome,
+        classes=[
+            ClasseFicha(
+                item.registro.chave, item.nome, len(item.niveis),
+                item.subclasse and item.subclasse.nome, item.registro.dados["dado_vida"],
+            )
+            for item in m.classes
+        ],
         especie=m.especie and m.especie.nome,
         antecedente=m.antecedente and m.antecedente.nome,
         tamanho=m.tamanho,
@@ -315,7 +373,7 @@ def _derivar(m: Montagem, exaustao: int) -> Calculo:
             ]
         ),
         pontos_vida=_pontos_vida(m),
-        dado_vida=m.classe and m.classe.dados["dado_vida"],
+        dados_vida=_dados_vida(m),
         classe_armadura=classe_armadura(m, veste),
         iniciativa=iniciativa,
         deslocamento=_deslocamento(m, veste, exaustao),
@@ -340,6 +398,7 @@ def _derivar(m: Montagem, exaustao: int) -> Calculo:
         capacidade_carga=capacidade,
         alertas=alertas,
         sugestao_atributos=_sugestao(m),
+        novas_classes=_novas_classes(m),
         escolhas=m.escolhas,
         pendencias=m.pendencias,
         inspiracao_no_descanso="inspiracao_no_descanso" in m.marcas,
@@ -373,25 +432,39 @@ def _pericia(m: Montagem, nome: str) -> PericiaFicha:
     return PericiaFicha(nome, atributo, somar(parcelas), grau)
 
 
+def _dados_vida(m: Montagem) -> list[DadosVida]:
+    """p. 44: dados iguais se juntam; os diferentes ficam separados."""
+    totais: dict[int, int] = {}
+    for classe in m.classes:
+        lados = classe.registro.dados["dado_vida"]
+        totais[lados] = totais.get(lados, 0) + len(classe.niveis)
+    return [DadosVida(lados, total) for lados, total in totais.items()]
+
+
 def _pontos_vida(m: Montagem) -> Resultado:
-    """p. 40 e 42. Cada nível soma pelo menos 1 Ponto de Vida."""
+    """p. 40, 42 e 44. Cada nível soma pelo menos 1 Ponto de Vida."""
     if m.classe is None:
         return Resultado(0, [])
-    dado, constituicao = m.classe.dados["dado_vida"], m.mod("Constituição")
-    fixo = dado // 2 + 1
-    parcelas = [Parcela(f"Nível 1: d{dado} cheio", dado, phb(40))]
-    ganhos = []
-    rolados = 0
-    for nivel in range(2, m.nivel + 1):
-        rolagem = m.ficha.pv_rolados.get(str(nivel))
-        rolados += rolagem is not None
-        ganhos.append(rolagem or fixo)
-    if ganhos:
-        nome = f"Níveis 2 a {m.nivel}" if m.nivel > 2 else "Nível 2"
-        modo = "jogados" if rolados == len(ganhos) else "fixo e jogados" if rolados else "fixo"
+    constituicao = m.mod("Constituição")
+    lados = m.classe.dados["dado_vida"]
+    parcelas = [Parcela(f"Nível 1: d{lados} cheio", lados, phb(40))]
+    minimo = 0
+    for classe in m.classes:
+        lados = classe.registro.dados["dado_vida"]
+        niveis = [nivel for nivel in classe.niveis if nivel > 1]
+        if not niveis:
+            continue
+        rolagens = [m.ficha.pv_rolados.get(str(nivel)) for nivel in niveis]
+        ganhos = [min(rolagem, lados) if rolagem else lados // 2 + 1 for rolagem in rolagens]
+        rolados = len(niveis) - rolagens.count(None)
+        modo = "jogados" if rolados == len(niveis) else "fixo e jogados" if rolados else "fixo"
+        if m.multiclasse:
+            nome = f"{classe.nome}: {len(niveis)} × d{lados}"
+        else:
+            nome = f"Níveis 2 a {m.nivel}" if m.nivel > 2 else "Nível 2"
         parcelas.append(Parcela(f"{nome} ({modo})", sum(ganhos), phb(42)))
+        minimo += sum(max(0, 1 - ganho - constituicao) for ganho in ganhos)
     parcelas.append(Parcela(f"Constituição × {m.nivel}", constituicao * m.nivel, phb(42)))
-    minimo = sum(max(0, 1 - ganho - constituicao) for ganho in ganhos)
     parcelas.append(Parcela("Mínimo de 1 por nível", minimo, phb(42)))
     parcelas += m.bonus_parcelas.get("pv", []) + m.ajustes("pv")
     total = somar(parcelas)

@@ -555,10 +555,8 @@ export interface components {
             xp_minimo: number;
             /** Xp Proximo */
             xp_proximo: number | null;
-            /** Classe */
-            classe: string | null;
-            /** Subclasse */
-            subclasse: string | null;
+            /** Classes */
+            classes: components["schemas"]["ClasseFicha"][];
             /** Especie */
             especie: string | null;
             /** Antecedente */
@@ -572,8 +570,8 @@ export interface components {
             pericias: components["schemas"]["PericiaFicha"][];
             percepcao_passiva: components["schemas"]["Resultado"];
             pontos_vida: components["schemas"]["Resultado"];
-            /** Dado Vida */
-            dado_vida: number | null;
+            /** Dados Vida */
+            dados_vida: components["schemas"]["DadosVida"][];
             classe_armadura: components["schemas"]["Resultado"];
             iniciativa: components["schemas"]["Resultado"];
             deslocamento: components["schemas"]["Resultado"];
@@ -616,6 +614,8 @@ export interface components {
             sugestao_atributos: {
                 [key: string]: number;
             } | null;
+            /** Novas Classes */
+            novas_classes: components["schemas"]["NovaClasse"][];
             /** Escolhas */
             escolhas: components["schemas"]["Escolha"][];
             /** Pendencias */
@@ -740,6 +740,19 @@ export interface components {
             /** Situacao */
             situacao: string;
         };
+        /** ClasseFicha */
+        ClasseFicha: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Nivel */
+            nivel: number;
+            /** Subclasse */
+            subclasse: string | null;
+            /** Dado Vida */
+            dado_vida: number;
+        };
         /** Conjuracao */
         Conjuracao: {
             /** Origem */
@@ -777,6 +790,20 @@ export interface components {
              */
             atual: boolean;
         };
+        /** DadoJogado */
+        DadoJogado: {
+            /** Lados */
+            lados: number;
+            /** Resultado */
+            resultado: number;
+        };
+        /** DadosVida */
+        DadosVida: {
+            /** Lados */
+            lados: number;
+            /** Total */
+            total: number;
+        };
         /** Descansar */
         Descansar: {
             /**
@@ -788,7 +815,7 @@ export interface components {
              * Dados
              * @default []
              */
-            dados: number[];
+            dados: components["schemas"]["DadoJogado"][];
         };
         /** EquipamentoLista */
         EquipamentoLista: {
@@ -864,9 +891,11 @@ export interface components {
             pv_temporarios: number;
             /**
              * Dados Vida Gastos
-             * @default 0
+             * @default {}
              */
-            dados_vida_gastos: number;
+            dados_vida_gastos: {
+                [key: string]: number;
+            };
             /**
              * Espacos Gastos
              * @default {}
@@ -941,6 +970,11 @@ export interface components {
             classe?: string | null;
             /** Subclasse */
             subclasse?: string | null;
+            /**
+             * Outras Classes
+             * @default []
+             */
+            outras_classes: components["schemas"]["OutraClasse"][];
             /** Especie */
             especie?: string | null;
             /** Antecedente */
@@ -1145,6 +1179,8 @@ export interface components {
             atributo: string | null;
             /** Preparo */
             preparo: string;
+            /** Classe */
+            classe?: string | null;
         };
         /** MagiaLista */
         MagiaLista: {
@@ -1218,6 +1254,20 @@ export interface components {
              */
             critico: boolean;
         };
+        /**
+         * NovaClasse
+         * @description Classe em que dá para entrar no próximo nível. `motivo` diz o que falta.
+         */
+        NovaClasse: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Dado Vida */
+            dado_vida: number;
+            /** Motivo */
+            motivo: string | null;
+        };
         /** Opcao */
         Opcao: {
             /** Valor */
@@ -1269,6 +1319,18 @@ export interface components {
             especies: components["schemas"]["OpcaoCriacao"][];
             /** Antecedentes */
             antecedentes: components["schemas"]["OpcaoCriacao"][];
+        };
+        /**
+         * OutraClasse
+         * @description Multiclasse. `niveis` são os níveis do personagem ganhos nesta classe.
+         */
+        OutraClasse: {
+            /** Classe */
+            classe: string;
+            /** Subclasse */
+            subclasse?: string | null;
+            /** Niveis */
+            niveis: number[];
         };
         /** PaginaBusca */
         PaginaBusca: {
@@ -1389,6 +1451,7 @@ export interface components {
              *       "versao": 1,
              *       "nivel": 1,
              *       "xp": 0,
+             *       "outras_classes": [],
              *       "metodo_atributos": "padrao",
              *       "atributos": {},
              *       "rolagens": [],
@@ -1416,7 +1479,7 @@ export interface components {
             /**
              * @default {
              *       "pv_temporarios": 0,
-             *       "dados_vida_gastos": 0,
+             *       "dados_vida_gastos": {},
              *       "espacos_gastos": {},
              *       "pacto_gastos": 0,
              *       "recursos_gastos": {},
@@ -1468,10 +1531,8 @@ export interface components {
             campanha: string | null;
             /** Nivel */
             nivel: number;
-            /** Classe */
-            classe: string | null;
-            /** Subclasse */
-            subclasse: string | null;
+            /** Classes */
+            classes: components["schemas"]["ClasseFicha"][];
             /** Especie */
             especie: string | null;
             /** Pv Atual */

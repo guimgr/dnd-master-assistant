@@ -10,9 +10,11 @@ from collections.abc import Callable
 from app.rules_engine.base import (
     ATRIBUTOS,
     ATRIBUTOS_MENTAIS,
+    GANHOS_MULTICLASSE,
     IDIOMAS_COMUNS,
     IDIOMAS_RAROS,
     PERICIAS,
+    phb,
 )
 from app.rules_engine.catalogo import Registro
 from app.rules_engine.montagem import NOMES_ATRIBUTO, Montagem
@@ -99,7 +101,7 @@ NIVEL_MINIMO = re.compile(r"^(?:No|A partir do|Ao atingir o) nível (\d+) d[eo] 
 def ler_recurso(m: Montagem, c: Caracteristica) -> None:
     """Características com número de usos por descanso."""
     minimo = NIVEL_MINIMO.search(c.texto)
-    if minimo and m.nivel < int(minimo[1]):
+    if minimo and m.nivel_total < int(minimo[1]):
         return
     # O efeito próprio da característica já contou os usos.
     if any(item.origem == c.nome for item in m.recursos):
@@ -125,7 +127,7 @@ def ler_sentidos(m: Montagem, c: Caracteristica) -> None:
     if visao:
         soma = "o alcance aumenta em" in c.texto or "seu alcance aumenta em" in c.texto
         metros = int(visao[1])
-        m.ao_final.append(lambda: m.ganhar_visao(metros, soma=soma))
+        m.adiar(lambda: m.ganhar_visao(metros, soma=soma))
         m.lidas.add((c.chave, c.nome))
     outro = re.search(
         r"(?:tem|concede) (Visão às Cegas|Visão Verdadeira) com um alcance de (\d+) metros",
@@ -147,23 +149,24 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("classe:barbaro", "Defesa sem Armadura")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("defesa:Constituição")
+    m.defesas.append(("Constituição", False, c.nome, c.ref))
 
 
 @efeito("classe:monge", "Defesa sem Armadura")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("defesa:Sabedoria:sem_escudo")
+    m.defesas.append(("Sabedoria", True, c.nome, c.ref))
 
 
 @efeito("subclasse:feiticaria-draconica", "Resiliência Dracônica")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("defesa:Carisma")
+    m.defesas.append(("Carisma", False, c.nome, c.ref))
     m.somar_em("pv", c.nome, m.nivel, c.ref)
 
 
 @efeito("subclasse:colegio-da-danca", "Ginga Fascinante", situacao="parcial")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas |= {"defesa:Carisma:sem_escudo", "danca"}
+    m.defesas.append(("Carisma", True, c.nome, c.ref))
+    m.dados["danca"] = m.coluna("Dados de Inspiração")
 
 
 @efeito("classe:barbaro", "Maestria em Arma")
@@ -240,7 +243,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
     dado = m.coluna("Dados de Inspiração").lower()
     # Fonte de Inspiração, do nível 5, devolve os usos também no Descanso Curto.
     recarga = "curto" if m.nivel >= 5 else "longo"
-    m.ao_final.append(
+    m.adiar(
         lambda: m.ganhar_recurso(c.nome, max(1, m.mod("Carisma")), recarga, c, f"1{dado}")
     )
 
@@ -257,7 +260,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("classe:bardo", "Segredos Mágicos")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("segredos_magicos")
+    m.marcas_da_classe.add("segredos_magicos")
 
 
 def especialista(m: Montagem, c: Caracteristica, id: str, quantidade: int, nomes=None) -> None:
@@ -318,13 +321,13 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("classe:ladino", "Ataque Furtivo", situacao="parcial")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("ataque_furtivo")
+    m.dados["ataque_furtivo"] = m.coluna("Ataque Furtivo")
 
 
 @efeito("classe:bruxo", "Invocações Místicas", situacao="parcial")
 def _(m: Montagem, c: Caracteristica) -> None:
     # Feito no fim, porque os pré-requisitos dependem dos truques e de outras invocações.
-    m.marcas.add("invocacoes")
+    m.marcas_da_classe.add("invocacoes")
 
 
 @efeito("classe:bruxo", "Arcana Mística")
@@ -357,7 +360,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
         classe = "Clérigo" if clerigo else "Druida"
         truques(m, "magias.truque-ordem", f"{c.nome}: truque adicional", 1, [classe], c)
         for pericia in ("Arcanismo", "Religião" if clerigo else "Natureza"):
-            m.ao_final.append(
+            m.adiar(
                 lambda p=pericia: m.somar_em(
                     f"pericia:{p}", f"{opcao}: Sabedoria", max(1, m.mod("Sabedoria")), c.ref
                 )
@@ -384,7 +387,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 def _(m: Montagem, c: Caracteristica) -> None:
     opcao = escolher_opcao(m, f"subclasse.opcao-{c.nivel}", c, "subclasse")
     if opcao == "Coruja":
-        m.ao_final.append(lambda: m.ganhar_visao(18, soma=True))
+        m.adiar(lambda: m.ganhar_visao(18, soma=True))
     elif opcao in ("Pantera", "Salmão"):
         m.outros_deslocamentos.append("Escalada" if opcao == "Pantera" else "Natação")
 
@@ -453,7 +456,7 @@ def escolher_de_classe(m, id, c, tipo: str, quantidade: int, etapa: str = "class
 def _(m: Montagem, c: Caracteristica) -> None:
     m.marcas.add("estilo_de_luta")
     adicional = c.nome.endswith("Adicional")
-    id = "subclasse.estilo-de-luta" if adicional else "classe.estilo-de-luta"
+    id = m.id("subclasse.estilo-de-luta" if adicional else "classe.estilo-de-luta")
     opcoes = m.opcoes_talento(["Estilo de Luta"]) + opcoes_do_texto(c.texto)
     for valor in m.escolher(id, "talentos", c.nome, 1, opcoes, ref=c.ref):
         if valor.startswith("phb:"):
@@ -486,7 +489,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("classe:monge", "Artes Marciais")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("artes_marciais")
+    m.dados["artes_marciais"] = m.coluna("Artes Marciais")
 
 
 @efeito("classe:monge", "Movimento sem Armadura")
@@ -497,17 +500,17 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("classe:paladino", "Aura de Proteção", situacao="parcial")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.ao_final.append(lambda: m.somar_em("salvaguardas", c.nome, max(1, m.mod("Carisma")), c.ref))
+    m.adiar(lambda: m.somar_em("salvaguardas", c.nome, max(1, m.mod("Carisma")), c.ref))
 
 
 @efeito("classe:mago", "Maestria de Magias")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("maestria_de_magias")
+    m.marcas_da_classe.add("maestria_de_magias")
 
 
 @efeito("classe:mago", "Assinatura Mágica")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("assinatura_magica")
+    m.marcas_da_classe.add("assinatura_magica")
 
 
 # Conjuração
@@ -525,10 +528,10 @@ def _(m: Montagem, c: Caracteristica) -> None:
 @efeito("subclasse:trapaceiro-arcano", "Conjuração")
 def _(m: Montagem, c: Caracteristica) -> None:
     atributo = re.search(rf"({NOMES_ATRIBUTO}) é (?:o |seu )?atributo de conjuração", c.texto)[1]
-    m.atributo_conjuracao = atributo
+    m.conjurar_com(atributo)
     m.conjuracoes[c.origem] = atributo
     if c.chave.startswith("phb:subclasse"):
-        m.marcas.add("conjurador_parcial")
+        m.marcas_da_classe.add("conjurador_parcial")
         if "Trapaceiro" in c.origem:
             m.ganhar_magia("Mãos Mágicas", c.origem, atributo)
 
@@ -554,7 +557,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 @efeito("subclasse:evocador", "Versado em Evocação")
 @efeito("subclasse:ilusionista", "Versado em Ilusão")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add(f"versado:{c.nome.removeprefix('Versado em ')}")
+    m.marcas_da_classe.add(f"versado:{c.nome.removeprefix('Versado em ')}")
 
 
 # Subclasses
@@ -576,7 +579,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("subclasse:colegio-do-conhecimento", "Descobertas Mágicas")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.marcas.add("descobertas_magicas")
+    m.marcas_da_classe.add("descobertas_magicas")
 
 
 @efeito("subclasse:assassino", "Ferramentas de Assassino")
@@ -597,7 +600,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
     m.ganhar_pericias(escolhidas, c.nome, c.ref)
     for pericia, atributo in PERICIAS.items():
         if atributo == "Carisma":
-            m.ao_final.append(
+            m.adiar(
                 lambda p=pericia: m.somar_em(
                     f"pericia:{p}", c.nome, max(1, m.mod("Sabedoria")), c.ref
                 )
@@ -606,7 +609,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 
 @efeito("subclasse:vigilante-das-sombras", "Emboscador das Sombras", situacao="parcial")
 def _(m: Montagem, c: Caracteristica) -> None:
-    m.ao_final.append(lambda: m.somar_em("iniciativa", c.nome, m.mod("Sabedoria"), c.ref))
+    m.adiar(lambda: m.somar_em("iniciativa", c.nome, m.mod("Sabedoria"), c.ref))
 
 
 @efeito("subclasse:vigilante-das-sombras", "Mente de Ferro")
@@ -796,7 +799,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
 @efeito("especie:draconato", "Ataque de Sopro", situacao="parcial")
 def _(m: Montagem, c: Caracteristica) -> None:
     dados = 1 + sum(m.nivel >= nivel for nivel in (5, 11, 17))
-    m.ao_final.append(
+    m.adiar(
         lambda: m.ganhar_recurso(
             c.nome, m.bonus, "longo", c,
             f"{dados}d10, CD {8 + m.mod('Constituição') + m.bonus}",
@@ -853,6 +856,13 @@ def adquirir_talento(m: Montagem, id: str, chave: str, origem: str) -> None:
     talento = m.catalogo.abrir(chave, "talento")
     if talento is None:
         return
+    # Um talento conta o nível do personagem, e não o da classe que o deu.
+    with m.na_classe(None):
+        _aplicar_talento(m, id, talento, origem)
+
+
+def _aplicar_talento(m: Montagem, id: str, talento: Registro, origem: str) -> None:
+    chave = talento.chave
     m.talentos.append(chave)
     situacao, aplicar = EFEITOS.get((chave, ""), ("texto", None))
     beneficios = talento.dados["beneficios"]
@@ -874,7 +884,7 @@ def adquirir_talento(m: Montagem, id: str, chave: str, origem: str) -> None:
         m.talento_atual = (id, aumentado)
         aplicar(m, caracteristica)
     if chave not in SEM_RECURSO:
-        m.ao_final.append(lambda: ler_recurso(m, caracteristica))
+        m.adiar(lambda: ler_recurso(m, caracteristica))
 
 
 # O próprio efeito conta os usos, ou o limite do texto é por turno.
@@ -1180,3 +1190,24 @@ def treinos_da_classe(m: Montagem) -> None:
     numero = re.search(r"\d+", ferramentas.split("(")[0])
     quantidade = int(numero[0]) if numero else 1
     escolher_ferramentas(m, "classe.ferramentas", quantidade, nomes, origem, m.classe.ref)
+
+
+def treinos_multiclasse(m: Montagem) -> None:
+    """p. 44: quem entra depois na classe ganha só parte das proficiências dela."""
+    classe = m.classe
+    ganhos = GANHOS_MULTICLASSE.get(classe.nome)
+    if ganhos is None:
+        return
+    ref = phb(ganhos.pagina)
+    m.treinar(m.armas, list(ganhos.armas), classe.nome)
+    m.treinar(m.armaduras, list(ganhos.armaduras), classe.nome)
+    m.treinar(m.ferramentas, list(ganhos.ferramentas), classe.nome)
+    if ganhos.pericias:
+        escolhidas = m.escolher(
+            "classe.pericias", "proficiencias", f"Perícia de {classe.nome}", ganhos.pericias,
+            m.opcoes_pericia(pericias_da_classe(m)[1]), ref=ref,
+        )  # fmt: skip
+        m.ganhar_pericias(escolhidas, classe.nome, ref)
+    if ganhos.instrumentos:
+        nomes = m.variantes("Instrumento Musical")
+        escolher_ferramentas(m, "classe.ferramentas", ganhos.instrumentos, nomes, classe.nome, ref)

@@ -8,6 +8,7 @@ import { AtributosEtapa } from './Atributos';
 import { FichaProvider, useFicha } from './contexto';
 import { Detalhes } from './Detalhes';
 import { EscolhaView } from './Escolhas';
+import { Multiclasse } from './Multiclasse';
 import { LerNoLivro } from './partes';
 import { useOpcoes, usePersonagem } from './queries';
 
@@ -209,9 +210,12 @@ function ComOpcoes({ children }: { children: (opcoes: NonNullable<ReturnType<typ
   return children(data);
 }
 
+const nomeDa = (classes: OpcaoCriacao[], chave: string) => classes.find((opcao) => opcao.chave === chave)?.nome ?? '';
+
 function ClasseEtapa({ escolhas }: { escolhas: Escolha[] }) {
   const { personagem, ficha } = useFicha();
-  const { classe, subclasse, nivel } = personagem.ficha;
+  const { classe, subclasse, nivel, outras_classes: outras = [] } = personagem.ficha;
+  const nivelNaClasse = (chave: string) => personagem.calculo.classes.find((item) => item.chave === chave)?.nivel ?? 0;
   return (
     <ComOpcoes>
       {(opcoes) => (
@@ -230,15 +234,33 @@ function ClasseEtapa({ escolhas }: { escolhas: Escolha[] }) {
               ))}
             </Select>
           </div>
-          <Cartoes titulo="Classe" opcoes={opcoes.classes} valor={classe} onChange={(chave) => ficha({ classe: chave })} />
-          {classe && nivel >= 3 && (
+          <Cartoes titulo={outras.length ? 'Classe inicial' : 'Classe'} opcoes={opcoes.classes} valor={classe} onChange={(chave) => ficha({ classe: chave })} />
+          {classe && nivel > 1 && <Multiclasse classes={opcoes.classes} />}
+          {classe && nivelNaClasse(classe) >= 3 && (
             <Cartoes
-              titulo="Subclasse"
+              titulo={outras.length ? `Subclasse de ${nomeDa(opcoes.classes, classe)}` : 'Subclasse'}
               opcoes={opcoes.subclasses.filter((opcao) => opcao.classe === classe)}
               valor={subclasse}
               onChange={(chave) => ficha({ subclasse: chave })}
             />
           )}
+          {outras
+            .filter((outra) => nivelNaClasse(outra.classe) >= 3)
+            .map((outra) => (
+              <Cartoes
+                key={outra.classe}
+                titulo={`Subclasse de ${nomeDa(opcoes.classes, outra.classe)}`}
+                opcoes={opcoes.subclasses.filter((opcao) => opcao.classe === outra.classe)}
+                valor={outra.subclasse}
+                onChange={(chave) =>
+                  ficha({
+                    outras_classes: outras.map((item) =>
+                      item.classe === outra.classe ? { ...item, subclasse: chave } : item,
+                    ),
+                  })
+                }
+              />
+            ))}
           {escolhas.map((escolha) => (
             <EscolhaView key={escolha.id} escolha={escolha} />
           ))}

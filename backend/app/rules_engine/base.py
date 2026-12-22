@@ -104,6 +104,51 @@ XP_POR_NIVEL = (
 )  # fmt: skip
 
 
+# p. 45: espaços de cada círculo, do nível 1 ao 20 de conjurador multiclasse.
+ESPACOS_MULTICLASSE = (
+    (2,), (3,), (4, 2), (4, 3), (4, 3, 2), (4, 3, 3), (4, 3, 3, 1), (4, 3, 3, 2), (4, 3, 3, 3, 1),
+    (4, 3, 3, 3, 2), (4, 3, 3, 3, 2, 1), (4, 3, 3, 3, 2, 1), (4, 3, 3, 3, 2, 1, 1),
+    (4, 3, 3, 3, 2, 1, 1), (4, 3, 3, 3, 2, 1, 1, 1), (4, 3, 3, 3, 2, 1, 1, 1),
+    (4, 3, 3, 3, 2, 1, 1, 1, 1), (4, 3, 3, 3, 3, 1, 1, 1, 1), (4, 3, 3, 3, 3, 2, 1, 1, 1),
+    (4, 3, 3, 3, 3, 2, 2, 1, 1),
+)  # fmt: skip
+CONJURADORES_PLENOS = {"Bardo", "Clérigo", "Druida", "Feiticeiro", "Mago"}
+MEIO_CONJURADORES = {"Guardião", "Paladino"}
+
+
+@dataclass(frozen=True)
+class GanhosMulticlasse:
+    """O que se ganha ao entrar em uma classe depois do nível 1."""
+
+    pagina: int
+    armas: tuple[str, ...] = ()
+    armaduras: tuple[str, ...] = ()
+    ferramentas: tuple[str, ...] = ()
+    pericias: int = 0
+    instrumentos: int = 0
+
+
+# Seção "Como um Personagem Multiclasse" de cada classe.
+GANHOS_MULTICLASSE = {
+    "Bárbaro": GanhosMulticlasse(51, ("Armas Marciais",), ("Escudo",)),
+    "Bardo": GanhosMulticlasse(59, armaduras=("Leve",), pericias=1, instrumentos=1),
+    "Bruxo": GanhosMulticlasse(69, armaduras=("Leve",)),
+    "Clérigo": GanhosMulticlasse(81, armaduras=("Leve", "Média", "Escudo")),
+    "Druida": GanhosMulticlasse(91, armaduras=("Leve", "Escudo")),
+    "Feiticeiro": GanhosMulticlasse(103),
+    "Guardião": GanhosMulticlasse(
+        117, ("Armas Marciais",), ("Leve", "Média", "Escudo"), pericias=1
+    ),
+    "Guerreiro": GanhosMulticlasse(127, ("Armas Marciais",), ("Leve", "Média", "Escudo")),
+    "Ladino": GanhosMulticlasse(
+        137, armaduras=("Leve",), ferramentas=("Ferramentas de Ladrão",), pericias=1
+    ),
+    "Mago": GanhosMulticlasse(147),
+    "Monge": GanhosMulticlasse(159),
+    "Paladino": GanhosMulticlasse(167, ("Armas Marciais",), ("Leve", "Média", "Escudo")),
+}
+
+
 def modificador(valor: int) -> int:
     """p. 10"""
     return (valor - 10) // 2

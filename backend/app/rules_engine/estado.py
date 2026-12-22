@@ -52,16 +52,20 @@ def receber_temporarios(estado: Estado, valor: int) -> Estado:
     return replace(estado, pv_temporarios=max(estado.pv_temporarios, valor))
 
 
-def descanso_curto(estado: Estado, calculo: Calculo, dados: list[int]) -> Estado:
-    """p. 365. `dados` são os resultados dos Dados de Vida que a pessoa jogou."""
+def descanso_curto(estado: Estado, calculo: Calculo, dados: list[tuple[int, int]]) -> Estado:
+    """p. 365. `dados` traz os lados e o resultado de cada Dado de Vida que a pessoa jogou."""
     maximo = int(calculo.pontos_vida.valor)
     _pode_descansar(estado, maximo)
-    if len(dados) > calculo.nivel - estado.dados_vida_gastos:
-        raise DescansoInvalido("Não há tantos Dados de Vida disponíveis.")
-    if any(not 1 <= dado <= (calculo.dado_vida or 0) for dado in dados):
-        raise DescansoInvalido(f"Cada resultado vai de 1 a {calculo.dado_vida}.")
+    totais = {item.lados: item.total for item in calculo.dados_vida}
+    dados_gastos = dict(estado.dados_vida_gastos)
+    for lados, resultado in dados:
+        dados_gastos[str(lados)] = dados_gastos.get(str(lados), 0) + 1
+        if dados_gastos[str(lados)] > totais.get(lados, 0):
+            raise DescansoInvalido(f"Não há tantos Dados de Vida d{lados} disponíveis.")
+        if not 1 <= resultado <= lados:
+            raise DescansoInvalido(f"O resultado de um d{lados} vai de 1 a {lados}.")
     constituicao = next(i.modificador for i in calculo.atributos if i.nome == "Constituição")
-    cura = sum(max(1, dado + constituicao) for dado in dados)
+    cura = sum(max(1, resultado + constituicao) for _, resultado in dados)
     gastos = {
         item.nome: novo
         for item in calculo.recursos
@@ -69,7 +73,7 @@ def descanso_curto(estado: Estado, calculo: Calculo, dados: list[int]) -> Estado
     }
     return replace(
         curar(estado, maximo, cura),
-        dados_vida_gastos=estado.dados_vida_gastos + len(dados),
+        dados_vida_gastos=dados_gastos,
         recursos_gastos=gastos,
         pacto_gastos=0,
     )
@@ -88,7 +92,7 @@ def descanso_longo(estado: Estado, calculo: Calculo) -> Estado:
         estado,
         pv_atual=None,
         pv_temporarios=0,
-        dados_vida_gastos=0,
+        dados_vida_gastos={},
         espacos_gastos={},
         pacto_gastos=0,
         recursos_gastos={},
@@ -108,11 +112,17 @@ def _pode_descansar(estado: Estado, maximo: int) -> None:
 def ajustar(estado: Estado, calculo: Calculo) -> Estado:
     """O estado dentro dos limites da ficha atual, que podem ter mudado desde que foi gravado."""
     totais = {str(item.circulo): item.total for item in calculo.espacos}
+    dados = {str(item.lados): item.total for item in calculo.dados_vida}
+    dados_gastos = dict(estado.dados_vida_gastos)
+    # Ficha gravada antes da multiclasse: os gastos são do dado da classe inicial.
+    if antigos := dados_gastos.pop("0", 0):
+        inicial = str(calculo.dados_vida[0].lados) if calculo.dados_vida else ""
+        dados_gastos[inicial] = dados_gastos.get(inicial, 0) + antigos
     maximos = {item.nome: item.maximo for item in calculo.recursos}
     return replace(
         estado,
         pv_atual=pv_atual(estado, int(calculo.pontos_vida.valor)),
-        dados_vida_gastos=min(estado.dados_vida_gastos, calculo.nivel),
+        dados_vida_gastos=_limitar(dados_gastos, dados),
         espacos_gastos=_limitar(estado.espacos_gastos, totais),
         pacto_gastos=min(estado.pacto_gastos, calculo.pacto.total if calculo.pacto else 0),
         recursos_gastos=_limitar(estado.recursos_gastos, maximos),

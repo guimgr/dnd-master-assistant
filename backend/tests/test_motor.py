@@ -8,7 +8,7 @@ from app.rules_engine import estado as jogo
 from app.rules_engine.base import ATRIBUTOS, bonus_proficiencia, modificador
 from app.rules_engine.equipamento import ler_pacote, pacote_inicial, peso_kg, separar_pacotes
 from app.rules_engine.ficha import calcular, montar
-from app.rules_engine.tipos import Ajuste, Estado, Ficha, Item
+from app.rules_engine.tipos import Ajuste, Estado, Ficha, Item, OutraClasse
 from tests.regras_ficticias import montar_catalogo
 
 CATALOGO = montar_catalogo()
@@ -261,8 +261,8 @@ def test_future_level_choices_wait_for_the_level():
 
 def test_subclass_must_belong_to_the_class():
     trilha = "phb:subclasse:trilha-de-teste"
-    assert calc(nivel=3, subclasse=trilha).subclasse == "Trilha de Teste"
-    assert calc(nivel=2, subclasse=trilha).subclasse is None
+    assert calc(nivel=3, subclasse=trilha).classes[0].subclasse == "Trilha de Teste"
+    assert calc(nivel=2, subclasse=trilha).classes[0].subclasse is None
     errado = calc(nivel=3, subclasse=trilha, classe="phb:classe:mago")
     assert any("não é uma subclasse" in p.texto for p in errado.pendencias)
 
@@ -399,19 +399,21 @@ def test_temporary_hit_points_do_not_stack():
 def test_short_rest_spends_hit_dice():
     calculo = calc(nivel=3)
     estado = Estado(pv_atual=5, recursos_gastos={"Fúria": 2})
-    depois = jogo.descanso_curto(estado, calculo, [4, 1])
+    depois = jogo.descanso_curto(estado, calculo, [(12, 4), (12, 1)])
     assert depois.pv_atual == 5 + (4 + 2) + (1 + 2)
-    assert depois.dados_vida_gastos == 2
+    assert depois.dados_vida_gastos == {"12": 2}
     assert depois.recursos_gastos == {"Fúria": 1}
     with pytest.raises(jogo.DescansoInvalido):
-        jogo.descanso_curto(depois, calculo, [1, 1])
+        jogo.descanso_curto(depois, calculo, [(12, 1), (12, 1)])
     with pytest.raises(jogo.DescansoInvalido):
-        jogo.descanso_curto(estado, calculo, [13])
+        jogo.descanso_curto(estado, calculo, [(12, 13)])
+    with pytest.raises(jogo.DescansoInvalido):
+        jogo.descanso_curto(estado, calculo, [(8, 1)])
 
 
 def test_long_rest_restores_everything_and_one_exhaustion():
     estado = Estado(
-        pv_atual=1, pv_temporarios=3, dados_vida_gastos=2, espacos_gastos={"1": 2},
+        pv_atual=1, pv_temporarios=3, dados_vida_gastos={"12": 2}, espacos_gastos={"1": 2},
         recursos_gastos={"Fúria": 3}, exaustao=2,
     )  # fmt: skip
     assert jogo.descanso_longo(estado, calc(nivel=3)) == Estado(exaustao=1)
@@ -421,8 +423,103 @@ def test_long_rest_restores_everything_and_one_exhaustion():
 
 def test_state_is_limited_by_the_current_sheet():
     calculo = calc(classe="phb:classe:mago")
-    estado = Estado(pv_atual=500, espacos_gastos={"1": 9, "5": 1}, dados_vida_gastos=7)
+    gastos = {"6": 7, "12": 1}
+    estado = Estado(pv_atual=500, espacos_gastos={"1": 9, "5": 1}, dados_vida_gastos=gastos)
     ajustado = jogo.ajustar(estado, calculo)
     assert ajustado.pv_atual == calculo.pontos_vida.valor
     assert ajustado.espacos_gastos == {"1": 2}
-    assert ajustado.dados_vida_gastos == 1
+    assert ajustado.dados_vida_gastos == {"6": 1}
+
+
+# Multiclasse: p. 44-45
+
+
+def com_mago(*niveis, nivel=None, **mudancas):
+    mago = OutraClasse("phb:classe:mago", None, list(niveis))
+    return calc(nivel=nivel or max(niveis), outras_classes=[mago], **mudancas)
+
+
+def test_multiclass_keeps_each_class_level():
+    calculo = com_mago(2, 4, nivel=5)
+    assert [(i.nome, i.nivel) for i in calculo.classes] == [("Bárbaro", 3), ("Mago", 2)]
+    assert calculo.bonus_proficiencia.valor == 3
+    # O XP segue o nível total.
+    assert calculo.xp_minimo == 6500
+    # Recuperação Arcana é do nível 1 de Mago; Movimento Rápido, do 5 de Bárbaro.
+    nomes = {item.nome for item in calculo.caracteristicas}
+    assert "Recuperação Arcana" in nomes
+    assert "Movimento Rápido" not in nomes
+
+
+def test_multiclass_hit_points_and_hit_dice():
+    calculo = com_mago(2, 3, nivel=4, pv_rolados={"3": 6})
+    # d12 cheio, 7 do nível 4 de Bárbaro, 4 fixo e 6 jogado de Mago.
+    vigoroso_e_anao = 2 * 4 + 4
+    assert calculo.pontos_vida.valor == 12 + 7 + 4 + 6 + 2 * 4 + vigoroso_e_anao
+    assert [(i.lados, i.total) for i in calculo.dados_vida] == [(12, 2), (6, 2)]
+    # Um resultado maior que o dado da classe não vale mais que o dado.
+    assert com_mago(2, pv_rolados={"2": 12}).pontos_vida.valor == 12 + 6 + 2 * 2 + 6
+    estado = jogo.descanso_curto(Estado(pv_atual=1), calculo, [(12, 5), (6, 5)])
+    assert estado.dados_vida_gastos == {"12": 1, "6": 1}
+    with pytest.raises(jogo.DescansoInvalido):
+        jogo.descanso_curto(estado, calculo, [(6, 1), (6, 1)])
+
+
+def test_hit_dice_spent_before_multiclass_belong_to_the_first_class():
+    ajustado = jogo.ajustar(Estado(dados_vida_gastos={"0": 1}), com_mago(2, nivel=3))
+    assert ajustado.dados_vida_gastos == {"12": 1}
+
+
+def test_multiclass_requires_thirteen_in_both_primaries():
+    # O Bárbaro e o Mago fictícios usam Força.
+    assert not [p for p in com_mago(2).pendencias if "Multiclasse" in p.texto]
+    fraco = com_mago(2, atributos=PADRAO | {"Força": 10, "Inteligência": 15})
+    textos = [p.texto for p in fraco.pendencias if "Multiclasse" in p.texto]
+    assert any("Força 13 (você tem Força 12)" in texto for texto in textos)
+    # A opção para o próximo nível traz o mesmo motivo.
+    nova = next(i for i in fraco.novas_classes if i.nome == "Monge")
+    assert "Força 12" in nova.motivo
+    assert [i.motivo for i in calc().novas_classes] == [None, None]
+
+
+def test_multiclass_gives_only_part_of_the_proficiencies():
+    calculo = com_mago(2)
+    assert atributo(calculo, "Força").proficiente
+    assert not atributo(calculo, "Inteligência").proficiente
+    inverso = calc(
+        classe="phb:classe:mago", nivel=2,
+        outras_classes=[OutraClasse("phb:classe:barbaro", None, [2])],
+    )  # fmt: skip
+    assert {"Armas Simples", "Armas Marciais"} == {item.nome for item in inverso.armas}
+    assert [item.nome for item in inverso.armaduras] == ["Escudo"]
+    assert "barbaro/classe.pericias" not in {item.id for item in inverso.escolhas}
+
+
+def test_multiclass_choices_have_their_own_slots():
+    calculo = com_mago(2, escolhas={"mago/magias.truques": ["phb:magia:faisca"]})
+    assert escolha(calculo, "mago/magias.truques").selecionadas == ["phb:magia:faisca"]
+    assert escolha(calculo, "mago/magias.preparadas").titulo == "Magias preparadas (Mago)"
+    truque = next(item for item in calculo.magias if item.nome == "Faisca")
+    assert (truque.origem, truque.classe) == ("Mago", "Mago")
+
+
+def test_talent_uses_character_level_and_class_table():
+    # O nível 4 de Mago é o 5 do personagem, e o talento Vigoroso conta o nível total.
+    calculo = com_mago(2, 3, 4, 5)
+    assert "mago/nivel.4.talento" in {item.id for item in calculo.escolhas}
+    assert "nivel.4.talento" not in {item.id for item in calculo.escolhas}
+    vigoroso = next(p for p in calculo.pontos_vida.parcelas if p.nome == "Vigoroso")
+    assert vigoroso.valor == 10
+
+
+def test_unarmored_formulas_do_not_add_up():
+    monge = OutraClasse("phb:classe:monge", None, [2])
+    calculo = calc(nivel=2, outras_classes=[monge], atributos=PADRAO | {"Sabedoria": 18})
+    assert calculo.classe_armadura.valor == 10 + 2 + 4
+    assert ataque(calculo, "desarmado").dano == "1d6"
+
+
+def test_repeated_class_and_levels_above_the_sheet_are_ignored():
+    repetida = OutraClasse("phb:classe:barbaro", None, [2])
+    assert len(calc(nivel=2, outras_classes=[repetida]).classes) == 1
+    assert len(com_mago(4, nivel=3).classes) == 1

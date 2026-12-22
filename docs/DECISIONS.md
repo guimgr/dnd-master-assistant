@@ -139,3 +139,7 @@ O texto do livro não traz efeitos em forma que a máquina leia. Cada caracterí
 ### D-28. O motor segue o livro importado
 
 Quando o texto em português difere do que se conhece da edição em inglês, vale o texto importado, e a diferença vai para PROGRESS.md. Exemplo: Acerto Crítico contra quem está com 0 PV dobra o dano (p. 28).
+
+### D-29. Multiclasse guarda os níveis de cada classe extra
+
+A ordem dos níveis importa para o pré-requisito, os Pontos de Vida e o dado jogado em cada nível. Por isso `outras_classes` guarda a lista de níveis, e não só a quantidade. O campo é vazio por padrão: fichas antigas continuam válidas, sem migração. Os Dados de Vida gastos passaram a ser contados por tipo de dado; o número único das fichas antigas vira o dado da classe inicial na leitura.

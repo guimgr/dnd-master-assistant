@@ -1,10 +1,17 @@
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from app.rules_engine.base import PERICIAS
-from app.rules_engine.tipos import Calculo
+from app.rules_engine.tipos import Calculo, ClasseFicha
 from app.schemas.campanha import Nome, TextoCurto, TextoLongo
 from app.schemas.registros import Atributo
 
@@ -14,6 +21,8 @@ Chave = Annotated[str, StringConstraints(max_length=160)]
 Metodo = Literal["padrao", "pontos", "rolagem", "manual"]
 Quantia = Annotated[int, Field(ge=0, le=10_000_000)]
 Uso = Annotated[int, Field(ge=0, le=999)]
+
+DADO_DA_CLASSE_INICIAL = "0"
 
 _ATRIBUTOS = Atributo.__args__
 ALVOS_DE_AJUSTE = {
@@ -54,12 +63,21 @@ class Moedas(Modelo):
     pl: Quantia = 0
 
 
+class OutraClasse(Modelo):
+    """Multiclasse. `niveis` são os níveis do personagem ganhos nesta classe."""
+
+    classe: Chave
+    subclasse: Chave | None = None
+    niveis: Annotated[list[Annotated[int, Field(ge=2, le=20)]], Field(min_length=1, max_length=19)]
+
+
 class FichaDados(Modelo):
     versao: Literal[1] = 1
     nivel: Annotated[int, Field(ge=1, le=20)] = 1
     xp: Quantia = 0
     classe: Chave | None = None
     subclasse: Chave | None = None
+    outras_classes: Annotated[list[OutraClasse], Field(max_length=11)] = []
     especie: Chave | None = None
     antecedente: Chave | None = None
     metodo_atributos: Metodo = "padrao"
@@ -81,12 +99,25 @@ class FichaDados(Modelo):
     historia: TextoLongo = ""
     notas: TextoLongo = ""
 
+    @model_validator(mode="after")
+    def _classes_sem_repeticao(self) -> "FichaDados":
+        chaves = [self.classe, *(item.classe for item in self.outras_classes)]
+        niveis = [nivel for item in self.outras_classes for nivel in item.niveis]
+        # Uma edição parcial não traz a classe inicial; a ficha completa é conferida depois.
+        sem_inicial = self.classe is None and "classe" in self.model_fields_set
+        if self.outras_classes and (sem_inicial or len(set(chaves)) < len(chaves)):
+            raise ValueError("Cada classe aparece uma vez, e a inicial vem primeiro.")
+        if len(set(niveis)) < len(niveis):
+            raise ValueError("Cada nível do personagem pertence a uma classe só.")
+        return self
+
 
 class EstadoDados(Modelo):
     # Vazio quer dizer PV cheio.
     pv_atual: Quantia | None = None
     pv_temporarios: Uso = 0
-    dados_vida_gastos: Annotated[int, Field(ge=0, le=20)] = 0
+    # Lados do dado e quantos foram gastos.
+    dados_vida_gastos: dict[Annotated[str, StringConstraints(pattern=r"^\d{1,2}$")], Uso] = {}
     espacos_gastos: dict[Annotated[str, StringConstraints(pattern=r"^[1-9]$")], Uso] = {}
     pacto_gastos: Uso = 0
     recursos_gastos: dict[Chave, Uso] = {}
@@ -97,6 +128,12 @@ class EstadoDados(Modelo):
     exaustao: Annotated[int, Field(ge=0, le=6)] = 0
     condicoes: Annotated[list[Chave], Field(max_length=20)] = []
     concentracao: Chave | None = None
+
+    @field_validator("dados_vida_gastos", mode="before")
+    @classmethod
+    def _sem_tipo_de_dado(cls, valor: object) -> object:
+        """Fichas anteriores à multiclasse guardavam só a quantidade."""
+        return {DADO_DA_CLASSE_INICIAL: valor} if isinstance(valor, int) and valor else valor or {}
 
 
 # Entrada
@@ -128,10 +165,15 @@ class MudarPV(Modelo):
     critico: bool = False
 
 
+class DadoJogado(Modelo):
+    lados: Annotated[int, Field(ge=4, le=12)]
+    resultado: Annotated[int, Field(ge=1, le=12)]
+
+
 class Descansar(Modelo):
     tipo: Literal["curto", "longo"]
     # Resultado de cada Dado de Vida gasto no Descanso Curto.
-    dados: Annotated[list[int], Field(max_length=20)] = []
+    dados: Annotated[list[DadoJogado], Field(max_length=20)] = []
 
 
 class ReceberEquipamento(Modelo):
@@ -157,8 +199,7 @@ class PersonagemResumo(BaseModel):
     campanha_id: str | None
     campanha: str | None
     nivel: int
-    classe: str | None
-    subclasse: str | None
+    classes: list[ClasseFicha]
     especie: str | None
     pv_atual: int
     pv_maximo: int

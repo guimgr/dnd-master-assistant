@@ -5,8 +5,9 @@ selecionou só vale se continuar permitido; o que deixou de valer vira um proble
 """
 
 import re
-from collections.abc import Callable
-from dataclasses import replace
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 
 from app.rules_engine.base import (
     ATRIBUTOS,
@@ -36,18 +37,39 @@ REQUISITO_NIVEL = re.compile(r"Nível (\d+)(?: ou superior)?")
 REQUISITO_TREINO = re.compile(r"Treinamento com (?:Armadura )?(Leve|Média|Pesada|Escudo)")
 OUTRAS_FERRAMENTAS = {"Ferramentas de Navegador", "Ferramentas de Ladrão"}
 MUITAS = 99
+NIVEL_SUBCLASSE = 3
+
+
+@dataclass
+class ClasseMontada:
+    """Uma classe do personagem durante a montagem."""
+
+    registro: Registro
+    # Níveis do personagem ganhos nesta classe, em ordem.
+    niveis: list[int]
+    subclasse_escolhida: str | None
+    # As escolhas da classe inicial não levam prefixo; as das outras, sim: "mago/classe.pericias".
+    prefixo: str = ""
+    subclasse: Registro | None = None
+    atributo_conjuracao: str | None = None
+    marcas: set[str] = field(default_factory=set)
+
+    @property
+    def nome(self) -> str:
+        return self.registro.nome
 
 
 class Montagem:
     def __init__(self, ficha: Ficha, catalogo: Catalogo) -> None:
         self.ficha = ficha
         self.catalogo = catalogo
-        self.nivel = ficha.nivel
+        self.nivel_total = ficha.nivel
         # Nível que está sendo montado: o talento do nível 4 é avaliado como era no nível 4.
         self.nivel_atual = 1
         self.bonus = bonus_proficiencia(ficha.nivel)
-        self.classe = catalogo.abrir(ficha.classe, "classe")
-        self.subclasse: Registro | None = None
+        self.classes = _separar_classes(ficha, catalogo)
+        # Classe cujas características estão sendo aplicadas. Vazio em espécie e talentos.
+        self._atual: ClasseMontada | None = None
         self.especie = catalogo.abrir(ficha.especie, "especie")
         self.antecedente = catalogo.abrir(ficha.antecedente, "antecedente")
 
@@ -74,7 +96,10 @@ class Montagem:
         self.outros_deslocamentos: list[str] = []
         self.resistencias: list[str] = []
         self.atributo_especie: str | None = None
-        self.atributo_conjuracao: str | None = None
+        # Fórmulas de CA sem armadura: atributo, se exige não usar Escudo, nome e referência.
+        self.defesas: list[tuple[str, bool, str, Ref]] = []
+        # Células da tabela da classe usadas depois, no cálculo dos ataques.
+        self.dados: dict[str, str] = {}
         self.bonus_parcelas: dict[str, list[Parcela]] = {}
         self.magias: list[MagiaFicha] = []
         self.conjuracoes: dict[str, str] = {}
@@ -89,7 +114,82 @@ class Montagem:
         # Características das quais a leitura genérica do texto tirou algum número.
         self.lidas: set[tuple[str, str]] = set()
         # Contas que dependem dos atributos finais.
-        self.ao_final: list[Callable[[], None]] = []
+        self._ao_final: list[tuple[ClasseMontada | None, Callable[[], None]]] = []
+        self._donos_de_recurso: dict[str, ClasseMontada | None] = {}
+
+    # Classe em aplicação
+
+    @contextmanager
+    def na_classe(self, classe: ClasseMontada | None) -> Iterator[None]:
+        """Dentro do bloco, nível, tabela e escolhas são os da classe dada."""
+        anterior, self._atual = self._atual, classe
+        try:
+            yield
+        finally:
+            self._atual = anterior
+
+    @property
+    def multiclasse(self) -> bool:
+        return len(self.classes) > 1
+
+    @property
+    def nivel(self) -> int:
+        """Nível na classe em aplicação. Fora de uma classe, o nível do personagem."""
+        return len(self._atual.niveis) if self._atual else self.nivel_total
+
+    @property
+    def classe(self) -> Registro | None:
+        """Classe em aplicação. Fora de uma classe, a inicial."""
+        atual = self._atual or next(iter(self.classes), None)
+        return atual.registro if atual else None
+
+    @property
+    def subclasse(self) -> Registro | None:
+        return self._atual.subclasse if self._atual else None
+
+    @property
+    def atributo_conjuracao(self) -> str | None:
+        return self._atual.atributo_conjuracao if self._atual else None
+
+    def conjurar_com(self, atributo: str) -> None:
+        self._atual.atributo_conjuracao = atributo
+
+    @property
+    def marcas_da_classe(self) -> set[str]:
+        """O que só interessa à própria classe, como as regras de magia dela."""
+        return self._atual.marcas
+
+    def abrir_subclasse(self) -> None:
+        """A subclasse vem no nível 3 da classe."""
+        atual = self._atual
+        if len(atual.niveis) < NIVEL_SUBCLASSE:
+            return
+        subclasse = self.catalogo.abrir(atual.subclasse_escolhida, "subclasse")
+        if subclasse is None:
+            texto = f"Escolha uma subclasse de {atual.nome}."
+        elif subclasse.dados["classe"] != atual.nome:
+            texto = f"{subclasse.nome} não é uma subclasse de {atual.nome}."
+        else:
+            atual.subclasse = subclasse
+            return
+        self.pendencias.append(Pendencia("classe", texto))
+
+    def id(self, id: str) -> str:
+        """Identificador completo da escolha, com o prefixo da classe em aplicação."""
+        prefixo = self._atual.prefixo if self._atual else ""
+        return id if id.startswith(prefixo) else prefixo + id
+
+    def selecionadas(self, id: str) -> list[str]:
+        return self.ficha.escolhas.get(self.id(id), [])
+
+    def adiar(self, conta: Callable[[], None]) -> None:
+        """Guarda uma conta que depende dos atributos finais."""
+        self._ao_final.append((self._atual, conta))
+
+    def concluir(self) -> None:
+        for classe, conta in self._ao_final:
+            with self.na_classe(classe):
+                conta()
 
     # Consulta
 
@@ -167,6 +267,9 @@ class Montagem:
         ja_tem: set[str] = frozenset(),
     ) -> list[str]:
         """Registra a escolha e devolve só as seleções que valem."""
+        id = self.id(id)
+        if self.multiclasse and self._atual and self._atual.nome not in titulo:
+            titulo = f"{titulo} ({self._atual.nome})"
         if magias is not None:
             magias = replace(magias, excluidas=sorted(ja_tem))
         por_valor = {opcao.valor: opcao for opcao in opcoes or []}
@@ -293,7 +396,7 @@ class Montagem:
         treino = REQUISITO_TREINO.search(texto)
         if treino and treino[1] not in {item.nome for item in self.armaduras}:
             faltas.append(f"treinamento com {treino[1]}")
-        if "Conjuração" in texto and not self.atributo_conjuracao:
+        if "Conjuração" in texto and not any(i.atributo_conjuracao for i in self.classes):
             faltas.append("a característica Conjuração ou Magia de Pacto")
         if "Estilo de Luta" in texto and "estilo_de_luta" not in self.marcas:
             faltas.append("a característica Estilo de Luta")
@@ -332,7 +435,14 @@ class Montagem:
     def ganhar_recurso(
         self, nome: str, maximo: int, recarga: str, fonte: Caracteristica, detalhe: str = ""
     ) -> None:
-        if maximo > 0 and all(item.nome != nome for item in self.recursos):
+        if nome in self._donos_de_recurso:
+            dono = self._donos_de_recurso[nome]
+            if dono is None or self._atual is None or dono is self._atual:
+                return
+            # Duas classes com a mesma característica contam os usos em separado.
+            nome = f"{nome} ({self._atual.nome})"
+        if maximo > 0 and nome not in self._donos_de_recurso:
+            self._donos_de_recurso[nome] = self._atual
             self.recursos.append(Recurso(nome, maximo, recarga, detalhe, fonte.nome, fonte.ref))
 
     def ganhar_magia(
@@ -342,14 +452,40 @@ class Montagem:
         registro = self.catalogo.abrir(nome, "magia") or self.catalogo.por_nome("magia", nome)
         chave = registro.chave if registro else None
         titulo = registro.nome if registro else nome
+        classe = self._atual.nome if self._atual else None
         for posicao, atual in enumerate(self.magias):
-            if (atual.chave or atual.nome) == (chave or titulo):
+            if (atual.chave or atual.nome) == (chave or titulo) and self._mesma_fonte(atual):
                 if atual.preparo == "grimorio" and preparo != "grimorio":
                     del self.magias[posicao]
                     break
                 return
         circulo = registro.dados["circulo"] if registro else None
-        self.magias.append(MagiaFicha(titulo, chave, circulo, origem, atributo, preparo))
+        self.magias.append(MagiaFicha(titulo, chave, circulo, origem, atributo, preparo, classe))
 
     def chaves_preparadas(self) -> set[str]:
-        return {item.chave for item in self.magias if item.chave and item.preparo != "grimorio"}
+        return {
+            item.chave
+            for item in self.magias
+            if item.chave and item.preparo != "grimorio" and self._mesma_fonte(item)
+        }
+
+    def _mesma_fonte(self, magia: MagiaFicha) -> bool:
+        """p. 44: cada classe prepara as suas magias, e a mesma magia pode estar em duas."""
+        return magia.classe is None or self._atual is None or magia.classe == self._atual.nome
+
+
+def _separar_classes(ficha: Ficha, catalogo: Catalogo) -> list[ClasseMontada]:
+    inicial = catalogo.abrir(ficha.classe, "classe")
+    if inicial is None:
+        return []
+    classes = [ClasseMontada(inicial, [], ficha.subclasse)]
+    ocupados: set[int] = set()
+    for outra in ficha.outras_classes:
+        registro = catalogo.abrir(outra.classe, "classe")
+        niveis = sorted({n for n in outra.niveis if 1 < n <= ficha.nivel} - ocupados)
+        if registro and niveis and all(item.registro is not registro for item in classes):
+            ocupados |= set(niveis)
+            prefixo = f"{registro.chave.rsplit(':', 1)[1]}/"
+            classes.append(ClasseMontada(registro, niveis, outra.subclasse, prefixo))
+    classes[0].niveis = [n for n in range(1, ficha.nivel + 1) if n not in ocupados]
+    return classes

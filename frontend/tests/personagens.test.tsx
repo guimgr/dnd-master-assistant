@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { magiaPermitida } from '@/features/personagens/Escolhas';
+import { classeDoNivel, darNivel } from '@/features/personagens/niveis';
 import type { Escolha, FiltroMagias, MagiaLista, PersonagemDetalhe, Resultado } from '@/types';
 import { mockApi, renderApp } from './preparo';
 
@@ -41,22 +42,26 @@ const personagem = {
   atualizado_em: '2026-12-22T12:00:00Z',
   excluido_em: null,
   ficha: {
-    versao: 1, nivel: 1, xp: 0, classe: 'phb:classe:padeiro', subclasse: null, especie: null, antecedente: null,
-    metodo_atributos: 'padrao', atributos: { Força: 15 }, rolagens: [], escolhas: {}, pv_rolados: {},
+    versao: 1, nivel: 1, xp: 0, classe: 'phb:classe:padeiro', subclasse: null, outras_classes: [], especie: null,
+    antecedente: null, metodo_atributos: 'padrao', atributos: { Força: 15 }, rolagens: [], escolhas: {}, pv_rolados: {},
     inventario: [], ajustes: [], equipamento_recebido: false, moedas: { pc: 0, pp: 0, pe: 0, po: 0, pl: 0 },
     moedas_iniciais_po: 0, alinhamento: '', aparencia: '', personalidade: '', historia: '', notas: '',
   },
   estado: {
-    pv_atual: 9, pv_temporarios: 0, dados_vida_gastos: 0, espacos_gastos: {}, pacto_gastos: 0, recursos_gastos: {},
+    pv_atual: 9, pv_temporarios: 0, dados_vida_gastos: {}, espacos_gastos: {}, pacto_gastos: 0, recursos_gastos: {},
     sucessos_morte: 0, falhas_morte: 0, morto: false, inspiracao: false, exaustao: 0, condicoes: [], concentracao: null,
   },
   calculo: {
-    nivel: 1, xp_minimo: 0, xp_proximo: 300, classe: 'Padeiro', subclasse: null, especie: null, antecedente: null,
-    tamanho: null, bonus_proficiencia: numero(2),
+    nivel: 1, xp_minimo: 0, xp_proximo: 300, classes: [{ chave: 'phb:classe:padeiro', nome: 'Padeiro', nivel: 1, subclasse: null, dado_vida: 8 }],
+    novas_classes: [
+      { chave: 'phb:classe:ferreiro', nome: 'Ferreiro', dado_vida: 12, motivo: null },
+      { chave: 'phb:classe:poeta', nome: 'Poeta', dado_vida: 6, motivo: 'Poeta pede Carisma 13 (você tem Carisma 10).' },
+    ],
+    especie: null, antecedente: null, tamanho: null, bonus_proficiencia: numero(2),
     atributos: NOMES.map((nome) => ({
       nome, valor: numero(10), modificador: 0, salvaguarda: numero(0), proficiente: false,
     })),
-    pericias: [], percepcao_passiva: numero(10), pontos_vida: numero(9), dado_vida: 8, classe_armadura: numero(12),
+    pericias: [], percepcao_passiva: numero(10), pontos_vida: numero(9), dados_vida: [{ lados: 8, total: 1 }], classe_armadura: numero(12),
     iniciativa: numero(1), deslocamento: numero(9), outros_deslocamentos: [], sentidos: [], resistencias: [],
     ataques: [], ataques_por_acao: 1,
     conjuracoes: [{ origem: 'Padeiro', atributo: 'Sabedoria', cd: numero(12), ataque: numero(4) }],
@@ -184,7 +189,7 @@ test('subir de nível leva à etapa com escolha nova', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Subir de nível' }));
   await userEvent.click(screen.getByRole('button', { name: 'Subir para o nível 2' }));
   expect(await screen.findByRole('heading', { name: 'Magias' })).toBeTruthy();
-  expect(calls.find(({ method }) => method === 'PATCH')?.body).toEqual({ ficha: { nivel: 2, pv_rolados: {} } });
+  expect(calls.find(({ method }) => method === 'PATCH')?.body).toEqual({ ficha: { nivel: 2, outras_classes: [], pv_rolados: {} } });
 });
 
 test('a conta de um número mostra as parcelas', async () => {
@@ -228,4 +233,62 @@ test('o filtro de magias segue a regra do motor', () => {
   expect(magiaPermitida(magia, { ...filtro, chaves: [] })).toBe(false);
   expect(magiaPermitida(magia, { ...filtro, ritual: true })).toBe(false);
   expect(magiaPermitida({ ...magia, tempo_conjuracao: 'Ação Bônus' }, { ...filtro, acao: true })).toBe(false);
+});
+
+test('subir de nível em outra classe usa o dado dela', async () => {
+  const calls = mockApi({ ...ROTAS, 'PATCH /personagens/p1': personagem });
+  renderApp('/personagens/p1');
+  await userEvent.click(await screen.findByRole('button', { name: 'Subir de nível' }));
+  expect(screen.queryByRole('option', { name: 'Poeta 1' })).toBeNull();
+  expect(screen.getByText('Poeta pede Carisma 13 (você tem Carisma 10).')).toBeTruthy();
+  await userEvent.selectOptions(screen.getByLabelText('Classe que ganha o nível'), 'Ferreiro 1');
+  expect(screen.getByRole('button', { name: 'Valor fixo: 7' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Subir para o nível 2' }));
+  await waitFor(() =>
+    expect(calls.find(({ method }) => method === 'PATCH')?.body).toEqual({
+      ficha: {
+        nivel: 2,
+        outras_classes: [{ classe: 'phb:classe:ferreiro', subclasse: null, niveis: [2] }],
+        pv_rolados: {},
+      },
+    }),
+  );
+});
+
+test('o descanso curto gasta dados de cada classe', async () => {
+  const calculo = { ...personagem.calculo, dados_vida: [{ lados: 8, total: 2 }, { lados: 12, total: 1 }] };
+  const calls = mockApi({
+    ...ROTAS,
+    'GET /personagens/p1': { ...personagem, calculo },
+    'POST /personagens/p1/descanso': personagem,
+  });
+  renderApp('/personagens/p1');
+  await userEvent.click(await screen.findByRole('button', { name: 'Descanso Curto' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Gastar um d12 (1 resta)' }));
+  const gasto = screen.getByRole<HTMLButtonElement>('button', { name: 'Gastar um d12 (0 restam)' });
+  expect(gasto.disabled).toBe(true);
+  await userEvent.click(screen.getByRole('button', { name: 'Terminar o descanso' }));
+  await waitFor(() =>
+    expect(calls.find(({ method }) => method === 'POST')?.body).toEqual({
+      tipo: 'curto',
+      dados: [{ lados: 12, resultado: expect.any(Number) }],
+    }),
+  );
+});
+
+test('passar níveis entre as classes', () => {
+  const ficha = {
+    ...personagem.ficha,
+    nivel: 4,
+    outras_classes: [{ classe: 'b', subclasse: 'x', niveis: [2, 4] }],
+  };
+  expect(classeDoNivel(ficha, 4)).toBe('b');
+  expect(classeDoNivel(ficha, 3)).toBe('phb:classe:padeiro');
+  expect(darNivel(ficha, 3, 'b')).toEqual([{ classe: 'b', subclasse: 'x', niveis: [2, 3, 4] }]);
+  expect(darNivel(ficha, 4, 'c')).toEqual([
+    { classe: 'b', subclasse: 'x', niveis: [2] },
+    { classe: 'c', subclasse: null, niveis: [4] },
+  ]);
+  const quase = { ...ficha, outras_classes: [{ classe: 'b', subclasse: null, niveis: [4] }] };
+  expect(darNivel(quase, 4, 'phb:classe:padeiro')).toEqual([]);
 });
