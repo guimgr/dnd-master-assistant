@@ -1,4 +1,5 @@
 import logging
+import mimetypes
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -17,6 +18,9 @@ from app.core.logging import configure_logging
 from app.services.backups import BackupService
 
 logger = logging.getLogger(__name__)
+
+# No Windows, o registro pode associar .js a texto simples, e o navegador recusaria a interface.
+mimetypes.add_type("text/javascript", ".js")
 
 LOCAL_HOSTS = ["127.0.0.1", "localhost"]
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}

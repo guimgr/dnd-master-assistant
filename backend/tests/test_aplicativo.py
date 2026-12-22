@@ -44,7 +44,9 @@ def test_interface_is_served(client, settings):
     (settings.frontend_dist / "assets" / "a.js").write_text("1")
     (settings.frontend_dist.parent / "segredo.txt").write_text("segredo")
     assert client.get("/campanhas/123").text == "<p>app</p>"
-    assert client.get("/assets/a.js").text == "1"
+    script = client.get("/assets/a.js")
+    assert script.text == "1"
+    assert script.headers["content-type"].startswith("text/javascript")
     assert client.get("/assets/antigo.js").status_code == 404
     assert client.get("/api/nada").status_code == 404
     assert "segredo" not in client.get("/..%2Fsegredo.txt").text

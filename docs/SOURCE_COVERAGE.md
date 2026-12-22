@@ -2,6 +2,8 @@
 
 Análise de 22/12/2026, feita sobre os arquivos enviados. As contagens vêm dos próprios arquivos. Onde a medição é parcial, o texto diz.
 
+O Livro dos Monstros foi trocado no mesmo dia por uma versão de maior resolução. Os números abaixo já são dela; a comparação com o primeiro arquivo está na seção do livro.
+
 ## Resumo
 
 | | Livro do Jogador (PHB) | Livro do Mestre (DMG) | Livro dos Monstros (MM) |
@@ -11,12 +13,12 @@ Análise de 22/12/2026, feita sobre os arquivos enviados. As contagens vêm dos 
 | Páginas no PDF | 397 | 385 | 391 |
 | Última página impressa | 384 | 384 | 384 |
 | Página do PDF | impressa + 6 | impressa + 1 | impressa + 3 |
-| Tipo | Texto nativo | Digitalizado a 150 dpi, com OCR embutido | Fotografias a cerca de 72 dpi, sem texto |
+| Tipo | Texto nativo | Digitalizado a 150 dpi, com OCR embutido | Fotografias a cerca de 200 dpi, sem texto |
 | Palavras extraíveis hoje | 204.888 | 207.750 | 1.130, só nas p. 12-13 |
 | Conteúdo ausente | Nada encontrado | Nada encontrado | Nada encontrado |
-| Pronto para uso automático | Sim, com ajustes | Texto sim; tabelas exigem conferência | **Não** |
+| Pronto para uso automático | Sim, com ajustes | Texto sim; tabelas exigem conferência | Texto sim; todo número exige conferência |
 
-**O obstáculo principal é a resolução do Livro dos Monstros.** O arquivo passou por um compressor que reduziu cada página a cerca de 595 × 780 pixels. O texto continua legível para uma pessoa, mas o OCR troca muitos números.
+**O maior trabalho está no Livro dos Monstros.** A imagem agora é nítida, mas as páginas são fotos com curvatura, e um OCR simples ainda erra parte dos números.
 
 ## Integridade
 
@@ -24,7 +26,8 @@ Análise de 22/12/2026, feita sobre os arquivos enviados. As contagens vêm dos 
 |---|---|
 | PHB | `55f530ae733992d95cf6c7a000b86b40a2166e98292347e76db4693941f7236c` |
 | DMG | `72fbcb3fd920662b1b33a28e3157bfc53ce0ad400cd9ccdaed286d9ce259fef6` |
-| MM | `f0fb3f1c788eccc9deb7c7de065f0d6a8979ca95819e5d52f5aa4050cc9bfcae` |
+| MM | `179ab1a95bb7a252b83bda9a3ae7ca7e9b0ff7a2a983db4039454e7c7ab9340c` |
+| MM comprimido (substituído) | `f0fb3f1c788eccc9deb7c7de065f0d6a8979ca95819e5d52f5aa4050cc9bfcae` |
 
 O nome do PHB na especificação (`dampd-5e---livro-do-jogador-2024.pdf`) difere do arquivo enviado. A identificação usará o SHA-256 e a página de créditos.
 
@@ -32,7 +35,7 @@ O nome do PHB na especificação (`dampd-5e---livro-do-jogador-2024.pdf`) difere
 
 - **PHB:** o número impresso lido confere com a página do PDF em 356 páginas. As demais são capas, ilustrações ou páginas em que o número não foi lido.
 - **DMG:** em uma amostra de 64 páginas (uma a cada seis), o número foi lido e conferiu em 36; nas outras, a leitura do rodapé falhou. As aberturas de capítulo, o sumário e a última página (384, fim do índice remissivo) seguem o mesmo deslocamento.
-- **MM:** 144 das 194 entradas do índice que o OCR conseguiu ler foram encontradas na página esperada; as falhas examinadas eram erros de leitura do índice. As duas últimas páginas pares foram conferidas a olho (382 e 384).
+- **MM** (verificado no arquivo comprimido; o novo tem as mesmas 391 páginas): 144 das 194 entradas do índice que o OCR conseguiu ler foram encontradas na página esperada; as falhas examinadas eram erros de leitura do índice. As duas últimas páginas pares foram conferidas a olho (382 e 384).
 - **Repetições:** nenhuma página de texto idêntica no PHB e no DMG. No MM, os dois pares visualmente parecidos são criaturas diferentes.
 
 A conferência página a página será repetida pelo importador na Fase 2, e uma falha lá bloqueará a importação.
@@ -126,23 +129,28 @@ O livro afirma ter mais de 500 blocos de estatísticas (p. 4).
 
 ### Teste de OCR nas 391 páginas
 
-Tesseract em português, com imagem ampliada quatro vezes:
+Tesseract em português, configuração padrão, sem corrigir a curvatura das páginas. O arquivo comprimido foi ampliado quatro vezes antes da leitura.
 
-| Medida | Resultado |
-|---|---|
-| Confiança mediana por página com texto | 84,6 de 100 |
-| Palavras com confiança abaixo de 60 (mediana) | 12% |
-| Linhas de PV encontradas | 432 |
-| Linhas de PV bem formadas | 106, cerca de 1 em cada 4 |
-| Dessas, com PV igual à média da fórmula | 98 |
-| Linhas de ND encontradas | 396, das quais 335 bem formadas |
+| Medida | Comprimido | Atual |
+|---|---|---|
+| Tamanho típico da página, em pixels | 595 × 780 | 1.760 × 2.240 |
+| Confiança mediana por página com texto | 84,6 | 90,2 |
+| Palavras com confiança abaixo de 60 (mediana) | 12% | 6% |
+| Linhas de PV encontradas | 432 | 434 |
+| Linhas de PV bem formadas | 106 (25%) | 275 (63%) |
+| Dessas, com PV igual à média da fórmula | 98 | 268 |
+| Linhas de ND bem formadas | 335 de 396 | 386 de 417 |
 
-Exemplo na p. 57: `PV 65 (10d8 + 20)` foi lido como `Pv 65 (1048 + 20)`. O texto narrativo é aproveitável para busca. Os números não são.
+Na p. 57, `PV 65 (10d8 + 20)` era lido como `Pv 65 (1048 + 20)` e agora sai correto. As tabelas de atributos ainda saem com erros, porque têm fundo escuro.
 
-### Caminhos
+O livro tem mais de 500 blocos, e o teste achou 434 linhas de PV. Portanto, parte dos blocos nem foi reconhecida.
 
-1. **Obter o arquivo sem compressão.** É o melhor caminho. A mesma extração deve ser repetida nele antes de qualquer revisão manual.
-2. **Seguir com o arquivo atual.** Leitura dupla por OCR e por um modelo de visão, checagens aritméticas e revisão humana do que divergir. É viável porque as páginas são legíveis, mas a fila de revisão será grande.
+### Como melhorar na Fase 2
+
+1. Corrigir a curvatura e a inclinação de cada página.
+2. Localizar cada bloco de estatísticas e ler suas partes separadamente, com tratamento próprio para a tabela de atributos.
+3. Fazer uma segunda leitura com outro método e comparar.
+4. Aplicar as checagens aritméticas e mandar as divergências para revisão humana.
 
 O apêndice B do PHB repete parte dos animais em texto nativo e servirá de gabarito para medir a qualidade da leitura.
 
@@ -165,8 +173,8 @@ O caso de "Imobilizado" é o mais importante. Sem um glossário, uma habilidade 
 |---|---|---|
 | Fichas, magias, equipamento, condições | PHB | Sim |
 | Itens mágicos, tesouro, bastiões, ferramentas | DMG | Sim, com revisão das tabelas |
-| Construtor de encontros | DMG, p. 114-115; XP do MM | Cálculo sim; criaturas dependem do MM |
-| Bestiário e combate com monstros | MM | Só com as fichas do PHB ou após resolver o MM |
+| Construtor de encontros | DMG, p. 114-115; XP do MM | Cálculo sim; criaturas dependem da Fase 2C |
+| Bestiário e combate com monstros | MM | Sim, depois da importação e revisão na Fase 2C |
 | Consulta de regras | Os três | Sim; MM com ressalva em cada resposta |
 
 ## Limites desta análise

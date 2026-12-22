@@ -19,24 +19,24 @@ A busca textual da Fase 2 já entrega consulta de regras sem IA.
 - [x] Inspecionar os três PDFs e confirmar as edições
 - [x] Medir a qualidade da extração e procurar conteúdo ausente
 - [x] Relatório de cobertura, arquitetura e esquema de dados
-- [ ] Aprovação do plano
+- [x] Aprovação do plano (22/12/2026)
 
 ## Fase 1. Fundação
 
 Entregas: repositório, backend e frontend mínimos, `campanhas.db` com Alembic, barra lateral completa, temas, logs, backup manual e testes automáticos.
 
 Pronta quando:
-- Um comando instala e outro inicia o app no Windows.
-- Uma campanha criada na tela continua lá após reiniciar.
-- Um backup é restaurado com sucesso em um teste.
-- O teste de arquitetura impede `rules_engine` de importar banco ou IA.
-- `.gitignore` bloqueia PDFs, bancos e `.env`, com teste.
+- [ ] Um comando instala e outro inicia o app no Windows. *Testado em Linux; falta executar em um Windows.*
+- [x] Uma campanha criada na tela continua lá após reiniciar.
+- [x] Um backup é restaurado com sucesso em um teste.
+- [x] O teste de arquitetura impede `rules_engine` de importar banco ou IA.
+- [x] `.gitignore` bloqueia PDFs, bancos e `.env`, com teste.
 
 ## Fase 2. Base de conhecimento
 
 **2A. PHB:** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
 **2B. DMG:** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
-**2C. MM:** índice, introdução, criaturas, listas do apêndice B. Depende de D-01.
+**2C. MM:** índice, introdução, criaturas, listas do apêndice B, a partir do arquivo de maior resolução.
 
 Inclui a tela de revisão com a imagem da página e a Biblioteca de regras com busca textual.
 
@@ -102,7 +102,7 @@ Pronta quando:
 
 | Risco | Efeito | Resposta |
 |---|---|---|
-| Números errados no MM | Combate e encontros incorretos | D-01, checagens, selo de revisão |
+| Números errados no MM | Combate e encontros incorretos | Leitura dupla, checagens, selo de revisão |
 | Tabelas do DMG com erro de OCR | Tesouros e encontros incorretos | Checagem de faixas e revisão de cada tabela numérica |
 | Interações de classe difíceis de automatizar | Ficha incorreta | Efeitos declarativos, lista pública do que não é automatizado |
 | Termos diferentes entre livros | Ligações quebradas | Glossário (D-04) |

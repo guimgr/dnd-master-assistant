@@ -58,7 +58,7 @@ export const NAVIGATION: NavItem[] = [
     path: '/encontros',
     label: 'Encontros',
     icon: Skull,
-    planned: { phase: 4, summary: 'Montagem de encontros com o orçamento de XP do Livro do Mestre de 2024.' },
+    planned: { phase: 4, summary: 'Montagem de encontros com o provisão de XP do Livro do Mestre de 2024.' },
   },
   {
     path: '/bestiario',

@@ -1,29 +1,26 @@
 # Decisões técnicas
 
-Estados: **proposta** (vale se você aprovar o plano), **aberta** (depende de você), **adotada**.
+Estados: **aberta** (depende de você), **aprovada** (com o plano, em 22/12/2026) e **adotada** (tomada durante a implementação).
 Versões consultadas em 22/12/2026 no PyPI e no npm.
 
 ## Abertas
 
-### D-01. Livro dos Monstros
-
-O arquivo atual tem cerca de 72 dpi, e só 1 em cada 4 linhas de PV sai bem formada no OCR ([dados](SOURCE_COVERAGE.md#livro-dos-monstros)).
-
-- **A. Trocar pelo arquivo sem compressão (recomendada).** Reduz a revisão manual e o risco de número errado.
-- **B. Seguir com o atual.** Leitura dupla, checagens aritméticas e revisão humana das divergências.
-
-As duas opções usam o mesmo código. As fases 1 a 3 não dependem desta escolha.
-
 ### D-02. Tradução do Livro do Jogador
 
 O PHB enviado é uma tradução não oficial. O DMG e o MM são os oficiais em português.
+
+Enquanto não houver resposta, o trabalho segue pela opção A.
 
 - **A. Usar o arquivo atual e identificar a origem em cada citação (recomendada).** O livro está completo e o texto é limpo.
 - **B. Trocar pela edição oficial em português, se você a tiver.** Elimina as diferenças de termos.
 
 Trocar depois exige reimportar o livro e conferir as chaves dos registros. Não afeta fichas nem campanhas já salvas, desde que as chaves sejam mantidas.
 
-## Propostas
+## Aprovadas
+
+### D-01. Livro dos Monstros
+
+Resolvida em 22/12/2026: Gab enviou o arquivo sem compressão, com cerca de três vezes a resolução. Ele passa a ser a fonte do `mm`, e o comprimido não é mais usado. As linhas de PV bem formadas no OCR simples passaram de 25% para 63% ([dados](SOURCE_COVERAGE.md#livro-dos-monstros)). A leitura dupla e a revisão humana continuam necessárias.
 
 ### D-03. Dois arquivos SQLite
 
@@ -63,7 +60,7 @@ Durante o desenvolvimento, FastAPI e Vite separados. Na versão instalada, o Fas
 
 ### D-10. Bibliotecas do frontend
 
-Além do que a especificação pede: TanStack Query (dados do servidor), um componente acessível de base (Radix) e Vitest com Playwright para testes. Nada além disso sem uma decisão registrada aqui.
+Além do que a especificação pede: React Router (rotas), TanStack Query (dados do servidor), Lucide (ícones), a fonte Cinzel servida localmente e Vitest com Testing Library para testes. As janelas usam o elemento `<dialog>` do navegador, o que dispensou o Radix. Playwright entra quando houver testes de ponta a ponta no repositório. Nada além disso sem uma decisão registrada aqui.
 
 ### D-11. Regras da edição correta
 
@@ -77,10 +74,22 @@ PDFs, textos extraídos, bancos e índices nunca são versionados. Testes que pr
 
 ### D-13. Ordem de desenvolvimento
 
-O PHB é importado primeiro, e a Fase 3 começa assim que ele estiver validado. O MM segue em paralelo. Assim o problema de D-01 não bloqueia as fichas.
+O PHB é importado primeiro, e a Fase 3 começa assim que ele estiver validado. O MM segue em paralelo. Assim a revisão do MM não bloqueia as fichas.
 
 ## Adotadas
 
 ### D-14. Especificação preservada
 
 O CLAUDE.md enviado está copiado sem alteração em `docs/ESPECIFICACAO.md`. O novo CLAUDE.md do repositório é um resumo operacional. O arquivo original na raiz do projeto não foi alterado.
+
+### D-15. Tipos da interface gerados da API
+
+`scripts/gerar_tipos.py` grava o contrato em `frontend/src/types/`. Um teste do backend falha se ele ficar desatualizado. O gerador roda por `npx` porque ainda não aceita TypeScript 7 como dependência.
+
+### D-16. Restauração sem trocar o arquivo
+
+A restauração copia o backup para dentro do banco aberto, pela API do SQLite. No Windows, trocar um arquivo em uso falharia. Antes, o estado atual é guardado em outro backup; se algo falhar, ele volta.
+
+### D-17. Porta 8765
+
+Evita conflito com a porta 8000, comum em outros programas. Pode ser alterada em `.env`.

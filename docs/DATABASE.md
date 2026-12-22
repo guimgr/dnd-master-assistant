@@ -1,6 +1,6 @@
 # Banco de dados
 
-Status: esquema proposto na Fase 0. Os nomes podem mudar na implementação; as regras gerais, não.
+Status: esquema aprovado. Criadas até agora: `campanha` e `historico` (migração 0001). As outras tabelas entram com seus módulos.
 
 ## Regras gerais
 
@@ -125,7 +125,7 @@ A cópia congelada evita que uma correção no bestiário mude um combate em and
 
 ### IA e auditoria
 
-`conversa`, `mensagem`, `citacao`, `proposta_ia` (alteração sugerida, estado pendente, aceita ou recusada) e `historico` (entidade, campo, antes, depois, autor, data).
+`conversa`, `mensagem`, `citacao`, `proposta_ia` (alteração sugerida, estado pendente, aceita ou recusada) e `historico` (entidade, ação, campos antes, campos depois, data; o autor entra com o modo multiplayer).
 
 ## Migrações e backup
 

@@ -1,6 +1,6 @@
 # Arquitetura
 
-Status: proposta da Fase 0, aguardando aprovação. Nada aqui foi implementado.
+Status: aprovada em 22/12/2026. Implementado até agora: API, `campanhas.db`, backup e a base da interface. O que existe de fato está em [PROGRESS.md](PROGRESS.md).
 As razões de cada escolha estão em [DECISIONS.md](DECISIONS.md); os códigos `D-xx` apontam para lá.
 
 ## Visão geral
