@@ -11,18 +11,27 @@ from app.core.config import get_settings
 from ingestion.dmg import livro as dmg
 from ingestion.gravacao import save
 from ingestion.imagens import render_pages
+from ingestion.leitura import is_reading, keep_reading
 from ingestion.livro import Book, Source
 from ingestion.pdf import PdfBook
 from ingestion.phb import livro as phb
 
 READERS = [phb, dmg]
+MAX_WARNINGS = 8
 
 
 def main() -> int:
     settings = get_settings()
     parser = argparse.ArgumentParser(prog="python -m ingestion", description=__doc__)
-    parser.add_argument("arquivos", nargs="*", type=Path, help="PDFs dos livros")
-    files = parser.parse_args().arquivos
+    parser.add_argument("arquivos", nargs="*", type=Path, help="PDFs e arquivo de correções")
+    given = parser.parse_args().arquivos
+    for path in filter(is_reading, given):
+        if not path.is_file():
+            print(f"Arquivo não encontrado: {path}")
+            return 1
+        keep_reading(path, settings.books_dir)
+        print(f"Arquivo de correções guardado: {path.name}")
+    files = [path for path in given if not is_reading(path)]
     if not files:
         settings.books_dir.mkdir(parents=True, exist_ok=True)
         files = sorted(settings.books_dir.glob("*.[pP][dD][fF]"))
@@ -72,7 +81,9 @@ def import_book(path: Path) -> bool:
             print("  O texto entrou, mas faltam imagens das páginas. Repita a importação.")
     except Exception:  # Um livro com problema não impede os outros.
         traceback.print_exc()
-        print("  Este livro não foi importado. Feche o aplicativo e tente de novo.")
+        print(
+            "  Este livro não foi importado. Mande uma foto desta tela para quem cuida do programa."
+        )
         return False
     finally:
         pdf.close()
@@ -84,8 +95,12 @@ def report(book: Book, seconds: float) -> None:
     pending = sum(1 for record in book.records if record.problems)
     print(f"  {book.title}: {len(book.records)} registros em {seconds:.0f} s.")
     print(f"  {pending} registros têm divergências para você revisar no aplicativo.")
-    for problem in book.problems:
+    for problem in book.problems[:MAX_WARNINGS]:
         print(f"  Aviso: {problem}")
+    if len(book.problems) > MAX_WARNINGS:
+        print(f"  E mais {len(book.problems) - MAX_WARNINGS} avisos.")
+    if book.action:
+        print(f"\n  ATENÇÃO: {book.action}")
 
 
 if __name__ == "__main__":

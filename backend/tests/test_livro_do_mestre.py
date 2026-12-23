@@ -7,8 +7,8 @@ import pytest
 
 from app.core.config import Settings
 from ingestion.dmg import livro as dmg
-from ingestion.dmg.registros import ITEM, _hazards, _items, _poisons, rarities
-from ingestion.dmg.validacao import EXPECTED, _check_budget, _check_items, _check_rolls
+from ingestion.dmg.registros import ITEM, extract, rarities
+from ingestion.dmg.validacao import EXPECTED, _check_budget, _check_items, _check_rolls, validate
 from ingestion.estrutura import build_tree
 from ingestion.layout import Heading, Paragraph, Table
 from ingestion.livro import Source
@@ -38,6 +38,11 @@ def items_tree(kind, listed="Comuns"):
     ])  # fmt: skip
 
 
+def records_of(root):
+    """Só há um capítulo em cada árvore de teste; a falta dos outros vira aviso."""
+    return extract(root, [], checked=False)[0]
+
+
 @pytest.mark.parametrize(
     ("printed", "expected"),
     [
@@ -63,7 +68,7 @@ def test_item_line():
 
 def test_item_agrees_with_the_random_table():
     root = items_tree("Item maravilhoso, comum")
-    items = list(_items(root))
+    items = records_of(root)
     assert [item.key for item in items] == ["dmg:item_magico:colher-de-sopa"]
     assert _check_items(root, items) == []
     assert items[0].problems == []
@@ -71,7 +76,7 @@ def test_item_agrees_with_the_random_table():
 
 def test_item_with_another_rarity_needs_review():
     root = items_tree("Item maravilhoso, raro (requer sintonização)")
-    items = list(_items(root))
+    items = records_of(root)
     _check_items(root, items)
     assert items[0].content.sintonizacao
     assert items[0].problems == [("raridades", "raro", "Comum (tabelas)")]
@@ -83,7 +88,7 @@ def test_hazard_with_two_severities():
         heading(4, "Panela Quente"),
         text("*Perigo mortal (níveis 1 a 4) ou perigo incômodo (níveis 5 a 10)*"),
     ])  # fmt: skip
-    (hazard,) = _hazards(root)
+    (hazard,) = records_of(root)
     assert [(s.gravidade, s.nivel_minimo, s.nivel_maximo) for s in hazard.content.gravidades] == [
         ("mortal", 1, 4), ("incômoda", 5, 10),
     ]  # fmt: skip
@@ -95,7 +100,7 @@ def test_poison_price_comes_from_the_title():
         heading(4, "Leite Azedo (1.500 PO)"),
         text("*Veneno de ingestão*"),
     ])  # fmt: skip
-    (poison,) = _poisons(root)
+    (poison,) = records_of(root)
     assert (poison.name, poison.content.custo_pc) == ("Leite Azedo", 150_000)
 
 
@@ -120,6 +125,22 @@ def test_budget_must_grow():
     assert _check_budget(build_tree([heading(1, "XP"), table(title, columns, *rows)])) == []
     rows[4][2] = "10"
     assert _check_budget(build_tree([heading(1, "XP"), table(title, columns, *rows)]))
+
+
+def test_what_ocr_broke_is_reported_and_the_rest_is_kept():
+    root = build_tree([
+        heading(1, "1TENS MÁGlCOS DE À A Z"),
+        heading(4, "Colher de Sopa"),
+        text("*Item maravilhoso, comum*"),
+        heading(4, "Garfo Torto"),
+        text("*Item maravilhoso, rarn*"),
+    ])  # fmt: skip
+    records, problems = extract(root, [], checked=False)
+    assert [record.name for record in records] == ["Colher de Sopa"]
+    assert "não foi possível ler: Garfo Torto" in problems
+    assert validate(root, records)  # Tabelas ausentes viram aviso, não erro.
+    with pytest.raises(LookupError):
+        extract(root, [])
 
 
 # O PDF de verdade. Só roda onde o livro e a leitura conferida existem em data/livros.
@@ -165,3 +186,15 @@ def test_encounter_budget(book):
     tables = [t for t in book.root.tables() if t.title == "Provisão de XP por Personagem"]
     assert tables[0].rows[0] == ["1", "50", "75", "100"]
     assert len(tables[0].rows) == 20
+
+
+def test_book_without_the_reading_still_enters(book, tmp_path):
+    folder = Settings(_env_file=None).books_dir
+    path = next(p for p in folder.glob("*.[pP][dD][fF]") if "MESTRE" in p.name.upper())
+    pdf = PdfBook(path)
+    try:
+        rough = dmg.read_source(Source(pdf, path, "outro", tmp_path))
+    finally:
+        pdf.close()
+    assert "falta o arquivo de correções" in rough.action and book.action == ""
+    assert len(rough.records) > 350

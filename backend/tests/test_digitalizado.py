@@ -8,7 +8,7 @@ import pytest
 from ingestion.colunas import finish_tables, read_columns
 from ingestion.digitalizado import BODY, HEADINGS, LEAD, NOISE, TABLE_TITLE, interpret
 from ingestion.layout import Table
-from ingestion.leitura import load_reading
+from ingestion.leitura import keep_reading, load_reading
 from ingestion.numeros import die_of, fix_dice, repair_rolls
 from ingestion.pdf import Line, Page, Raster, Rect, Span
 from ingestion.texto import Vocabulary
@@ -202,3 +202,30 @@ def test_checked_reading_corrects_the_page(reading):
 def test_checked_reading_is_only_for_its_own_pdf(reading, tmp_path):
     assert load_reading(tmp_path, "dmg", "outro") is None
     assert load_reading(tmp_path, "mm", "abc") is None
+
+
+def test_reading_is_found_under_the_names_browsers_give(tmp_path):
+    content = json.dumps({"livro": "dmg", "sha256": "abc", "paginas": {}}).encode()
+    folder = tmp_path / "livros"
+    for index, (name, data) in enumerate(
+        [("dmg.json (1).gz", gzip.compress(content)), ("dmg.json", content)]
+    ):
+        downloaded = tmp_path / name
+        downloaded.write_bytes(data)
+        target = folder / str(index)
+        keep_reading(downloaded, target)
+        keep_reading(downloaded, target)
+        assert len(list(target.iterdir())) == 1
+        assert load_reading(target, "dmg", "abc") is not None
+
+
+def test_damaged_reading_is_ignored_and_never_overwritten(tmp_path):
+    folder = tmp_path / "livros"
+    folder.mkdir()
+    (folder / "dmg.json.gz").write_bytes(b"\x1f\x8bquebrado")
+    assert load_reading(folder, "dmg", "abc") is None
+    good = tmp_path / "dmg.json.gz"
+    good.write_bytes(gzip.compress(b'{"sha256": "abc", "paginas": {}}'))
+    keep_reading(good, folder)
+    assert load_reading(folder, "dmg", "abc") is not None
+    assert (folder / "dmg.json.gz").read_bytes() == b"\x1f\x8bquebrado"

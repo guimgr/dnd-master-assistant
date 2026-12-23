@@ -15,8 +15,8 @@ export const MANUAL: Capitulo[] = [
     abrir: { rotulo: 'Biblioteca de regras', path: '/regras' },
     passos: [
       'Copie os PDFs para a pasta **livros**, dentro da pasta dos dados. O endereço dela está em **Configurações**, no quadro Sistema.',
-      'Se você tem o arquivo **dmg.json.gz**, copie para a mesma pasta. Ele corrige a leitura do Livro do Mestre.',
-      'Execute **importar_livros.bat**, na pasta do aplicativo, ou o atalho **Importar livros** do menu Iniciar.',
+      'Arraste o arquivo **dmg.json.gz** para cima de **importar_livros.bat**. Ele corrige a leitura do Livro do Mestre, que é digitalizado. Sem ele, faltam registros e há números errados.',
+      'A importação começa sozinha. Para repetir, execute **importar_livros.bat**, na pasta do aplicativo, ou o atalho **Importar livros** do menu Iniciar.',
       'Recarregue a página. Se quiser repetir a importação depois, suas correções continuam valendo.',
     ],
   },

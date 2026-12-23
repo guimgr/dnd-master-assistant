@@ -122,7 +122,9 @@ def _candidates(name: str) -> Iterator[str]:
 
 
 def _check_facilities(root: Section, facilities: Iterable[Record]) -> list[str]:
-    table = next(t for t in _tables(root) if "Instalação Especial" in t.columns)
+    table = next((t for t in _tables(root) if "Instalação Especial" in t.columns), None)
+    if table is None or any(len(row) != 4 for row in table.rows):
+        return ["tabela de instalações especiais não foi lida"]
     listed = {slug(plain(row[1])): [plain(cell).rstrip("*.") for cell in row] for row in table.rows}
     for record in facilities:
         content: InstalacaoBastiao = record.content
@@ -143,8 +145,11 @@ def _check_facilities(root: Section, facilities: Iterable[Record]) -> list[str]:
 
 def _check_budget(root: Section) -> list[str]:
     """A provisão de XP cresce com o nível e com a dificuldade, sem falhas de leitura."""
-    table = next(t for t in _tables(root) if t.title == "Provisão de XP por Personagem")
-    rows = [[int(cell.replace(".", "")) for cell in row] for row in table.rows]
+    table = next((t for t in _tables(root) if t.title == "Provisão de XP por Personagem"), None)
+    cells = [[cell.replace(".", "") for cell in row] for row in table.rows] if table else []
+    if not cells or any(len(row) != 4 or not all(map(str.isdecimal, row)) for row in cells):
+        return ["provisão de XP: a tabela tem números ilegíveis"]
+    rows = [[int(cell) for cell in row] for row in cells]
     problems = []
     if [row[0] for row in rows] != list(range(1, 21)):
         problems.append("provisão de XP: níveis fora de ordem")

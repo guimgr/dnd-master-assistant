@@ -5411,6 +5411,11 @@ export interface components {
             };
             /** Problemas */
             problemas: string[];
+            /**
+             * Acao
+             * @description O que fazer para importar melhor. Vazio se está completo.
+             */
+            acao: string;
         };
         /** LojaLista */
         LojaLista: {

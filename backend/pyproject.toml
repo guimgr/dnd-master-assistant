@@ -1,6 +1,6 @@
 [project]
 name = "dnd-master-assistant"
-version = "0.1.1"
+version = "0.1.2"
 description = "Assistente local para jogadores e mestres de D&D 5.5e"
 requires-python = ">=3.12"
 dependencies = [

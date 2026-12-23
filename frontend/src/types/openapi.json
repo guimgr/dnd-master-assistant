@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "D&D 5.5e Master Assistant",
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "paths": {
     "/api/armadilhas": {
@@ -15390,6 +15390,11 @@
             },
             "type": "array",
             "title": "Problemas"
+          },
+          "acao": {
+            "type": "string",
+            "title": "Acao",
+            "description": "O que fazer para importar melhor. Vazio se está completo."
           }
         },
         "type": "object",
@@ -15400,7 +15405,8 @@
           "origem_traducao",
           "importado_em",
           "registros",
-          "problemas"
+          "problemas",
+          "acao"
         ],
         "title": "LivroImportado"
       },

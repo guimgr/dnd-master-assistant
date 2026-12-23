@@ -78,6 +78,7 @@ class BibliotecaService:
                     importado_em=book.importado_em,
                     registros=book.relatorio["registros"],
                     problemas=book.relatorio["problemas"],
+                    acao=book.relatorio.get("acao", ""),
                 )
                 for book in books.scalars(select(Livro).order_by(Livro.titulo))
             ]

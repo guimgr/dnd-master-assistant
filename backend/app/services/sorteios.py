@@ -161,7 +161,8 @@ class SorteioService:
         found = next((item for item in self._tables.values() if item[0].titulo == titulo), None)
         if found is None:
             raise ConflictError(
-                f"A tabela “{titulo}” não está nos livros importados. Importe-os primeiro."
+                f"A tabela “{titulo}” não está nos livros importados. "
+                "Veja o aviso na Biblioteca de regras."
             )
         return found
 

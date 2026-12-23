@@ -17,6 +17,7 @@ const biblioteca = {
       importado_em: '2026-12-22T12:00:00Z',
       registros: { magia: 2 },
       problemas: [],
+      acao: 'falta o arquivo de correções.',
     },
   ],
   pasta_livros: 'C:\\app\\data\\livros',

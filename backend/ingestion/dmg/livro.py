@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import replace
+from pathlib import Path
 
 from ingestion.colunas import (
     COLUMN_SLACK,
@@ -28,7 +29,7 @@ from ingestion.dmg.registros import extract
 from ingestion.dmg.validacao import CROSS_CHECKED, validate
 from ingestion.estrutura import Section, build_tree
 from ingestion.layout import SENTENCE_END, Block, Box, Heading, Paragraph, Table, build_blocks
-from ingestion.leitura import Reading, load_reading
+from ingestion.leitura import Reading, load_reading, reading_files
 from ingestion.livro import Book, ImportedPage, Source
 from ingestion.numeros import fix_dice
 from ingestion.pdf import Line, Page, PdfBook, Rect, Span
@@ -62,7 +63,24 @@ def recognizes(pdf: PdfBook) -> bool:
 def read_source(source: Source) -> Book:
     """Sem o arquivo de leitura conferida o livro também entra, mas com mais erros do OCR."""
     reading = load_reading(source.readings_dir, CODE, source.sha256)
-    return read(interpret_book(source.path, len(source.pdf)), reading)
+    book = read(interpret_book(source.path, len(source.pdf)), reading)
+    if reading is None:
+        book.action = _missing_reading(source.readings_dir)
+    return book
+
+
+def _missing_reading(folder: Path) -> str:
+    name = f"{CODE}.json.gz"
+    found = ", ".join(path.name for path in reading_files(folder, CODE))
+    reason = (
+        f"o arquivo de correções ({found}) está danificado ou foi feito para outro PDF."
+        if found
+        else f"falta o arquivo de correções {name}."
+    )
+    return (
+        f"{reason} O livro entrou só com a leitura automática: faltam registros, e há tabelas e "
+        f"números errados. Arraste {name} para cima de importar_livros.bat para corrigir."
+    )
 
 
 def read(pages: list[Page], reading: Reading | None = None) -> Book:
@@ -70,12 +88,8 @@ def read(pages: list[Page], reading: Reading | None = None) -> Book:
     reading = reading or Reading()
     root = build_tree(read_blocks(pages, reading))
     _add_maps(root)
-    records = extract(root, reading.creatures)
-    problems = validate(root, records)
-    if not checked:
-        problems.insert(
-            0, f"sem {CODE}.json.gz feito para este PDF: tabelas e números com mais erros"
-        )
+    records, problems = extract(root, reading.creatures, checked=checked)
+    problems += validate(root, records)
     return Book(
         code=CODE,
         title=TITLE,

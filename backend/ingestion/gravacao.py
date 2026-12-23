@@ -78,7 +78,7 @@ def _insert(connection: Connection, book: Book, sha256: str) -> None:
             deslocamento_pagina=book.page_offset,
             versao_extrator=__version__,
             importado_em=utc_now(),
-            relatorio={"registros": counts, "problemas": book.problems},
+            relatorio={"registros": counts, "problemas": book.problems, "acao": book.action},
         )
     )
     connection.execute(

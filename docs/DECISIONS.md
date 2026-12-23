@@ -275,3 +275,7 @@ O instalador é feito com Inno Setup, por usuário, sem senha de administrador. 
 ### D-46. Interface sem divisão em partes
 
 O aplicativo inteiro tem 678 kB (194 kB compactados) e vem do próprio computador. Com o processador 6 vezes mais lento, a primeira tela abre em cerca de meio segundo e as outras em um quarto. Dividir o código traria erros ao atualizar com a página aberta, sem ganho perceptível.
+
+### D-47. Livro do Mestre sem o arquivo de correções
+
+Com `dmg.json.gz`, uma falha de leitura é erro do programa e interrompe a importação do livro. Sem ele, o que o OCR estragou fica de fora e vira aviso, e os registros são procurados no livro todo, porque os títulos de capítulo não são confiáveis. A pessoa é avisada de que o livro está incompleto. O arquivo tem texto do livro, por isso não vai no pacote nem no repositório.

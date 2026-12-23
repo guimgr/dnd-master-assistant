@@ -197,6 +197,7 @@ function Browse({ biblioteca }: { biblioteca: Biblioteca }) {
       )}
       {biblioteca.livros.map((livro) => (
         <Panel key={livro.codigo} title={livro.titulo}>
+          {livro.acao && <p className="mb-3 rounded-md border border-perigo p-3 text-sm">Atenção: {livro.acao}</p>}
           <p className="mb-3 text-sm text-suave">
             Edição de {livro.edicao}, tradução {livro.origem_traducao}.{' '}
             <Link to={`/regras/livros/${livro.codigo}`} className="text-destaque underline">

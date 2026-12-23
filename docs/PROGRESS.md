@@ -8,6 +8,11 @@ Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, p
 
 ## Concluído
 
+**Correção 0.1.2**
+
+- Sem `dmg.json.gz`, a importação do Livro do Mestre parava em um título lido errado pelo OCR. Agora ele entra com o que dá para ler (399 de 457 registros, com tabelas e números errados), e a importação e a Biblioteca de regras avisam o que falta e o que fazer.
+- O arquivo de correções pode ser arrastado para cima de `importar_livros.bat`, e vale mesmo se o navegador mudou o nome ou descompactou.
+
 **Correção 0.1.1**
 
 - A importação parava no Windows ao gerar as imagens das páginas, e os livros seguintes não eram lidos. Ela só tinha sido testada em Linux. Agora os processos funcionam do mesmo modo em todos os sistemas, um erro em um livro não impede os outros, e o pacote é testado no Windows importando dois livros falsos do começo ao fim.

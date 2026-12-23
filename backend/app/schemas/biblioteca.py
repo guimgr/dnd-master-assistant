@@ -19,6 +19,7 @@ class LivroImportado(BaseModel):
     importado_em: datetime
     registros: dict[str, int]
     problemas: list[str]
+    acao: str = Field(description="O que fazer para importar melhor. Vazio se está completo.")
 
 
 class Biblioteca(BaseModel):

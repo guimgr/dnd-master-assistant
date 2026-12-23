@@ -39,3 +39,5 @@ class Book:
     # Categorias comparadas com outra parte do livro ou com contas que precisam fechar.
     cross_checked: set[str]
     problems: list[str]
+    # O que a pessoa pode fazer para importar melhor.
+    action: str = ""

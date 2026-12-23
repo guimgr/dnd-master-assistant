@@ -5,7 +5,9 @@ só para o PDF cuja soma SHA-256 está escrita nele. A importação funciona sem
 """
 
 import gzip
+import hashlib
 import json
+import zlib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -26,6 +28,7 @@ from ingestion.pdf import Line, Page, Rect, Span
 # Níveis escritos no arquivo: 0 é texto comum e 6, texto que abre com destaque.
 ROLES = {0: BODY, 5: TABLE_TITLE, **HEADINGS}
 OPENING_LEVEL = 6
+GZIP = b"\x1f\x8b"
 
 
 @dataclass(frozen=True)
@@ -101,12 +104,53 @@ def _block(block: str | dict, page: int) -> Block:
 
 
 def load_reading(folder: Path, book: str, digest: str) -> Reading | None:
-    path = folder / f"{book}.json.gz"
-    if not path.is_file():
+    """A leitura feita para este PDF, mesmo que o arquivo tenha sido renomeado ao baixar."""
+    for path in reading_files(folder, book):
+        data = _open(path)
+        if data and data.get("sha256") == digest:
+            return _parse(data)
+    return None
+
+
+def keep_reading(path: Path, folder: Path) -> None:
+    """Guarda na pasta dos livros um arquivo de correções entregue à parte, sem apagar outro."""
+    content = path.read_bytes()
+    if content in (other.read_bytes() for other in reading_files(folder, "")):
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    name = path.name
+    if (folder / name).exists():
+        name = f"{name.split('.')[0]}-{hashlib.sha256(content).hexdigest()[:8]}.json.gz"
+    (folder / name).write_bytes(content)
+
+
+def is_reading(path: Path) -> bool:
+    return ".json" in path.name.lower()
+
+
+def reading_files(folder: Path, book: str) -> list[Path]:
+    """`dmg.json.gz`, `dmg.json (1).gz` ou `dmg.json`, já descompactado pelo navegador."""
+    if not folder.is_dir():
+        return []
+    return sorted(
+        path
+        for path in folder.iterdir()
+        if path.name.lower().startswith(book) and is_reading(path) and path.is_file()
+    )
+
+
+def _open(path: Path) -> dict | None:
+    try:
+        content = path.read_bytes()
+        if content.startswith(GZIP):
+            content = gzip.decompress(content)
+        data = json.loads(content)
+    except (OSError, EOFError, ValueError, zlib.error):
         return None
-    data = json.loads(gzip.decompress(path.read_bytes()))
-    if data["sha256"] != digest:
-        return None
+    return data if isinstance(data, dict) else None
+
+
+def _parse(data: dict) -> Reading:
     reading = Reading()
     for number, content in data["paginas"].items():
         page = int(number)

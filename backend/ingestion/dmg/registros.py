@@ -1,7 +1,7 @@
 """Extrai os registros do Livro do Mestre a partir da árvore de seções."""
 
 import re
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 
 from app.schemas.registros import Categoria, Raridade
 from ingestion.campos import fields_of, make_record, money, traits_of
@@ -36,6 +36,8 @@ SEVERITY = re.compile(
     r" \(níveis (?P<low>\d+) a (?P<high>\d+)\)",
     re.I,
 )
+TRAP = re.compile(r"armadilha (?:mortal|incômoda) \(", re.I)
+HAZARD = re.compile(r"perigo (?:mortal|incômodo) \(", re.I)
 POISON = re.compile(r"^Veneno de (?P<kind>contato|ferimento|inalação|ingestão)$")
 PRICED = re.compile(r"^(?P<name>.+?) \((?P<price>[\d.]+ P[CPEOL])\)$")
 SIEGE = re.compile(r"^Objeto (?P<size>\w+)$")
@@ -43,21 +45,40 @@ GIFT = re.compile(r"^Presente sobrenatural \((?P<kind>bênção|mercê)\)$")
 DAMAGE = re.compile(r"^(?P<dice>\d+d\d+) (?P<kind>\w+)$")
 
 
-def extract(root: Section, creatures: list[Creature]) -> list[Record]:
+def extract(
+    root: Section, creatures: list[Creature], *, checked: bool = True
+) -> tuple[list[Record], list[str]]:
+    """Registros e avisos. Sem a leitura conferida, o que o OCR estragou fica de fora e é avisado.
+
+    Com ela, uma falha é erro do programa e interrompe a importação.
+    """
     records: list[Record] = []
-    extractors: list[Callable[[Section], Iterator[Record]]] = [
-        _items, _facilities, _traps, _hazards, _poisons, _siege, _gifts, _contagions, _firearms,
-    ]  # fmt: skip
-    for extractor in extractors:
-        records += extractor(root)
+    problems: list[str] = []
+
+    def attempt(title: str, build: Callable[[], Iterable[Record]]) -> None:
+        try:
+            records.extend(build())
+        except (LookupError, ValueError):
+            if checked:
+                raise
+            problems.append(f"não foi possível ler: {title}")
+
+    for title, pattern, build in TYPED:
+        # Sem a leitura conferida os títulos de capítulo não são confiáveis. A linha que
+        # classifica o registro é própria de cada tipo e basta para achá-lo no livro todo.
+        for section, match in _typed(root.find(title) if checked else root, pattern):
+            attempt(section.title, lambda b=build, s=section, m=match: [b(s, m)])
+    attempt("Armas de Fogo e Explosivos", lambda: list(_firearms(root)))
     for creature in creatures:
-        section, box = _box_of(root, creature)
-        record = make_record(
-            CODE, "criatura", section, creature.name, creature.content, covers=False
-        )
-        record.page, record.blocks, record.covers = creature.page, box.blocks, []
-        records.append(record)
-    return records
+        attempt(creature.name, lambda creature=creature: [_creature(root, creature)])
+    return records, problems
+
+
+def _creature(root: Section, creature: Creature) -> Record:
+    section, box = _box_of(root, creature)
+    record = make_record(CODE, "criatura", section, creature.name, creature.content, covers=False)
+    record.page, record.blocks, record.covers = creature.page, box.blocks, []
+    return record
 
 
 def rarities(text: str) -> list[Raridade]:
@@ -68,9 +89,9 @@ def rarities(text: str) -> list[Raridade]:
     return [RARITY[part.strip()] for part in parts]
 
 
-def _typed(root: Section, title: str, pattern: re.Pattern) -> Iterator[tuple[Section, re.Match]]:
+def _typed(chapter: Section, pattern: re.Pattern) -> Iterator[tuple[Section, re.Match]]:
     """Subseções cuja primeira linha, em itálico, classifica o registro."""
-    for section in root.find(title).walk():
+    for section in chapter.walk():
         paragraphs = section.paragraphs()
         match = pattern.match(plain(paragraphs[0].text)) if paragraphs else None
         if match and paragraphs[0].text.startswith("*"):
@@ -82,29 +103,27 @@ def _record(category: Categoria, section: Section, data: dict, name: str = "") -
     return record
 
 
-def _items(root: Section) -> Iterator[Record]:
-    for section, match in _typed(root, ITEMS, ITEM):
-        yield _record("item_magico", section, {
-            "categoria": match["category"],
-            "subtipo": match["subtype"],
-            "raridades": rarities(match["rarity"]),
-            "raridade_texto": match["rarity"],
-            "sintonizacao": bool(match["attunement"]),
-            "sintonizacao_requisito": match["requirement"],
-        })  # fmt: skip
+def _item(section: Section, match: re.Match) -> Record:
+    return _record("item_magico", section, {
+        "categoria": match["category"],
+        "subtipo": match["subtype"],
+        "raridades": rarities(match["rarity"]),
+        "raridade_texto": match["rarity"],
+        "sintonizacao": bool(match["attunement"]),
+        "sintonizacao_requisito": match["requirement"],
+    })  # fmt: skip
 
 
-def _facilities(root: Section) -> Iterator[Record]:
-    for section, match in _typed(root, "Bastiões", FACILITY):
-        fields = {name: value.rstrip(".") for name, value in fields_of(section).items()}
-        requirement = fields["Pré-requisito"]
-        yield _record("instalacao_bastiao", section, {
-            "nivel": int(match["level"]),
-            "pre_requisito": None if requirement == "Nenhum" else requirement,
-            "espaco": fields["Espaço"],
-            "contratados": fields["Contratados"],
-            "ordem": fields["Ordem"],
-        })  # fmt: skip
+def _facility(section: Section, match: re.Match) -> Record:
+    fields = {name: value.rstrip(".") for name, value in fields_of(section).items()}
+    requirement = fields["Pré-requisito"]
+    return _record("instalacao_bastiao", section, {
+        "nivel": int(match["level"]),
+        "pre_requisito": None if requirement == "Nenhum" else requirement,
+        "espaco": fields["Espaço"],
+        "contratados": fields["Contratados"],
+        "ordem": fields["Ordem"],
+    })  # fmt: skip
 
 
 def _severities(section: Section) -> list[dict]:
@@ -118,55 +137,48 @@ def _severities(section: Section) -> list[dict]:
     ]
 
 
-def _traps(root: Section) -> Iterator[Record]:
-    for section, _ in _typed(root, "Exemplos de Armadilhas", SEVERITY):
-        fields = fields_of(section)
-        yield _record("armadilha", section, {
-            "gravidades": _severities(section),
-            "gatilho": fields["Gatilho"],
-            "duracao": fields["Duração"],
-        })  # fmt: skip
+def _trap(section: Section, _: re.Match) -> Record:
+    fields = fields_of(section)
+    return _record("armadilha", section, {
+        "gravidades": _severities(section),
+        "gatilho": fields["Gatilho"],
+        "duracao": fields["Duração"],
+    })  # fmt: skip
 
 
-def _hazards(root: Section) -> Iterator[Record]:
-    for section, _ in _typed(root, "Exemplos de Perigos", SEVERITY):
-        yield _record("perigo", section, {"gravidades": _severities(section)})
+def _hazard(section: Section, _: re.Match) -> Record:
+    return _record("perigo", section, {"gravidades": _severities(section)})
 
 
-def _poisons(root: Section) -> Iterator[Record]:
-    for section, match in _typed(root, "Exemplos de Venenos", POISON):
-        title = PRICED.match(section.title)
-        yield _record("veneno", section, {
-            "tipo": match["kind"],
-            "custo": title["price"],
-            "custo_pc": money(title["price"]),
-        }, title["name"])  # fmt: skip
+def _poison(section: Section, match: re.Match) -> Record:
+    title = PRICED.match(section.title)
+    return _record("veneno", section, {
+        "tipo": match["kind"],
+        "custo": title["price"],
+        "custo_pc": money(title["price"]),
+    }, title["name"])  # fmt: skip
 
 
-def _siege(root: Section) -> Iterator[Record]:
-    for section, match in _typed(root, "Equipamento de Cerco", SIEGE):
-        fields = fields_of(section)
-        # O texto corrido que vem depois da ação não faz parte dela.
-        actions = [
-            {"nome": trait.nome, "texto": trait.texto.split("\n\n")[0]}
-            for trait in traits_of(section)
-        ]
-        yield _record("equipamento_cerco", section, {
-            "tamanho": match["size"],
-            "classe_armadura": int(fields["Classe de Armadura"]),
-            "pontos_vida": int(fields["Pontos de Vida"]),
-            "acoes": actions,
-        })  # fmt: skip
+def _siege(section: Section, match: re.Match) -> Record:
+    fields = fields_of(section)
+    # O texto corrido que vem depois da ação não faz parte dela.
+    actions = [
+        {"nome": trait.nome, "texto": trait.texto.split("\n\n")[0]} for trait in traits_of(section)
+    ]
+    return _record("equipamento_cerco", section, {
+        "tamanho": match["size"],
+        "classe_armadura": int(fields["Classe de Armadura"]),
+        "pontos_vida": int(fields["Pontos de Vida"]),
+        "acoes": actions,
+    })  # fmt: skip
 
 
-def _gifts(root: Section) -> Iterator[Record]:
-    for section, match in _typed(root, "Presentes Sobrenaturais", GIFT):
-        yield _record("bencao", section, {"tipo": match["kind"]})
+def _gift(section: Section, match: re.Match) -> Record:
+    return _record("bencao", section, {"tipo": match["kind"]})
 
 
-def _contagions(root: Section) -> Iterator[Record]:
-    for section, _ in _typed(root, "Contágios Mágicos", re.compile("^Contágio mágico$")):
-        yield _record("contagio", section, {"efeitos": traits_of(section)})
+def _contagion(section: Section, _: re.Match) -> Record:
+    return _record("contagio", section, {"efeitos": traits_of(section)})
 
 
 def _firearms(root: Section) -> Iterator[Record]:
@@ -229,3 +241,16 @@ def _box_of(root: Section, creature: Creature) -> tuple[Section, Box]:
             if isinstance(block, Box) and block.title == creature.name:
                 return section, block
     raise LookupError(f"Ficha não encontrada: {creature.name}")
+
+
+# Capítulo, linha que classifica o registro logo abaixo do nome, e quem o monta.
+TYPED: list[tuple[str, re.Pattern, Callable[[Section, re.Match], Record]]] = [
+    (ITEMS, ITEM, _item),
+    ("Bastiões", FACILITY, _facility),
+    ("Exemplos de Armadilhas", TRAP, _trap),
+    ("Exemplos de Perigos", HAZARD, _hazard),
+    ("Exemplos de Venenos", POISON, _poison),
+    ("Equipamento de Cerco", SIEGE, _siege),
+    ("Presentes Sobrenaturais", GIFT, _gift),
+    ("Contágios Mágicos", re.compile("^Contágio mágico$"), _contagion),
+]

@@ -15,8 +15,8 @@ Para rodar a partir do código:
 ## Importar os livros
 
 1. Copie os seus PDFs do Livro do Jogador e do Livro do Mestre para a pasta `livros`, dentro da pasta dos dados. O atalho **Pasta dos dados e dos livros** ou `abrir_pasta_dos_dados.bat` abre o lugar certo.
-2. Copie `dmg.json.gz` para a mesma pasta. Ele traz as correções do texto digitalizado do Livro do Mestre e só vale para o PDF com que foi feito. Sem ele a importação funciona, com mais erros.
-3. Execute `importar_livros.bat`. Também dá para arrastar um PDF para cima desse arquivo.
+2. Arraste `dmg.json.gz` para cima de `importar_livros.bat`, ou copie para a mesma pasta. Ele traz as correções do texto digitalizado do Livro do Mestre e só vale para o PDF com que foi feito. Sem ele o livro entra incompleto e com números errados.
+3. Execute `importar_livros.bat`, se a importação ainda não rodou. Também dá para arrastar um PDF para cima desse arquivo.
 4. Abra **Biblioteca de regras** no aplicativo.
 
 A importação pode ser repetida: suas conferências e correções são mantidas. O aplicativo usa só esses dois livros por enquanto.
