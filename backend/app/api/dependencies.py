@@ -4,8 +4,10 @@ from typing import Annotated
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
+from app.ai.computador import read_computer
 from app.rules_engine.catalogo import Catalogo
 from app.services.armadilhas import ArmadilhaService
+from app.services.assistente import AssistenteService
 from app.services.backups import BackupService
 from app.services.bastioes import BastiaoService
 from app.services.biblioteca import BibliotecaService
@@ -44,6 +46,15 @@ def get_biblioteca(
     settings = request.app.state.settings
     return BibliotecaService(
         session, request.app.state.knowledge, settings.books_dir, settings.pages_dir
+    )
+
+
+def get_assistente(
+    request: Request, session: Annotated[Session, Depends(get_session, scope="function")]
+) -> AssistenteService:
+    state = request.app.state
+    return AssistenteService(
+        session, state.acervo, state.fornecedor, state.configuracao_ia, read_computer()
     )
 
 
@@ -140,6 +151,7 @@ Entidades = Annotated[EntidadeService, Depends(get_entidades)]
 Sorteios = Annotated[SorteioService, Depends(get_sorteios)]
 Sessoes = Annotated[SessaoService, Depends(get_sessoes)]
 Personagens = Annotated[PersonagemService, Depends(get_personagens)]
+AssistenteDep = Annotated[AssistenteService, Depends(get_assistente)]
 BibliotecaDep = Annotated[BibliotecaService, Depends(get_biblioteca)]
 Campanhas = Annotated[CampanhaService, Depends(get_campanhas)]
 Backups = Annotated[BackupService, Depends(get_backups)]

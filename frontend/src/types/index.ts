@@ -161,3 +161,15 @@ export type ArmadilhaPropria = Schemas['ArmadilhaPropria'];
 export type ArmadilhaDados = Required<Schemas['ArmadilhaDados']>;
 export type ArmadilhaGravar = { nome: string; dados: ArmadilhaDados; derivado_de?: string | null };
 export type CriarNaCampanha = Pick<Schemas['CriarNaCampanha'], 'nome'> & Partial<Schemas['CriarNaCampanha']>;
+export type EstadoIA = Schemas['EstadoIA'];
+export type PerfilIA = EstadoIA['perfis'][number];
+export type ConfiguracaoIA = Partial<Schemas['ConfiguracaoIA']>;
+export type Pergunta = Pick<Schemas['Pergunta'], 'pergunta'> & Partial<Schemas['Pergunta']>;
+export type Fonte = Schemas['Fonte'];
+export type EventoFim = Schemas['EventoFim'];
+export type EventoIA =
+  | Schemas['EventoFontes']
+  | Schemas['EventoTexto']
+  | EventoFim
+  | Schemas['EventoProgresso']
+  | Schemas['EventoErro'];

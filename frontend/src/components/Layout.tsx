@@ -54,16 +54,14 @@ export function Layout() {
           className={`${open ? 'block' : 'hidden'} px-2 pb-4 lg:block lg:flex-1 lg:overflow-y-auto`}
         >
           <ul className="space-y-0.5">
-            {NAVIGATION.map(({ path, label, icon: Icon, planned }) => (
+            {NAVIGATION.map(({ path, label, icon: Icon }) => (
               <li key={path}>
                 <NavLink
                   to={path}
                   end={path === '/'}
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-md px-3 py-2 text-sm ${
-                      isActive
-                        ? 'bg-destaque text-sobre-destaque'
-                        : `hover:bg-borda/40 ${planned ? 'text-suave' : ''}`
+                      isActive ? 'bg-destaque text-sobre-destaque' : 'hover:bg-borda/40'
                     }`
                   }
                 >

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { Button, ConfirmDialog, ErrorMessage, Loading, PageHeader, Panel } from '@/components/ui';
+import { ConfiguracaoIA } from '@/features/assistente/ConfiguracaoIA';
 import { useTema, type Tema } from '@/hooks/useTema';
 import { api } from '@/services/api';
 import { formatDate, formatSize } from '@/services/formato';
@@ -25,6 +26,9 @@ export function ConfiguracoesPage() {
       <PageHeader title="Configurações" />
       <div className="space-y-6">
         <Aparencia />
+        <Panel title="Assistente de IA">
+          <ConfiguracaoIA />
+        </Panel>
         <Backups />
         <Sistema />
       </div>

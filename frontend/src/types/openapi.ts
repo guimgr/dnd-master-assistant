@@ -74,6 +74,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assistente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Estado */
+        get: operations["get_estado_api_assistente_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistente/configuracao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Configuracao */
+        put: operations["save_configuracao_api_assistente_configuracao_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistente/liberar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unload
+         * @description Tira o modelo da memória do computador.
+         */
+        post: operations["unload_api_assistente_liberar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistente/baixar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download */
+        post: operations["download_api_assistente_baixar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistente/perguntar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask */
+        post: operations["ask_api_assistente_perguntar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bastioes": {
         parameters: {
             query?: never;
@@ -2202,6 +2290,11 @@ export interface components {
             /** Backup Anterior */
             backup_anterior: string;
         };
+        /** BaixarModelo */
+        BaixarModelo: {
+            /** Modelo */
+            modelo: string;
+        };
         /**
          * Base
          * @description Arma, armadura ou munição comum em que a mágica foi feita.
@@ -3203,6 +3296,15 @@ export interface components {
             /** Preco Pc */
             preco_pc?: number | null;
         };
+        /** ComputadorLido */
+        ComputadorLido: {
+            /** Memoria Gb */
+            memoria_gb: number;
+            /** Video Gb */
+            video_gb: number;
+            /** Placa */
+            placa: string;
+        };
         /** Concentracao */
         Concentracao: {
             /**
@@ -3214,6 +3316,13 @@ export interface components {
             id: string;
             /** Em */
             em?: string | null;
+        };
+        /** ConfiguracaoIA */
+        ConfiguracaoIA: {
+            /** Perfil */
+            perfil?: ("livros" | "leve" | "medio" | "alto") | null;
+            /** Modelo */
+            modelo?: string | null;
         };
         /** Conjuracao */
         Conjuracao: {
@@ -4133,6 +4242,33 @@ export interface components {
             /** Concentracao */
             concentracao?: string | null;
         };
+        /** EstadoIA */
+        EstadoIA: {
+            /** Ollama */
+            ollama: boolean;
+            /** Versao */
+            versao: string | null;
+            computador: components["schemas"]["ComputadorLido"];
+            /** Perfis */
+            perfis: components["schemas"]["PerfilLido"][];
+            /**
+             * Recomendado
+             * @enum {string}
+             */
+            recomendado: "livros" | "leve" | "medio" | "alto";
+            configuracao: components["schemas"]["ConfiguracaoIA"];
+            /**
+             * Perfil
+             * @enum {string}
+             */
+            perfil: "livros" | "leve" | "medio" | "alto";
+            /** Modelo */
+            modelo: string | null;
+            /** Pronto */
+            pronto: boolean;
+            /** Modelos Instalados */
+            modelos_instalados: string[];
+        };
         /** Estagio */
         Estagio: {
             /** Id */
@@ -4320,6 +4456,17 @@ export interface components {
              */
             tesouro: number;
         };
+        /** EventoErro */
+        EventoErro: {
+            /**
+             * Tipo
+             * @default erro
+             * @constant
+             */
+            tipo: "erro";
+            /** Detalhe */
+            detalhe: string;
+        };
         /** EventoFeito */
         EventoFeito: {
             /** Sequencia */
@@ -4333,6 +4480,72 @@ export interface components {
              * Format: date-time
              */
             criado_em: string;
+        };
+        /** EventoFim */
+        EventoFim: {
+            /**
+             * Tipo
+             * @default fim
+             * @constant
+             */
+            tipo: "fim";
+            /**
+             * Situacao
+             * @enum {string}
+             */
+            situacao: "respondida" | "nao_encontrada" | "trechos";
+            /**
+             * Texto
+             * @default
+             */
+            texto: string;
+            /**
+             * Citadas
+             * @default []
+             */
+            citadas: number[];
+            /**
+             * Avisos
+             * @default []
+             */
+            avisos: string[];
+            /** Modelo */
+            modelo?: string | null;
+        };
+        /** EventoFontes */
+        EventoFontes: {
+            /**
+             * Tipo
+             * @default fontes
+             * @constant
+             */
+            tipo: "fontes";
+            /** Fontes */
+            fontes: components["schemas"]["Fonte"][];
+        };
+        /** EventoProgresso */
+        EventoProgresso: {
+            /**
+             * Tipo
+             * @default progresso
+             * @constant
+             */
+            tipo: "progresso";
+            /** Baixado */
+            baixado: number;
+            /** Total */
+            total: number;
+        };
+        /** EventoTexto */
+        EventoTexto: {
+            /**
+             * Tipo
+             * @default texto
+             * @constant
+             */
+            tipo: "texto";
+            /** Texto */
+            texto: string;
         };
         /** Exaustao */
         Exaustao: {
@@ -4510,6 +4723,25 @@ export interface components {
              * @default false
              */
             acao: boolean;
+        };
+        /** Fonte */
+        Fonte: {
+            /** Numero */
+            numero: number;
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "registro" | "secao" | "regra";
+            /** Referencia Id */
+            referencia_id: string;
+            /** Titulo */
+            titulo: string;
+            /** Caminho */
+            caminho: string;
+            referencia: components["schemas"]["Referencia"] | null;
+            /** Texto */
+            texto: string;
         };
         /** FugaPedida */
         FugaPedida: {
@@ -5623,6 +5855,38 @@ export interface components {
             valor_lido: string;
             /** Valor Esperado */
             valor_esperado: string;
+        };
+        /** PerfilLido */
+        PerfilLido: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "livros" | "leve" | "medio" | "alto";
+            /** Nome */
+            nome: string;
+            /** Descricao */
+            descricao: string;
+            /** Modelo */
+            modelo: string | null;
+            /** Download Gb */
+            download_gb: number;
+            /** Instalado */
+            instalado: boolean;
+        };
+        /** Pergunta */
+        Pergunta: {
+            /** Pergunta */
+            pergunta: string;
+            /**
+             * Anterior
+             * @default
+             */
+            anterior: string;
+            /** Livro */
+            livro?: ("phb" | "dmg") | null;
+            /** Campanha Id */
+            campanha_id?: string | null;
         };
         /** PericiaFicha */
         PericiaFicha: {
@@ -7202,6 +7466,145 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ArmadilhaPropria"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_estado_api_assistente_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstadoIA"];
+                };
+            };
+        };
+    };
+    save_configuracao_api_assistente_configuracao_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfiguracaoIA"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstadoIA"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unload_api_assistente_liberar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstadoIA"];
+                };
+            };
+        };
+    };
+    download_api_assistente_baixar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BaixarModelo"];
+            };
+        };
+        responses: {
+            /** @description Um evento em JSON por linha. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventoFontes"] | components["schemas"]["EventoTexto"] | components["schemas"]["EventoFim"] | components["schemas"]["EventoProgresso"] | components["schemas"]["EventoErro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_api_assistente_perguntar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Pergunta"];
+            };
+        };
+        responses: {
+            /** @description Um evento em JSON por linha. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventoFontes"] | components["schemas"]["EventoTexto"] | components["schemas"]["EventoFim"] | components["schemas"]["EventoProgresso"] | components["schemas"]["EventoErro"];
                 };
             };
             /** @description Validation Error */

@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     data_dir: Path = ROOT / "data"
     port: int = 8765
     log_level: str = "INFO"
+    ollama_url: str = "http://127.0.0.1:11434"
     frontend_dist: Path = ROOT / "frontend" / "dist"
 
     @property
@@ -34,6 +35,10 @@ class Settings(BaseSettings):
     @property
     def backup_dir(self) -> Path:
         return self._data_root / "backups"
+
+    @property
+    def ai_settings_path(self) -> Path:
+        return self._data_root / "assistente.json"
 
     @property
     def log_dir(self) -> Path:

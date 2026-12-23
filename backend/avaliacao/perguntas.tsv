@@ -1,0 +1,125 @@
+phb	213,215	1d8 cortante	Quanto dano faz uma espada longa?
+phb	12,28,360	acerto critico	O que acontece quando eu tiro 20 natural num ataque?
+phb	365,366	1 hora	Como funciona o descanso curto?
+phb	366	8 horas	Quantas horas dura um descanso longo?
+phb	368	desvantagem em jogadas de ataque	O que a condição envenenado faz?
+phb	29	10 ou mais	Meu personagem caiu a 0 de vida, o que eu rolo?
+phb	29	terceiro fracasso	Quantas falhas até morrer nos testes de morte?
+phb	362,369	imobiliz	Como agarrar um inimigo?
+phb	364	desvantagem	O que faz a condição caído?
+phb	365	metade do dano	Qual a CD do teste de concentração quando levo dano?
+phb	236,365	concentracao	Posso manter concentração em duas magias ao mesmo tempo?
+phb	374	1d6	Quanto dano se leva ao cair de um lugar alto?
+phb	374	20d6	Qual o máximo de dano por queda?
+phb	25,26,364	\+2	Meia cobertura dá quanto de CA?
+phb	25,26,364	\+5	O que é cobertura de três quartos?
+phb	368	furtividade	Como funciona a ação de esconder?
+phb	15,366	ataques? de oportunidade	O que faz a ação Desengajar?
+phb	15,368	destreza	O que acontece quando uso a ação de esquivar?
+phb	369	6	Quantos níveis de exaustão matam?
+phb	369	2 vezes	Qual a penalidade por nível de exaustão?
+phb	374,375	forca	Como faço para saltar em distância?
+phb	374	forca	Qual a altura do salto em altura?
+phb	362	constituicao	Quanto tempo uma criatura consegue prender a respiração?
+phb	248	8d6	Quanto dano faz a bola de fogo?
+phb	306	36 metros	Qual o alcance do míssil mágico?
+phb	266	2d8	Quantos pontos de vida a magia curar ferimentos recupera?
+phb	278	\+5	A magia escudo arcano aumenta a CA em quanto?
+phb	258	constituicao	Como funciona a contramágica?
+phb	313	2d4	O que faz a magia palavra curativa?
+phb	290	invisivel	A magia invisibilidade termina quando ataco?
+phb	343	voo	Qual magia serve para voar?
+phb	330	300	Quanto custa o diamante para reviver alguém com revivificar?
+phb	287	propriedades	O que a magia identificar revela?
+phb	243	8 horas	Quanto tempo dura a magia armadura arcana?
+phb	218,219	11 \+	Qual a CA da armadura de couro?
+phb	218,219	16	Qual a CA da cota de malha?
+phb	218,219	1\.?500 po	Quanto custa uma armadura de placas?
+phb	218,219	\+2	Quanto um escudo dá de CA?
+phb	221,222,228	50 po	Quanto custa uma poção de cura?
+phb	228	2d4	Quanto cura uma poção de cura?
+phb	213	destreza	O que significa a propriedade acuidade numa arma?
+phb	214	caido	O que faz a maestria Derrubar?
+phb	214	acao bonus	Para que serve a propriedade leve de uma arma?
+phb	214	13	O que acontece se um personagem fraco usa arma pesada?
+phb	213	10	Quantas peças de ouro vale uma peça de platina?
+phb	51	\| 2 \|	Quantas fúrias o bárbaro tem no nível 1?
+phb	51	resistencia	O que a fúria do bárbaro faz?
+phb	147	d6	Qual o dado de vida do mago?
+phb	137	1d6	Como o ladino usa o ataque furtivo?
+phb	137	desengajar	O que a ação ardilosa do ladino permite?
+phb	168	cinco vezes	Quantos pontos de vida o paladino cura com as mãos?
+phb	128	acao adicional	O que é o surto de ação do guerreiro?
+phb	59	modificador de carisma	Quantas inspirações de bardo eu tenho?
+phb	160	pontos de foco	Quantos pontos de foco tem o monge?
+phb	93	fera	O que o druida pode fazer com forma selvagem?
+phb	70	descanso curto	Quando o bruxo recupera os espaços de magia de pacto?
+phb	105	pontos de feiticaria	O que são pontos de feitiçaria?
+phb	82,83	canalizar	O que o clérigo faz com canalizar divindade?
+phb	117	marca do	O guardião ganha marca do predador de graça?
+phb	195	tirar 1	Como funciona a sorte do pequenino?
+phb	187	venen	Anões têm resistência a quê?
+phb	189	18 metros	Qual a distância da visão no escuro do elfo?
+phb	188	cone	O que o draconato pode soprar?
+phb	193	origem	Que talento um humano ganha?
+phb	200	iniciativa	O que o talento Alerta dá?
+phb	201	pontos de sorte	O que faz o talento sortudo?
+phb	201	kit de curandeiro	O talento curandeiro serve para quê?
+phb	180	furtividade	Que perícias o antecedente criminoso dá?
+phb	38	27	Como funciona a compra de pontos dos atributos?
+phb	38	15, 14, 13	Qual o conjunto padrão de valores de atributo?
+phb	41	6\.?500	Quanto XP preciso para o nível 5?
+phb	11,12,13,41	\+4	Qual o bônus de proficiência no nível 9?
+phb	44	13	Quais os pré-requisitos para fazer multiclasse?
+phb	44,45	metade	Como somo os espaços de magia de um personagem multiclasse?
+phb	23,375	desvantagem	O que é surpresa em combate?
+phb	26,362	alcance	Quando posso fazer um ataque de oportunidade?
+phb	25	antes e depois	Posso dividir meu movimento antes e depois do ataque?
+phb	24,376	1 metro	Quanto custa andar em terreno difícil?
+phb	25,364	metade	Quanto de movimento gasta para levantar do chão?
+phb	26	desvantagem	Como funciona ataque à distância com inimigo colado em mim?
+phb	26	montaria	Como luto montado num cavalo?
+phb	27	desvantagem	Como são os ataques com armas debaixo d'água?
+phb	28,374	metade	O que é resistência a dano?
+phb	29	acumul|somad	Pontos de vida temporários se acumulam?
+phb	29	medicina	Como estabilizar um companheiro morrendo?
+phb	235,374	10 minutos	Como conjurar uma magia em ritual?
+phb	236	espaco de magia	Posso conjurar duas magias de espaço no mesmo turno?
+phb	364	7 kg	Quanto peso consigo carregar?
+phb	19,371	parcialmente obscurecid	O que é penumbra ou meia-luz?
+phb	363	incapacitado	O que faz a condição atordoado?
+phb	372	acerto critico	Ataque de perto em alvo paralisado vira crítico?
+phb	372	1 ponto de vida	Como nocautear um inimigo em vez de matar?
+phb	13,370	inspiracao	O que é inspiração heroica?
+phb	232,375	tres itens	Quantos itens mágicos posso ter sintonizados?
+phb	231	pp	Quanto custa uma noite na estalagem?
+phb	228	6 metros	Até onde a tocha ilumina?
+phb	377	visao as cegas	O que é visão às cegas?
+phb	377	vantagem	Como funciona vantagem no d20?
+dmg	114,115	alta	Qual a provisão de XP para um encontro difícil?
+dmg	89	constituicao	Quantas vezes posso correr numa perseguição?
+dmg	217	4\.?000	Qual o valor em ouro de um item mágico raro?
+dmg	221	50 dias	Quanto tempo leva para criar um item mágico raro?
+dmg	221	200 po	Quanto custa fabricar um item mágico incomum?
+dmg	242	kg	Quanto cabe numa bolsa cabe-tudo?
+dmg	292	\+1	O que faz o manto de proteção?
+dmg	260	21	Quanto de força dá o cinturão da força de gigante da colina?
+dmg	248	10 cargas	Quantas cargas tem o cajado da cura?
+dmg	307	celeridade	O que a poção da velocidade faz?
+dmg	66	exaustao	O que acontece com quem sente calor extremo?
+dmg	67	exaustao	O que o frio extremo causa?
+dmg	52	venen	Quanto dano uma armadilha de dardos envenenados causa?
+dmg	102	inconsciente	O que faz a essência de éter?
+dmg	333	nivel 5|5º nivel	Em que nível eu ganho um bastião?
+dmg	333	7 dias	De quanto em quanto tempo acontece o turno de bastião?
+dmg	335	po	Quanto custa ampliar uma instalação básica do bastião?
+dmg	29	20	Qual a CD típica para uma tarefa difícil?
+dmg	30,31	10d10	Quanto dano improvisar para alguém que cai na lava?
+dmg	67	magia selvagem	O que é uma zona de magia selvagem?
+dmg	101	renome	Como funciona o renome numa facção?
+dmg	137,138	sessao zero	O que é uma sessão zero?
+dmg	83	multid	Como resolver ataques de uma multidão de monstros?
+dmg	145	celene|luna	Quantas luas tem Greyhawk?
+dmg	67	desvantagem	O que um vento forte atrapalha?
+dmg	68	3d10	Qual o dano de uma balista?
+dmg	120,121	covil	Quanto dinheiro tem num tesouro de covil?

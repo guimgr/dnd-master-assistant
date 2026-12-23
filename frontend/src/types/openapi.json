@@ -246,6 +246,206 @@
         }
       }
     },
+    "/api/assistente": {
+      "get": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Get Estado",
+        "operationId": "get_estado_api_assistente_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoIA"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assistente/configuracao": {
+      "put": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Save Configuracao",
+        "operationId": "save_configuracao_api_assistente_configuracao_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracaoIA"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoIA"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assistente/liberar": {
+      "post": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Unload",
+        "description": "Tira o modelo da memória do computador.",
+        "operationId": "unload_api_assistente_liberar_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoIA"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assistente/baixar": {
+      "post": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Download",
+        "operationId": "download_api_assistente_baixar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaixarModelo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Um evento em JSON por linha.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/EventoFontes"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoTexto"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoFim"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoProgresso"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoErro"
+                    }
+                  ],
+                  "title": "Response 200 Download Api Assistente Baixar Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assistente/perguntar": {
+      "post": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Ask",
+        "operationId": "ask_api_assistente_perguntar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pergunta"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Um evento em JSON por linha.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/EventoFontes"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoTexto"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoFim"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoProgresso"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoErro"
+                    }
+                  ],
+                  "title": "Response 200 Ask Api Assistente Perguntar Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/bastioes": {
       "get": {
         "tags": [
@@ -7595,6 +7795,22 @@
         ],
         "title": "BackupRestaurado"
       },
+      "BaixarModelo": {
+        "properties": {
+          "modelo": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[\\w.\\-/]+(:[\\w.\\-]+)?$",
+            "title": "Modelo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "modelo"
+        ],
+        "title": "BaixarModelo"
+      },
       "Base": {
         "properties": {
           "chave": {
@@ -9947,6 +10163,29 @@
         "title": "Comprar",
         "description": "Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça."
       },
+      "ComputadorLido": {
+        "properties": {
+          "memoria_gb": {
+            "type": "number",
+            "title": "Memoria Gb"
+          },
+          "video_gb": {
+            "type": "number",
+            "title": "Video Gb"
+          },
+          "placa": {
+            "type": "string",
+            "title": "Placa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "memoria_gb",
+          "video_gb",
+          "placa"
+        ],
+        "title": "ComputadorLido"
+      },
       "Concentracao": {
         "properties": {
           "tipo": {
@@ -9981,6 +10220,43 @@
           "id"
         ],
         "title": "Concentracao"
+      },
+      "ConfiguracaoIA": {
+        "properties": {
+          "perfil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "livros",
+                  "leve",
+                  "medio",
+                  "alto"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perfil"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^[\\w.\\-/]+(:[\\w.\\-]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ConfiguracaoIA"
       },
       "Conjuracao": {
         "properties": {
@@ -12246,6 +12522,94 @@
         "type": "object",
         "title": "EstadoDados"
       },
+      "EstadoIA": {
+        "properties": {
+          "ollama": {
+            "type": "boolean",
+            "title": "Ollama"
+          },
+          "versao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Versao"
+          },
+          "computador": {
+            "$ref": "#/components/schemas/ComputadorLido"
+          },
+          "perfis": {
+            "items": {
+              "$ref": "#/components/schemas/PerfilLido"
+            },
+            "type": "array",
+            "title": "Perfis"
+          },
+          "recomendado": {
+            "type": "string",
+            "enum": [
+              "livros",
+              "leve",
+              "medio",
+              "alto"
+            ],
+            "title": "Recomendado"
+          },
+          "configuracao": {
+            "$ref": "#/components/schemas/ConfiguracaoIA"
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "livros",
+              "leve",
+              "medio",
+              "alto"
+            ],
+            "title": "Perfil"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelo"
+          },
+          "pronto": {
+            "type": "boolean",
+            "title": "Pronto"
+          },
+          "modelos_instalados": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modelos Instalados"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ollama",
+          "versao",
+          "computador",
+          "perfis",
+          "recomendado",
+          "configuracao",
+          "perfil",
+          "modelo",
+          "pronto",
+          "modelos_instalados"
+        ],
+        "title": "EstadoIA"
+      },
       "Estagio": {
         "properties": {
           "id": {
@@ -12746,6 +13110,25 @@
         ],
         "title": "Evento"
       },
+      "EventoErro": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "erro",
+            "title": "Tipo",
+            "default": "erro"
+          },
+          "detalhe": {
+            "type": "string",
+            "title": "Detalhe"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detalhe"
+        ],
+        "title": "EventoErro"
+      },
       "EventoFeito": {
         "properties": {
           "sequencia": {
@@ -12777,6 +13160,127 @@
           "criado_em"
         ],
         "title": "EventoFeito"
+      },
+      "EventoFim": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "fim",
+            "title": "Tipo",
+            "default": "fim"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "respondida",
+              "nao_encontrada",
+              "trechos"
+            ],
+            "title": "Situacao"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto",
+            "default": ""
+          },
+          "citadas": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Citadas",
+            "default": []
+          },
+          "avisos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avisos",
+            "default": []
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "situacao"
+        ],
+        "title": "EventoFim"
+      },
+      "EventoFontes": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "fontes",
+            "title": "Tipo",
+            "default": "fontes"
+          },
+          "fontes": {
+            "items": {
+              "$ref": "#/components/schemas/Fonte"
+            },
+            "type": "array",
+            "title": "Fontes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fontes"
+        ],
+        "title": "EventoFontes"
+      },
+      "EventoProgresso": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "progresso",
+            "title": "Tipo",
+            "default": "progresso"
+          },
+          "baixado": {
+            "type": "integer",
+            "title": "Baixado"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "baixado",
+          "total"
+        ],
+        "title": "EventoProgresso"
+      },
+      "EventoTexto": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "texto",
+            "title": "Tipo",
+            "default": "texto"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "texto"
+        ],
+        "title": "EventoTexto"
       },
       "Exaustao": {
         "properties": {
@@ -13154,6 +13658,60 @@
         ],
         "title": "FiltroMagias",
         "description": "Regra que uma magia precisa cumprir. Lista vazia quer dizer sem restrição."
+      },
+      "Fonte": {
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "registro",
+              "secao",
+              "regra"
+            ],
+            "title": "Tipo"
+          },
+          "referencia_id": {
+            "type": "string",
+            "title": "Referencia Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "caminho": {
+            "type": "string",
+            "title": "Caminho"
+          },
+          "referencia": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Referencia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "numero",
+          "tipo",
+          "referencia_id",
+          "titulo",
+          "caminho",
+          "referencia",
+          "texto"
+        ],
+        "title": "Fonte"
       },
       "FugaPedida": {
         "properties": {
@@ -15926,6 +16484,106 @@
           "valor_esperado"
         ],
         "title": "PendenciaLida"
+      },
+      "PerfilLido": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "livros",
+              "leve",
+              "medio",
+              "alto"
+            ],
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelo"
+          },
+          "download_gb": {
+            "type": "number",
+            "title": "Download Gb"
+          },
+          "instalado": {
+            "type": "boolean",
+            "title": "Instalado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "descricao",
+          "modelo",
+          "download_gb",
+          "instalado"
+        ],
+        "title": "PerfilLido"
+      },
+      "Pergunta": {
+        "properties": {
+          "pergunta": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "title": "Pergunta"
+          },
+          "anterior": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Anterior",
+            "default": ""
+          },
+          "livro": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "phb",
+                  "dmg"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Livro"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pergunta"
+        ],
+        "title": "Pergunta"
       },
       "PericiaFicha": {
         "properties": {

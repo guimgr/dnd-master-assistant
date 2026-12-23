@@ -23,8 +23,6 @@ export interface NavItem {
   path: string;
   label: string;
   icon: LucideIcon;
-  /** Presente enquanto o módulo não existe. */
-  planned?: { phase: number; summary: string };
 }
 
 export const NAVIGATION: NavItem[] = [
@@ -43,11 +41,6 @@ export const NAVIGATION: NavItem[] = [
   { path: '/bastioes', label: 'Bastiões', icon: Castle },
   { path: '/ferramentas', label: 'Ferramentas do mestre', icon: Dices },
   { path: '/regras', label: 'Biblioteca de regras', icon: BookOpen },
-  {
-    path: '/assistente',
-    label: 'Assistente IA',
-    icon: Bot,
-    planned: { phase: 6, summary: 'Consulta de regras e apoio à narrativa com um modelo local.' },
-  },
+  { path: '/assistente', label: 'Assistente IA', icon: Bot },
   { path: '/configuracoes', label: 'Configurações', icon: Settings },
 ];

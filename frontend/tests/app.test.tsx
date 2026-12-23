@@ -2,7 +2,6 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { NAVIGATION } from '@/navegacao';
 import { campanha, mockApi, renderApp } from './preparo';
 
 const LIST = 'GET /campanhas?excluidas=false';
@@ -24,16 +23,6 @@ test('a barra lateral tem os módulos atuais, sem o Bestiário', () => {
     'Equipamentos', 'Itens mágicos', 'PNJs', 'Bastiões', 'Ferramentas do mestre', 'Biblioteca de regras',
     'Assistente IA', 'Configurações',
   ]);
-});
-
-test('módulos futuros dizem que ainda não estão disponíveis', () => {
-  mockApi({});
-  for (const item of NAVIGATION.filter(({ planned }) => planned)) {
-    renderApp(item.path);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(item.label);
-    expect(screen.getByText(/Ainda não disponível/)).toBeTruthy();
-    cleanup();
-  }
 });
 
 test('cria uma campanha e abre a página dela', async () => {

@@ -10,8 +10,11 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import __version__
+from app.ai.acervo import AcervoLoader
+from app.ai.ollama import Ollama
 from app.api import (
     armadilhas,
+    assistente,
     bastioes,
     biblioteca,
     calendarios,
@@ -32,6 +35,7 @@ from app.core.database import Database
 from app.core.errors import AppError
 from app.core.knowledge import KnowledgeDatabase
 from app.core.logging import configure_logging
+from app.services.assistente import ConfiguracaoStore
 from app.services.backups import BackupService
 from app.services.catalogo import CatalogoLoader
 from app.services.sorteios import TabelaLoader
@@ -56,6 +60,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.knowledge = KnowledgeDatabase(settings.knowledge_path)
         app.state.catalogo = CatalogoLoader(app.state.knowledge)
         app.state.tabelas = TabelaLoader(app.state.knowledge)
+        app.state.acervo = AcervoLoader(app.state.knowledge)
+        app.state.fornecedor = Ollama(settings.ollama_url)
+        app.state.configuracao_ia = ConfiguracaoStore(settings.ai_settings_path)
         app.state.database = Database(settings.database_path)
         app.state.backups = BackupService(app.state.database, settings.backup_dir)
         app.state.backups.migrate()
@@ -99,6 +106,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(armadilhas.router, prefix="/api")
+    app.include_router(assistente.router, prefix="/api")
     app.include_router(bastioes.router, prefix="/api")
     app.include_router(biblioteca.router, prefix="/api")
     app.include_router(calendarios.router, prefix="/api")

@@ -1,4 +1,8 @@
 import type {
+  ConfiguracaoIA,
+  EstadoIA,
+  EventoIA,
+  Pergunta,
   ArmadilhaGravar,
   ArmadilhaPropria,
   AvancarCalendario,
@@ -97,22 +101,41 @@ import type {
   VisaoJogadores,
 } from '@/types';
 
-async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+async function send(path: string, method: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       method,
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
     });
-  } catch {
+  } catch (error) {
+    if (signal?.aborted) throw error;
     throw new Error('O aplicativo não está respondendo. Verifique se a janela dele continua aberta.');
   }
   if (!response.ok) {
     const data = await response.json().catch(() => null);
     throw new Error(typeof data?.detail === 'string' ? data.detail : 'Não foi possível concluir. Confira os dados.');
   }
-  return response.json();
+  return response;
+}
+
+const request = async <T,>(path: string, method = 'GET', body?: unknown): Promise<T> =>
+  (await send(path, method, body)).json();
+
+/** Resposta que chega aos poucos, com um evento em JSON por linha. */
+async function* events(path: string, body: unknown, signal: AbortSignal): AsyncGenerator<EventoIA> {
+  const response = await send(path, 'POST', body, signal);
+  const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
+  let pending = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    const lines = (pending + (value ?? '')).split('\n');
+    pending = lines.pop()!;
+    for (const line of lines) if (line) yield JSON.parse(line);
+    if (done) return;
+  }
 }
 
 const bastiao = (id: string) => `/bastioes/${encodeURIComponent(id)}`;
@@ -366,6 +389,13 @@ export const api = {
       request<RegistroDetalhe>(`${registro(chave)}/correcoes`, 'PUT', data),
     desfazerCorrecao: (chave: string, campo: string) =>
       request<RegistroDetalhe>(`${registro(chave)}/correcoes${query({ campo })}`, 'DELETE'),
+  },
+  assistente: {
+    estado: () => request<EstadoIA>('/assistente'),
+    configurar: (data: ConfiguracaoIA) => request<EstadoIA>('/assistente/configuracao', 'PUT', data),
+    liberar: () => request<EstadoIA>('/assistente/liberar', 'POST'),
+    baixar: (modelo: string, signal: AbortSignal) => events('/assistente/baixar', { modelo }, signal),
+    perguntar: (data: Pergunta, signal: AbortSignal) => events('/assistente/perguntar', data, signal),
   },
   backups: {
     listar: () => request<Backup[]>('/backups'),
