@@ -35,7 +35,7 @@ Reimportar um livro nunca toca nos dados do usuário. As correções manuais fic
 
 ## Pipeline de importação
 
-Ferramenta de linha de comando independente: `python -m ingestion`, ou `importar_livros.bat`. Lê os PDFs de `data/livros`, grava em `conhecimento.db` e gera as imagens em `data/paginas/<livro>/`. O PHB leva menos de um minuto, então as etapas rodam em sequência, sem arquivos intermediários. Eles só entram se o OCR do MM exigir.
+Ferramenta de linha de comando independente: `python -m ingestion`, ou `importar_livros.bat`. Lê os PDFs de `data/livros`, grava em `conhecimento.db` e gera as imagens em `data/paginas/<livro>/`. O PHB leva menos de um minuto, então as etapas rodam em sequência, sem arquivos intermediários. O texto do MM vem pronto em `mm.json.gz` (D-48).
 
 | Módulo | Papel |
 |---|---|
@@ -43,6 +43,7 @@ Ferramenta de linha de comando independente: `python -m ingestion`, ou `importar
 | `texto.py`, `layout.py` | Hifenização, ordem de leitura, parágrafos, tabelas e quadros |
 | `estrutura.py`, `fichas.py` | Árvore de seções; fichas de criatura e suas contas |
 | `phb/` | Tipografia, registros e checagens próprias do Livro do Jogador |
+| `mm/` | Leitura da transcrição, fichas, checagens e divergências do Livro dos Monstros |
 | `gravacao.py` | Troca só as linhas do livro importado |
 
 O aplicativo nunca importa este pacote, e um teste garante isso. As etapas planejadas para os três livros:
@@ -51,7 +52,7 @@ O aplicativo nunca importa este pacote, e um teste garante isso. As etapas plane
 |---|---|---|
 | 1. Identificar | PDF para manifesto (SHA-256, edição, páginas) | Edição lida da página de créditos, nunca do nome do arquivo |
 | 2. Classificar páginas | texto nativo, OCR embutido ou só imagem | Um método por livro, com exceções por página |
-| 3. Extrair | página para blocos com posição, fonte e confiança | PHB: texto nativo. DMG: camada de OCR existente e novo OCR nas tabelas. MM: OCR completo |
+| 3. Extrair | página para blocos com posição, fonte e confiança | PHB: texto nativo. DMG: camada de OCR existente e novo OCR nas tabelas. MM: transcrição conferida, feita fora do aplicativo |
 | 4. Normalizar | blocos para texto limpo | Conversão dos glifos `U+F7xx` do PHB, colunas, hifenização, capitulares, cabeçalhos |
 | 5. Segmentar | texto para árvore de capítulos e seções | Usa tamanho e fonte no PHB, sumário conferido no DMG e no MM |
 | 6. Estruturar | seções para registros tipados (Pydantic) | Um extrator por categoria |
@@ -85,7 +86,7 @@ Exceção legítima às regras acima vira pendência de revisão, e não correç
 
 A tela de revisão mostra a imagem da página ao lado dos campos, com os campos suspeitos em destaque.
 
-`consistente` vale para classes, antecedentes, talentos, magias e criaturas do PHB e para itens mágicos e instalações de bastião do DMG, comparados com listas ou contas do próprio livro. As outras categorias ficam em `extraido`, porque não há segunda fonte para comparar. Uma conferência humana vale enquanto o conteúdo do registro não mudar; se uma nova importação o mudar, ela é pedida de novo.
+`consistente` vale para classes, antecedentes, talentos, magias e criaturas do PHB e do MM e para itens mágicos e instalações de bastião do DMG, comparados com listas ou contas do próprio livro. As outras categorias ficam em `extraido`, porque não há segunda fonte para comparar. Uma conferência humana vale enquanto o conteúdo do registro não mudar; se uma nova importação o mudar, ela é pedida de novo.
 
 ## Motor de regras
 
@@ -135,7 +136,7 @@ Sem trecho que sustente a resposta, o assistente diz que não encontrou a regra.
 
 - Organização por funcionalidade em `features/`, com os tipos gerados do OpenAPI do backend.
 - Estado do servidor com TanStack Query. Estado local só onde for necessário, a começar pelo combate.
-- Barra lateral com os itens da especificação, menos o Bestiário (D-25). A biblioteca abre por cima de qualquer tela com Ctrl+K. As telas de sessão e combate têm um modo focado, com busca global por atalho.
+- Barra lateral com os itens da especificação. A biblioteca abre por cima de qualquer tela com Ctrl+K. As telas de sessão e combate têm um modo focado, com busca global por atalho.
 - Tema claro e escuro por variáveis CSS. A identidade medieval fica em molduras e títulos; tabelas e números usam fonte neutra.
 - Todo dado oficial mostra livro e página. Homebrew, sugestão da IA e conteúdo não revisado têm selos diferentes.
 

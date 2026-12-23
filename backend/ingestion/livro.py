@@ -18,6 +18,10 @@ class Source:
     readings_dir: Path
 
 
+class MissingReading(Exception):
+    """Falta o arquivo com o texto do livro. A mensagem diz à pessoa o que fazer."""
+
+
 @dataclass
 class ImportedPage:
     number: int

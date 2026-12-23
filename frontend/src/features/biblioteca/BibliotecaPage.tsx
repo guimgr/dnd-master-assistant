@@ -55,7 +55,9 @@ function HowToImport({ pasta }: { pasta: string }) {
       <p className="mb-3">A busca usa os seus próprios PDFs. Nada sai deste computador.</p>
       <ol className="list-decimal space-y-2 pl-5">
         <li>
-          Copie os PDFs do Livro do Jogador e do Livro do Mestre para a pasta <code className="break-all">{pasta}</code>
+          Copie os PDFs do Livro do Jogador, do Livro do Mestre e do Livro dos Monstros para a pasta{' '}
+          <code className="break-all">{pasta}</code>, com os arquivos <strong>dmg.json.gz</strong> e{' '}
+          <strong>mm.json.gz</strong>
         </li>
         <li>
           No menu Iniciar, abra <strong>Importar livros</strong>. Sem o instalador, dê dois cliques em{' '}

@@ -8,6 +8,7 @@ import { usePersonagens } from '@/features/personagens/queries';
 import type { CriaturaDetalhe } from '@/types';
 import { descreverCriatura } from './Adicionar';
 import { CriaturaForm } from './CriaturaForm';
+import { useFiltroDeCriaturas } from './FiltroDeCriaturas';
 import { Provisao } from './Provisao';
 import { useCriaturas, useExcluirCriatura, useGravarCriatura, useProvisao, useRestaurarCriatura } from './queries';
 
@@ -93,7 +94,9 @@ function Criaturas() {
   const gravar = useGravarCriatura();
   const excluir = useExcluirCriatura();
   const restaurar = useRestaurarCriatura();
-  const visiveis = data?.filter(({ ref }) => (origem === 'minhas' ? !ref : origem === 'livros' ? ref : true)) ?? [];
+  const { campos, visiveis, sobra } = useFiltroDeCriaturas(
+    data?.filter(({ ref }) => (origem === 'minhas' ? !ref : origem === 'livros' ? ref : true)) ?? [],
+  );
   const fechar = () => {
     gravar.reset();
     setEditando(null);
@@ -101,7 +104,8 @@ function Criaturas() {
   return (
     <Panel title={lixeira ? 'Lixeira de criaturas' : 'Criaturas'}>
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-        <div className="w-48">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {campos}
           {!lixeira && (
             <Select label="Mostrar" value={origem} onChange={(event) => setOrigem(event.target.value)}>
               <option value="">Todas</option>
@@ -132,7 +136,7 @@ function Criaturas() {
       {(excluir.error ?? restaurar.error) && <ErrorMessage error={(excluir.error ?? restaurar.error)!} />}
       {data && visiveis.length === 0 && (
         <p className="text-suave">
-          {lixeira ? 'A lixeira está vazia.' : 'Nenhuma ainda. Digite os números de uma criatura para usar nos combates.'}
+          {data.length > 0 ? 'Nenhuma criatura encontrada.' : lixeira ? 'A lixeira está vazia.' : 'Nenhuma ainda. Digite os números de uma criatura para usar nos combates.'}
         </p>
       )}
       <ul className="divide-y divide-borda">
@@ -166,6 +170,7 @@ function Criaturas() {
           </li>
         ))}
       </ul>
+      {sobra}
       <Dialog
         wide
         title={editando === 'nova' ? 'Nova criatura' : `Editar ${editando?.dados.nome ?? ''}`}

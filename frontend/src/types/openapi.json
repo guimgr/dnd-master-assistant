@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "D&D 5.5e Master Assistant",
-    "version": "0.1.2"
+    "version": "0.2.0"
   },
   "paths": {
     "/api/armadilhas": {
@@ -3558,6 +3558,31 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/criaturas/bestiario": {
+      "get": {
+        "tags": [
+          "criaturas"
+        ],
+        "summary": "List Bestiario",
+        "operationId": "list_bestiario_api_criaturas_bestiario_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MonstroLista"
+                  },
+                  "type": "array",
+                  "title": "Response List Bestiario Api Criaturas Bestiario Get"
                 }
               }
             }
@@ -15940,6 +15965,104 @@
         "type": "object",
         "title": "Moedas"
       },
+      "MonstroLista": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "tamanhos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tamanhos"
+          },
+          "nivel_desafio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nivel Desafio"
+          },
+          "xp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xp"
+          },
+          "classe_armadura": {
+            "type": "string",
+            "title": "Classe Armadura"
+          },
+          "pontos_vida": {
+            "type": "string",
+            "title": "Pontos Vida"
+          },
+          "habitats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Habitats"
+          },
+          "tesouro": {
+            "type": "string",
+            "title": "Tesouro"
+          },
+          "lendaria": {
+            "type": "boolean",
+            "title": "Lendaria"
+          },
+          "rejeitado": {
+            "type": "boolean",
+            "title": "Rejeitado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "ref",
+          "descricao",
+          "tipo",
+          "tamanhos",
+          "nivel_desafio",
+          "xp",
+          "classe_armadura",
+          "pontos_vida",
+          "habitats",
+          "tesouro",
+          "lendaria",
+          "rejeitado"
+        ],
+        "title": "MonstroLista",
+        "description": "Uma linha do Bestiário."
+      },
       "MudarLealdade": {
         "properties": {
           "acao": {
@@ -16871,7 +16994,8 @@
                 "type": "string",
                 "enum": [
                   "phb",
-                  "dmg"
+                  "dmg",
+                  "mm"
                 ]
               },
               {
@@ -17937,6 +18061,17 @@
             ],
             "title": "Secao Id"
           },
+          "grupo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemSumario"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Seção do Livro dos Monstros que descreve a criatura e as parecidas com ela."
+          },
           "natureza": {
             "type": "string",
             "title": "Natureza"
@@ -18013,6 +18148,7 @@
           "divergencias",
           "caminho",
           "secao_id",
+          "grupo",
           "natureza",
           "conteudo",
           "blocos",

@@ -12,11 +12,12 @@ from ingestion.dmg import livro as dmg
 from ingestion.gravacao import save
 from ingestion.imagens import render_pages
 from ingestion.leitura import is_reading, keep_reading
-from ingestion.livro import Book, Source
+from ingestion.livro import Book, MissingReading, Source
+from ingestion.mm import livro as mm
 from ingestion.pdf import PdfBook
 from ingestion.phb import livro as phb
 
-READERS = [phb, dmg]
+READERS = [phb, dmg, mm]
 MAX_WARNINGS = 8
 
 
@@ -34,7 +35,10 @@ def main() -> int:
     files = [path for path in given if not is_reading(path)]
     if not files:
         settings.books_dir.mkdir(parents=True, exist_ok=True)
-        files = sorted(settings.books_dir.glob("*.[pP][dD][fF]"))
+        # Com duas cópias do mesmo livro, fica a última: a maior, que tem as imagens melhores.
+        files = sorted(
+            settings.books_dir.glob("*.[pP][dD][fF]"), key=lambda path: path.stat().st_size
+        )
     if not files:
         print(f"Nenhum PDF encontrado. Copie os livros para esta pasta:\n{settings.books_dir}")
         return 1
@@ -66,7 +70,10 @@ def import_book(path: Path) -> bool:
     try:
         reader = next((item for item in READERS if item.recognizes(pdf)), None)
         if reader is None:
-            print("  Livro não reconhecido. São aceitos o Livro do Jogador e o Livro do Mestre.")
+            print(
+                "  Livro não reconhecido. São aceitos o Livro do Jogador, o Livro do Mestre e o "
+                "Livro dos Monstros."
+            )
             return False
         print("  Lendo o texto...")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -79,6 +86,9 @@ def import_book(path: Path) -> bool:
         except Exception:  # O texto já está gravado, e as imagens são só para conferência.
             traceback.print_exc()
             print("  O texto entrou, mas faltam imagens das páginas. Repita a importação.")
+    except MissingReading as error:
+        print(f"  {error}")
+        return False
     except Exception:  # Um livro com problema não impede os outros.
         traceback.print_exc()
         print(

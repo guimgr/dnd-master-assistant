@@ -2,7 +2,7 @@
 
 Análise de 22/12/2026, feita sobre os arquivos enviados. As contagens vêm dos próprios arquivos. Onde a medição é parcial, o texto diz.
 
-> O Livro dos Monstros está fora do escopo por enquanto (D-25). O que está escrito aqui sobre ele vale para quando voltar.
+> O Livro dos Monstros foi importado em 23/12/2026 (D-48). O resultado está na seção do livro; as medições de OCR são do estudo inicial.
 
 O Livro dos Monstros foi trocado no mesmo dia por uma versão de maior resolução. Os números abaixo já são dela; a comparação com o primeiro arquivo está na seção do livro.
 
@@ -18,7 +18,7 @@ O Livro dos Monstros foi trocado no mesmo dia por uma versão de maior resoluç�
 | Tipo | Texto nativo | Digitalizado a 150 dpi, com OCR embutido | Fotografias a cerca de 200 dpi, sem texto |
 | Palavras extraíveis hoje | 204.888 | 207.750 | 1.130, só nas p. 12-13 |
 | Conteúdo ausente | Nada encontrado | Nada encontrado | Nada encontrado |
-| Pronto para uso automático | Sim, com ajustes | Texto sim; tabelas exigem conferência | Texto sim; todo número exige conferência |
+| Pronto para uso automático | Sim, com ajustes | Sim, com `dmg.json.gz` | Sim, com `mm.json.gz` |
 
 **O maior trabalho está no Livro dos Monstros.** A imagem agora é nítida, mas as páginas são fotos com curvatura, e um OCR simples ainda erra parte dos números.
 
@@ -182,7 +182,20 @@ Os mapas do apêndice B (p. 365-379) e as planilhas em branco são imagens e ser
 | Apêndice A. Animais | 348 / 351 |
 | Apêndice B. Listas de Monstros | 374 / 377 |
 
-O livro afirma ter mais de 500 blocos de estatísticas (p. 4).
+O livro afirma ter mais de 500 blocos de estatísticas (p. 4). A importação tem 503, os mesmos do índice.
+
+### Resultado da importação
+
+| Conferência | Resultado |
+|---|---|
+| Fichas do índice (p. 3-4) encontradas na página indicada | Todas |
+| Tipo e ND iguais aos das listas do apêndice B | Todos |
+| PV, modificadores, salvaguardas, XP, BP, Iniciativa e dano médio | Todas as contas fecham, menos as 12 divergências impressas no livro |
+| Ataques, CDs e distâncias fora do padrão do ND | 32, vistos na foto; estão assim no livro |
+| Segunda leitura das páginas com outro tratamento da imagem | As diferenças foram vistas na foto ou resolvidas pelas contas, e valia o texto importado |
+| 45 animais comparados com o Livro do Jogador | Iguais, menos cinco em que os dois livros diferem |
+
+Não houve conferência por uma pessoa. O texto corrido foi comparado com as fotos onde as duas leituras discordavam, e pode ter erros de letra.
 
 ### Teste de OCR nas 391 páginas
 
@@ -202,7 +215,7 @@ Na p. 57, `PV 65 (10d8 + 20)` era lido como `Pv 65 (1048 + 20)` e agora sai corr
 
 O livro tem mais de 500 blocos, e o teste achou 434 linhas de PV. Portanto, parte dos blocos nem foi reconhecida.
 
-### Como melhorar na Fase 2
+### Plano da Fase 2, já cumprido
 
 1. Corrigir a curvatura e a inclinação de cada página.
 2. Localizar cada bloco de estatísticas e ler suas partes separadamente, com tratamento próprio para a tabela de atributos.
@@ -230,9 +243,9 @@ O caso de "Imobilizado" é o mais importante. Sem um glossário, uma habilidade 
 |---|---|---|
 | Fichas, magias, equipamento, condições | PHB | Sim |
 | Itens mágicos, tesouro, bastiões, ferramentas | DMG | Sim, com revisão das tabelas |
-| Construtor de encontros | DMG, p. 114-115; XP do MM | Cálculo sim; criaturas dependem da Fase 2C |
-| Bestiário e combate com monstros | MM | Sim, depois da importação e revisão na Fase 2C |
-| Consulta de regras | Os três | Sim; MM com ressalva em cada resposta |
+| Construtor de encontros | DMG, p. 114-115; XP do MM | Sim |
+| Bestiário e combate com monstros | MM | Sim |
+| Consulta de regras | Os três | Sim |
 
 ## Limites desta análise
 

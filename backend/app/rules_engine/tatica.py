@@ -1,6 +1,7 @@
 """O que as regras mudam no turno de um combatente, com o que está registrado no combate.
 
 Livro do Jogador: glossário de regras (p. 361-377) e Estabilizando um Personagem (p. 29).
+Livro dos Monstros: Uso Limitado (p. 9), para as habilidades com recarga.
 O combate não guarda posições, por isso o que depende de distância é dito no texto.
 """
 
@@ -30,6 +31,8 @@ ATAQUES = {
     "imobilizado": "Ataca com Desvantagem quem não for o imobilizador",
     "invisivel": "Ataca com Vantagem quem não puder vê-lo",
 }
+# "Sopro (recarga 5–6)": nome e menor resultado que devolve o uso.
+RECARGA = re.compile(r"^(.+?) \(recarga (\d)(?:[–-]\d)?\)$", re.IGNORECASE)
 CRITICO = "Vantagem, e o acerto a até 1,5 m é Crítico"
 # Ataques contra quem tem a condição.
 CONTRA = {
@@ -90,6 +93,13 @@ def _proprios(atual: Combatente, condicoes: dict[str, str]) -> list[Lembrete]:
             "puder ver, até o próximo turno dele."
         )
         achados.append(Lembrete(texto, phb(368)))
+    for contador in atual.contadores:
+        recarga = RECARGA.match(contador.nome)
+        if recarga and contador.gasto:
+            menor = int(recarga[2])
+            valores = "6" if menor == 6 else f"{menor} a 6"
+            texto = f"{recarga[1]}: jogue 1d6 no início do turno. Com {valores}, volta a ter o uso."
+            achados.append(Lembrete(texto, Ref("mm", 9)))
     return achados
 
 

@@ -23,6 +23,8 @@ export const useRegistros = (filtro: FiltroRegistros) =>
     placeholderData: keepPreviousData,
   });
 
+export const useBestiario = () => useQuery({ queryKey: [ROOT, 'bestiario'], queryFn: api.criaturas.bestiario });
+
 export const useMagias = () => useQuery({ queryKey: [ROOT, 'magias'], queryFn: api.biblioteca.magias });
 
 export const useEquipamentos = () =>

@@ -1,13 +1,14 @@
 import { useState } from 'react';
 
-import { Button, ErrorMessage, Field, Loading, NumberInput, Select } from '@/components/ui';
+import { Button, ErrorMessage, Loading, NumberInput, Select } from '@/components/ui';
 import { NomeDoLivro, Pagina } from '@/features/personagens/partes';
 import { usePersonagens } from '@/features/personagens/queries';
 import { descreverPersonagem } from '@/features/personagens/PersonagensPage';
-import { normalize, plural } from '@/services/formato';
+import { plural } from '@/services/formato';
 import type { CriaturaDados, CriaturaDetalhe, EventoNovo } from '@/types';
 import { useCombateAberto } from './contexto';
 import { CriaturaForm } from './CriaturaForm';
+import { useFiltroDeCriaturas } from './FiltroDeCriaturas';
 import { useCriaturas, useGravarCriatura } from './queries';
 
 const ABAS = ['Personagens', 'Criaturas', 'Digitar'] as const;
@@ -133,16 +134,15 @@ export const descreverCriatura = ({ dados }: Pick<CriaturaDetalhe, 'dados'>) =>
 function Criaturas({ onClose }: { onClose: () => void }) {
   const { data, error, isPending } = useCriaturas();
   const { entrar, gravando, erro } = useEntrada(onClose);
-  const [busca, setBusca] = useState('');
   const [lado, setLado] = useState<Lado>('inimigos');
   const [quantas, setQuantas] = useState<Record<string, number>>({});
   const escolhidas = Object.entries(quantas).filter(([, quantidade]) => quantidade > 0);
   const total = escolhidas.reduce((soma, [, quantidade]) => soma + quantidade, 0);
-  const visiveis = data?.filter(({ dados }) => normalize(dados.nome).includes(normalize(busca))) ?? [];
+  const { campos, visiveis, sobra } = useFiltroDeCriaturas(data ?? []);
   return (
     <>
-      <div className="mb-3 grid gap-3 sm:grid-cols-2">
-        <Field label="Nome" type="search" value={busca} onChange={(event) => setBusca(event.target.value)} />
+      <div className="mb-3 grid gap-3 sm:grid-cols-3">
+        {campos}
         <LadoSelect valor={lado} onChange={setLado} />
       </div>
       {isPending && <Loading />}
@@ -168,6 +168,7 @@ function Criaturas({ onClose }: { onClose: () => void }) {
           </li>
         ))}
       </ul>
+      {sobra}
       {erro && <ErrorMessage error={erro} />}
       <Rodape
         texto={total ? `Adicionar ${plural(total, 'criatura', 'criaturas')}` : 'Adicionar'}

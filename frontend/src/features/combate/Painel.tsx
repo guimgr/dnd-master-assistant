@@ -84,7 +84,7 @@ export function Painel({ item, onRoll }: { item: Combatente; onRoll: AoJogar }) 
               {item.acoes
                 ?.filter((acao) => (acao.secao ?? 'Ações') === secao)
                 .map((acao, index) => (
-                  <li key={index}>
+                  <li key={index} className="whitespace-pre-line">
                     <strong>{acao.nome}.</strong> <TextoComDados texto={acao.texto} onRoll={onRoll} />
                   </li>
                 ))}

@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass, field, replace
 
 from app.schemas.registros import AcaoCriatura, Atributo, Criatura, ValorAtributo
-from ingestion.layout import Box, Heading, Paragraph, Style, Table, build_blocks
+from ingestion.layout import Block, Box, Heading, Paragraph, Style, Table, build_blocks
 from ingestion.pdf import Line, Page
 from ingestion.texto import Vocabulary, join, markdown, plain
 
@@ -18,6 +18,7 @@ ATTRIBUTES: dict[str, Atributo] = {
 }
 SCORE = re.compile(r"(For|Des|Con|Int|Sab|Car)\s*(\d+)\s*([+–−-]\s?\d+)\s*([+–−-]\s?\d+)")
 TRAIT = re.compile(r"^\*{2,3}(.+?)[.:]?\*{2,3}[.:]?\s*(.*)$", re.S)
+SUBITEM = re.compile(r"^\*\*(?!\*)")
 CHALLENGE = re.compile(r"^(\S+)\s*\(XP ([\d.]+)")
 
 WIDE_BLOCK = 300
@@ -54,19 +55,35 @@ def read_stat_block(box: Box, page: Page, style: Style, vocabulary: Vocabulary) 
         lambda _page, x: second if x > middle else left,
     )
 
+    return assemble(box, name, description, scores, fields, blocks)
+
+
+def assemble(
+    box: Box,
+    name: str,
+    description: str,
+    scores: dict[Atributo, ValorAtributo],
+    fields: dict[str, str],
+    blocks: list[Block],
+) -> StatBlock:
+    """Junta as partes já lidas da ficha e preenche o quadro que aparece no livro."""
     actions: list[AcaoCriatura] = []
-    section = ""
+    section, opened = "", True
     for block in blocks:
         if isinstance(block, Heading):
             section = block.text
+            opened = True
         elif isinstance(block, Paragraph):
             match = TRAIT.match(block.text)
-            if match:
+            # Só em negrito, sem itálico, é parte da habilidade de cima: as magias "1/dia cada" e
+            # os itens de uma lista, como os raios do observador.
+            if match and not (SUBITEM.match(block.text) and actions and not opened):
                 actions.append(AcaoCriatura(secao=section, nome=plain(match[1]), texto=match[2]))
-            elif actions:
+            elif actions and not opened:
                 actions[-1].texto += "\n\n" + block.text
             else:
                 actions.append(AcaoCriatura(secao=section, nome="", texto=block.text))
+            opened = False
 
     challenge = CHALLENGE.match(fields.get("ND", ""))
     content = Criatura(
@@ -124,12 +141,12 @@ def _attributes(lines: list[Line]) -> tuple[dict[Atributo, ValorAtributo], list[
     rows.sort(key=lambda line: (line.box.y0 > middle, line.box.x0))
     for short, value, modifier, save in SCORE.findall(" ".join(line.text for line in rows)):
         scores[ATTRIBUTES[short]] = ValorAtributo(
-            valor=int(value), modificador=_signed(modifier), salvaguarda=_signed(save)
+            valor=int(value), modificador=signed(modifier), salvaguarda=signed(save)
         )
     return scores, [line for line in lines if not top <= line.box.y0 <= bottom]
 
 
-def _signed(text: str) -> int:
+def signed(text: str) -> int:
     return int(re.sub(r"[–−]", "-", text).replace(" ", ""))
 
 
@@ -183,8 +200,8 @@ def _check(content: Criatura) -> list[tuple[str, str, str]]:
         if int(total) != max(average, 1):
             problems.append(("pontos_vida", content.pontos_vida, str(average)))
     initiative = re.match(r"^([+–−-]\d+) \((\d+)\)$", content.iniciativa or "")
-    if initiative and int(initiative[2]) != 10 + _signed(initiative[1]):
-        problems.append(("iniciativa", content.iniciativa, str(10 + _signed(initiative[1]))))
+    if initiative and int(initiative[2]) != 10 + signed(initiative[1]):
+        problems.append(("iniciativa", content.iniciativa, str(10 + signed(initiative[1]))))
     for label, value in (
         ("classe_armadura", content.classe_armadura),
         ("pontos_vida", content.pontos_vida),

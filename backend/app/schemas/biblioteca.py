@@ -91,9 +91,20 @@ class CampoEditavel(BaseModel):
     valor: Valor
 
 
+class ItemSumario(BaseModel):
+    id: int
+    secao_mae_id: int | None
+    titulo: str
+    nivel: int
+    pagina: int
+
+
 class RegistroDetalhe(RegistroResumo):
     caminho: list[str]
     secao_id: int | None
+    grupo: ItemSumario | None = Field(
+        description="Seção do Livro dos Monstros que descreve a criatura e as parecidas com ela."
+    )
     natureza: str
     conteudo: dict
     blocos: list[Bloco]
@@ -102,14 +113,6 @@ class RegistroDetalhe(RegistroResumo):
     campos: list[CampoEditavel]
     observacao: str
     revisao_desatualizada: bool
-
-
-class ItemSumario(BaseModel):
-    id: int
-    secao_mae_id: int | None
-    titulo: str
-    nivel: int
-    pagina: int
 
 
 class SecaoDetalhe(BaseModel):

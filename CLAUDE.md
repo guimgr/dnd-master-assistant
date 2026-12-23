@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). React e FastAPI, SQLite, IA opcional via Ollama. Windows primeiro.
 
-**Fase atual:** fichas (3) prontas; da 4, combate e encontros sem o bestiário. Falta a conferência com personagens reais da mesa. Da 5, prontas campanhas, sessões, sorteios, PNJs, tesouros, itens mágicos, bastiões, armadilhas, viagens, perseguições, calendário e geradores. Também as regras da casa. Fase 6 pronta: consultor de regras, criação, conversa com PNJ, resumo de sessão e lembretes de combate. Fase 7 pronta: backup automático, instalador, manual e roteiro completo. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
+**Fase atual:** fichas (3) prontas; da 4, combate, encontros e bestiário. Falta a conferência com personagens reais da mesa. Da 5, prontas campanhas, sessões, sorteios, PNJs, tesouros, itens mágicos, bastiões, armadilhas, viagens, perseguições, calendário e geradores. Também as regras da casa. Fase 6 pronta: consultor de regras, criação, conversa com PNJ, resumo de sessão e lembretes de combate. Fase 7 pronta: backup automático, instalador, manual e roteiro completo. O Livro dos Monstros (2C) entrou em 23/12/2026, a pedido de Gab (D-48). Veja `docs/PROGRESS.md`.
 
 ## Leia antes de trabalhar
 
@@ -25,7 +25,7 @@ Página do PDF = página impressa + deslocamento. Cite sempre a página impressa
 |---|---|---|---|
 | `phb` | Livro do Jogador 2024 (tradução não oficial) | 6 | Títulos em glifos `U+F7xx` |
 | `dmg` | Livro do Mestre 2024 | 1 | Digitalizado; o OCR troca números. As correções ficam em `data/livros/dmg.json.gz` (D-23) |
-| `mm` | Livro dos Monstros 2025 (fora do escopo por enquanto) | 3 | Fotos sem texto; nenhum número é confiável sem conferência. Use o arquivo **sem** `_compressed` no nome |
+| `mm` | Livro dos Monstros 2025 | 3 | Fotos sem texto. O texto conferido fica em `data/livros/mm.json.gz` (D-48); sem ele o livro não entra. Use o PDF **sem** `_compressed` no nome |
 
 Registros do livro têm situação `extraido`, `consistente`, `validado` ou `rejeitado`. Só uma pessoa muda para as duas últimas.
 

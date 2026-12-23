@@ -6,7 +6,7 @@ import { useConsulta } from '@/features/biblioteca/Consulta';
 import { formatNumber, formatSigned } from '@/services/formato';
 import type { Ref, Resultado } from '@/types';
 
-const LIVROS: Record<string, string> = { phb: 'Livro do Jogador', dmg: 'Livro do Mestre' };
+const LIVROS: Record<string, string> = { phb: 'Livro do Jogador', dmg: 'Livro do Mestre', mm: 'Livro dos Monstros' };
 
 export const Pagina = ({ referencia }: { referencia: Ref }) => (
   <span className="text-sm whitespace-nowrap text-suave" title={LIVROS[referencia.livro]}>

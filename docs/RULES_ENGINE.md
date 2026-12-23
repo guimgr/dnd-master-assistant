@@ -99,7 +99,7 @@ Interpretações:
 - A dificuldade mostrada é a menor provisão em que o XP das criaturas cabe. O livro só ensina o caminho inverso, da dificuldade para o XP.
 - O prazo de um efeito é contado no turno de alguém. Se esse alguém morre, a contagem continua no lugar dele na ordem.
 
-Os efeitos das condições em jogadas, como Vantagem, ficam para a mesa. As ações lendárias e a recarga são contadores livres, porque as regras delas estão no Livro dos Monstros.
+Os efeitos das condições em jogadas, como Vantagem, ficam para a mesa. As ações lendárias voltam no início do turno da criatura. Usos por dia e recarga (Monstros, p. 9) são contadores que a pessoa marca; no turno, um lembrete avisa de jogar o dado da habilidade já usada.
 
 ## Bastiões
 

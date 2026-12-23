@@ -197,7 +197,19 @@ function RegistroView({ chave, onOpen, onClose }: { chave: string } & LeituraPro
       </header>
       <RegrasDaCasa registro={data} onAbrir={onClose} />
       <Blocos blocos={data.blocos} />
-      {data.secao_id && <Subsecoes id={String(data.secao_id)} onOpen={onOpen} />}
+      {data.grupo && (
+        <p>
+          <button
+            type="button"
+            onClick={() => onOpen({ tipo: 'secao', id: String(data.grupo?.id) })}
+            className="text-left text-destaque underline"
+          >
+            Texto do livro sobre {data.grupo.titulo}
+          </button>{' '}
+          <span className="text-sm text-suave">p. {data.grupo.pagina}</span>
+        </p>
+      )}
+      {data.secao_id && !data.grupo && <Subsecoes id={String(data.secao_id)} onOpen={onOpen} />}
       <OpenPage to={`/regras/registros/${encodeURIComponent(chave)}`} onClose={onClose} />
     </article>
   );

@@ -56,7 +56,7 @@ class Pergunta(_Entrada):
     pergunta: Annotated[Texto, StringConstraints(min_length=2)]
     # Pergunta feita logo antes, para entender "e com vantagem?".
     anterior: Texto = ""
-    livro: Literal["phb", "dmg"] | None = None
+    livro: Literal["phb", "dmg", "mm"] | None = None
     # As regras da casa desta campanha entram na resposta.
     campanha_id: Annotated[str, StringConstraints(max_length=36)] | None = None
 

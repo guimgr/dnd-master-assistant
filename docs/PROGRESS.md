@@ -4,9 +4,17 @@
 
 ## Situação
 
-Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, prontos o combate e a dificuldade de encontros, sem o bestiário. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Gab já usa o aplicativo no próprio Windows.
+Fases 0, 1, 2, 4, 5, 6 e 7 concluídas. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros entrou na versão 0.2.0 (D-48). Gab já usa o aplicativo no próprio Windows.
 
 ## Concluído
+
+**Versão 0.2.0, Livro dos Monstros (Fases 2C e 4)**
+
+- 503 fichas com os textos, as tabelas, a introdução e as listas do livro, na biblioteca e na busca, com página. O texto vem de `mm.json.gz`, entregue à parte, fora do Git (D-48).
+- Página do Bestiário com filtros por nome, tipo, ND, habitat, tamanho e ações lendárias. A ficha leva ao texto do livro sobre a criatura.
+- Todas as criaturas com números entram em encontros e combates, com filtro por nome e ND. Ações lendárias, usos por dia e recarga viram contadores.
+- Lembrete, no turno da criatura, das habilidades com recarga já usadas.
+- O assistente e a consulta de regras incluem o livro.
 
 **Correção 0.1.2**
 
@@ -94,7 +102,7 @@ Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, p
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 557 do backend e 74 da interface.
+- Testes de todo o aplicativo: 595 do backend e 78 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -125,6 +133,7 @@ Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, p
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
 | Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. Multiclasse: as 66 duplas de classes completadas pelo motor, o exemplo do livro (p. 45) e um Guardião/Feiticeiro montado, descansado e com nível novo pela tela. Loja: compras, itens de graça, sintonização e venda feitas pela tela, com CA, Força, ataque e troco conferidos. **Não houve comparação com fichas feitas à mão por uma pessoa** |
 | Campanha e sessão | Criadas no Chrome do começo ao fim, em tela larga e de celular, sem erro no console; nenhum segredo na visão dos jogadores |
+| Livro dos Monstros | Contas, índice e listas do próprio livro conferidos em todas as fichas. As 511 criaturas com números postas em combate pela API, sem erro; um combate com dragão, lich e goblins no Chrome, sem erro no console. **Não houve conferência humana, nem teste no Windows com o PDF de verdade** |
 | Combate | 6 personagens e 12 criaturas em teste automático, com todos os eventos desfeitos e refeitos; um combate com 7 participantes conduzido no Chrome, recarregado no meio, sem erro no console |
 | Bastiões | Todas as ordens das 29 instalações dadas e concluídas em teste com o livro, e todo resultado do d100 de eventos resolvido. Um bastião fundado e dois turnos jogados no Chrome, com o dinheiro conferido na ficha, em tela larga e de celular |
 | Viagens, perseguições e armadilhas | Tabelas e números comparados com o livro em teste. Uma viagem de dois estágios, uma perseguição até a fuga e uma armadilha criada no Chrome, sem erro no console, em tela larga e de celular |
@@ -142,8 +151,8 @@ Feito em 23/12/2026 no Chrome, em Linux **sem rede**, com pasta de dados vazia e
 |---|---|
 | Personagens válidos | Um Mago criado pelas etapas, sem pendência; dano, loja e subida de nível |
 | Campanhas e sessões | Criadas e preenchidas pela tela |
-| Consultar os livros com referência | Jogador e Mestre. **Livro dos Monstros fora do escopo (D-25)** |
-| Encontros com criaturas disponíveis | Provisão de XP e as criaturas dos dois livros ou digitadas. **Sem o bestiário** |
+| Consultar os livros com referência | Jogador e Mestre. O Livro dos Monstros entrou depois |
+| Encontros com criaturas disponíveis | Provisão de XP e as criaturas dos dois livros ou digitadas. O bestiário entrou depois |
 | Combates | Iniciativa, dano, morte, turno, recarregar no meio e desfazer |
 | Cálculos confiáveis | Testes com referência de página. **Falta comparar com uma ficha da mesa** |
 | Magias, equipamentos e itens mágicos | Listas, loja e inventário |
@@ -161,9 +170,8 @@ Nada.
 
 1. Usar o instalador em um Windows de verdade. A pasta compactada já foi usada por Gab.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Usar o assistente em um PC com placa de vídeo: a RX 7600 de Gab ainda não foi testada.
-
-Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
+3. Importar o Livro dos Monstros no PC de Gab, com o `mm.json.gz`.
+4. Usar o assistente em um PC com placa de vídeo: a RX 7600 de Gab ainda não foi testada.
 
 ## Problemas conhecidos
 
@@ -174,7 +182,8 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Duas abas editando a mesma campanha ou ficha | Vale a última gravação em cada campo |
 | Características só em texto | 190 das 416 características de classe, subclasse e espécie não mudam a ficha, e 152 mudam só em parte. A ficha avisa em cada uma |
 | Baralho das Pluralidades, Idiomas Comuns | Tabelas em formato próprio, fora do sorteio. Continuam na biblioteca |
-| Ações lendárias, Resistência Lendária e recarga | Só o Livro dos Monstros traz as regras. No combate são contadores que a pessoa descreve |
+| Covil e recarga no combate | O contador usa o número de fora do covil, e o do covil aparece no nome. O dado da recarga é jogado pela pessoa |
+| 16 criaturas do Bestiário sem uso no combate | A ficha não tem número fixo, como as invocadas por magia |
 | Bastiões combinados (Mestre, p. 334) | Cada bastião tem um dono. Os jogadores que juntam os seus controlam cada um a sua parte |
 | Mapa de masmorra | O gerador descreve as áreas; não desenha o mapa. O livro não traz um método de sorteio |
 | Anos bissextos | O calendário tem sempre o mesmo número de dias por ano |

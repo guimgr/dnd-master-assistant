@@ -11,11 +11,12 @@ export const MANUAL: Capitulo[] = [
   {
     id: 'livros',
     titulo: 'Trazer os livros',
-    resumo: 'As regras, as fichas e as tabelas vêm dos seus PDFs do Livro do Jogador e do Livro do Mestre.',
+    resumo: 'As regras, as fichas e as tabelas vêm dos seus PDFs do Livro do Jogador, do Livro do Mestre e do Livro dos Monstros.',
     abrir: { rotulo: 'Biblioteca de regras', path: '/regras' },
     passos: [
       'Copie os PDFs para a pasta **livros**, dentro da pasta dos dados. O endereço dela está em **Configurações**, no quadro Sistema.',
       'Arraste o arquivo **dmg.json.gz** para cima de **importar_livros.bat**. Ele corrige a leitura do Livro do Mestre, que é digitalizado. Sem ele, faltam registros e há números errados.',
+      'Faça o mesmo com o arquivo **mm.json.gz**. O Livro dos Monstros é feito de fotos, sem texto, e só entra com ele.',
       'A importação começa sozinha. Para repetir, execute **importar_livros.bat**, na pasta do aplicativo, ou o atalho **Importar livros** do menu Iniciar.',
       'Recarregue a página. Se quiser repetir a importação depois, suas correções continuam valendo.',
     ],
@@ -27,7 +28,7 @@ export const MANUAL: Capitulo[] = [
     abrir: { rotulo: 'Biblioteca de regras', path: '/regras' },
     passos: [
       'Aperte **Ctrl+K** ou clique em **Consultar regras**. A consulta abre por cima do que você está fazendo.',
-      'Magias, equipamentos e itens mágicos têm páginas próprias, com filtros.',
+      'Magias, equipamentos, itens mágicos e o **Bestiário** têm páginas próprias, com filtros. O Bestiário filtra por tipo, Nível de Desafio, habitat e tamanho.',
       'Achou um erro de leitura? Abra o registro, compare com a imagem da página e corrija. O texto original continua guardado.',
     ],
   },
@@ -50,10 +51,11 @@ export const MANUAL: Capitulo[] = [
     resumo: 'Iniciativa, dano, condições e mortes, com tudo gravado a cada ação.',
     abrir: { rotulo: 'Combate', path: '/combate' },
     passos: [
-      'Crie o combate e use **Adicionar** para trazer personagens, criaturas dos livros ou criaturas que você digita.',
+      'Crie o combate e use **Adicionar** para trazer personagens, criaturas dos livros ou criaturas que você digita. Em **Encontros** você escolhe criaturas dentro da provisão de XP do grupo.',
       'Preencha a **Iniciativa** e clique em **Começar**. **Próximo turno** segue a ordem.',
       'Marque os alvos na lista e aplique dano, cura ou condição. Clicar nos dados de uma ação joga e preenche o valor.',
       '**O que lembrar neste turno** mostra o que as condições e resistências mudam, com a página.',
+      'Ações lendárias, usos por dia e habilidades com recarga viram quadradinhos na ficha da criatura. As ações lendárias voltam sozinhas; as outras você desmarca.',
       'O dano vai para a ficha do personagem na hora. **Desfazer** volta tudo, também na ficha.',
     ],
   },

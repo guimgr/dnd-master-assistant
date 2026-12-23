@@ -60,6 +60,7 @@ import type {
   ItemProprioGravar,
   ItemSumario,
   LojaLista,
+  MonstroLista,
   MagiaLista,
   MudarLealdade,
   MudarPV,
@@ -232,6 +233,7 @@ export const api = {
     provisao: (niveis: number[]) => request<Dificuldade>('/combates/provisao', 'POST', { niveis }),
   },
   criaturas: {
+    bestiario: () => request<MonstroLista[]>('/criaturas/bestiario'),
     listar: (excluidas: boolean) => request<CriaturaDetalhe[]>(`/criaturas?excluidas=${excluidas}`),
     criar: (data: CriaturaDados) => request<CriaturaDetalhe>('/criaturas', 'POST', data),
     editar: (id: string, data: CriaturaDados) => request<CriaturaDetalhe>(criatura(id), 'PUT', data),

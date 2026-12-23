@@ -18,6 +18,7 @@ from app.rules_engine.catalogo import Catalogo, Registro
 from app.rules_engine.loja import CONSUMIVEIS, DEPARTAMENTOS, listar_ofertas
 from app.schemas.item_magico import ItemMagicoLista
 from app.schemas.personagem import EquipamentoLista, LojaLista, MagiaLista
+from app.services.bestiario import MONSTER_BOOK
 from app.services.biblioteca import apply_corrections
 
 RULEBOOK = "phb"
@@ -141,6 +142,7 @@ def _read(books: Session) -> Iterator[Registro]:
             or_(
                 and_(Linha.livro_codigo == RULEBOOK, Linha.categoria.in_(CATEGORIES)),
                 and_(Linha.livro_codigo == DM_BOOK, Linha.categoria.in_(DM_CATEGORIES)),
+                and_(Linha.livro_codigo == MONSTER_BOOK, Linha.categoria == "criatura"),
             )
         )
     )

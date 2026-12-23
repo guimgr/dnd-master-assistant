@@ -20,7 +20,8 @@ class Decision:
     field: str
     read: str  # Valor lido na divergência: se o livro mudar, a decisão deixa de valer.
     reason: str
-    # Caminho no conteúdo ("atributos/Sabedoria/modificador") e o valor certo.
+    # Caminho no conteúdo ("atributos/Sabedoria/modificador") e o valor certo. Um par troca só
+    # aquele trecho do texto.
     changes: dict[str, Any] = field(default_factory=dict)
 
 
@@ -48,9 +49,11 @@ def apply_decisions(records: Iterable[Record], decisions: Iterable[Decision]) ->
     return unused
 
 
-def _set(content: dict[str, Any], path: list[str], value: Any) -> None:
+def _set(content: Any, path: list[str], value: Any) -> None:
     for name in path[:-1]:
-        content = content[name]
+        content = content[int(name) if isinstance(content, list) else name]
     if path[-1] not in content:
         raise KeyError(path[-1])
+    if isinstance(value, tuple):
+        value = content[path[-1]].replace(*value)
     content[path[-1]] = value

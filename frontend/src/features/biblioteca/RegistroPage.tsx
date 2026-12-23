@@ -38,7 +38,14 @@ export function RegistroPage() {
           <Blocos blocos={data.blocos} />
         </Panel>
         <CriarRegra registro={data} />
-        {data.secao_id && (
+        {data.grupo && (
+          <p>
+            <Link to={`/regras/secoes/${data.grupo.id}`} className="text-destaque underline">
+              Texto do livro sobre {data.grupo.titulo}
+            </Link>
+          </p>
+        )}
+        {data.secao_id && data.secao_id !== data.grupo?.id && (
           <p>
             <Link to={`/regras/secoes/${data.secao_id}`} className="text-destaque underline">
               Abrir a seção completa no livro

@@ -112,6 +112,7 @@ def criatura(sufixo, nome, pontos_vida, **detalhes):
     return registro(
         "criatura", sufixo, nome,
         {
+            "descricao": "Fera Pequena, sem alinhamento",
             "classe_armadura": "12", "iniciativa": "+2 (12)", "pontos_vida": pontos_vida,
             "deslocamento": "9 m", "nivel_desafio": "1/4", "xp": 50, "detalhes": detalhes,
             "atributos": {n: {"valor": 10, "modificador": 0, "salvaguarda": 0} for n in atributos},

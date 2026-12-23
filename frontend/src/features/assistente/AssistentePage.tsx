@@ -36,7 +36,7 @@ export function AssistentePage() {
     setTexto('');
     void perguntar({
       pergunta: pergunta.trim(),
-      livro: livro === 'phb' || livro === 'dmg' ? livro : null,
+      livro: livro === 'phb' || livro === 'dmg' || livro === 'mm' ? livro : null,
       campanha_id: campanha || null,
     });
   };
@@ -113,6 +113,7 @@ export function AssistentePage() {
               <option value="">Todos</option>
               <option value="phb">Livro do Jogador</option>
               <option value="dmg">Livro do Mestre</option>
+              <option value="mm">Livro dos Monstros</option>
             </Select>
             <Select label="Regras da casa" value={campanha} onChange={(event) => setCampanha(event.target.value)}>
               <option value="">Não usar</option>

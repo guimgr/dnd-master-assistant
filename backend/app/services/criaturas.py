@@ -1,4 +1,3 @@
-import re
 from collections.abc import Iterator
 
 from sqlalchemy import select
@@ -7,13 +6,10 @@ from sqlalchemy.orm import Session
 from app.core.errors import ConflictError, NotFoundError
 from app.models import Criatura
 from app.models.base import utc_now
-from app.rules_engine.batalha import TIPOS_DE_DANO
-from app.rules_engine.catalogo import Catalogo, Registro
+from app.rules_engine.catalogo import Catalogo
 from app.schemas.combate import CriaturaDados, CriaturaDetalhe
+from app.services.bestiario import from_book, unique
 from app.services.registro import record
-
-PV_COM_DADOS = re.compile(r"^(\d+) \(\d+d\d+[^)]*\)$")
-INICIATIVA = re.compile(r"^([+\-−–]?)(\d+)")
 
 
 class CriaturaService:
@@ -33,13 +29,13 @@ class CriaturaService:
         return [*(_detail(item) for item in own), *([] if excluidas else self._from_books())]
 
     def _from_books(self) -> Iterator[CriaturaDetalhe]:
-        for entry in self._catalogo.listar("criatura"):
-            if found := _from_book(entry):
+        for entry in unique(self._catalogo.listar("criatura")):
+            if found := from_book(entry):
                 yield found
 
     def open(self, chave: str) -> CriaturaDetalhe:
         record = self._catalogo.abrir(chave, "criatura")
-        if record and (found := _from_book(record)):
+        if record and (found := from_book(record)):
             return found
         return _detail(self._get_active(chave))
 
@@ -94,58 +90,3 @@ def _detail(criatura: Criatura) -> CriaturaDetalhe:
         dados=CriaturaDados(**criatura.dados),
         excluido_em=criatura.excluido_em,
     )
-
-
-def _from_book(record: Registro) -> CriaturaDetalhe | None:
-    """Só as que têm números prontos. As convocadas dependem de quem as chamou."""
-    data = record.dados
-    hit_points = PV_COM_DADOS.match(data["pontos_vida"])
-    if record.rejeitado or not hit_points or not data["classe_armadura"].isdigit():
-        return None
-    details = data["detalhes"]
-    attributes = ", ".join(
-        f"{name} {item['valor']} ({_signed(item['modificador'])}, "
-        f"salv. {_signed(item['salvaguarda'])})"
-        for name, item in data["atributos"].items()
-    )
-    lines = [attributes, *(f"{name}: {text}" for name, text in details.items())]
-    return CriaturaDetalhe(
-        chave=record.chave,
-        ref=record.ref,
-        dados=CriaturaDados(
-            nome=record.nome,
-            classe_armadura=int(data["classe_armadura"]),
-            pv_maximo=int(hit_points[1]),
-            bonus_iniciativa=_initiative(data["iniciativa"]),
-            xp=data["xp"] or 0,
-            nivel_desafio=data["nivel_desafio"] or "",
-            deslocamento=data["deslocamento"],
-            resistencias=_defenses(details.get("Resistências", "")),
-            vulnerabilidades=_defenses(details.get("Vulnerabilidades", "")),
-            imunidades=_defenses(details.get("Imunidades", "")),
-            acoes=data["acoes"],
-            detalhes="\n".join(lines),
-        ),
-    )
-
-
-def _defenses(text: str) -> list[str]:
-    """Separa por vírgula. O que traz condição entre parênteses fica só no texto."""
-    items = [item.strip() for item in re.split(r"[,;]", text)]
-    return [item for item in items if item and "(" not in item]
-
-
-def _initiative(text: str | None) -> int:
-    found = INICIATIVA.match(text or "")
-    if not found:
-        return 0
-    return int(found[2]) * (-1 if found[1] in ("-", "−", "–") else 1)
-
-
-def _signed(value: int) -> str:
-    return f"{value:+d}"
-
-
-def known_defenses(names: list[str]) -> list[str]:
-    """Os nomes que o dano consegue conferir."""
-    return [name for name in names if name in TIPOS_DE_DANO]

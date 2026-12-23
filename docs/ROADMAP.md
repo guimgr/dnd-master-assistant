@@ -9,10 +9,10 @@ Fase 1 Fundação
   └─ Fase 2 Base de conhecimento
        ├─ 2A PHB ──► Fase 3 Regras e fichas ──┐
        ├─ 2B DMG ──► encontros, itens, bastiões ├─► Fase 5 ─► Fase 6 ─► Fase 7
-       └─ 2C MM (pausada) ──► Fase 4 ─────────┘
+       └─ 2C MM ────────────► Fase 4 ─────────┘
 ```
 
-A 2C está pausada por decisão de Gab em 22/12/2026 (D-25). A parte da Fase 4 que depende do bestiário espera junto; o combate entre personagens e criaturas digitadas não depende dela.
+A 2C ficou pausada em 22/12/2026 (D-25) e foi concluída em 23/12/2026, a pedido de Gab (D-48). A parte da Fase 4 que dependia dela veio junto.
 
 A busca textual da Fase 2 já entrega consulta de regras sem IA.
 
@@ -38,7 +38,7 @@ Pronta quando:
 
 **2A. PHB (concluída em 22/12/2026):** classes, subclasses, espécies, antecedentes, talentos, equipamento, magias, condições, glossário e fichas do apêndice B.
 **2B. DMG (concluída em 22/12/2026):** tabelas, itens mágicos, bastiões, armadilhas, venenos, perigos, mapas como imagem.
-**2C. MM (pausada, fora do escopo atual):** índice, introdução, criaturas, listas do apêndice B, a partir do arquivo de maior resolução.
+**2C. MM (concluída em 23/12/2026):** introdução, 503 fichas com os textos, tabelas e listas do apêndice B, a partir do arquivo de maior resolução.
 
 Inclui a tela de revisão com a imagem da página e a Biblioteca de regras com busca textual.
 
@@ -65,7 +65,7 @@ Pronta quando:
 ## Fase 4. Bestiário, encontros e combate
 
 Pronta quando:
-- [ ] (espera a 2C) Todos os filtros pedidos funcionam, e variantes nunca alteram o original.
+- [x] Todos os filtros pedidos funcionam, e variantes nunca alteram o original.
 - [x] Os três exemplos de encontro do DMG (p. 115) são reproduzidos exatamente.
 - [x] Um combate com 6 personagens e 12 criaturas roda com instâncias independentes.
 - [x] Desfazer e refazer funcionam para todos os tipos de evento.
@@ -103,7 +103,7 @@ Desempenho, revisão de interface e acessibilidade, backup automático, instalad
 
 Pronta quando:
 - [x] O instalador funciona em um Windows limpo, sem Python nem Node. *Verificado no Windows do GitHub Actions, com os programas da máquina fora do alcance.*
-- [x] Os critérios de sucesso da seção 27 da especificação passam em um roteiro completo. *Sem o Livro dos Monstros (D-25). Ver PROGRESS.md.*
+- [x] Os critérios de sucesso da seção 27 da especificação passam em um roteiro completo. *Feito antes do Livro dos Monstros. Ver PROGRESS.md.*
 
 ## Riscos
 

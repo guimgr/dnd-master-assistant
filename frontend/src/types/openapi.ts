@@ -978,6 +978,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/criaturas/bestiario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Bestiario */
+        get: operations["list_bestiario_api_criaturas_bestiario_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/criaturas/{criatura_id}": {
         parameters: {
             query?: never;
@@ -5631,6 +5648,39 @@ export interface components {
              */
             pl: number;
         };
+        /**
+         * MonstroLista
+         * @description Uma linha do Bestiário.
+         */
+        MonstroLista: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            ref: components["schemas"]["Ref"];
+            /** Descricao */
+            descricao: string;
+            /** Tipo */
+            tipo: string;
+            /** Tamanhos */
+            tamanhos: string[];
+            /** Nivel Desafio */
+            nivel_desafio: string | null;
+            /** Xp */
+            xp: number | null;
+            /** Classe Armadura */
+            classe_armadura: string;
+            /** Pontos Vida */
+            pontos_vida: string;
+            /** Habitats */
+            habitats: string[];
+            /** Tesouro */
+            tesouro: string;
+            /** Lendaria */
+            lendaria: boolean;
+            /** Rejeitado */
+            rejeitado: boolean;
+        };
         /** MudarLealdade */
         MudarLealdade: {
             /**
@@ -6007,7 +6057,7 @@ export interface components {
              */
             anterior: string;
             /** Livro */
-            livro?: ("phb" | "dmg") | null;
+            livro?: ("phb" | "dmg" | "mm") | null;
             /** Campanha Id */
             campanha_id?: string | null;
         };
@@ -6427,6 +6477,8 @@ export interface components {
             caminho: string[];
             /** Secao Id */
             secao_id: number | null;
+            /** @description Seção do Livro dos Monstros que descreve a criatura e as parecidas com ela. */
+            grupo: components["schemas"]["ItemSumario"] | null;
             /** Natureza */
             natureza: string;
             /** Conteudo */
@@ -9761,6 +9813,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_bestiario_api_criaturas_bestiario_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonstroLista"][];
                 };
             };
         };

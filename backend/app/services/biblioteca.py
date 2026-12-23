@@ -31,6 +31,7 @@ from app.schemas.biblioteca import (
     Valor,
 )
 from app.schemas.registros import CONTENT_MODELS
+from app.services.bestiario import MONSTER_BOOK
 from app.services.busca import match_expression, normalize
 
 MARK_START, MARK_END = "\x02", "\x03"
@@ -144,6 +145,7 @@ class BibliotecaService:
                 for item in problems
             ]
             path = self._record_path(books, record)
+            group = self._monster_group(books, record)
             book = books.get_one(Livro, record.livro_codigo)
 
         review = self._review(chave)
@@ -158,6 +160,7 @@ class BibliotecaService:
             divergencias=len(pendencias),
             caminho=path,
             secao_id=record.secao_id,
+            grupo=group,
             natureza=record.natureza,
             conteudo=content,
             blocos=record.blocos,
@@ -390,6 +393,16 @@ class BibliotecaService:
         path = self._path(books, record.secao_id)
         # A última seção costuma ser o próprio registro.
         return path[:-1] if path and path[-1] == record.nome else path
+
+    @staticmethod
+    def _monster_group(books: Session, record: Registro) -> ItemSumario | None:
+        """O texto sobre a criatura fica na seção do nome dela ou na do grupo, como Zumbis."""
+        if record.categoria != "criatura" or record.livro_codigo != MONSTER_BOOK:
+            return None
+        section = books.get(Secao, record.secao_id)
+        while section is not None and section.nivel > 2:
+            section = books.get(Secao, section.secao_mae_id)
+        return _contents_item(section) if section is not None and section.nivel == 2 else None
 
     @staticmethod
     def _path(books: Session, secao_id: int | None) -> list[str]:

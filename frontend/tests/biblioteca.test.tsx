@@ -32,6 +32,7 @@ const registro: RegistroDetalhe = {
   divergencias: 1,
   caminho: ['Magias'],
   secao_id: 100001,
+  grupo: null,
   natureza: 'regra',
   conteudo: {},
   blocos: [{ tipo: 'paragrafo', texto: '**Alcance:** 10 metros' }],

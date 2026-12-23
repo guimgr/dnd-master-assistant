@@ -431,6 +431,20 @@ def test_reminders_of_own_state():
     assert [p for _, p in lembrar("ana", caida, condicao("ana", "atordoado", "Atordoado"))] == [369]
 
 
+def test_recharge_reminder():
+    """Livro dos Monstros, p. 9 (Uso Limitado)"""
+    usos = [
+        motor.Contador("Bafo (recarga 5–6)", 1, gasto=1),
+        motor.Contador("Pulo (recarga 6)", 1, gasto=1),
+        motor.Contador("Ronco (recarga 4–6)", 1),
+        motor.Contador("Truque", 2, gasto=1),
+    ]
+    assert lembrar("rato", rato={"contadores": usos}) == [
+        ("Bafo: jogue 1d6 no início do turno. Com 5 a 6, volta a ter o uso.", 9),
+        ("Pulo: jogue 1d6 no início do turno. Com 6, volta a ter o uso.", 9),
+    ]
+
+
 def test_reminders_about_others():
     """p. 29, 364-377"""
     acoes = [motor.Acao("Mordida", "4 (1d6) Perfurante e 2 ígneo")]

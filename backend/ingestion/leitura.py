@@ -105,11 +105,16 @@ def _block(block: str | dict, page: int) -> Block:
 
 def load_reading(folder: Path, book: str, digest: str) -> Reading | None:
     """A leitura feita para este PDF, mesmo que o arquivo tenha sido renomeado ao baixar."""
-    for path in reading_files(folder, book):
-        data = _open(path)
-        if data and data.get("sha256") == digest:
-            return _parse(data)
-    return None
+    data = find_reading(folder, book, digest)
+    return _parse(data) if data else None
+
+
+def find_reading(folder: Path, book: str, digest: str) -> dict | None:
+    return next((r for r in readings(folder, book) if r.get("sha256") == digest), None)
+
+
+def readings(folder: Path, book: str) -> list[dict]:
+    return [data for path in reading_files(folder, book) if (data := _open(path))]
 
 
 def keep_reading(path: Path, folder: Path) -> None:

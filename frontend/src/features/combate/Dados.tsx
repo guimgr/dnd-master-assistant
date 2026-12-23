@@ -9,7 +9,7 @@ export type AoJogar = (jogada: Jogada, tipo: 'acerto' | 'dano') => void;
 
 /** Texto de uma ação em que os dados viram botões. */
 export function TextoComDados({ texto, onRoll }: { texto: string; onRoll: AoJogar }) {
-  const limpo = clean(texto.replace(/\*{1,3}/g, ''));
+  const limpo = clean(texto.replace(/\*{1,3}/g, '').replace(/\n+/g, '\n'));
   const partes = [];
   let fim = 0;
   for (const achado of limpo.matchAll(TRECHO_COM_DADOS)) {

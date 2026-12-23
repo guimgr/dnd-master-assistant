@@ -132,6 +132,8 @@ O OCR do PDF não informa fonte. A importação mede a tinta de cada linha (altu
 
 Pedido de Gab em 22/12/2026, para concentrar o trabalho nas fichas e na consulta. O Bestiário saiu do menu, e o aplicativo só pede o Livro do Jogador e o do Mestre. O PDF e o que já foi lido ficam guardados fora do repositório. Volta quando Gab pedir.
 
+Encerrada em 23/12/2026, quando Gab pediu o livro inteiro (D-48).
+
 ### D-26. Personagem em uma tabela, com ficha e estado em JSON
 
 O plano previa oito tabelas. A ficha é sempre lida e gravada inteira pelo motor, e nada consulta seus pedaços em separado. `ficha` guarda as escolhas e `estado` o que muda no jogo, os dois validados por esquema. Números calculados nunca são gravados. O histórico registra mudanças da ficha e descansos, não cada ponto de dano.
@@ -279,3 +281,15 @@ O aplicativo inteiro tem 678 kB (194 kB compactados) e vem do próprio computado
 ### D-47. Livro do Mestre sem o arquivo de correções
 
 Com `dmg.json.gz`, uma falha de leitura é erro do programa e interrompe a importação do livro. Sem ele, o que o OCR estragou fica de fora e vira aviso, e os registros são procurados no livro todo, porque os títulos de capítulo não são confiáveis. A pessoa é avisada de que o livro está incompleto. O arquivo tem texto do livro, por isso não vai no pacote nem no repositório.
+
+### D-48. Livro dos Monstros pela transcrição conferida
+
+Gab pediu o livro inteiro em 23/12/2026, o que encerra a D-25. O PDF tem só fotos curvas, e reconhecer o texto no computador de quem usa levaria horas e deixaria números errados. O texto foi lido antes, por dois programas de OCR, conferido com as fotos e guardado em `mm.json.gz`. A importação lê esse arquivo e tira do PDF só as imagens das páginas. Ele contém texto do livro: não vai ao repositório nem ao pacote, e é entregue à parte. Sem ele, a importação explica o que falta e não grava nada.
+
+O PDF não tem uma soma única que sirva de prova: outra cópia do mesmo livro é aceita, com aviso. Ele é reconhecido por ter 391 páginas e nenhum texto.
+
+As fichas passam pelas contas do próprio livro (p. 7-10) e são comparadas com o índice (p. 3-4) e as listas do apêndice B. Doze divergências são do livro impresso, e não da leitura. Quando o livro mostra qual é o número certo, vale esse; quando não mostra, vale o impresso. As duas situações aparecem como nota no registro. Nenhuma ficha é marcada como `validado`: isso continua sendo de uma pessoa.
+
+No combate e no Bestiário, um animal que está no Livro do Jogador e no dos Monstros aparece uma vez, com a ficha do segundo. A biblioteca mantém os dois. "Agarrado", nas fichas, vira "Imobilizado", o nome da condição no Livro do Jogador importado (D-04).
+
+Usos por dia, recarga e ações lendárias viram contadores ao entrar no combate. O número é o de fora do covil, e o do covil fica no nome. As ações lendárias voltam no início do turno da criatura. O dado da recarga é da mesa: o aplicativo lembra de jogar e a pessoa marca.

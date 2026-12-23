@@ -67,6 +67,25 @@ class CriaturaDetalhe(BaseModel):
     excluido_em: datetime | None = None
 
 
+class MonstroLista(BaseModel):
+    """Uma linha do Bestiário."""
+
+    chave: str
+    nome: str
+    ref: Ref
+    descricao: str
+    tipo: str
+    tamanhos: list[str]
+    nivel_desafio: str | None
+    xp: int | None
+    classe_armadura: str
+    pontos_vida: str
+    habitats: list[str]
+    tesouro: str
+    lendaria: bool
+    rejeitado: bool
+
+
 # Eventos
 
 

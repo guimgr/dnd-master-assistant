@@ -26,7 +26,8 @@ from app.schemas.combate import (
     EventoFeito,
     EventoNovo,
 )
-from app.services.criaturas import CriaturaService, known_defenses
+from app.services.bestiario import known_defenses
+from app.services.criaturas import CriaturaService
 from app.services.personagens import PersonagemService
 
 # No personagem, a ficha manda nos outros campos.

@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/ui';
 import { AssistentePage } from '@/features/assistente/AssistentePage';
 import { BastiaoPage } from '@/features/bastioes/BastiaoPage';
 import { BastioesPage } from '@/features/bastioes/BastioesPage';
+import { BestiarioPage } from '@/features/biblioteca/BestiarioPage';
 import { BibliotecaPage } from '@/features/biblioteca/BibliotecaPage';
 import { RegistroPage } from '@/features/biblioteca/RegistroPage';
 import { RegistrosPage } from '@/features/biblioteca/RegistrosPage';
@@ -56,6 +57,7 @@ export function App() {
         <Route path="magias" element={<MagiasPage />} />
         <Route path="equipamentos" element={<EquipamentosPage />} />
         <Route path="itens-magicos" element={<ItensMagicosPage />} />
+        <Route path="bestiario" element={<BestiarioPage />} />
         <Route path="bastioes" element={<BastioesPage />} />
         <Route path="bastioes/:id" element={<BastiaoPage />} />
         <Route path="viagens" element={<EstradaPage />} />

@@ -135,6 +135,7 @@ export type TurnoNovo = Omit<Partial<Schemas['TurnoNovo']>, 'ordens'> & { ordens
 export type OrdemDada = Schemas['OrdemDada'];
 export type TurnoDetalhe = Schemas['TurnoDetalhe'];
 export type EventoDeBastiao = TurnoDetalhe['eventos'][number];
+export type MonstroLista = Schemas['MonstroLista'];
 export type ItemMagicoLista = Schemas['ItemMagicoLista'];
 export type ItemProprio = Schemas['ItemProprio'];
 export type ItemProprioDados = ItemProprio['dados'];
