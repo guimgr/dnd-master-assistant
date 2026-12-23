@@ -364,6 +364,8 @@ def test_magic_bonuses_read_from_the_book(catalogo):
 
 def test_encounter_budget_matches_the_book():
     """Livro do Mestre, p. 115"""
+    if not BOOKS.available:
+        pytest.skip("Os livros não foram importados")
     with BOOKS.session() as books:
         tables = [
             block

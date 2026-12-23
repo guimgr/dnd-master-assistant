@@ -106,15 +106,17 @@ export function Cenas({ cenas, campanhaId, onChange }: { cenas: Cena[]; campanha
                 onChange={(event) => mudar(cena.id, { titulo: event.target.value })}
                 className="min-h-10 min-w-0 flex-1 basis-44 rounded-md border border-borda bg-painel px-3 font-medium"
               />
-              <button type="button" aria-label={`Subir cena ${index + 1}`} disabled={index === 0} className={icone} onClick={() => onChange(trocar(cenas, index, index - 1))}>
-                <ChevronUp className="size-4" />
-              </button>
-              <button type="button" aria-label={`Descer cena ${index + 1}`} disabled={index === cenas.length - 1} className={icone} onClick={() => onChange(trocar(cenas, index, index + 1))}>
-                <ChevronDown className="size-4" />
-              </button>
-              <button type="button" aria-label={`Tirar cena ${index + 1}`} className={icone} onClick={() => onChange(cenas.filter(({ id }) => id !== cena.id))}>
-                <X className="size-4" />
-              </button>
+              <div className="ml-auto flex">
+                <button type="button" aria-label={`Subir cena ${index + 1}`} disabled={index === 0} className={icone} onClick={() => onChange(trocar(cenas, index, index - 1))}>
+                  <ChevronUp className="size-4" />
+                </button>
+                <button type="button" aria-label={`Descer cena ${index + 1}`} disabled={index === cenas.length - 1} className={icone} onClick={() => onChange(trocar(cenas, index, index + 1))}>
+                  <ChevronDown className="size-4" />
+                </button>
+                <button type="button" aria-label={`Tirar cena ${index + 1}`} className={icone} onClick={() => onChange(cenas.filter(({ id }) => id !== cena.id))}>
+                  <X className="size-4" />
+                </button>
+              </div>
             </div>
             <div className="mt-3 space-y-3">
               <div className="grid gap-3 sm:grid-cols-3">
