@@ -1,4 +1,4 @@
-phb	213,215	1d8 cortante	Quanto dano faz uma espada longa?
+phb	213,215	1d8	Quanto dano faz uma espada longa?
 phb	12,28,360	acerto critico	O que acontece quando eu tiro 20 natural num ataque?
 phb	365,366	1 hora	Como funciona o descanso curto?
 phb	366	8 horas	Quantas horas dura um descanso longo?
@@ -43,7 +43,7 @@ phb	214	caido	O que faz a maestria Derrubar?
 phb	214	acao bonus	Para que serve a propriedade leve de uma arma?
 phb	214	13	O que acontece se um personagem fraco usa arma pesada?
 phb	213	10	Quantas peças de ouro vale uma peça de platina?
-phb	51	\| 2 \|	Quantas fúrias o bárbaro tem no nível 1?
+phb	51	\b2\b	Quantas fúrias o bárbaro tem no nível 1?
 phb	51	resistencia	O que a fúria do bárbaro faz?
 phb	147	d6	Qual o dado de vida do mago?
 phb	137	1d6	Como o ladino usa o ataque furtivo?

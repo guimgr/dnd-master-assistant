@@ -13,9 +13,7 @@ Nivel = Annotated[int, Field(ge=1, le=20)]
 Atributo = Literal["", "Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"]
 Expressao = Annotated[
     str,
-    StringConstraints(
-        strip_whitespace=True, pattern=r"^$|^\d{0,3}d\d{1,3}( ?[+−-] ?\d{1,3})?$"
-    ),
+    StringConstraints(strip_whitespace=True, pattern=r"^$|^\d{0,3}d\d{1,3}( ?[+−-] ?\d{1,3})?$"),
 ]
 
 

@@ -1,6 +1,8 @@
 """Divide o texto dos livros em trechos curtos, cada um com a página em que está."""
 
+import math
 import re
+from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
 
@@ -12,6 +14,8 @@ from app.services.busca import normalize
 
 # Cabe com folga nos modelos de embeddings e deixa vários trechos no contexto de um PC modesto.
 MAX_CHARS = 1100
+# Uma seção que só apresenta as filhas, como "segue estas regras", leva junto o texto delas.
+INTRODUCTION = 200
 SENTENCE = re.compile(r"(?<=[.!?:;])\s+")
 WORD = re.compile(r"\w{4,}")
 
@@ -58,7 +62,11 @@ def read_passages(books: Session) -> Iterator[Trecho]:
     }  # fmt: skip
     rows = books.execute(
         text("SELECT titulo, texto, tipo, referencia, livro_codigo, categoria FROM busca")
-    )
+    ).all()
+    children: dict[int, list[str]] = defaultdict(list)
+    for row in rows:
+        if row.tipo == "secao" and (parent := sections[int(row.referencia)].secao_mae_id):
+            children[parent].append(f"{row.titulo}. {row.texto}")
     for row in rows:
         content = row.texto
         if row.tipo == "registro":
@@ -73,6 +81,8 @@ def read_passages(books: Session) -> Iterator[Trecho]:
             section = sections[int(row.referencia)]
             first, last = section.pagina_impressa, section.pagina_impressa_fim
             path = _path(sections, section.secao_mae_id)
+            if len(content) < INTRODUCTION:
+                content = _with_children(content, children[section.id])
         page = first
         for number, chunk in enumerate(split(content)):
             page = _page_of(chunk, row.livro_codigo, page, last, pages)
@@ -88,6 +98,14 @@ def read_passages(books: Session) -> Iterator[Trecho]:
                 referencia=row.referencia,
                 categoria=row.categoria,
             )
+
+
+def _with_children(content: str, children: list[str]) -> str:
+    for child in children:
+        if len(content) + len(child) + 2 > MAX_CHARS:
+            break
+        content = f"{content}\n\n{child}"
+    return content
 
 
 def _price(fields: dict, content: str) -> str:
@@ -125,9 +143,12 @@ def _split_long(paragraph: str, limit: int) -> list[str]:
         for line in lines
         for piece in ([line] if len(line) <= limit else SENTENCE.split(line))
     ]
+    # Partes parecidas em tamanho, para não sobrar uma última com duas linhas.
+    parts = math.ceil(len(paragraph) / (limit - len(heading)))
+    target = min(limit, len(heading) + math.ceil(1.08 * len(paragraph) / parts))
     chunks, current = [], ""
     for piece in pieces:
-        if current and len(current) + len(piece) + 1 > limit:
+        if current and len(current) + len(piece) + 1 > target:
             chunks.append(current)
             current = heading if " | " in piece else ""
         current = f"{current}\n{piece}" if current else piece

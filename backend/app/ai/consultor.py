@@ -4,6 +4,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from app.ai.lexico import book_terms
 from app.services.busca import normalize
 
 NOT_FOUND = "NÃO ENCONTREI"
@@ -13,10 +14,17 @@ Use somente os trechos numerados que vêm com a pergunta. Eles são a única fon
 - Depois de cada afirmação, cite o trecho entre colchetes, assim: [1].
 - Copie números, dados, distâncias e preços exatamente como estão no trecho.
 - Não complete com o que você lembra, nem com regras de outras edições.
-- Se houver um trecho chamado "Regra da casa", diga o que o livro manda e depois o que a mesa mudou.
-- Se os trechos não respondem à pergunta, escreva só: {NOT_FOUND}
-- Responda direto, em no máximo cinco frases curtas ou uma lista curta. Não repita a pergunta."""
+- Se os trechos tratam de outra coisa e não respondem à pergunta, escreva só: {NOT_FOUND}
+- Responda só o que foi perguntado, em até quatro frases curtas.
+- Ignore os trechos sobre outro assunto."""
 
+# Perto do fim, porque modelos pequenos esquecem o que leram no começo.
+REMINDER = "Termine cada frase com o número do trecho de onde ela saiu, como [1]."
+HOUSE_RULE = "Regra da casa"
+WITH_HOUSE_RULE = f"""\
+O trecho chamado "{HOUSE_RULE}" vale nesta mesa. Diga o que o livro manda e depois o que ela mudou.
+"""
+REFUSALS = ("nao encontrei", "**nao encontrei")
 CITATION = re.compile(r"\s*\[(\d+(?:\s*[,e]\s*\d+)*)\]")
 NUMBER = re.compile(r"(?<![\w.,])(?:\d*d\d+|\d+(?:[.,]\d+)*)", re.I)
 WORDS = {
@@ -43,7 +51,14 @@ def build_message(question: str, passages: Sequence[tuple[str, str]], previous: 
         for number, (heading, content) in enumerate(passages, start=1)
     ]
     context = f"Pergunta anterior, só para contexto: {previous}\n" if previous else ""
-    return "TRECHOS\n\n" + "\n\n".join(blocks) + f"\n\n{context}PERGUNTA: {question}"
+    names = "".join(
+        f"Nos livros, “{said}” se chama “{name}”.\n" for said, name in book_terms(question).items()
+    )
+    return (
+        "TRECHOS\n\n"
+        + "\n\n".join(blocks)
+        + f"\n\n{names}{context}PERGUNTA: {question}\n{REMINDER}"
+    )
 
 
 def check(answer: str, question: str, passages: Sequence[tuple[str, str]]) -> Conferida:
@@ -57,7 +72,7 @@ def check(answer: str, question: str, passages: Sequence[tuple[str, str]]) -> Co
         return "".join(f" [{number}]" for number in valid)
 
     content = CITATION.sub(keep_valid, answer).strip()
-    if normalize(NOT_FOUND) in normalize(content) and len(content) < 4 * len(NOT_FOUND):
+    if normalize(content).startswith(REFUSALS) or NOT_FOUND in content:
         return Conferida("", [], False, [])
     source = " ".join([question, *(f"{heading} {body}" for heading, body in passages)])
     known = _numbers(source)

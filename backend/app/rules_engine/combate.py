@@ -52,9 +52,7 @@ def _peca(m: Montagem, item: Item) -> Peca | None:
 
 
 def vestimenta(m: Montagem, alertas: list[str]) -> Vestimenta:
-    equipados = [
-        peca for item in m.ficha.inventario if item.equipado and (peca := _peca(m, item))
-    ]
+    equipados = [peca for item in m.ficha.inventario if item.equipado and (peca := _peca(m, item))]
     tipos = [(peca.registro.dados["tipo"], peca) for peca in equipados]
     armaduras = [peca for tipo, peca in tipos if tipo.startswith("Armadura")]
     escudos = [peca for tipo, peca in tipos if tipo == "Escudo"]

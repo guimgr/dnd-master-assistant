@@ -243,9 +243,7 @@ def _(m: Montagem, c: Caracteristica) -> None:
     dado = m.coluna("Dados de Inspiração").lower()
     # Fonte de Inspiração, do nível 5, devolve os usos também no Descanso Curto.
     recarga = "curto" if m.nivel >= 5 else "longo"
-    m.adiar(
-        lambda: m.ganhar_recurso(c.nome, max(1, m.mod("Carisma")), recarga, c, f"1{dado}")
-    )
+    m.adiar(lambda: m.ganhar_recurso(c.nome, max(1, m.mod("Carisma")), recarga, c, f"1{dado}"))
 
 
 @efeito("classe:bardo", "Fonte de Inspiração", situacao="parcial")

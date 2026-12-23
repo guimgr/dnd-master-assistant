@@ -354,8 +354,11 @@ def _derivar(m: Montagem, exaustao: int) -> Calculo:
         xp_proximo=proximo,
         classes=[
             ClasseFicha(
-                item.registro.chave, item.nome, len(item.niveis),
-                item.subclasse and item.subclasse.nome, item.registro.dados["dado_vida"],
+                item.registro.chave,
+                item.nome,
+                len(item.niveis),
+                item.subclasse and item.subclasse.nome,
+                item.registro.dados["dado_vida"],
             )
             for item in m.classes
         ],

@@ -10,14 +10,16 @@ from sqlalchemy.orm import Session
 
 from app.ai.acervo import AcervoLoader
 from app.ai.computador import Computador
-from app.ai.consultor import INSTRUCTIONS, build_message, check
+from app.ai.consultor import HOUSE_RULE, INSTRUCTIONS, build_message, check
+from app.ai.criador import CREATION, build_format, build_request, clean
 from app.ai.fornecedor import Fornecedor, IndisponivelError, Pedido
 from app.ai.lexico import query_weights, stems
 from app.ai.perfis import PERFIS, POR_ID, Perfil, recommend
 from app.ai.trechos import Trecho
-from app.core.errors import AppError
+from app.core.errors import AppError, ConflictError
 from app.models import Correcao, Entidade, Revisao
 from app.schemas.assistente import (
+    CampoProposto,
     ComputadorLido,
     ConfiguracaoIA,
     EstadoIA,
@@ -28,16 +30,25 @@ from app.schemas.assistente import (
     EventoProgresso,
     EventoTexto,
     Fonte,
+    PedidoCriacao,
     PerfilLido,
     Pergunta,
+    Proposta,
 )
 from app.schemas.biblioteca import Referencia
+from app.schemas.entidade import CAMPOS
 from app.services.busca import normalize
 from app.services.registro import active_campaign
 
 # "E o alcance?" continua a pergunta anterior; "Como agarrar um inimigo?" começa outro assunto.
 CONTINUES = re.compile(r"(e|mas|entao|nesse caso|nessa|nisso|isso)\b")
 HOUSE_RULES = 2
+# O que já existe na campanha e vai junto do pedido, do mais recente para o mais antigo.
+CAMPAIGN_FACTS = 12
+# Campos que dependem do andamento do jogo ou das regras. A IA não os preenche.
+NOT_CREATED = {"situacao", "historico", "estatisticas", "data", "niveis"}
+CREATION_TOKENS = 1500
+CREATIVITY = 0.8
 OFF = "O Ollama não está aberto, por isso só os trechos dos livros aparecem."
 MISSING = "O modelo de IA ainda não foi baixado, por isso só os trechos dos livros aparecem."
 
@@ -186,6 +197,58 @@ class AssistenteService:
             modelo=model,
         )
 
+    # Criação
+
+    def create(self, data: PedidoCriacao) -> Proposta:
+        profile, model = self._current(self._settings.read())
+        if model is None:
+            raise ConflictError("Para criar com IA, escolha um perfil com modelo em Configurações.")
+        fields = [item for item in CAMPOS[data.tipo] if item.chave not in NOT_CREATED]
+        request = Pedido(
+            modelo=model,
+            instrucoes=CREATION,
+            mensagem=build_request(data.tipo, data.pedido, self._campaign_facts(data.campanha_id)),
+            contexto=profile.contexto,
+            maximo=CREATION_TOKENS,
+            temperatura=CREATIVITY,
+        )
+        names = {item.chave: (item.rotulo, item.opcoes) for item in fields}
+        answer = clean(self._provider.gerar_estruturado(request, build_format(names)), names)
+        return Proposta(
+            tipo=data.tipo,
+            nome=answer.pop("nome")[:120],
+            campos=[
+                CampoProposto(
+                    chave=item.chave,
+                    rotulo=item.rotulo,
+                    linhas=item.linhas,
+                    texto=answer[item.chave],
+                )
+                for item in fields
+            ],
+            modelo=model,
+        )
+
+    def _campaign_facts(self, campanha_id: str | None) -> list[str]:
+        if campanha_id is None:
+            return []
+        campaign = active_campaign(self._session, campanha_id)
+        rows = self._session.scalars(
+            select(Entidade)
+            .where(
+                Entidade.campanha_id == campanha_id,
+                Entidade.tipo != "regra",
+                Entidade.excluido_em.is_(None),
+            )
+            .order_by(Entidade.atualizado_em.desc())
+            .limit(CAMPAIGN_FACTS)
+        )
+        about = ". ".join(filter(None, [campaign.nome, campaign.cenario, campaign.descricao[:600]]))
+        return [
+            f"Campanha: {about}",
+            *(f"{row.nome} ({row.tipo}): {row.resumo[:160]}".rstrip(": ") for row in rows),
+        ]
+
     # Apoio
 
     def _current(self, settings: ConfiguracaoIA) -> tuple[Perfil, str | None]:
@@ -293,7 +356,7 @@ def _corrected(item: Trecho, corrections: list[Correcao]) -> str:
 
 def _heading(source: Fonte) -> str:
     if source.referencia is None:
-        return f"Regra da casa: {source.titulo}"
+        return f"{HOUSE_RULE}: {source.titulo}"
     path = f"{source.caminho} › " if source.caminho else ""
     return (
         f"{path}{source.titulo} ({source.referencia.livro_titulo}, p. {source.referencia.pagina})"

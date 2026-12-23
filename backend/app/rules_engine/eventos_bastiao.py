@@ -305,4 +305,3 @@ def _tesouro(contexto: Contexto, turno: int, evento: Evento) -> None:
 def _visitantes(contexto: Contexto, turno: int, evento: Evento) -> None:
     contexto.anotar("Visitantes pedem para usar uma instalação, sem atrapalhar as ordens.")
     _presente(contexto, "Oferta")
-

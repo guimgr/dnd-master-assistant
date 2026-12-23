@@ -22,6 +22,8 @@ class Pedido:
     contexto: int
     maximo: int
     temperatura: float = 0.0
+    # Depois de tantas respostas o modelo sai da memória e volta limpo.
+    renovar: int = 5
 
 
 @dataclass(frozen=True)

@@ -133,3 +133,31 @@ test('a cópia leva livro e página no lugar do número', () => {
     'São 40 (Livro Fictício, p. 7), aqui 20 (regra da casa: Forno novo) [3].',
   );
 });
+
+test('a sugestão só é gravada depois de revisada', async () => {
+  const criado = {
+    id: 'novo', campanha_id: 'c1', campanha: 'Costa da Névoa', tipo: 'pnj', nome: 'Broa', resumo: '', dados: {},
+    notas_mestre: '', visibilidade: 'mestre', relacoes: [], renome: [], lealdade: null, excluido_em: null,
+  };
+  const calls = mockApi({
+    'GET /assistente': estado,
+    'GET /campanhas?excluidas=false': [campanha],
+    'POST /assistente/criar': {
+      tipo: 'pnj', nome: 'Broa', modelo: 'pato:4b',
+      campos: [{ chave: 'segredo', rotulo: 'Segredo', linhas: 2, texto: 'Teme gansos.' }],
+    },
+    'POST /entidades': criado,
+    'PATCH /entidades/novo': criado,
+  });
+  renderApp('/ferramentas?aba=ia');
+  await userEvent.type(await screen.findByLabelText('Sua ideia'), 'uma padeira');
+  await waitFor(() => expect((screen.getByLabelText('Campanha') as HTMLSelectElement).value).toBe('c1'));
+  await userEvent.click(await screen.findByRole('button', { name: 'Criar' }));
+  const segredo = await screen.findByLabelText('Segredo');
+  expect(calls.filter(({ path }) => path.startsWith('/entidades'))).toEqual([]);
+  expect(calls.find(({ path }) => path === '/assistente/criar')?.body).toEqual({ tipo: 'pnj', pedido: 'uma padeira', campanha_id: 'c1' });
+  await userEvent.type(segredo, ' E patos.');
+  await userEvent.click(screen.getByRole('button', { name: 'Guardar na campanha' }));
+  await waitFor(() => expect(calls.find(({ method }) => method === 'PATCH')?.body).toEqual({ dados: { segredo: 'Teme gansos. E patos.' } }));
+  expect(calls.find(({ path }) => path === '/entidades')?.body).toEqual({ campanha_id: 'c1', tipo: 'pnj', nome: 'Broa' });
+});

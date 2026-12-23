@@ -84,16 +84,18 @@ Pronta quando:
 
 ## Fase 6. Inteligência artificial
 
-Ordem: embeddings e busca híbrida; consultor de regras; narrativo; criação; combate.
+Ordem: busca nos livros; consultor de regras; criação; narrativo; combate.
 
-Antes de escolher modelos, um conjunto de pelo menos 100 perguntas com resposta e página conhecidas.
+Prontos: busca nos livros, consultor de regras e criação de páginas da campanha. Faltam o narrativo (interpretar um PNJ, resumir a sessão) e as sugestões em combate.
+
+O conjunto de perguntas com resposta e página conhecidas está em `backend/avaliacao/`.
 
 Pronta quando:
-- O trecho correto está entre os 5 primeiros em 90% das perguntas do conjunto.
-- Toda citação aponta para um trecho que existe e foi enviado ao modelo.
-- Perguntas sem resposta nos livros recebem "não encontrei".
-- Nenhuma alteração é gravada sem confirmação.
-- Com o Ollama desligado, o restante do app funciona.
+- [x] O trecho correto está entre os 5 primeiros em 90% das perguntas do conjunto.
+- [x] Toda citação aponta para um trecho que existe e foi enviado ao modelo.
+- [ ] Perguntas sem resposta nos livros recebem "não encontrei".
+- [x] Nenhuma alteração é gravada sem confirmação.
+- [x] Com o Ollama desligado, o restante do app funciona.
 
 ## Fase 7. Finalização
 

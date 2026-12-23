@@ -61,6 +61,28 @@ class Pergunta(_Entrada):
     campanha_id: Annotated[str, StringConstraints(max_length=36)] | None = None
 
 
+class PedidoCriacao(_Entrada):
+    tipo: Literal["pnj", "faccao", "localizacao", "missao", "evento", "aventura"]
+    pedido: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] = ""
+    campanha_id: Annotated[str, StringConstraints(max_length=36)] | None = None
+
+
+class CampoProposto(BaseModel):
+    chave: str
+    rotulo: str
+    linhas: int
+    texto: str
+
+
+class Proposta(BaseModel):
+    """Sugestão da IA. Nada é gravado até a pessoa guardar."""
+
+    tipo: str
+    nome: str
+    campos: list[CampoProposto]
+    modelo: str
+
+
 class BaixarModelo(_Entrada):
     modelo: NomeModelo
 

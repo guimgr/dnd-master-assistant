@@ -117,18 +117,17 @@ O combate é uma sequência de eventos (`dano`, `passar_turno`, `efeito`). O est
 
 ## Busca e IA
 
-1. A pergunta é normalizada e expandida com o glossário de termos (D-04).
-2. Busca textual FTS5 e busca vetorial rodam em paralelo, com filtro por livro ou campanha.
-3. Os resultados são combinados por posição (reciprocal rank fusion) e reordenados.
-4. Entram trechos relacionados, como a condição citada por uma magia.
-5. O contexto é montado dentro de um orçamento de tokens.
-6. A resposta cita os identificadores dos trechos. O servidor confere se cada citação existe no contexto e troca o identificador por livro, seção e página.
+1. Na primeira pergunta, `ai/trechos.py` divide os livros em trechos de até 1.100 caracteres, cada um com a sua página. Uma tabela cortada repete o cabeçalho. Tudo fica em memória e é refeito só quando os livros são importados de novo.
+2. `ai/lexico.py` procura por palavras (BM25), com peso maior para o título, os nomes que a mesa usa ("agarrar" para "imobilizar") e tolerância a erro de digitação. Não usa IA (D-38).
+3. Registros rejeitados pela pessoa ficam de fora, e as correções dela vão junto do trecho. Com uma campanha escolhida, as regras da casa que estão valendo também entram, identificadas.
+4. O perfil do computador (`ai/perfis.py`) define o modelo, quantos trechos vão e o tamanho do contexto.
+5. O modelo responde citando o número do trecho. O servidor retira citações de trechos que não existem, troca o número por livro e página e avisa quando a resposta não cita nada ou traz um número que não está nos trechos (`ai/consultor.py`).
 
-Sem trecho que sustente a resposta, o assistente diz que não encontrou a regra. A busca sem IA continua disponível na Biblioteca de regras.
+Sem trecho que sustente a resposta, o assistente diz que não encontrou a regra. Sem o Ollama ou sem o modelo, ele mostra os trechos.
 
-Índices lógicos separados: PHB, DMG, MM, homebrew e cada campanha.
+**Criação.** O modelo recebe o pedido, a campanha e os nomes e resumos mais recentes dela, e preenche os campos de um PNJ, lugar, facção, missão, aventura ou evento. A resposta é uma sugestão na tela. A pessoa edita e guarda pelo mesmo caminho das outras páginas da campanha.
 
-**Fornecedores.** Uma interface única (`gerar`, `gerar_estruturado`, `embutir`) com Ollama como primeira implementação. APIs externas ficam desligadas por padrão, porque usá-las envia trechos dos livros e da campanha para fora do computador.
+**Fornecedores.** A interface `ai/fornecedor.py` (`gerar`, `gerar_estruturado`, `modelos`, `baixar`, `liberar`) tem o Ollama como primeira implementação, e só aceita um Ollama deste computador. APIs externas não existem, porque usá-las enviaria trechos dos livros e da campanha para fora.
 
 **Sigilo do mestre.** O filtro de visibilidade é aplicado na consulta ao banco, antes de montar o contexto. O modelo que interpreta um PNJ recebe apenas o que esse PNJ sabe; não depende de instrução no prompt.
 

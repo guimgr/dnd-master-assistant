@@ -173,3 +173,5 @@ export type EventoIA =
   | EventoFim
   | Schemas['EventoProgresso']
   | Schemas['EventoErro'];
+export type Proposta = Schemas['Proposta'];
+export type PedidoCriacao = Pick<Schemas['PedidoCriacao'], 'tipo'> & Partial<Schemas['PedidoCriacao']>;

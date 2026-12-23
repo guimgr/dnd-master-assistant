@@ -106,9 +106,7 @@ class BastiaoService:
         )
         self._session.add(bastiao)
         self._session.flush()
-        record(
-            self._session, bastiao, "criar", {}, {"nome": data.nome, "estado": bastiao.estado}
-        )
+        record(self._session, bastiao, "criar", {}, {"nome": data.nome, "estado": bastiao.estado})
         return self._detail(bastiao)
 
     def update(self, bastiao_id: str, data: BastiaoEditar) -> BastiaoDetalhe:
@@ -262,9 +260,7 @@ class BastiaoService:
                 zelar=watch, trabalhos_continuam=data.trabalhos_continuam,
             )  # fmt: skip
             events = (
-                [eventos_bastiao.sortear_evento(context, number, data.evento_d100)]
-                if watch
-                else []
+                [eventos_bastiao.sortear_evento(context, number, data.evento_d100)] if watch else []
             )
         except OrdemInvalida as error:
             raise ConflictError(str(error)) from error
@@ -291,9 +287,7 @@ class BastiaoService:
             raise ConflictError(str(error)) from error
         return [OrdemDada(**order) for order in orders]
 
-    def answer_event(
-        self, bastiao_id: str, turno_id: str, data: ResponderEvento
-    ) -> BastiaoDetalhe:
+    def answer_event(self, bastiao_id: str, turno_id: str, data: ResponderEvento) -> BastiaoDetalhe:
         bastiao, state = self._get_active(bastiao_id)
         turn = self._get_turn(bastiao, turno_id)
         events = EVENTS.validate_python(turn.eventos)

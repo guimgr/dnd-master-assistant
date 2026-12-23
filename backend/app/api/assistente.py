@@ -4,7 +4,15 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
 from app.api.dependencies import AssistenteDep
-from app.schemas.assistente import BaixarModelo, ConfiguracaoIA, EstadoIA, EventoIA, Pergunta
+from app.schemas.assistente import (
+    BaixarModelo,
+    ConfiguracaoIA,
+    EstadoIA,
+    EventoIA,
+    PedidoCriacao,
+    Pergunta,
+    Proposta,
+)
 
 router = APIRouter(prefix="/assistente", tags=["assistente"])
 
@@ -36,6 +44,12 @@ def download(data: BaixarModelo, assistente: AssistenteDep):
 @router.post("/perguntar", responses=EVENTS)
 def ask(data: Pergunta, assistente: AssistenteDep):
     return _lines(assistente.ask(data))
+
+
+@router.post("/criar", response_model=Proposta)
+def create(data: PedidoCriacao, assistente: AssistenteDep):
+    """Sugere uma página da campanha. Quem guarda é a pessoa."""
+    return assistente.create(data)
 
 
 def _lines(events: Iterator[EventoIA]) -> StreamingResponse:

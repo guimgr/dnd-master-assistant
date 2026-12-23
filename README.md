@@ -63,6 +63,17 @@ Em **Viagens e perseguições**, monte o caminho por estágios, sorteie o clima,
 
 Cada campanha tem um **Calendário**: marque datas, passe os dias e veja o que aconteceu no caminho. As **regras da casa** também ficam na campanha, e a biblioteca avisa quando a mesa mudou uma regra do livro.
 
+## Tirar dúvidas e criar com IA
+
+Em **Assistente IA**, pergunte como você falaria na mesa. A resposta mostra o livro e a página, e o texto original fica logo abaixo.
+
+A IA é opcional. Sem ela, o assistente mostra os trechos dos livros que respondem à pergunta, em qualquer computador. Para ligar:
+
+1. Instale o [Ollama](https://ollama.com/download) e deixe aberto.
+2. Em **Configurações**, veja o perfil sugerido para o seu computador e clique em **Baixar o modelo**.
+
+Tudo roda no seu computador. Em **Ferramentas do mestre**, a aba **Criar com IA** sugere PNJs, lugares, facções, missões, aventuras e eventos para a campanha. Você revisa e só então guarda.
+
 ## Encerrar e atualizar
 
 Para encerrar, feche a janela preta. Depois de atualizar os arquivos do aplicativo, execute `instalar.bat` outra vez.

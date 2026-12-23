@@ -27,6 +27,7 @@ class Ollama:
             )
         self._host = address.hostname
         self._port = address.port or 11434
+        self._answers = 0
 
     def versao(self) -> str:
         return self._json("GET", "/api/version")["version"]
@@ -38,14 +39,14 @@ class Ollama:
         ]
 
     def gerar(self, pedido: Pedido) -> Iterator[str]:
-        for part in self._stream("/api/chat", _chat(pedido)):
+        for part in self._stream("/api/chat", self._chat(pedido)):
             if content := part.get("message", {}).get("content"):
                 yield content
 
     def gerar_estruturado(self, pedido: Pedido, formato: dict[str, Any]) -> dict[str, Any]:
         content = "".join(
             part.get("message", {}).get("content", "")
-            for part in self._stream("/api/chat", {**_chat(pedido), "format": formato})
+            for part in self._stream("/api/chat", {**self._chat(pedido), "format": formato})
         )
         try:
             answer = json.loads(content)
@@ -68,6 +69,29 @@ class Ollama:
         self._json("POST", "/api/generate", {"model": modelo, "keep_alive": 0, "stream": False})
 
     # Apoio
+
+    def _chat(self, pedido: Pedido) -> dict[str, Any]:
+        self._answers += 1
+        # O Ollama guarda cada pergunta na memória, cerca de 200 MB por vez no modelo de 4B, até
+        # 8 GB. Descarregar depois da resposta devolve esse espaço; carregar de novo leva segundos.
+        renew = self._answers >= pedido.renovar
+        if renew:
+            self._answers = 0
+        return {
+            "model": pedido.modelo,
+            "messages": [
+                {"role": "system", "content": pedido.instrucoes},
+                {"role": "user", "content": pedido.mensagem},
+            ],
+            # Pensar antes de responder multiplica o tempo em computadores comuns.
+            "think": False,
+            "keep_alive": 0 if renew else KEEP_LOADED,
+            "options": {
+                "num_ctx": pedido.contexto,
+                "num_predict": pedido.maximo,
+                "temperature": pedido.temperatura,
+            },
+        }
 
     def _json(self, method: str, path: str, body: dict | None = None) -> dict[str, Any]:
         with self._request(method, path, body, CONNECT_TIMEOUT * 5) as response:
@@ -103,24 +127,6 @@ class Ollama:
         finally:
             # Fechar no meio da resposta faz o Ollama parar de gerar.
             connection.close()
-
-
-def _chat(pedido: Pedido) -> dict[str, Any]:
-    return {
-        "model": pedido.modelo,
-        "messages": [
-            {"role": "system", "content": pedido.instrucoes},
-            {"role": "user", "content": pedido.mensagem},
-        ],
-        # Pensar antes de responder multiplica o tempo em computadores comuns.
-        "think": False,
-        "keep_alive": KEEP_LOADED,
-        "options": {
-            "num_ctx": pedido.contexto,
-            "num_predict": pedido.maximo,
-            "temperature": pedido.temperatura,
-        },
-    }
 
 
 def _message(content: bytes) -> str:

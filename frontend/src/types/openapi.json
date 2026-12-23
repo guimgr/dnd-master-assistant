@@ -446,6 +446,48 @@
         }
       }
     },
+    "/api/assistente/criar": {
+      "post": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Create",
+        "description": "Sugere uma página da campanha. Quem guarda é a pessoa.",
+        "operationId": "create_api_assistente_criar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoCriacao"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/bastioes": {
       "get": {
         "tags": [
@@ -9215,6 +9257,34 @@
         ],
         "title": "CampoEditavel"
       },
+      "CampoProposto": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "linhas": {
+            "type": "integer",
+            "title": "Linhas"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "rotulo",
+          "linhas",
+          "texto"
+        ],
+        "title": "CampoProposto"
+      },
       "CampoVisivel": {
         "properties": {
           "rotulo": {
@@ -16444,6 +16514,46 @@
         ],
         "title": "PassarTurno"
       },
+      "PedidoCriacao": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "pnj",
+              "faccao",
+              "localizacao",
+              "missao",
+              "evento",
+              "aventura"
+            ],
+            "title": "Tipo"
+          },
+          "pedido": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Pedido",
+            "default": ""
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "PedidoCriacao"
+      },
       "Pendencia": {
         "properties": {
           "etapa": {
@@ -17380,6 +17490,38 @@
           "quantas"
         ],
         "title": "PreparoDaInstalacao"
+      },
+      "Proposta": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "campos": {
+            "items": {
+              "$ref": "#/components/schemas/CampoProposto"
+            },
+            "type": "array",
+            "title": "Campos"
+          },
+          "modelo": {
+            "type": "string",
+            "title": "Modelo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "nome",
+          "campos",
+          "modelo"
+        ],
+        "title": "Proposta",
+        "description": "Sugestão da IA. Nada é gravado até a pessoa guardar."
       },
       "Quadro": {
         "properties": {

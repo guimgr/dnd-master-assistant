@@ -29,7 +29,7 @@ PERFIS: tuple[Perfil, ...] = (
     Perfil(
         "leve", "Leve",
         "Para computadores com 8 GB de memória ou sem placa de vídeo.",
-        "qwen3.5:2b-q4_K_M", 1.9, 4, 4096, 400,
+        "qwen3.5:2b-q4_K_M", 1.9, 5, 4096, 400,
     ),
     Perfil(
         "medio", "Médio",

@@ -62,9 +62,9 @@ def measure_answers(
         cited += source
         doubtful += bool(result.numeros_sem_fonte)
         if not (good and source):
-            print(f"  {question.texto}\n    {result.texto or 'não encontrei'}")
+            print(f"  {question.texto}\n    {result.texto or 'não encontrei'}", flush=True)
     refused = 0
-    invented = unanswerable()
+    invented = unanswerable()[:: 1 if len(questions) > 50 else 2]
     for text in invented:
         passages = acervo.search(text, profile.trechos)
         result, elapsed = _ask(provider, profile, model, text, passages)

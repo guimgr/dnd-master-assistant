@@ -110,9 +110,7 @@ class ViagemService:
         self._store.save(item, state)
         return self._detail(item)
 
-    def update_stage(
-        self, viagem_id: str, estagio_id: str, data: EstagioEditar
-    ) -> ViagemDetalhe:
+    def update_stage(self, viagem_id: str, estagio_id: str, data: EstagioEditar) -> ViagemDetalhe:
         item = self._store.get_active(viagem_id)
         state = self._store.load(item)
         stage = _pick(state.estagios, estagio_id, "Estágio")
@@ -157,9 +155,7 @@ class ViagemService:
         rolled = jogar(regras.TERRENOS[stage.terreno].encontro, self._die)
         stage.registro.append(f"Distância de encontro: {rolled.total} metros (Mestre, p. 38).")
 
-    def _test(
-        self, state: Estado, stage: Estagio, traveler: Viajante, data: TesteDeViagem
-    ) -> None:
+    def _test(self, state: Estado, stage: Estagio, traveler: Viajante, data: TesteDeViagem) -> None:
         label, skill, _ = regras.DESAFIOS[data.desafio]
         foraging = data.desafio == "forragear"
         days = regras.andar(stage).dias

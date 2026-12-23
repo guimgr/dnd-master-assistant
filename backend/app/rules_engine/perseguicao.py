@@ -267,9 +267,7 @@ def _cansaco(corredor: Corredor, corridas: int, dado: Dado, linhas: list[str]) -
             return
 
 
-def _nova_complicacao(
-    p: Perseguicao, corredor: Corredor, dado: Dado, linhas: list[str]
-) -> None:
+def _nova_complicacao(p: Perseguicao, corredor: Corredor, dado: Dado, linhas: list[str]) -> None:
     """p. 90: um d12 no fim do turno. Afeta o próximo na ordem, e não quem jogou."""
     valor = dado(LADOS_DA_COMPLICACAO)
     item = COMPLICACOES[p.ambiente].get(valor)
@@ -277,9 +275,7 @@ def _nova_complicacao(
         return
     fila = ordem(p)
     indice = fila.index(corredor)
-    proximo = next(
-        (c for c in fila[indice + 1 :] + fila[:indice] if c.situacao == "ativo"), None
-    )
+    proximo = next((c for c in fila[indice + 1 :] + fila[:indice] if c.situacao == "ativo"), None)
     if proximo:
         proximo.complicacao = valor
         linhas.append(f"Complicação para {proximo.nome} (d12: {valor}): {item.nome.lower()}.")

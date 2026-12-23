@@ -77,9 +77,7 @@ def conferir_sintonia(m: Montagem) -> list[str]:
     limite = LIMITE_DE_SINTONIZACAO + ladrao
     avisos = []
     if len(sintonizados) > limite:
-        avisos.append(
-            f"Sintonizado com {len(sintonizados)} itens. O limite é {limite} (p. 232)."
-        )
+        avisos.append(f"Sintonizado com {len(sintonizados)} itens. O limite é {limite} (p. 232).")
     for chave, vezes in Counter(item.chave for item in sintonizados if item.chave).items():
         if vezes > 1:
             avisos.append(

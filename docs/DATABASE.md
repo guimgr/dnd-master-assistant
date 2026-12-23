@@ -5,7 +5,7 @@ Status: esquema aprovado. As outras tabelas entram com seus módulos. Criadas at
 - `campanhas.db`: `campanha`, `historico` (migração 0001), `revisao` e `correcao` (migração 0002).
 - `conhecimento.db`: `livro`, `pagina`, `secao`, `registro`, `pendencia` e o índice FTS5 `busca`. A versão do formato fica em `PRAGMA user_version`; se ela mudar, basta importar de novo.
 
-Diferenças em relação ao plano abaixo, explicadas em D-19: os campos por categoria ficam em `registro.conteudo` até que um filtro precise de coluna própria, `busca` substitui `trecho_fts`, e `trecho` e `trecho_vetor` entram na Fase 6.
+Diferenças em relação ao plano abaixo, explicadas em D-19: os campos por categoria ficam em `registro.conteudo` até que um filtro precise de coluna própria, `busca` substitui `trecho_fts`, e `trecho` e `trecho_vetor` não existem, porque os trechos ficam em memória (D-38).
 
 ## Regras gerais
 

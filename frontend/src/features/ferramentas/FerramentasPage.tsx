@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Abas } from '@/components/Abas';
 import { PageHeader } from '@/components/ui';
 import { Armadilhas } from './Armadilhas';
+import { CriarComIA } from './CriarComIA';
 import { Dados } from './Dados';
 import { Ideias } from './Ideias';
 import { Pnj } from './Pnj';
@@ -14,6 +15,7 @@ const ABAS = [
   { id: 'tabelas', label: 'Tabelas dos livros', conteudo: <Tabelas /> },
   { id: 'ideias', label: 'Gerar aventura ou lugar', conteudo: <Ideias /> },
   { id: 'pnj', label: 'Gerar PNJ', conteudo: <Pnj /> },
+  { id: 'ia', label: 'Criar com IA', conteudo: <CriarComIA /> },
   { id: 'tesouro', label: 'Gerar tesouro', conteudo: <Tesouros /> },
   { id: 'armadilhas', label: 'Armadilhas e perigos', conteudo: <Armadilhas /> },
 ];

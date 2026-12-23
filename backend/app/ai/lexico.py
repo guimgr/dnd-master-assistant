@@ -24,30 +24,35 @@ QUESTION_WORDS = frozenset(
     sua suas tem tenho ter tipo tudo uso usa usar uma vai vale voce mim
     """.split()
 )
-# Como a mesa fala e como os livros escrevem. Vale como pista, com peso menor que a palavra dita.
+# Nomes que a mesa usa e o nome que está nos livros importados. Valem tanto quanto a palavra dita.
+SAME_THING = {
+    "agarrar": "imobilizar", "agarro": "imobilizar", "agarrado": "imobilizado",
+    "meia cobertura": "cobertura parcial", "halfling": "pequenino", "tiefling": "tiferino",
+    "ranger": "guardião", "patrulheiro": "guardião", "warlock": "bruxo", "sorcerer": "feiticeiro",
+    "wizard": "mago", "rogue": "ladino", "fighter": "guerreiro", "monk": "monge",
+    "cleric": "clérigo", "druid": "druida", "raça": "espécie", "raças": "espécies",
+    "reviver": "revivificar", "penumbra": "meia-luz", "hp": "pontos de vida",
+    "pv": "pontos de vida", "slot": "espaço de magia", "slots": "espaços de magia",
+    "xp": "pontos de experiência", "míssil mágico": "mísseis mágicos",
+}  # fmt: skip
+# Pistas do assunto, com peso menor que a palavra dita.
 JARGON = {
-    "agarrar": "imobilizar imobilizado", "agarrado": "imobilizado imobilizando",
-    "at": "ataque", "ca": "classe armadura", "cd": "classe dificuldade",
+    "ca": "classe armadura", "cd": "classe dificuldade",
     "rolar": "jogar jogada", "rolo": "jogar jogada", "rolagem": "jogada", "tirar": "jogar",
     "critico": "acerto critico", "crita": "acerto critico", "critar": "acerto critico",
-    "falhas": "fracasso", "falha": "fracasso", "vida": "pontos vida", "hp": "pontos vida",
-    "pv": "pontos vida", "morrer": "morte", "morrendo": "morte salvaguarda", "morre": "morte",
-    "cair": "queda", "caiu": "queda inconsciente", "cai": "queda", "xp": "experiencia",
-    "custa": "custo preco", "preco": "custo", "valor": "preco", "comprar": "custo",
-    "slot": "espaco magia", "slots": "espacos magia", "spell": "magia", "feitico": "magia",
-    "turno": "rodada", "halfling": "pequenino", "ranger": "guardiao", "warlock": "bruxo",
-    "sorcerer": "feiticeiro", "wizard": "mago", "rogue": "ladino", "fighter": "guerreiro",
-    "tiefling": "tiferino", "patrulheiro": "guardiao", "talentos": "talento",
+    "falhas": "fracasso", "falha": "fracasso", "vida": "pontos vida", "morrer": "morte",
+    "morrendo": "morte salvaguarda", "morre": "morte", "cair": "queda",
+    "caiu": "queda inconsciente", "cai": "queda", "custa": "custo preco", "preco": "custo",
+    "valor": "preco", "comprar": "custo", "compra": "custo", "loja": "equipamento custo",
+    "spell": "magia", "feitico": "magia", "turno": "rodada", "talentos": "talento",
     "estalagem": "hospedagem", "taverna": "hospedagem", "noite": "hospedagem dia",
     "cavalo": "montaria", "agua": "subaquatico", "forte": "forca", "dormir": "descanso longo",
-    "furtivo": "furtividade", "esconder": "furtividade", "penumbra": "meia-luz",
-    "luz": "iluminar", "peso": "carga capacidade", "carregar": "carga capacidade",
-    "teste": "salvaguarda", "save": "salvaguarda", "resistir": "salvaguarda",
-    "reviver": "revivificar", "ressuscitar": "revivificar reviver", "curar": "cura",
-    "envenenado": "veneno", "colado": "corpo", "dificil": "dificuldade",
+    "furtivo": "furtividade", "esconder": "furtividade", "luz": "iluminar",
+    "peso": "carga capacidade", "carregar": "carga capacidade", "teste": "salvaguarda",
+    "save": "salvaguarda", "resistir": "salvaguarda", "ressuscitar": "revivificar reviver",
+    "curar": "cura", "envenenado": "veneno", "colado": "corpo", "dificil": "dificuldade",
     "tesouro": "covil", "grupo": "personagens", "monstro": "criatura", "monstros": "criaturas",
-    "ficar": "condicao", "antecedencia": "antecedente", "raca": "especie", "racas": "especies",
-    "pericia": "proficiencia", "loja": "equipamento custo", "compra": "custo",
+    "ficar": "condicao", "voar": "voo", "antecedencia": "antecedente", "pericia": "proficiencia",
 }  # fmt: skip
 JARGON_WEIGHT = 0.35
 TITLE_WEIGHT, PATH_WEIGHT = 3.0, 0.7
@@ -69,7 +74,14 @@ def stems(content: str) -> list[str]:
     return [stem(word) for word in WORD.findall(normalize(content)) if word not in STOP_WORDS]
 
 
+def book_terms(question: str) -> dict[str, str]:
+    """Termos da pergunta que os livros chamam por outro nome."""
+    asked = f" {' '.join(WORD.findall(normalize(question)))} "
+    return {said: name for said, name in SAME_THING.items() if f" {normalize(said)} " in asked}
+
+
 def query_weights(question: str) -> dict[str, float]:
+    question = " ".join([question, *book_terms(question).values()])
     words = [word for word in WORD.findall(normalize(question)) if word not in STOP_WORDS]
     useful = [word for word in words if word not in QUESTION_WORDS] or words
     weights = {stem(word): 1.0 for word in useful}

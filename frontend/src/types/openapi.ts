@@ -162,6 +162,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assistente/criar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create
+         * @description Sugere uma página da campanha. Quem guarda é a pessoa.
+         */
+        post: operations["create_api_assistente_criar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bastioes": {
         parameters: {
             query?: never;
@@ -2827,6 +2847,17 @@ export interface components {
             campo: string;
             /** Valor */
             valor: string | number | boolean | null;
+        };
+        /** CampoProposto */
+        CampoProposto: {
+            /** Chave */
+            chave: string;
+            /** Rotulo */
+            rotulo: string;
+            /** Linhas */
+            linhas: number;
+            /** Texto */
+            texto: string;
         };
         /** CampoVisivel */
         CampoVisivel: {
@@ -5840,6 +5871,21 @@ export interface components {
              */
             tipo: "passar_turno";
         };
+        /** PedidoCriacao */
+        PedidoCriacao: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            /**
+             * Pedido
+             * @default
+             */
+            pedido: string;
+            /** Campanha Id */
+            campanha_id?: string | null;
+        };
         /** Pendencia */
         Pendencia: {
             /** Etapa */
@@ -6213,6 +6259,20 @@ export interface components {
             opcoes: string[];
             /** Quantas */
             quantas: number;
+        };
+        /**
+         * Proposta
+         * @description Sugestão da IA. Nada é gravado até a pessoa guardar.
+         */
+        Proposta: {
+            /** Tipo */
+            tipo: string;
+            /** Nome */
+            nome: string;
+            /** Campos */
+            campos: components["schemas"]["CampoProposto"][];
+            /** Modelo */
+            modelo: string;
         };
         /** Quadro */
         Quadro: {
@@ -7605,6 +7665,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EventoFontes"] | components["schemas"]["EventoTexto"] | components["schemas"]["EventoFim"] | components["schemas"]["EventoProgresso"] | components["schemas"]["EventoErro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_api_assistente_criar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PedidoCriacao"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposta"];
                 };
             };
             /** @description Validation Error */

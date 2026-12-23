@@ -125,7 +125,7 @@ def peso_do_item(item: Item, catalogo: Catalogo) -> float:
 
 
 def peso_kg(registro: Registro | None, variante: str = "") -> float:
-    """"Varia" e "—" contam como zero."""
+    """ "Varia" e "—" contam como zero."""
     if registro is None:
         return 0
     texto = registro.dados["peso"] or ""

@@ -64,9 +64,10 @@ def test_long_paragraph_is_cut_between_sentences():
 
 
 def test_question_words_do_not_weigh_and_table_talk_finds_book_terms():
-    weights = query_weights("Como funciona agarrar alguém?")
-    assert set(weights) == {"agarr", "imobiliz"}
-    assert weights["agarr"] > weights["imobiliz"]
+    # O mesmo nome vale igual; uma pista vale menos que a palavra dita.
+    assert query_weights("Como funciona agarrar alguém?") == {"agarr": 1, "imobiliz": 1}
+    weights = query_weights("E se eu cair?")
+    assert 0 < weights["qued"] < weights["cair"] == 1
 
 
 def test_search_accepts_spelling_mistake_and_plural(client):
@@ -190,6 +191,13 @@ def test_works_with_ollama_closed(client):
     assert client.post(f"{URL}/liberar").status_code == 200
 
 
+def test_model_leaves_memory_every_few_answers(client, ollama):
+    for _ in range(6):
+        ask(client, "chuva de queijo")
+    kept = [body["keep_alive"] for path, body in ollama.pedidos if path == "/api/chat"]
+    assert kept == ["5m", "5m", "5m", "5m", 0, "5m"]
+
+
 def test_failure_in_the_middle_is_told(client, ollama):
     ollama.erro = "model requires more system memory"
     assert "Faltou memória" in ask(client, "chuva de queijo")[-1]["detalhe"]
@@ -261,3 +269,45 @@ def test_search_finds_the_right_passage_in_the_real_books():
     if {item.livro for item in acervo.trechos} < {"phb", "dmg"}:
         pytest.skip("precisa dos dois livros")
     assert measure_search(acervo, answerable()) >= 0.9
+
+
+# Criação
+
+
+def test_suggestion_uses_campaign_and_saves_nothing(client, ollama):
+    campanha = client.post("/api/campanhas", json={"nome": "Queijaria"}).json()["id"]
+    lugar = {"campanha_id": campanha, "tipo": "localizacao", "nome": "Vila Broa"}
+    client.post("/api/entidades", json=lugar)
+    ollama.resposta = [
+        '{"nome": "Dona Fermenta", "atitude": "Furiosa", ',
+        '"medos": ["Ratos", "Mofo"], "segredo": " Sabe voar. ", "estatisticas": "CR 9"}',
+    ]
+    data = {"tipo": "pnj", "pedido": "uma padeira", "campanha_id": campanha}
+    proposal = client.post(f"{URL}/criar", json=data).json()
+    fields = {item["chave"]: item["texto"] for item in proposal["campos"]}
+    assert proposal["nome"] == "Dona Fermenta"
+    assert (fields["segredo"], fields["medos"], fields["atitude"]) == (
+        "Sabe voar.",
+        "Ratos\nMofo",
+        "",
+    )
+    assert "estatisticas" not in fields and "historico" not in fields
+    body = ollama.pedidos[-1][1]
+    message = body["messages"][1]["content"]
+    assert all(text in message for text in ("Queijaria", "Vila Broa", "uma padeira"))
+    assert "estatisticas" not in body["format"]["properties"]
+    assert len(client.get("/api/entidades", params={"campanha_id": campanha}).json()) == 1
+
+
+def test_creation_explains_what_is_missing(client, ollama):
+    ollama.resposta = ['{"nome": "Cort']
+    assert "não terminou" in client.post(f"{URL}/criar", json={"tipo": "pnj"}).json()["detail"]
+    client.put(f"{URL}/configuracao", json={"perfil": "livros"})
+    assert client.post(f"{URL}/criar", json={"tipo": "pnj"}).status_code == 409
+    assert client.post(f"{URL}/criar", json={"tipo": "regra"}).status_code == 422
+
+
+def test_book_names_go_with_the_question(client, ollama):
+    ask(client, "Agarrar queijo?")
+    message = ollama.pedidos[-1][1]["messages"][1]["content"]
+    assert "Nos livros, “agarrar” se chama “imobilizar”." in message
