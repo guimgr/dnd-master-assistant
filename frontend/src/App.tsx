@@ -14,6 +14,7 @@ import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
 import { MagiasPage } from '@/features/biblioteca/MagiasPage';
 import { CriarPage } from '@/features/personagens/CriarPage';
 import { FichaPage } from '@/features/personagens/FichaPage';
+import { LojaPage } from '@/features/personagens/LojaPage';
 import { PersonagensPage } from '@/features/personagens/PersonagensPage';
 import { NAVIGATION } from '@/navegacao';
 import { ConfiguracoesPage } from '@/pages/ConfiguracoesPage';
@@ -34,6 +35,7 @@ export function App() {
         <Route path="personagens" element={<PersonagensPage />} />
         <Route path="personagens/:id" element={<FichaPage />} />
         <Route path="personagens/:id/criar" element={<CriarPage />} />
+        <Route path="personagens/:id/loja" element={<LojaPage />} />
         <Route path="magias" element={<MagiasPage />} />
         <Route path="equipamentos" element={<EquipamentosPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />

@@ -14,8 +14,8 @@ from app.schemas.biblioteca import (
     RevisaoGravar,
     SecaoDetalhe,
 )
-from app.schemas.personagem import EquipamentoLista, MagiaLista
-from app.services.catalogo import list_equipment, list_spells
+from app.schemas.personagem import EquipamentoLista, LojaLista, MagiaLista
+from app.services.catalogo import list_equipment, list_shop, list_spells
 
 router = APIRouter(prefix="/biblioteca", tags=["biblioteca"])
 
@@ -36,6 +36,11 @@ def list_magias(catalogo: CatalogoDep):
 @router.get("/equipamentos", response_model=list[EquipamentoLista])
 def list_equipamentos(catalogo: CatalogoDep):
     return list_equipment(catalogo)
+
+
+@router.get("/loja", response_model=LojaLista)
+def list_loja(catalogo: CatalogoDep):
+    return list_shop(catalogo)
 
 
 @router.get("/busca", response_model=PaginaBusca)

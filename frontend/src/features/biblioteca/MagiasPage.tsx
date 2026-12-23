@@ -1,4 +1,4 @@
-import { useDeferredValue } from 'react';
+import { useDeferredValue, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { ErrorMessage, Field, Loading, PageHeader, Select } from '@/components/ui';
@@ -8,21 +8,27 @@ import { useMagias } from './queries';
 
 export function useFiltros() {
   const [params, setParams] = useSearchParams();
+  // O endereço só muda na próxima renderização. Sem isto, duas mudanças seguidas perderiam a primeira.
+  const recentes = useRef(params);
+  useEffect(() => {
+    recentes.current = params;
+  }, [params]);
+
+  const mudar = (filtros: Record<string, string>) => {
+    const novos = new URLSearchParams(recentes.current);
+    for (const [nome, valor] of Object.entries(filtros)) {
+      if (valor) novos.set(nome, valor);
+      else novos.delete(nome);
+    }
+    recentes.current = novos;
+    setParams(novos, { replace: true });
+  };
   return {
+    mudar,
     valor: (nome: string) => params.get(nome) ?? '',
     bind: (nome: string) => ({
       value: params.get(nome) ?? '',
-      onChange: (event: { target: { value: string } }) => {
-        const { value } = event.target;
-        setParams(
-          (atuais) => {
-            if (value) atuais.set(nome, value);
-            else atuais.delete(nome);
-            return atuais;
-          },
-          { replace: true },
-        );
-      },
+      onChange: (event: { target: { value: string } }) => mudar({ [nome]: event.target.value }),
     }),
   };
 }

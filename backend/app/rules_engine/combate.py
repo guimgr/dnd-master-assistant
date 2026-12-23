@@ -5,39 +5,66 @@ from dataclasses import dataclass
 
 from app.rules_engine.base import Parcela, Resultado, phb, somar
 from app.rules_engine.catalogo import Registro
+from app.rules_engine.itens_magicos import abrir_magico, funcionando
+from app.rules_engine.loja import bonus_magico
 from app.rules_engine.montagem import Montagem
-from app.rules_engine.tipos import Ataque
+from app.rules_engine.tipos import Ataque, Item
 
 FORMULA_CA = re.compile(r"(\d+)(?: \+ modificador de Des(?: \(máx\. (\d+)\))?)?", re.I)
 ALCANCE = re.compile(r"Alcance ([\d,]+/[\d,]+)")
 
 
 @dataclass(frozen=True)
+class Peca:
+    """Arma, armadura ou escudo do inventário, com o bônus mágico que estiver valendo."""
+
+    item: Item
+    registro: Registro
+    nome: str
+    magico: Registro | None = None
+    bonus: int = 0
+
+    def parcelas_magicas(self) -> list[Parcela]:
+        return [Parcela(self.nome, self.bonus, self.magico.ref)] if self.bonus else []
+
+
+@dataclass(frozen=True)
 class Vestimenta:
     """Armadura e escudo equipados. treinado_* diz se a pessoa sabe usar."""
 
-    armadura: Registro | None
-    escudo: Registro | None
-    armas: list[Registro]
+    armadura: Peca | None
+    escudo: Peca | None
+    armas: list[Peca]
     treinado_armadura: bool
     treinado_escudo: bool
 
 
+def _peca(m: Montagem, item: Item) -> Peca | None:
+    if registro := m.catalogo.abrir(item.chave, "equipamento"):
+        return Peca(item, registro, registro.nome)
+    magico = abrir_magico(m, item)
+    registro = m.catalogo.abrir(item.base, "equipamento")
+    if magico is None or registro is None:
+        return None
+    # p. 232: sem sintonização, a peça vale como uma comum.
+    bonus = bonus_magico(magico, item.variante) if funcionando(item, magico) else 0
+    return Peca(item, registro, item.nome, magico, bonus)
+
+
 def vestimenta(m: Montagem, alertas: list[str]) -> Vestimenta:
     equipados = [
-        registro
-        for item in m.ficha.inventario
-        if item.equipado and (registro := m.catalogo.abrir(item.chave, "equipamento"))
+        peca for item in m.ficha.inventario if item.equipado and (peca := _peca(m, item))
     ]
-    armaduras = [item for item in equipados if item.dados["tipo"].startswith("Armadura")]
-    escudos = [item for item in equipados if item.dados["tipo"] == "Escudo"]
-    armas = [item for item in equipados if item.dados["tipo"].startswith("Armas")]
+    tipos = [(peca.registro.dados["tipo"], peca) for peca in equipados]
+    armaduras = [peca for tipo, peca in tipos if tipo.startswith("Armadura")]
+    escudos = [peca for tipo, peca in tipos if tipo == "Escudo"]
+    armas = [peca for tipo, peca in tipos if tipo.startswith("Armas")]
     if len(armaduras) > 1 or len(escudos) > 1:
         alertas.append("Só é possível usar uma armadura e um Escudo de cada vez (p. 219).")
     armadura = next(iter(armaduras), None)
     escudo = next(iter(escudos), None)
     treinos = {item.nome for item in m.armaduras}
-    sabe_armadura = armadura is None or armadura.dados["tipo"].split(" ")[1] in treinos
+    sabe_armadura = armadura is None or armadura.registro.dados["tipo"].split(" ")[1] in treinos
     sabe_escudo = "Escudo" in treinos
     if not sabe_armadura:
         alertas.append(
@@ -46,7 +73,7 @@ def vestimenta(m: Montagem, alertas: list[str]) -> Vestimenta:
         )
     if escudo and not sabe_escudo:
         alertas.append("Sem treinamento com Escudo: ele não aumenta a CA (p. 219).")
-    if armadura and armadura.dados["desvantagem_furtividade"]:
+    if armadura and armadura.registro.dados["desvantagem_furtividade"]:
         alertas.append(f"{armadura.nome}: Desvantagem em testes de Destreza (Furtividade).")
     return Vestimenta(armadura, escudo, armas, sabe_armadura, sabe_escudo)
 
@@ -54,7 +81,7 @@ def vestimenta(m: Montagem, alertas: list[str]) -> Vestimenta:
 def classe_armadura(m: Montagem, veste: Vestimenta) -> Resultado:
     destreza = m.mod("Destreza")
     if veste.armadura:
-        registro = veste.armadura
+        registro = veste.armadura.registro
         base, limite = FORMULA_CA.match(registro.dados["classe_armadura"]).groups()
         parcelas = [Parcela(registro.nome, int(base), registro.ref)]
         if "Des" in registro.dados["classe_armadura"]:
@@ -66,11 +93,17 @@ def classe_armadura(m: Montagem, veste: Vestimenta) -> Resultado:
             parcelas.append(Parcela(nome, min(destreza, maximo), registro.ref))
         if "phb:talento:defensivo" in m.talentos:
             parcelas.append(Parcela("Defensivo", 1, phb(209)))
+        parcelas += veste.armadura.parcelas_magicas()
     else:
         parcelas = _sem_armadura(m, veste, destreza)
     if veste.escudo and veste.treinado_escudo:
-        valor = int(veste.escudo.dados["classe_armadura"])
-        parcelas.append(Parcela(veste.escudo.nome, valor, veste.escudo.ref))
+        escudo = veste.escudo.registro
+        valor = int(escudo.dados["classe_armadura"])
+        parcelas.append(Parcela(escudo.nome, valor, escudo.ref))
+        parcelas += veste.escudo.parcelas_magicas()
+    parcelas += m.bonus_parcelas.get("ca", [])
+    if _livre(veste):
+        parcelas += m.bonus_parcelas.get("ca_sem_armadura", [])
     return somar(parcelas + m.ajustes("ca"))
 
 
@@ -92,10 +125,13 @@ def listar_ataques(m: Montagem, veste: Vestimenta) -> list[Ataque]:
     ataques = []
     vistas = set()
     for item in m.ficha.inventario:
-        registro = m.catalogo.abrir(item.chave, "equipamento")
-        if registro and registro.dados["tipo"].startswith("Armas") and registro.chave not in vistas:
-            vistas.add(registro.chave)
-            ataques.append(_com_arma(m, veste, registro))
+        peca = _peca(m, item)
+        if peca is None or not peca.registro.dados["tipo"].startswith("Armas"):
+            continue
+        versao = (item.chave, peca.registro.chave, item.variante, peca.bonus)
+        if versao not in vistas:
+            vistas.add(versao)
+            ataques.append(_com_arma(m, veste, peca))
     return [*ataques, _desarmado(m, veste)]
 
 
@@ -103,7 +139,8 @@ def _livre(veste: Vestimenta) -> bool:
     return veste.armadura is None and veste.escudo is None
 
 
-def _com_arma(m: Montagem, veste: Vestimenta, arma: Registro) -> Ataque:
+def _com_arma(m: Montagem, veste: Vestimenta, peca: Peca) -> Ataque:
+    arma = peca.registro
     dados = arma.dados
     propriedades = {item.split(" (")[0] for item in dados["propriedades"]}
     distancia = "à Distância" in dados["tipo"]
@@ -132,12 +169,19 @@ def _com_arma(m: Montagem, veste: Vestimenta, arma: Registro) -> Ataque:
 
     dano = [Parcela(atributo, m.mod(atributo), phb(40))]
     if "phb:talento:duelismo" in m.talentos and not distancia and "Duas Mãos" not in propriedades:
-        if veste.armas == [arma]:
+        if [empunhada.registro for empunhada in veste.armas] == [arma]:
             dano.append(Parcela("Duelismo", 2, phb(209)))
         else:
             notas.append("Duelismo: +2 no dano se for a única arma que você empunha.")
     if "Arremesso" in propriedades and "phb:talento:combate-com-armas-de-arremesso" in m.talentos:
         notas.append("Combate com Armas de Arremesso: +2 no dano ao arremessar.")
+    if peca.magico:
+        if peca.magico.dados["sintonizacao"] and not peca.item.sintonizado:
+            notas.append("Sem sintonização: vale como uma arma comum (p. 232).")
+        else:
+            notas.append("Arma mágica: leia no livro o que mais ela faz.")
+    bonus += peca.parcelas_magicas()
+    dano += peca.parcelas_magicas()
     dado = dados["dano"]
     if de_monge and _lados(m.dados["artes_marciais"]) > _lados(dado):
         dado = m.dados["artes_marciais"].lower()
@@ -160,9 +204,9 @@ def _com_arma(m: Montagem, veste: Vestimenta, arma: Registro) -> Ataque:
     if not distancia and longe:
         alcance = f"{perto} ou {longe[1]} m"
     return Ataque(
-        id=arma.chave,
-        nome=arma.nome,
-        chave=arma.chave,
+        id=peca.item.id if peca.magico else arma.chave,
+        nome=peca.nome,
+        chave=peca.magico.chave if peca.magico else arma.chave,
         bonus=somar(bonus + m.ajustes("ataque")),
         dano=dado,
         bonus_dano=somar(dano + m.ajustes("dano")),

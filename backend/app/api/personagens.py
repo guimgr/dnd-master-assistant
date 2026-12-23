@@ -2,6 +2,7 @@ from fastapi import APIRouter, status
 
 from app.api.dependencies import Personagens
 from app.schemas.personagem import (
+    Comprar,
     Descansar,
     MudarPV,
     OpcoesCriacao,
@@ -11,6 +12,7 @@ from app.schemas.personagem import (
     PersonagemExportado,
     PersonagemResumo,
     ReceberEquipamento,
+    Vender,
 )
 
 router = APIRouter(prefix="/personagens", tags=["personagens"])
@@ -69,6 +71,16 @@ def rest(personagem_id: str, data: Descansar, personagens: Personagens):
 @router.post("/{personagem_id}/equipamento-inicial", response_model=PersonagemDetalhe)
 def receive_equipment(personagem_id: str, data: ReceberEquipamento, personagens: Personagens):
     return personagens.receive_equipment(personagem_id, refazer=data.refazer)
+
+
+@router.post("/{personagem_id}/compra", response_model=PersonagemDetalhe)
+def buy(personagem_id: str, data: Comprar, personagens: Personagens):
+    return personagens.buy(personagem_id, data)
+
+
+@router.post("/{personagem_id}/venda", response_model=PersonagemDetalhe)
+def sell(personagem_id: str, data: Vender, personagens: Personagens):
+    return personagens.sell(personagem_id, data)
 
 
 @router.get("/{personagem_id}/exportar", response_model=PersonagemExportado)

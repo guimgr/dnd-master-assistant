@@ -329,6 +329,11 @@ function EquipamentoEtapa({ escolhas }: { escolhas: Escolha[] }) {
         >
           {ficha.equipamento_recebido ? 'Receber de novo' : 'Receber equipamento'}
         </Button>
+        <p className="mt-4">
+          <Link to={`/personagens/${personagem.id}/loja`} className="text-destaque underline">
+            Comprar mais na loja
+          </Link>
+        </p>
         {!prontas && <p className="mt-2 text-sm text-suave">Escolha antes o pacote da classe e o do antecedente.</p>}
       </Panel>
     </>

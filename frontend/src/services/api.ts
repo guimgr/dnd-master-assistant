@@ -7,9 +7,11 @@ import type {
   CampanhaEditar,
   CampanhaResumo,
   CorrecaoGravar,
+  Comprar,
   Descansar,
   EquipamentoLista,
   ItemSumario,
+  LojaLista,
   MagiaLista,
   MudarPV,
   OpcoesCriacao,
@@ -24,6 +26,7 @@ import type {
   RevisaoGravar,
   SecaoDetalhe,
   Situacao,
+  Vender,
 } from '@/types';
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
@@ -92,12 +95,16 @@ export const api = {
       request<PersonagemDetalhe>(`${personagem(id)}/descanso`, 'POST', data),
     receberEquipamento: (id: string, refazer: boolean) =>
       request<PersonagemDetalhe>(`${personagem(id)}/equipamento-inicial`, 'POST', { refazer }),
+    comprar: (id: string, data: Comprar) =>
+      request<PersonagemDetalhe>(`${personagem(id)}/compra`, 'POST', data),
+    vender: (id: string, data: Vender) => request<PersonagemDetalhe>(`${personagem(id)}/venda`, 'POST', data),
     exportar: (id: string) => request<PersonagemExportado>(`${personagem(id)}/exportar`),
     importar: (data: unknown) => request<PersonagemDetalhe>('/personagens/importar', 'POST', data),
   },
   biblioteca: {
     magias: () => request<MagiaLista[]>('/biblioteca/magias'),
     equipamentos: () => request<EquipamentoLista[]>('/biblioteca/equipamentos'),
+    loja: () => request<LojaLista>('/biblioteca/loja'),
     situacao: () => request<Biblioteca>('/biblioteca'),
     buscar: (filtro: FiltroBusca) => request<PaginaBusca>(`/biblioteca/busca${query({ ...filtro })}`),
     registros: (filtro: FiltroRegistros) => request<PaginaRegistros>(`/biblioteca/registros${query({ ...filtro })}`),

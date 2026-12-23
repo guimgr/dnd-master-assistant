@@ -76,6 +76,27 @@
         }
       }
     },
+    "/api/biblioteca/loja": {
+      "get": {
+        "tags": [
+          "biblioteca"
+        ],
+        "summary": "List Loja",
+        "operationId": "list_loja_api_biblioteca_loja_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LojaLista"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/biblioteca/busca": {
       "get": {
         "tags": [
@@ -1379,6 +1400,110 @@
         }
       }
     },
+    "/api/personagens/{personagem_id}/compra": {
+      "post": {
+        "tags": [
+          "personagens"
+        ],
+        "summary": "Buy",
+        "operationId": "buy_api_personagens__personagem_id__compra_post",
+        "parameters": [
+          {
+            "name": "personagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Personagem Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comprar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/personagens/{personagem_id}/venda": {
+      "post": {
+        "tags": [
+          "personagens"
+        ],
+        "summary": "Sell",
+        "operationId": "sell_api_personagens__personagem_id__venda_post",
+        "parameters": [
+          {
+            "name": "personagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Personagem Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Vender"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/personagens/{personagem_id}/exportar": {
       "get": {
         "tags": [
@@ -1764,6 +1889,30 @@
           "backup_anterior"
         ],
         "title": "BackupRestaurado"
+      },
+      "Base": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "preco_pc": {
+            "type": "integer",
+            "title": "Preco Pc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "preco_pc"
+        ],
+        "title": "Base",
+        "description": "Arma, armadura ou munição comum em que a mágica foi feita."
       },
       "Biblioteca": {
         "properties": {
@@ -2393,6 +2542,60 @@
           "dado_vida"
         ],
         "title": "ClasseFicha"
+      },
+      "Comprar": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Chave"
+          },
+          "variante": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Variante",
+            "default": ""
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base"
+          },
+          "lotes": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Lotes",
+            "default": 1
+          },
+          "preco_pc": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preco Pc"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "chave"
+        ],
+        "title": "Comprar",
+        "description": "Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça."
       },
       "Conjuracao": {
         "properties": {
@@ -3321,6 +3524,29 @@
             "maxLength": 120,
             "title": "Notas",
             "default": ""
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base"
+          },
+          "variante": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Variante",
+            "default": ""
+          },
+          "sintonizado": {
+            "type": "boolean",
+            "title": "Sintonizado",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -3420,6 +3646,30 @@
           "problemas"
         ],
         "title": "LivroImportado"
+      },
+      "LojaLista": {
+        "properties": {
+          "departamentos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Departamentos"
+          },
+          "ofertas": {
+            "items": {
+              "$ref": "#/components/schemas/Oferta"
+            },
+            "type": "array",
+            "title": "Ofertas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "departamentos",
+          "ofertas"
+        ],
+        "title": "LojaLista"
       },
       "MagiaFicha": {
         "properties": {
@@ -3675,6 +3925,84 @@
         ],
         "title": "NovaClasse",
         "description": "Classe em que dá para entrar no próximo nível. `motivo` diz o que falta."
+      },
+      "Oferta": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "departamento": {
+            "type": "string",
+            "title": "Departamento"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "variantes": {
+            "items": {
+              "$ref": "#/components/schemas/Variante"
+            },
+            "type": "array",
+            "title": "Variantes"
+          },
+          "bases": {
+            "items": {
+              "$ref": "#/components/schemas/Base"
+            },
+            "type": "array",
+            "title": "Bases"
+          },
+          "lote": {
+            "type": "integer",
+            "title": "Lote",
+            "default": 1
+          },
+          "sintonizacao": {
+            "type": "boolean",
+            "title": "Sintonizacao",
+            "default": false
+          },
+          "requisito": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requisito"
+          },
+          "consumivel": {
+            "type": "boolean",
+            "title": "Consumivel",
+            "default": false
+          },
+          "rejeitado": {
+            "type": "boolean",
+            "title": "Rejeitado",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "ref",
+          "departamento",
+          "tipo",
+          "variantes"
+        ],
+        "title": "Oferta"
       },
       "Opcao": {
         "properties": {
@@ -5050,6 +5378,86 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "Variante": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "default": ""
+          },
+          "preco_pc": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preco Pc"
+          },
+          "raridade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raridade"
+          },
+          "peso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peso"
+          }
+        },
+        "type": "object",
+        "title": "Variante",
+        "description": "Versão de um item. O nome vazio é a única versão."
+      },
+      "Vender": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "quantidade": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Quantidade",
+            "default": 1
+          },
+          "valor_pc": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Pc"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_id"
+        ],
+        "title": "Vender",
+        "description": "Sem `valor_pc`, vale metade do preço do livro."
       }
     }
   }

@@ -9,6 +9,7 @@ from app.core.errors import AppError, ConflictError, NotFoundError
 from app.models import Campanha, Historico, Personagem
 from app.models.base import utc_now
 from app.repositories.personagens import PersonagemRepository
+from app.rules_engine import dinheiro, loja
 from app.rules_engine import estado as jogo
 from app.rules_engine.base import ATRIBUTOS, XP_POR_NIVEL
 from app.rules_engine.catalogo import Catalogo, Registro
@@ -17,6 +18,7 @@ from app.rules_engine.ficha import calcular, montar
 from app.rules_engine.tipos import Ajuste, Calculo, Estado, Ficha, Item, OutraClasse
 from app.schemas.personagem import (
     ALVOS_DE_AJUSTE,
+    Comprar,
     Descansar,
     EstadoDados,
     FichaDados,
@@ -29,6 +31,7 @@ from app.schemas.personagem import (
     PersonagemEditar,
     PersonagemExportado,
     PersonagemResumo,
+    Vender,
 )
 
 # Trocar a origem ou a classe descarta as escolhas que dependiam dela. O histórico guarda.
@@ -38,6 +41,7 @@ ESCOLHAS_DEPENDENTES = {
     "especie": ("especie.",),
     "antecedente": ("antecedente.",),
 }
+Itens = list[ItemInventario]
 MESCLADOS = {"atributos", "escolhas", "espacos_gastos", "moedas", "recursos_gastos"}
 
 
@@ -187,6 +191,76 @@ class PersonagemService:
         self._record(personagem, "receber_equipamento", {"ficha": before}, {"ficha": changes})
         self._session.flush()
         return self._detail(personagem)
+
+    def buy(self, personagem_id: str, data: Comprar) -> PersonagemDetalhe:
+        personagem = self._get_active(personagem_id)
+        offer = loja.abrir_oferta(data.chave, self._catalogo)
+        if offer is None:
+            raise NotFoundError("Este item não está à venda.")
+        try:
+            version = loja.achar_variante(offer, data.variante)
+            base = loja.achar_base(offer, version, data.base, self._catalogo)
+        except loja.OfertaInvalida as error:
+            raise ConflictError(str(error)) from error
+        price = loja.preco_do_lote(version, base)
+        if data.preco_pc is not None:
+            price = data.preco_pc
+        elif price is None:
+            raise ConflictError("O livro não dá preço para este item. Diga quanto ele custa.")
+        else:
+            price *= data.lotes
+        sheet = FichaDados(**personagem.ficha)
+        try:
+            coins = dinheiro.pagar(sheet.moedas.model_dump(), price)
+        except dinheiro.DinheiroInsuficiente as error:
+            raise ConflictError(str(error)) from error
+        item = ItemInventario(
+            id=uuid.uuid4().hex[:12],
+            nome=loja.nome_completo(offer, version, base),
+            chave=offer.chave,
+            quantidade=offer.lote * data.lotes,
+            base=base.chave if base else None,
+            variante=version.nome,
+        )
+        self._trade(personagem, "comprar", _stack(sheet.inventario, item), coins)
+        return self._detail(personagem)
+
+    def sell(self, personagem_id: str, data: Vender) -> PersonagemDetalhe:
+        """p. 213: o equipamento é vendido pela metade do preço."""
+        personagem = self._get_active(personagem_id)
+        sheet = FichaDados(**personagem.ficha)
+        item = next((item for item in sheet.inventario if item.id == data.item_id), None)
+        if item is None:
+            raise NotFoundError("Este item não está no inventário.")
+        if data.quantidade > item.quantidade:
+            raise ConflictError(f"O personagem só tem {item.quantidade}.")
+        value = data.valor_pc
+        if value is None:
+            value = loja.valor_de_venda(_item(item), data.quantidade, self._catalogo)
+        if value is None:
+            raise ConflictError("O livro não dá preço para este item. Diga por quanto vendeu.")
+        left = item.quantidade - data.quantidade
+        items = [
+            other.model_copy(update={"quantidade": left}) if other is item else other
+            for other in sheet.inventario
+            if other is not item or left
+        ]
+        coins = dinheiro.receber(sheet.moedas.model_dump(), value)
+        self._trade(personagem, "vender", items, coins)
+        return self._detail(personagem)
+
+    def _trade(
+        self, personagem: Personagem, acao: str, items: Itens, coins: dict[str, int]
+    ) -> None:
+        sent = {
+            "inventario": [item.model_dump(mode="json") for item in items],
+            "moedas": coins,
+        }
+        new = _validated(FichaDados, personagem.ficha | sent)
+        before = {field: personagem.ficha.get(field) for field in sent}
+        personagem.ficha = new
+        self._record(personagem, acao, {"ficha": before}, {"ficha": sent})
+        self._session.flush()
 
     def delete(self, personagem_id: str) -> PersonagemDetalhe:
         """Move para a lixeira. Nada é apagado do banco."""
@@ -369,13 +443,25 @@ def _sheet(data: FichaDados) -> Ficha:
         rolagens=data.rolagens,
         escolhas=data.escolhas,
         pv_rolados=data.pv_rolados,
-        inventario=[
-            Item(item.id, item.nome, item.chave, item.quantidade, item.equipado)
-            for item in data.inventario
-        ],
+        inventario=[_item(item) for item in data.inventario],
         ajustes=[Ajuste(item.alvo, item.valor, item.motivo) for item in data.ajustes],
         equipamento_recebido=data.equipamento_recebido,
     )
+
+
+def _item(data: ItemInventario) -> Item:
+    return Item(**data.model_dump(exclude={"origem", "notas"}))
+
+
+def _stack(items: list[ItemInventario], new: ItemInventario) -> list[ItemInventario]:
+    """Junta com um igual. Quem está em uso ou tem anotação própria fica como está."""
+    for index, item in enumerate(items):
+        same = all(getattr(item, field) == getattr(new, field) for field in
+                   ("nome", "chave", "base", "variante", "origem", "notas"))  # fmt: skip
+        if same and not item.sintonizado and not item.equipado:
+            merged = item.model_copy(update={"quantidade": item.quantidade + new.quantidade})
+            return [*items[:index], merged, *items[index + 1 :]]
+    return [*items, new]
 
 
 def _merge(old: dict[str, Any], sent: dict[str, Any]) -> dict[str, Any]:

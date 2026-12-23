@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from dataclasses import replace
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.knowledge import KnowledgeDatabase
@@ -15,14 +15,18 @@ from app.models.conhecimento import Registro as Linha
 from app.models.conhecimento import Secao
 from app.rules_engine.base import Ref
 from app.rules_engine.catalogo import Catalogo, Registro
-from app.schemas.personagem import EquipamentoLista, MagiaLista
+from app.rules_engine.loja import DEPARTAMENTOS, listar_ofertas
+from app.schemas.personagem import EquipamentoLista, LojaLista, MagiaLista
 from app.services.biblioteca import apply_corrections
 
 RULEBOOK = "phb"
+DM_BOOK = "dmg"
 CATEGORIES = (
     "antecedente", "classe", "equipamento", "especie", "magia", "opcao_classe", "subclasse",
     "talento",
 )  # fmt: skip
+DM_CATEGORIES = ("equipamento", "item_magico", "veneno")
+WITH_TEXT = {"item_magico", "opcao_classe"}
 SPELL_FIELDS = (
     "circulo", "escola", "classes", "tempo_conjuracao", "ritual", "alcance", "duracao",
     "concentracao",
@@ -98,10 +102,19 @@ def list_equipment(catalogo: Catalogo) -> list[EquipamentoLista]:
     ]
 
 
+def list_shop(catalogo: Catalogo) -> LojaLista:
+    return LojaLista(departamentos=list(DEPARTAMENTOS), ofertas=listar_ofertas(catalogo))
+
+
 def _read(books: Session) -> Iterator[Registro]:
     pages = _feature_pages(books)
     rows = books.scalars(
-        select(Linha).where(Linha.livro_codigo == RULEBOOK, Linha.categoria.in_(CATEGORIES))
+        select(Linha).where(
+            or_(
+                and_(Linha.livro_codigo == RULEBOOK, Linha.categoria.in_(CATEGORIES)),
+                and_(Linha.livro_codigo == DM_BOOK, Linha.categoria.in_(DM_CATEGORIES)),
+            )
+        )
     )
     for row in rows:
         yield Registro(
@@ -111,7 +124,7 @@ def _read(books: Session) -> Iterator[Registro]:
             ref=Ref(row.livro_codigo, row.pagina_impressa),
             dados=row.conteudo,
             tabelas={item["titulo"]: item["linhas"] for item in _tables(row.blocos)},
-            texto=_plain_text(row.blocos) if row.categoria == "opcao_classe" else "",
+            texto=_plain_text(row.blocos) if row.categoria in WITH_TEXT else "",
             paginas=pages.get(row.secao_id or 0, {}),
         )
 

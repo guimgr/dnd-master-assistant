@@ -12,6 +12,7 @@ from app.core.config import ROOT
 from app.core.knowledge import KnowledgeDatabase
 from app.models import Base
 from app.models.conhecimento import Secao
+from app.rules_engine import dinheiro, itens_magicos, loja
 from app.rules_engine.base import (
     ATRIBUTOS,
     CONJUNTO_POR_CLASSE,
@@ -276,3 +277,84 @@ def test_every_pair_of_classes_can_be_finished(catalogo):
             _, calculo = completar(ficha, catalogo, sorteio)
             assert calculo.pendencias == [], (inicial.nome, outra.nome)
             assert [i.nivel for i in calculo.classes] == [5, 5]
+
+
+def test_shop_prices_match_the_books(catalogo):
+    with BOOKS.session() as books:
+        linhas = books.execute(
+            select(Secao.livro_codigo, Secao.titulo, Secao.blocos).where(
+                Secao.titulo.in_(("Valor de Itens Mágicos por Raridade", "Truques", "Moedas"))
+            )
+        ).all()
+    tabelas = {
+        bloco["titulo"]: bloco["linhas"]
+        for _, _, blocos in linhas for bloco in blocos if bloco["tipo"] == "tabela"
+    }  # fmt: skip
+    if "Raridade e Valor de Itens Mágicos" not in tabelas:
+        pytest.skip("O Livro do Mestre não foi importado")
+    valores = {}
+    for a, valor_a, b, valor_b in tabelas["Raridade e Valor de Itens Mágicos"]:
+        valores |= {a: valor_a, b: valor_b}
+    assert valores.pop("Artefato") == "Inestimável"
+    assert {nome: numero(valor) for nome, valor in valores.items()} == loja.VALOR_POR_RARIDADE
+    custos = [numero(linha[2]) for linha in tabelas["Custos de Pergaminho Mágico"]]
+    assert custos == list(loja.CUSTO_DE_ESCREVER)
+    assert len(tabelas["Valores das Moedas"]) == len(dinheiro.VALOR)
+
+
+def test_every_magic_item_can_be_sold(catalogo):
+    if not catalogo.listar("item_magico"):
+        pytest.skip("O Livro do Mestre não foi importado")
+    chaves = {item.chave for item in catalogo.listar("item_magico")}
+    assert chaves >= loja.CONSUMIVEIS
+    sufixos = {chave.rsplit(":", 1)[1] for chave in chaves}
+    citados = {*itens_magicos.BONUS, *itens_magicos.VALOR_DE_ATRIBUTO, itens_magicos.CINTURAO}
+    assert citados | {nome for nome, _ in itens_magicos.BONUS_POR_VERSAO} <= sufixos
+    for registro in catalogo.listar("item_magico"):
+        oferta = loja.ofertar(registro, catalogo)
+        assert oferta.variantes, registro.nome
+        for variante in oferta.variantes:
+            assert (variante.preco_pc is None) == (variante.raridade == "Artefato"), registro.nome
+        if registro.dados["subtipo"]:
+            assert oferta.bases, registro.nome
+
+
+def test_book_price_example(catalogo):
+    # Livro do Mestre, p. 217: armadura de placas +1 vale 5.500 PO.
+    oferta = loja.abrir_oferta("dmg:item_magico:armadura-1-2-ou-3", catalogo)
+    if oferta is None:
+        pytest.skip("O Livro do Mestre não foi importado")
+    placas = next(item for item in oferta.bases if item.nome == "Placas")
+    assert loja.preco_do_lote(oferta.variantes[0], placas) == 5_500_00
+    # p. 296: dez munições +1 valem uma poção incomum. O Livro do Jogador vende Poção de Cura a 50.
+    municao = loja.abrir_oferta("dmg:item_magico:municao-1-2-ou-3", catalogo)
+    assert (municao.lote, municao.variantes[0].preco_pc) == (10, 200_00)
+    pocao = loja.abrir_oferta("dmg:item_magico:pocao-de-cura", catalogo)
+    comum = catalogo.abrir("phb:equipamento:pocao-de-cura", "equipamento")
+    assert pocao.variantes[0].preco_pc == comum.dados["custo_pc"]
+
+
+def test_magic_bonuses_read_from_the_book(catalogo):
+    if not catalogo.listar("item_magico"):
+        pytest.skip("O Livro do Mestre não foi importado")
+    lidos = {
+        item.nome: valor
+        for item in catalogo.listar("item_magico")
+        if (valor := loja.bonus_magico(item, ""))
+    }
+    esperados = {
+        1: ("Adaga Peçonhenta", "Arco de Energia", "Armadura Demoníaca",
+            "Corselete de Couro Deslumbrante", "Cota de Malha Élfica", "Espada da Vingança",
+            "Lâmina da Sorte", "Lórica de Escamas Dracônicas", "Maça da Destruição",
+            "Machado do Carrasco", "Machado-berserker", "Martelo do Trovão",
+            "Matadora de Dragões", "Matadora de Gigantes"),
+        2: ("Armadura de Placas do Povo Anão", "Bastão do Acrobata",
+            "Cajado da Trovoada Relampejante", "Cajado das Matas", "Cajado do Poder",
+            "Cajado dos Conjuradores", "Cimitarra da Velocidade", "Escudo do Cavaleiro",
+            "Lâmina Solar", "Sorvedora das Nove Almas"),
+        3: ("Cajado do Agravo", "Cota de Malha Ifriti", "Defensora", "Espada das Respostas",
+            "Espada de Kas", "Espada Vorpal", "Machado dos Senhores Anões",
+            "Martelo Arremessável dos Anões", "Onda", "Opressor", "Rasganegra",
+            "Vingadora Sagrada"),
+    }  # fmt: skip
+    assert lidos == {nome: valor for valor, nomes in esperados.items() for nome in nomes}

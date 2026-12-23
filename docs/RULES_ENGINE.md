@@ -1,6 +1,6 @@
 # Motor de regras
 
-`backend/app/rules_engine/` é Python puro: recebe a ficha e o catálogo de registros do livro e devolve um `Calculo`. Não conhece banco, API nem IA. Todas as páginas são do Livro do Jogador.
+`backend/app/rules_engine/` é Python puro: recebe a ficha e o catálogo de registros do livro e devolve um `Calculo`. Não conhece banco, API nem IA. As páginas sem livro indicado são do Livro do Jogador.
 
 | Arquivo | Papel |
 |---|---|
@@ -10,6 +10,9 @@
 | `magias.py` | truques, magias preparadas, livro do Mago, pacto e magias dadas por características |
 | `combate.py` | CA e ataques |
 | `equipamento.py` | pacotes iniciais, peso e custo |
+| `itens_magicos.py` | bônus fixos de itens mágicos e sintonização |
+| `loja.py` | ofertas, categorias, preços e valor de venda |
+| `dinheiro.py` | pagar e receber em moedas, com troco |
 | `estado.py` | dano, cura, morte e descansos |
 | `catalogo.py` | acesso aos registros por chave e por nome |
 
@@ -53,9 +56,27 @@ Interpretações, porque o livro não detalha:
 - Usos de uma característica que existe em duas classes, como Canalizar Divindade, são contados em separado.
 - Níveis de Guardião e Paladino são somados antes de dividir por dois; os de Cavaleiro Místico e Trapaceiro Arcano, antes de dividir por três.
 
+## Loja e itens mágicos
+
+| Regra | Página |
+|---|---|
+| Valor das moedas; venda por metade do preço | 213 |
+| Preço de item mágico pela raridade; consumível pela metade; pergaminho pelo dobro do custo de escrever | Mestre, 216-217 |
+| Custo de escrever um pergaminho | 233 |
+| Sintonização: até 3 itens, um exemplar de cada | 232 |
+
+- O preço soma o do item comum em que o mágico é feito: um Machado de Batalha +1 custa 400 PO mais 10 PO.
+- Entram nos números, com o item equipado e sintonizado quando preciso: bônus de armas, armaduras e escudos; Anel e Manto de Proteção, Braceletes de Defesa, Pedra da Boa Sorte, Túnica das Estrelas, Pedra de Ioun (Proteção); itens que fixam um atributo.
+- Os outros itens mágicos aparecem com o texto do livro. O efeito entra como ajuste manual.
+
+Interpretações, porque o livro não detalha:
+
+- Quais itens maravilhosos são consumíveis: a lista `CONSUMIVEIS`, em `loja.py`.
+- Item mágico também é vendido pela metade. O valor pode ser trocado na tela.
+
 ## O que não é calculado
 
-- Itens mágicos. Entram como ajuste manual.
+- A maior parte dos itens mágicos e a carga deles.
 - Condições, exceto Exaustão. Ficam só marcadas.
 - Formas do Druida, companheiros e criaturas convocadas.
 - Efeitos temporários, como Fúria e magias ativas.

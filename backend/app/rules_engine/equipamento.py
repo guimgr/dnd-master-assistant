@@ -4,8 +4,9 @@ import re
 from dataclasses import dataclass
 
 from app.rules_engine.catalogo import Catalogo, Registro
+from app.rules_engine.loja import lote, ofertar
 from app.rules_engine.montagem import Montagem
-from app.rules_engine.tipos import Opcao
+from app.rules_engine.tipos import Item, Opcao
 
 LETRA = re.compile(r"\(([A-C])\) ")
 DINHEIRO = re.compile(r"^([\d.]+) PO$")
@@ -117,16 +118,24 @@ def pacote_inicial(m: Montagem) -> Pacote:
     return Pacote(itens, moedas)
 
 
-def peso_kg(registro: Registro | None) -> float:
-    """Peso de uma unidade. "Varia" e "—" contam como zero."""
+def peso_do_item(item: Item, catalogo: Catalogo) -> float:
+    """Peso de uma unidade. O item mágico pesa como o item comum em que foi feito."""
+    registro = catalogo.abrir(item.chave, "equipamento") or catalogo.abrir(item.base, "equipamento")
+    return peso_kg(registro, item.variante)
+
+
+def peso_kg(registro: Registro | None, variante: str = "") -> float:
+    """"Varia" e "—" contam como zero."""
     if registro is None:
         return 0
-    medida = re.match(r"([\d.,]+) (k?g)\b", registro.dados["peso"] or "")
+    texto = registro.dados["peso"] or ""
+    if variante and (oferta := ofertar(registro, None)):
+        texto = next((v.peso or "" for v in oferta.variantes if v.nome == variante), texto)
+    medida = re.match(r"([\d.,]+) (k?g)\b", texto)
     if medida is None:
         return 0
     valor = float(medida[1].replace(".", "").replace(",", "."))
     if medida[2] == "g":
         valor /= 1000
     # A munição tem o peso do conjunto.
-    conjunto = re.match(r"\d+", registro.dados["detalhes"].get("Quant.", ""))
-    return valor / int(conjunto[0]) if conjunto else valor
+    return valor / lote(registro)

@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/biblioteca/loja": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Loja */
+        get: operations["list_loja_api_biblioteca_loja_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/biblioteca/busca": {
         parameters: {
             query?: never;
@@ -389,6 +406,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/personagens/{personagem_id}/compra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Buy */
+        post: operations["buy_api_personagens__personagem_id__compra_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/personagens/{personagem_id}/venda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sell */
+        post: operations["sell_api_personagens__personagem_id__venda_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/personagens/{personagem_id}/exportar": {
         parameters: {
             query?: never;
@@ -534,6 +585,18 @@ export interface components {
             restaurado: string;
             /** Backup Anterior */
             backup_anterior: string;
+        };
+        /**
+         * Base
+         * @description Arma, armadura ou munição comum em que a mágica foi feita.
+         */
+        Base: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Preco Pc */
+            preco_pc: number;
         };
         /** Biblioteca */
         Biblioteca: {
@@ -752,6 +815,28 @@ export interface components {
             subclasse: string | null;
             /** Dado Vida */
             dado_vida: number;
+        };
+        /**
+         * Comprar
+         * @description Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça.
+         */
+        Comprar: {
+            /** Chave */
+            chave: string;
+            /**
+             * Variante
+             * @default
+             */
+            variante: string;
+            /** Base */
+            base?: string | null;
+            /**
+             * Lotes
+             * @default 1
+             */
+            lotes: number;
+            /** Preco Pc */
+            preco_pc?: number | null;
         };
         /** Conjuracao */
         Conjuracao: {
@@ -1129,6 +1214,18 @@ export interface components {
              * @default
              */
             notas: string;
+            /** Base */
+            base?: string | null;
+            /**
+             * Variante
+             * @default
+             */
+            variante: string;
+            /**
+             * Sintonizado
+             * @default false
+             */
+            sintonizado: boolean;
         };
         /** ItemSumario */
         ItemSumario: {
@@ -1164,6 +1261,13 @@ export interface components {
             };
             /** Problemas */
             problemas: string[];
+        };
+        /** LojaLista */
+        LojaLista: {
+            /** Departamentos */
+            departamentos: string[];
+            /** Ofertas */
+            ofertas: components["schemas"]["Oferta"][];
         };
         /** MagiaFicha */
         MagiaFicha: {
@@ -1267,6 +1371,44 @@ export interface components {
             dado_vida: number;
             /** Motivo */
             motivo: string | null;
+        };
+        /** Oferta */
+        Oferta: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            ref: components["schemas"]["Ref"];
+            /** Departamento */
+            departamento: string;
+            /** Tipo */
+            tipo: string;
+            /** Variantes */
+            variantes: components["schemas"]["Variante"][];
+            /** Bases */
+            bases?: components["schemas"]["Base"][];
+            /**
+             * Lote
+             * @default 1
+             */
+            lote: number;
+            /**
+             * Sintonizacao
+             * @default false
+             */
+            sintonizacao: boolean;
+            /** Requisito */
+            requisito?: string | null;
+            /**
+             * Consumivel
+             * @default false
+             */
+            consumivel: boolean;
+            /**
+             * Rejeitado
+             * @default false
+             */
+            rejeitado: boolean;
         };
         /** Opcao */
         Opcao: {
@@ -1789,6 +1931,38 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /**
+         * Variante
+         * @description Versão de um item. O nome vazio é a única versão.
+         */
+        Variante: {
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /** Preco Pc */
+            preco_pc?: number | null;
+            /** Raridade */
+            raridade?: string | null;
+            /** Peso */
+            peso?: string | null;
+        };
+        /**
+         * Vender
+         * @description Sem `valor_pc`, vale metade do preço do livro.
+         */
+        Vender: {
+            /** Item Id */
+            item_id: string;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /** Valor Pc */
+            valor_pc?: number | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -1854,6 +2028,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EquipamentoLista"][];
+                };
+            };
+        };
+    };
+    list_loja_api_biblioteca_loja_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LojaLista"];
                 };
             };
         };
@@ -2704,6 +2898,76 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ReceberEquipamento"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    buy_api_personagens__personagem_id__compra_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Comprar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sell_api_personagens__personagem_id__venda_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Vender"];
             };
         };
         responses: {

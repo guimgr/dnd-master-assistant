@@ -30,7 +30,8 @@ from app.rules_engine.efeitos import (
     treinos_da_classe,
     treinos_multiclasse,
 )
-from app.rules_engine.equipamento import opcoes_de_pacote, peso_kg
+from app.rules_engine.equipamento import opcoes_de_pacote, peso_do_item
+from app.rules_engine.itens_magicos import aplicar_itens, conferir_sintonia
 from app.rules_engine.magias import escolher_invocacoes, escolher_magias, espacos_de_magia
 from app.rules_engine.montagem import ClasseMontada, Montagem
 from app.rules_engine.tipos import (
@@ -73,6 +74,7 @@ def montar(ficha: Ficha, catalogo: Catalogo) -> Montagem:
     # O ajuste de atributo entra antes das contas que usam modificadores.
     for nome in ATRIBUTOS:
         m.atributos[nome] += m.ajustes(f"atributo:{nome}")
+    aplicar_itens(m)
     m.concluir()
     m.caracteristicas = [
         replace(item, situacao="parcial")
@@ -308,6 +310,7 @@ def _derivar(m: Montagem, exaustao: int) -> Calculo:
 
     bonus = Parcela("Bônus de Proficiência", m.bonus, phb(13))
     veste = vestimenta(m, alertas)
+    alertas += conferir_sintonia(m)
     if exaustao:
         alertas.append(
             f"Exaustão {exaustao}: −{2 * exaustao} em todos os Testes de D20 e"
@@ -337,10 +340,7 @@ def _derivar(m: Montagem, exaustao: int) -> Calculo:
         if magia.atributo and magia.atributo not in conjuracoes.values():
             conjuracoes[magia.origem] = magia.atributo
     espacos, pacto = espacos_de_magia(m)
-    peso = sum(
-        peso_kg(m.catalogo.abrir(item.chave, "equipamento")) * item.quantidade
-        for item in ficha.inventario
-    )
+    peso = sum(peso_do_item(item, m.catalogo) * item.quantidade for item in ficha.inventario)
     # p. 364. Porte Poderoso, do Golias, conta como um tamanho maior.
     maior = any(item.nome == "Porte Poderoso" for item in m.caracteristicas)
     capacidade = m.valor("Força") * (13.5 if maior else 7)
@@ -428,7 +428,8 @@ def _pericia(m: Montagem, nome: str) -> PericiaFicha:
         grau = "metade"
         parcelas.append(Parcela("Pau pra Toda Obra", m.bonus // 2, m.meia_proficiencia))
     parcelas += m.bonus_parcelas.get(f"pericia:{nome}", [])
-    parcelas += m.ajustes("pericias") + m.ajustes(f"pericia:{nome}")
+    parcelas += m.bonus_parcelas.get("pericias", []) + m.ajustes("pericias")
+    parcelas += m.ajustes(f"pericia:{nome}")
     return PericiaFicha(nome, atributo, somar(parcelas), grau)
 
 
@@ -479,13 +480,13 @@ def _deslocamento(m: Montagem, veste, exaustao: int) -> Resultado:
         base = Parcela(m.especie.nome, float(texto.replace(",", ".")), m.especie.ref)
     parcelas = [base, *m.bonus_parcelas.get("deslocamento", [])]
     armadura = veste.armadura
-    if armadura is None or "Pesada" not in armadura.dados["tipo"]:
+    if armadura is None or "Pesada" not in armadura.registro.dados["tipo"]:
         parcelas += m.bonus_parcelas.get("deslocamento_sem_pesada", [])
     if armadura is None and not veste.escudo:
         parcelas += m.bonus_parcelas.get("deslocamento_monge", [])
-    if armadura and m.valor("Força") < (armadura.dados["forca_minima"] or 0):
-        minimo = armadura.dados["forca_minima"]
-        parcelas.append(Parcela(f"{armadura.nome} exige Força {minimo}", -3, phb(219)))
+    if armadura and m.valor("Força") < (armadura.registro.dados["forca_minima"] or 0):
+        minimo = armadura.registro.dados["forca_minima"]
+        parcelas.append(Parcela(f"{armadura.registro.nome} exige Força {minimo}", -3, phb(219)))
     parcelas.append(Parcela("Exaustão", -1.5 * exaustao, phb(368)))
     total = somar(parcelas + m.ajustes("deslocamento"))
     return total if total.valor >= 0 else Resultado(0, total.parcelas)

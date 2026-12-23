@@ -10,9 +10,18 @@ NIVEIS = range(1, 21)
 TALENTO_EM = {4, 8, 12, 16}
 
 
-def registro(categoria, sufixo, nome, dados, pagina=1, **extra):
-    chave = f"phb:{categoria}:{sufixo}"
-    return Registro(chave, nome, categoria, Ref("phb", pagina), dados, **extra)
+def registro(categoria, sufixo, nome, dados, pagina=1, livro="phb", **extra):
+    chave = f"{livro}:{categoria}:{sufixo}"
+    return Registro(chave, nome, categoria, Ref(livro, pagina), dados, **extra)
+
+
+def magico(sufixo, nome, categoria, raridade, subtipo=None, sintonizacao=False, texto="", **extra):
+    dados = {
+        "categoria": categoria, "subtipo": subtipo, "raridade_texto": raridade.lower(),
+        "raridades": [raridade] if raridade[0].isupper() else [],
+        "sintonizacao": sintonizacao, "sintonizacao_requisito": None,
+    }  # fmt: skip
+    return registro("item_magico", sufixo, nome, dados, 300, "dmg", texto=texto, **extra)
 
 
 def progressao(colunas):
@@ -214,6 +223,37 @@ def montar_catalogo() -> Catalogo:
             armadura("escudo", "Escudo", "Escudo", "+2"),
             equipamento("pa-de-forno", "Pá de Forno", "Ferramenta"),
             equipamento("bolinhas", "Bolinhas", "Munição", detalhes={"Quant.": "20"}),
+            equipamento(
+                "apito", "Instrumento Musical", "Ferramenta", custo="Varia", custo_pc=None,
+                peso="Varia", detalhes={"Variantes": "Apito (2 PP), Sino (1.200 PO, 3 kg)"},
+            ),
+            equipamento("grupo", "Foco de Teste", "Equipamento de aventura", custo="varia"),
+            equipamento("raio", "Lança-raios", "Arma de fogo futurista", custo=None, custo_pc=None),
+            registro("veneno", "chulé", "Chulé", {"tipo": "contato", "custo_pc": 500}, 1, "dmg"),
+            magico(
+                "arma-1-2-ou-3", "Arma +1, +2 ou +3", "Arma",
+                "incomum (+1), rara (+2) ou muito rara (+3)", "simples ou marcial",
+            ),
+            magico(
+                "colher-solar", "Colher Solar", "Arma", "Raro", "porrete ou florete", True,
+                "Você ganha um bônus de +2 nas jogadas de ataque e dano feitas com esta colher.",
+            ),
+            magico(
+                "avental", "Avental de Ferro", "Armadura", "Raro", "peitoral",
+                texto="Você ganha um bônus de +1 na classe de armadura.",
+            ),
+            magico("anel-de-protecao", "Anel de Proteção", "Anel", "Raro", None, True),
+            magico("manoplas-do-poder-de-ogro", "Manoplas", "Item maravilhoso", "Incomum"),
+            magico("cha", "Chá Morno", "Poção", "Comum"),
+            magico("reliquia", "Relíquia", "Item maravilhoso", "Artefato"),
+            magico(
+                "pergaminho-de-magia", "Pergaminho de Magia", "Pergaminho", "raridade variável",
+                tabelas={"": [["Truque", "Comum"], ["1", "Comum"], ["2", "Incomum"]]},
+            ),
+            magico(
+                "estatueta", "Estatueta", "Item maravilhoso", "raridade variável",
+                texto="***Gato (raro).*** Mia. ***Rato (incomum).*** Rói.",
+            ),
             magia("faisca", 0, "Mago"),
             magia("bolha", 1, "Mago"),
             magia("neblina-doce", 1, "Mago"),

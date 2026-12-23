@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from '@/services/api';
-import type { Descansar, MudarPV, PersonagemDetalhe, PersonagemEditar } from '@/types';
+import type { Comprar, Descansar, MudarPV, PersonagemDetalhe, PersonagemEditar, Vender } from '@/types';
 
 const LISTS = ['personagens', 'lista'];
 const detailKey = (id: string) => ['personagens', 'detalhe', id];
@@ -37,6 +37,8 @@ export type Acao =
   | ({ acao: 'editar' } & PersonagemEditar)
   | ({ acao: 'pv' } & MudarPV)
   | ({ acao: 'descansar' } & Descansar)
+  | ({ acao: 'comprar' } & Comprar)
+  | ({ acao: 'vender' } & Vender)
   | { acao: 'equipamento'; refazer: boolean };
 
 function send(id: string, acao: Acao) {
@@ -49,6 +51,14 @@ function send(id: string, acao: Acao) {
       return api.personagens.pv(id, { tipo: acao.tipo, valor: acao.valor, critico: acao.critico });
     case 'descansar':
       return api.personagens.descansar(id, { tipo: acao.tipo, dados: acao.dados });
+    case 'comprar': {
+      const { acao: _, ...data } = acao;
+      return api.personagens.comprar(id, data);
+    }
+    case 'vender': {
+      const { acao: _, ...data } = acao;
+      return api.personagens.vender(id, data);
+    }
     case 'equipamento':
       return api.personagens.receberEquipamento(id, acao.refazer);
   }

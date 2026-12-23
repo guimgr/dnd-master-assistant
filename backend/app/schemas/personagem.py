@@ -11,6 +11,7 @@ from pydantic import (
 )
 
 from app.rules_engine.base import PERICIAS
+from app.rules_engine.loja import Oferta
 from app.rules_engine.tipos import Calculo, ClasseFicha
 from app.schemas.campanha import Nome, TextoCurto, TextoLongo
 from app.schemas.registros import Atributo
@@ -47,6 +48,9 @@ class ItemInventario(Modelo):
     # O equipamento inicial pode ser refeito sem mexer no que a pessoa adicionou.
     origem: Literal["inicial", "manual"] = "manual"
     notas: TextoCurto = ""
+    base: Chave | None = None
+    variante: Annotated[str, StringConstraints(max_length=120)] = ""
+    sintonizado: bool = False
 
 
 class AjusteManual(Modelo):
@@ -241,6 +245,24 @@ class OpcoesCriacao(BaseModel):
     antecedentes: list[OpcaoCriacao]
 
 
+class Comprar(Modelo):
+    """Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça."""
+
+    chave: Chave
+    variante: Annotated[str, StringConstraints(max_length=120)] = ""
+    base: Chave | None = None
+    lotes: Annotated[int, Field(ge=1, le=1000)] = 1
+    preco_pc: Annotated[int, Field(ge=0, le=10**10)] | None = None
+
+
+class Vender(Modelo):
+    """Sem `valor_pc`, vale metade do preço do livro."""
+
+    item_id: str
+    quantidade: Annotated[int, Field(ge=1, le=100_000)] = 1
+    valor_pc: Annotated[int, Field(ge=0, le=10**10)] | None = None
+
+
 class MagiaLista(BaseModel):
     chave: str
     nome: str
@@ -273,3 +295,8 @@ class EquipamentoLista(BaseModel):
     forca_minima: int | None
     desvantagem_furtividade: bool
     rejeitado: bool
+
+
+class LojaLista(BaseModel):
+    departamentos: list[str]
+    ofertas: list[Oferta]

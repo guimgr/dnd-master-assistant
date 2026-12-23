@@ -28,6 +28,8 @@ export const useMagias = () => useQuery({ queryKey: [ROOT, 'magias'], queryFn: a
 export const useEquipamentos = () =>
   useQuery({ queryKey: [ROOT, 'equipamentos'], queryFn: api.biblioteca.equipamentos });
 
+export const useLoja = () => useQuery({ queryKey: [ROOT, 'loja'], queryFn: api.biblioteca.loja });
+
 export const useRegistro = (chave: string) =>
   useQuery({ queryKey: recordKey(chave), queryFn: () => api.biblioteca.registro(chave) });
 

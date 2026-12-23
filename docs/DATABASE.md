@@ -88,7 +88,7 @@ Uma variante é sempre uma cópia em `homebrew`. O original fica em um banco abe
 |---|---|
 | `personagem` | nome, jogador, campanha, `ficha` (JSON), `estado` (JSON), datas e exclusão |
 
-- `ficha`: nível, XP, classe, subclasse, `outras_classes` (classe, subclasse e níveis do personagem ganhos nela), espécie, antecedente, atributos base, `escolhas` (uma lista por vaga, como `classe.pericias`), PV jogados, inventário, moedas, ajustes e textos.
+- `ficha`: nível, XP, classe, subclasse, `outras_classes` (classe, subclasse e níveis do personagem ganhos nela), espécie, antecedente, atributos base, `escolhas` (uma lista por vaga, como `classe.pericias`), PV jogados, inventário, moedas, ajustes e textos. Cada item do inventário pode trazer `chave` (registro do livro), `base` (item comum em que o mágico é feito, ou a magia do pergaminho), `variante` (`+1`, por exemplo) e `sintonizado`.
 - `estado`: PV, temporários, Dados de Vida, espaços e recursos gastos, morte, condições, exaustão, Concentração e Inspiração. `pv_atual` vazio quer dizer PV cheio.
 
 Os esquemas estão em `app/schemas/personagem.py` (D-26). Valores derivados, como CA e bônus de ataque, são calculados pelo motor e não são gravados. As mudanças da ficha vão para `historico`.

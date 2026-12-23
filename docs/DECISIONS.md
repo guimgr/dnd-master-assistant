@@ -143,3 +143,9 @@ Quando o texto em português difere do que se conhece da edição em inglês, va
 ### D-29. Multiclasse guarda os níveis de cada classe extra
 
 A ordem dos níveis importa para o pré-requisito, os Pontos de Vida e o dado jogado em cada nível. Por isso `outras_classes` guarda a lista de níveis, e não só a quantidade. O campo é vazio por padrão: fichas antigas continuam válidas, sem migração. Os Dados de Vida gastos passaram a ser contados por tipo de dado; o número único das fichas antigas vira o dado da classe inicial na leitura.
+
+### D-30. A loja usa o preço do livro, e a pessoa pode trocar
+
+Pedido de Gab em 22/12/2026. As ofertas são montadas na leitura a partir dos registros dos dois livros, sem tabela nova. Compra e venda acontecem no servidor, em uma só gravação com o dinheiro, e entram no histórico. O pagamento usa primeiro as Peças de Ouro e devolve troco. "De graça" é uma compra por zero. O livro deixa com o mestre a disponibilidade e o preço, por isso a tela aceita outro valor.
+
+O preço de item mágico é o valor por raridade do Livro do Mestre (p. 216-217). As interpretações estão em RULES_ENGINE.md.

@@ -14,6 +14,10 @@ class Item:
     chave: str | None = None
     quantidade: int = 1
     equipado: bool = False
+    # Item mágico: arma, armadura ou munição comum em que foi feito, e a versão, como "+1".
+    base: str | None = None
+    variante: str = ""
+    sintonizado: bool = False
 
 
 @dataclass(frozen=True)

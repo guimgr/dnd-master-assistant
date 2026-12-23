@@ -30,6 +30,8 @@ Precisa do Livro do Jogador importado.
 5. Itens mágicos, regras da mesa e o que a ficha não calcula entram na aba **Ajustes**. Características marcadas com "Aplique na mesa" não mudam os números.
 6. **Exportar** gera um arquivo que outra pessoa pode importar.
 
+No Inventário, **Abrir a loja** mostra os itens dos livros por categoria, para comprar com o dinheiro do personagem ou pegar de graça.
+
 Para multiclasse, divida os níveis na etapa Classe do criador ou escolha a classe ao subir de nível.
 
 ## Encerrar e atualizar

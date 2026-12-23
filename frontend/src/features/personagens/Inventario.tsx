@@ -1,13 +1,17 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { Coins, Pencil, Plus, Store, Trash2 } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 
-import { Button, NumberInput, Panel } from '@/components/ui';
+import { Button, Dialog, ErrorMessage, Loading, NumberInput, Panel } from '@/components/ui';
 import { resumoEquipamento } from '@/features/biblioteca/EquipamentosPage';
-import { useEquipamentos } from '@/features/biblioteca/queries';
-import { formatNumber, normalize } from '@/services/formato';
-import type { ItemInventario } from '@/types';
+import { useEquipamentos, useLoja } from '@/features/biblioteca/queries';
+import { formatPreco, totalEmCobre } from '@/services/dinheiro';
+import { formatNumber, normalize, plural } from '@/services/formato';
+import type { EquipamentoLista, ItemInventario, Oferta } from '@/types';
 import { useFicha } from './contexto';
+import { emUso, valorDeVenda } from './ofertas';
 import { NomeDoLivro } from './partes';
+import { Preco } from './Preco';
 
 const MOEDAS = [
   ['pc', 'PC', 'Peças de Cobre'],
@@ -20,11 +24,17 @@ const MOEDAS = [
 export function Inventario() {
   const { personagem, ficha: mudar } = useFicha();
   const { ficha, calculo } = personagem;
-  const { data } = useEquipamentos();
+  const { data: equipamentos } = useEquipamentos();
+  const { data: loja, isPending } = useLoja();
+  const [vendendo, setVendendo] = useState<ItemInventario | null>(null);
   const inventario = ficha.inventario ?? [];
-  const doLivro = new Map(data?.map((item) => [item.chave, item]));
-  const trocar = (id: string, mudancas: Partial<ItemInventario>) =>
-    mudar({ inventario: inventario.map((item) => (item.id === id ? { ...item, ...mudancas } : item)) });
+  const doLivro = new Map(equipamentos?.map((item) => [item.chave, item]));
+  const ofertas = new Map(loja?.ofertas.map((oferta) => [oferta.chave, oferta]));
+  const secaoDe = (item: ItemInventario) => ofertas.get(item.chave ?? '')?.departamento ?? 'Outros';
+  const secoes = [...(loja?.departamentos ?? []), 'Outros'].filter((nome) =>
+    inventario.some((item) => secaoDe(item) === nome),
+  );
+  const sintonizados = inventario.filter(({ sintonizado }) => sintonizado).length;
   const cheio = calculo.peso > calculo.capacidade_carga;
 
   return (
@@ -44,57 +54,199 @@ export function Inventario() {
             </label>
           ))}
         </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-suave">Total: {formatPreco(totalEmCobre(ficha.moedas))}</p>
+          <Link
+            to={`/personagens/${personagem.id}/loja`}
+            className="inline-flex min-h-10 items-center gap-2 rounded-md bg-destaque px-4 text-sm font-medium text-sobre-destaque hover:opacity-90 print:hidden"
+          >
+            <Store aria-hidden className="size-4" /> Abrir a loja
+          </Link>
+        </div>
       </Panel>
       <Panel title="Itens">
         <p className={`mb-3 text-sm ${cheio ? 'text-perigo' : 'text-suave'}`}>
           Peso: {formatNumber(calculo.peso)} kg de {formatNumber(calculo.capacidade_carga)} kg
           {cheio && '. Acima da capacidade de carga.'}
+          {sintonizados > 0 && ` · ${plural(sintonizados, 'item sintonizado', 'itens sintonizados')}`}
         </p>
         {inventario.length === 0 && <p className="text-suave">O inventário está vazio.</p>}
-        <ul className="divide-y divide-borda">
-          {inventario.map((item) => {
-            const dados = doLivro.get(item.chave ?? '');
-            const equipavel = dados?.dano || dados?.classe_armadura;
-            return (
-              <li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
-                <NumberInput
-                  aria-label={`Quantidade de ${item.nome}`}
-                  className="w-16"
-                  max={100_000}
-                  value={item.quantidade ?? 1}
-                  onCommit={(quantidade) => trocar(item.id, { quantidade })}
-                />
-                <div className="min-w-40 flex-1">
-                  <NomeDoLivro nome={item.nome} chave={item.chave} />
-                  {dados && <p className="text-sm text-suave">{resumoEquipamento(dados)}</p>}
-                </div>
-                {equipavel && (
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      aria-label={`${item.nome} equipado`}
-                      checked={item.equipado ?? false}
-                      onChange={(event) => trocar(item.id, { equipado: event.target.checked })}
-                      className="size-4 accent-destaque"
-                    />
-                    Equipado
-                  </label>
-                )}
-                <button
-                  type="button"
-                  aria-label={`Remover ${item.nome}`}
-                  title="Remover"
-                  onClick={() => mudar({ inventario: inventario.filter(({ id }) => id !== item.id) })}
-                  className="inline-flex size-9 items-center justify-center rounded-md text-suave hover:text-perigo print:hidden"
-                >
-                  <Trash2 aria-hidden className="size-4" />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {isPending && inventario.length > 0 && <Loading />}
+        {!isPending && secoes.map((secao) => (
+          <section key={secao} aria-label={secao} className="mb-4">
+            <h3 className="border-b border-borda pb-1 text-sm font-semibold text-destaque">{secao}</h3>
+            <ul className="divide-y divide-borda">
+              {inventario
+                .filter((item) => secaoDe(item) === secao)
+                .map((item) => (
+                  <Linha
+                    key={item.id}
+                    item={item}
+                    oferta={ofertas.get(item.chave ?? '')}
+                    dados={doLivro.get(item.chave ?? '') ?? doLivro.get(item.base ?? '')}
+                    onSell={() => setVendendo(item)}
+                  />
+                ))}
+            </ul>
+          </section>
+        ))}
         <AdicionarItem />
       </Panel>
+      <Dialog title={`Vender ${vendendo?.nome ?? ''}`} open={vendendo !== null} onClose={() => setVendendo(null)}>
+        {vendendo && (
+          <Venda item={vendendo} oferta={ofertas.get(vendendo.chave ?? '')} onClose={() => setVendendo(null)} />
+        )}
+      </Dialog>
+    </div>
+  );
+}
+
+function Linha({
+  item,
+  oferta,
+  dados,
+  onSell,
+}: {
+  item: ItemInventario;
+  oferta: Oferta | undefined;
+  dados: EquipamentoLista | undefined;
+  onSell: () => void;
+}) {
+  const { personagem, ficha: mudar } = useFicha();
+  const [anotando, setAnotando] = useState(false);
+  const inventario = personagem.ficha.inventario ?? [];
+  const trocar = (mudancas: Partial<ItemInventario>) =>
+    mudar({ inventario: inventario.map((outro) => (outro.id === item.id ? { ...outro, ...mudancas } : outro)) });
+  const icone =
+    'inline-flex size-9 items-center justify-center rounded-md text-suave hover:text-destaque print:hidden';
+  return (
+    <li className="py-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <NumberInput
+          aria-label={`Quantidade de ${item.nome}`}
+          className="w-16"
+          max={100_000}
+          value={item.quantidade ?? 1}
+          onCommit={(quantidade) => trocar({ quantidade })}
+        />
+        <div className="min-w-40 flex-1">
+          <NomeDoLivro nome={item.nome} chave={item.chave} />
+          {dados && <p className="text-sm text-suave">{resumoEquipamento(dados)}</p>}
+          {oferta?.sintonizacao && !item.sintonizado && <p className="text-sm text-suave">Precisa de sintonização</p>}
+        </div>
+        {emUso(oferta, dados) && (
+          <Marca label="Equipado" nome={`${item.nome} equipado`} valor={item.equipado} onChange={(equipado) => trocar({ equipado })} />
+        )}
+        {oferta?.sintonizacao && (
+          <Marca
+            label="Sintonizado"
+            nome={`${item.nome} sintonizado`}
+            valor={item.sintonizado}
+            onChange={(sintonizado) => trocar({ sintonizado })}
+          />
+        )}
+        <span className="flex print:hidden">
+          <button
+            type="button"
+            aria-label={`Anotar em ${item.nome}`}
+            title="Anotar"
+            aria-expanded={anotando}
+            onClick={() => setAnotando(!anotando)}
+            className={icone}
+          >
+            <Pencil aria-hidden className="size-4" />
+          </button>
+          <button type="button" aria-label={`Vender ${item.nome}`} title="Vender" onClick={onSell} className={icone}>
+            <Coins aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            aria-label={`Remover ${item.nome}`}
+            title="Remover"
+            onClick={() => mudar({ inventario: inventario.filter(({ id }) => id !== item.id) })}
+            className={icone}
+          >
+            <Trash2 aria-hidden className="size-4" />
+          </button>
+        </span>
+      </div>
+      {anotando ? (
+        <input
+          autoFocus
+          aria-label={`Anotação de ${item.nome}`}
+          maxLength={200}
+          defaultValue={item.notas ?? ''}
+          onBlur={(event) => {
+            setAnotando(false);
+            if (event.target.value.trim() !== (item.notas ?? '')) trocar({ notas: event.target.value.trim() });
+          }}
+          onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+          className="mt-2 min-h-10 w-full rounded-md border border-borda bg-fundo px-3 text-sm"
+        />
+      ) : (
+        item.notas && <p className="mt-1 text-sm italic">{item.notas}</p>
+      )}
+    </li>
+  );
+}
+
+const Marca = ({
+  label,
+  nome,
+  valor,
+  onChange,
+}: {
+  label: string;
+  nome: string;
+  valor: boolean | undefined;
+  onChange: (valor: boolean) => void;
+}) => (
+  <label className="flex items-center gap-2 text-sm">
+    <input
+      type="checkbox"
+      aria-label={nome}
+      checked={valor ?? false}
+      onChange={(event) => onChange(event.target.checked)}
+      className="size-4 accent-destaque"
+    />
+    {label}
+  </label>
+);
+
+function Venda({ item, oferta, onClose }: { item: ItemInventario; oferta: Oferta | undefined; onClose: () => void }) {
+  const { alterarEEsperar, gravando } = useFicha();
+  const [quantidade, setQuantidade] = useState(1);
+  const [combinado, setCombinado] = useState<number | null>(null);
+  const [erro, setErro] = useState<Error | null>(null);
+  const sugerido = valorDeVenda(oferta, item, quantidade);
+  const valor = combinado ?? sugerido ?? 0;
+  const vender = () =>
+    alterarEEsperar({ acao: 'vender', item_id: item.id, quantidade, valor_pc: valor }).then(onClose, (error: Error) =>
+      setErro(error),
+    );
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-suave">
+        {sugerido === null
+          ? 'O livro não dá preço para este item. Escreva quanto o personagem recebeu.'
+          : 'Equipamento é vendido por metade do preço (p. 213). Troque o valor se o mestre combinou outro.'}
+      </p>
+      <label className="flex items-center gap-2 text-sm">
+        Quantidade
+        <NumberInput className="w-20" min={1} max={item.quantidade ?? 1} value={quantidade} onCommit={setQuantidade} />
+        <span className="text-suave">de {item.quantidade}</span>
+      </label>
+      <div className="flex items-center gap-2 text-sm">
+        Valor recebido
+        <Preco key={combinado === null ? quantidade : 'combinado'} label="Valor recebido" cobre={valor} onChange={setCombinado} />
+      </div>
+      {erro && <ErrorMessage error={erro} />}
+      <div className="flex justify-end gap-2">
+        <Button onClick={onClose}>Cancelar</Button>
+        <Button variant="principal" disabled={gravando || !item.quantidade} onClick={vender}>
+          Vender por {formatPreco(valor)}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -118,6 +270,9 @@ function AdicionarItem() {
       equipado: false,
       origem: 'manual',
       notas: '',
+      base: null,
+      variante: '',
+      sintonizado: false,
     };
     ficha({ inventario: [...(personagem.ficha.inventario ?? []), item] });
     setNome('');
@@ -126,7 +281,7 @@ function AdicionarItem() {
     <form onSubmit={submit} className="mt-4 flex gap-2 border-t border-borda pt-4 print:hidden">
       <input
         aria-label="Novo item"
-        placeholder="Nome do item"
+        placeholder="Outro item, escrito à mão"
         list={lista}
         maxLength={120}
         value={nome}

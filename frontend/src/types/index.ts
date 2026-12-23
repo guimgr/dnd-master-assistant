@@ -34,6 +34,10 @@ export interface PersonagemEditar {
 }
 export type MudarPV = Pick<Schemas['MudarPV'], 'tipo' | 'valor'> & Partial<Schemas['MudarPV']>;
 export type Descansar = Pick<Schemas['Descansar'], 'tipo'> & Partial<Schemas['Descansar']>;
+export type Comprar = Pick<Schemas['Comprar'], 'chave'> & Partial<Schemas['Comprar']>;
+export type Vender = Pick<Schemas['Vender'], 'item_id'> & Partial<Schemas['Vender']>;
+export type LojaLista = Schemas['LojaLista'];
+export type Oferta = Schemas['Oferta'];
 export type OpcoesCriacao = Schemas['OpcoesCriacao'];
 export type OpcaoCriacao = Schemas['OpcaoCriacao'];
 export type Escolha = Schemas['Escolha'];

@@ -110,7 +110,12 @@ export function NumberInput({
       onFocus={(event) => event.target.select()}
       onChange={(event) => setDraft(event.target.value)}
       onBlur={commit}
-      onKeyDown={(event) => event.key === 'Enter' && commit()}
+      onKeyDown={(event) => {
+        if (event.key !== 'Enter' || draft === null) return;
+        // Dentro de um formulário, o primeiro Enter confirma o número antes de enviar.
+        event.preventDefault();
+        commit();
+      }}
       {...props}
     />
   );
