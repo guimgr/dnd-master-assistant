@@ -1,10 +1,15 @@
 """Leitura de páginas montadas à mão, com texto inventado."""
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pymupdf
 import pytest
 
-from ingestion.__main__ import import_book, render_pages
+from ingestion.__main__ import import_book
 from ingestion.fichas import read_stat_block
+from ingestion.imagens import render_pages
 from ingestion.layout import Box, Heading, Paragraph, Table, build_blocks, read_page
 from ingestion.pdf import Fill, Line, Page, Rect, Span, fix_glyphs
 from ingestion.phb.estilo import STYLE
@@ -177,3 +182,10 @@ def test_unknown_or_broken_pdf_is_refused(blank_pdf, tmp_path, capsys):
     assert not import_book(tmp_path / "ausente.pdf")
     output = capsys.readouterr().out
     assert "não reconhecido" in output and "Não foi possível abrir" in output
+
+
+def test_import_command_reads_every_book(tmp_path):
+    """Roda `python -m ingestion` como a pessoa roda. Falhava só no Windows, nas imagens."""
+    script = Path(__file__).parents[2] / "scripts" / "testar_importacao.py"
+    backend = script.parents[1] / "backend"
+    subprocess.run([sys.executable, script, tmp_path], cwd=backend, check=True, timeout=300)

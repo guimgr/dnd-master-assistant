@@ -2,15 +2,15 @@
 
 import argparse
 import hashlib
-import os
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
+import traceback
 from pathlib import Path
 
 from app.core.config import get_settings
 from ingestion.dmg import livro as dmg
 from ingestion.gravacao import save
+from ingestion.imagens import render_pages
 from ingestion.livro import Book, Source
 from ingestion.pdf import PdfBook
 from ingestion.phb import livro as phb
@@ -29,9 +29,14 @@ def main() -> int:
     if not files:
         print(f"Nenhum PDF encontrado. Copie os livros para esta pasta:\n{settings.books_dir}")
         return 1
-    imported = sum(import_book(path) for path in files)
-    if not imported:
+    missing = [path.name for path in files if not import_book(path)]
+    if len(missing) == len(files):
         print("\nNenhum livro foi importado.")
+        return 1
+    if missing:
+        print("\nImportação terminada, mas estes arquivos ficaram de fora:")
+        for name in missing:
+            print(f"  {name}")
         return 1
     print("\nPronto. Abra o aplicativo e entre em Biblioteca de regras.")
     return 0
@@ -60,30 +65,19 @@ def import_book(path: Path) -> bool:
         print("  Gravando...")
         save(book, digest, settings.knowledge_path)
         print("  Gerando as imagens das páginas...")
-        render_pages(path, len(pdf), settings.pages_dir / book.code)
+        try:
+            render_pages(path, len(pdf), settings.pages_dir / book.code)
+        except Exception:  # O texto já está gravado, e as imagens são só para conferência.
+            traceback.print_exc()
+            print("  O texto entrou, mas faltam imagens das páginas. Repita a importação.")
+    except Exception:  # Um livro com problema não impede os outros.
+        traceback.print_exc()
+        print("  Este livro não foi importado. Feche o aplicativo e tente de novo.")
+        return False
     finally:
         pdf.close()
     report(book, time.monotonic() - started)
     return True
-
-
-def render_pages(path: Path, total: int, target: Path) -> None:
-    target.mkdir(parents=True, exist_ok=True)
-    # O Windows aceita no máximo 61 processos.
-    workers = min(max(1, (os.cpu_count() or 2) - 1), 16)
-    numbers = [range(start, total + 1, workers) for start in range(1, workers + 1)]
-    with ProcessPoolExecutor(workers) as pool:
-        # list() espera todos e repassa qualquer erro.
-        list(pool.map(_render, [path] * workers, numbers, [target] * workers))
-
-
-def _render(path: Path, numbers: range, target: Path) -> None:
-    pdf = PdfBook(path)
-    try:
-        for number in numbers:
-            pdf.render(number, target / f"{number:03d}.jpg")
-    finally:
-        pdf.close()
 
 
 def report(book: Book, seconds: float) -> None:

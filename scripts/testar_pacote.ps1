@@ -37,6 +37,10 @@ $solto = "$pasta\DnD Master Assistant"
 Usar $solto $dados
 $saida = cmd /c "`"$solto\importar_livros.bat`" < nul" | Out-String
 if ($saida -notmatch 'Nenhum PDF encontrado') { throw $saida }
+Push-Location "$solto\backend"
+& "$solto\runtime\python.exe" "$PSScriptRoot\testar_importacao.py" "$env:RUNNER_TEMP\Livros de João"
+if ($LASTEXITCODE) { throw 'A importação dos livros falhou.' }
+Pop-Location
 Invoke-RestMethod "$endereco/api/campanhas" -Method Post -ContentType 'application/json' -Body '{"nome":"Fica"}' | Out-Null
 Parar
 

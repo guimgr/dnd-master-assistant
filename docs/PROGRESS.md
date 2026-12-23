@@ -8,6 +8,10 @@ Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, p
 
 ## Concluído
 
+**Correção 0.1.1**
+
+- A importação parava no Windows ao gerar as imagens das páginas, e os livros seguintes não eram lidos. Ela só tinha sido testada em Linux. Agora os processos funcionam do mesmo modo em todos os sistemas, um erro em um livro não impede os outros, e o pacote é testado no Windows importando dois livros falsos do começo ao fim.
+
 **Fase 7**
 
 - Backup automático por dia de uso, sem apagar os antigos (D-43).
@@ -123,7 +127,7 @@ Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, p
 | Assistente | Modelos executados em Linux, sem placa de vídeo. Perguntas e criação pela tela no Chrome, com o Médio e o Leve; o Alto não foi executado. **Não foi testado em Windows nem em placa AMD** |
 | Conversa com PNJ, resumo e lembretes | Os três usados no Chrome com o modelo do Médio, em tela larga ou de celular, sem erro no console. O Leve foi testado só pela API |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
-| `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
+| `importar_livros.bat` | No Windows do GitHub Actions, o comando importa dois PDFs falsos com o tamanho dos livros: abrir, ler, gravar e gerar as imagens. **O texto dos livros verdadeiros só foi interpretado em Linux e no PC de Gab, onde o Livro do Jogador foi lido e gravado** |
 
 ### Roteiro da seção 27
 

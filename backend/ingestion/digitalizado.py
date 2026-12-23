@@ -5,13 +5,12 @@ recebe uma fonte fictícia (TITLE, BODY...), e o resto da importação funciona 
 nos livros com texto nativo.
 """
 
-import os
 import re
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
 from statistics import median
 
+from ingestion.paralelo import map_pages
 from ingestion.pdf import Fill, Line, Page, PdfBook, Raster, Rect, Span
 
 BODY, LEAD, NOISE, TABLE_TITLE = "Ocr", "Ocr-BoldItal", "Ocr-Noise", "Ocr-TableTitle"
@@ -52,12 +51,8 @@ class Ink:
 
 def interpret_book(path: Path, total: int) -> list[Page]:
     """Interpreta todas as páginas em paralelo, porque cada uma precisa ser desenhada."""
-    # O Windows aceita no máximo 61 processos.
-    workers = min(max(1, (os.cpu_count() or 2) - 1), 16)
-    numbers = [range(start, total + 1, workers) for start in range(1, workers + 1)]
-    with ProcessPoolExecutor(workers) as pool:
-        parts = pool.map(_interpret_some, [path] * workers, numbers)
-        return sorted((page for part in parts for page in part), key=lambda page: page.number)
+    parts = map_pages(_interpret_some, path, total)
+    return sorted((page for part in parts for page in part), key=lambda page: page.number)
 
 
 def _interpret_some(path: Path, numbers: range) -> list[Page]:
