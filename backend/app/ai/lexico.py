@@ -33,6 +33,7 @@ SAME_THING = {
     "cleric": "clérigo", "druid": "druida", "raça": "espécie", "raças": "espécies",
     "reviver": "revivificar", "penumbra": "meia-luz", "hp": "pontos de vida",
     "pv": "pontos de vida", "slot": "espaço de magia", "slots": "espaços de magia",
+    "cair de": "queda", "cai de": "queda", "caiu de": "queda", "caem de": "queda",
     "xp": "pontos de experiência", "míssil mágico": "mísseis mágicos",
 }  # fmt: skip
 # Pistas do assunto, com peso menor que a palavra dita.

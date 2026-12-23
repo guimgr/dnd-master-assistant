@@ -144,7 +144,9 @@ Os esquemas são `Viagem` e `Perseguicao`, em `app/rules_engine/` (D-35).
 
 ### IA e auditoria
 
-`conversa`, `mensagem`, `citacao`, `proposta_ia` (alteração sugerida, estado pendente, aceita ou recusada) e `historico` (entidade, ação, campos antes, campos depois, data; o autor entra com o modo multiplayer).
+A conversa com o assistente vive só na aba do navegador, e a sugestão da IA só vira registro quando a pessoa guarda, por isso não há tabelas para elas. A escolha de modelo fica em `data/assistente.json`, porque vale para o computador e não para as campanhas.
+
+Planejado: `historico` (entidade, ação, campos antes, campos depois, data; o autor entra com o modo multiplayer).
 
 ## Migrações e backup
 

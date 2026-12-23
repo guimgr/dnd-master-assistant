@@ -1,8 +1,9 @@
 import json
 import re
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from pathlib import Path
+from typing import get_args
 
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -11,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.ai.acervo import AcervoLoader
 from app.ai.computador import Computador
 from app.ai.consultor import HOUSE_RULE, INSTRUCTIONS, build_message, check
-from app.ai.criador import CREATION, build_format, build_request, clean
+from app.ai.criador import CREATION, Campo, build_format, build_request, clean
 from app.ai.fornecedor import Fornecedor, IndisponivelError, Pedido
 from app.ai.lexico import query_weights, stems
 from app.ai.perfis import PERFIS, POR_ID, Perfil, recommend
@@ -37,6 +38,7 @@ from app.schemas.assistente import (
 )
 from app.schemas.biblioteca import Referencia
 from app.schemas.entidade import CAMPOS
+from app.schemas.sorteio import Alinhamento
 from app.services.busca import normalize
 from app.services.registro import active_campaign
 
@@ -48,7 +50,8 @@ CAMPAIGN_FACTS = 12
 # Campos que dependem do andamento do jogo ou das regras. A IA não os preenche.
 NOT_CREATED = {"situacao", "historico", "estatisticas", "data", "niveis"}
 CREATION_TOKENS = 1500
-CREATIVITY = 0.8
+CREATIVITY = 0.6
+SPECIES = ":registro:phb:especie:"
 OFF = "O Ollama não está aberto, por isso só os trechos dos livros aparecem."
 MISSING = "O modelo de IA ainda não foi baixado, por isso só os trechos dos livros aparecem."
 
@@ -212,7 +215,14 @@ class AssistenteService:
             maximo=CREATION_TOKENS,
             temperatura=CREATIVITY,
         )
-        names = {item.chave: (item.rotulo, item.opcoes) for item in fields}
+        names = {
+            item.chave: Campo(
+                item.rotulo,
+                self._options(item.chave) or item.opcoes,
+                item.linhas == 1,
+            )
+            for item in fields
+        }
         answer = clean(self._provider.gerar_estruturado(request, build_format(names)), names)
         return Proposta(
             tipo=data.tipo,
@@ -228,6 +238,15 @@ class AssistenteService:
             ],
             modelo=model,
         )
+
+    def _options(self, key: str) -> Sequence[str]:
+        """Opções dos livros para campos que a pessoa escreve livremente."""
+        if key == "alinhamento":
+            return get_args(Alinhamento)
+        if key == "especie":
+            found = {item.titulo for item in self._acervo.load().trechos if SPECIES in item.id}
+            return sorted(found)
+        return ()
 
     def _campaign_facts(self, campanha_id: str | None) -> list[str]:
         if campanha_id is None:

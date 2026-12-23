@@ -46,9 +46,13 @@ Histórico, desfazer, refazer e recuperação saem do mesmo mecanismo. Restringe
 
 ### D-07. Busca vetorial com sqlite-vec
 
+Substituída por D-38.
+
 Versão 0.1.9, com pacote para Windows, licença MIT/Apache. Mantém tudo em SQLite e evita um segundo banco. O projeto ainda está antes da versão 1.0, por isso fica atrás de uma interface. O volume é pequeno (milhares de trechos), e uma busca exata em memória serve de reserva.
 
 ### D-08. Modelo de embeddings
+
+Substituída por D-38 e D-39.
 
 Candidato inicial: `embeddinggemma-300m`. No [MTEB-BR](https://arxiv.org/pdf/2607.04581), um benchmark de português brasileiro, ele fica próximo de modelos muito maiores em recuperação, com 308 milhões de parâmetros. A escolha final sai de um teste com perguntas reais sobre os três livros, na Fase 6, contra pelo menos um concorrente (`bge-m3`).
 
@@ -201,3 +205,43 @@ Os geradores juntam tabelas do Livro do Mestre e não completam o que falta. O l
 A regra da casa usa a tabela `entidade`, com o tipo `regra`. Assim já tem lixeira, histórico, relações e o filtro da visão dos jogadores. O campo `registro` guarda a chave do livro que ela muda; o registro continua igual e só ganha um aviso ao lado.
 
 Ela não altera cálculos. Uma regra escrita em texto livre não pode ser aplicada com segurança, e o motor segue o livro.
+
+### D-38. Busca do assistente por palavras, sem embeddings
+
+Substitui D-07 e D-08. O plano era juntar busca textual e vetorial. Com 125 perguntas de resposta conhecida (`backend/avaliacao/perguntas.tsv`), a busca por palavras deixou o trecho certo entre os 5 primeiros em 118 (94%), acima dos 90% pedidos. Ela responde em milésimos de segundo, não baixa nada e funciona em qualquer computador.
+
+Os embeddings pediriam um segundo modelo na memória e minutos de preparação em um PC sem placa de vídeo. Ficam para quando houver perguntas reais que a busca não resolva. As sete que faltam estão no resultado de `python -m avaliacao`.
+
+O número tem um limite: a lista de termos da mesa foi escrita olhando parte dessas perguntas. Perguntas novas, feitas por outra pessoa, são o teste que falta.
+
+### D-39. Modelos locais por perfil de computador
+
+Um PC fraco não pode ficar sem o assistente. O aplicativo lê a memória e a placa de vídeo e sugere um de quatro perfis, que a pessoa pode trocar:
+
+| Perfil | Modelo | Sugerido para |
+|---|---|---|
+| Só os livros | nenhum | menos de 7 GB de memória |
+| Leve | `ministral-3:3b` (3,0 GB) | 8 GB de memória |
+| Médio | `qwen3.5:4b-q4_K_M` (3,3 GB) | 12 GB de memória ou mais, ou placa de 6 a 8 GB |
+| Alto | `qwen3.5:9b-q4_K_M` (6,6 GB) | placa de 10 GB ou mais |
+
+Medidos em 4 núcleos, sem placa de vídeo, com 14 perguntas com resposta e 8 sem:
+
+| Modelo | Dado certo | Citou o trecho certo | Recusou o que não está nos livros | Tempo por resposta | Memória |
+|---|---|---|---|---|---|
+| `qwen3.5:4b-q4_K_M` | 12 de 14 | 13 de 14 | 8 de 8 | 23,8 s | 4,2 GB |
+| `ministral-3:3b` | 12 de 14 | 12 de 14 | 7 de 8 | 21,7 s | 3,8 GB |
+| `granite4.1:3b` | 13 de 14 | 10 de 14 | 3 de 8 | 22,0 s | não medida |
+| `qwen3.5:2b-q4_K_M` | 11 de 14 | 12 de 14 | 2 de 8 | 15,3 s | 2,6 a 3,0 GB |
+
+A memória é a da primeira resposta e cresce um pouco até a renovação. O "dado certo" é conferido por palavras, por isso não pega uma resposta certa misturada com um erro. O que decidiu foi a recusa: o Granite e o Qwen de 2B inventam quando o livro não responde, o que a regra 1 proíbe. São poucas perguntas, e o perfil Alto não foi medido.
+
+O modo de pensar antes de responder fica desligado, porque multiplica o tempo.
+
+O Ollama guarda cada pergunta na memória, até 8 GB. No modelo de 4B são cerca de 200 MB por pergunta, e depois de umas 25 o processo passou de 11 GB e foi encerrado pelo sistema. Por isso o aplicativo tira o modelo da memória a cada 5 respostas; carregar de novo leva de 3 a 5 segundos.
+
+### D-40. Criação com IA como sugestão
+
+O modelo recebe os campos da campanha como formato obrigatório, e nada é gravado até a pessoa revisar e guardar. Espécie e alinhamento só aceitam opções do Livro do Jogador, porque os modelos pequenos inventavam os dois. Blocos de estatísticas, níveis e situação ficam de fora: são regra ou andamento do jogo.
+
+O modelo escreve primeiro uma frase com o pedido do mestre, que é descartada. Sem ela, "uma ferreira" virava jardineira. Cada campo tem limite de tamanho, para não passar de um ou dois minutos sem placa de vídeo.

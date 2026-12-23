@@ -91,7 +91,7 @@ def test_books_imported_again_are_read_again(client, settings):
 
 @pytest.mark.parametrize(
     ("memoria", "video", "perfil"),
-    [(4, 0, "livros"), (7.8, 0, "leve"), (31.9, 0, "leve"), (15.9, 8, "medio"), (16, 12, "alto")],
+    [(4, 0, "livros"), (7.8, 0, "leve"), (15.7, 0, "medio"), (7.8, 8, "medio"), (16, 12, "alto")],
 )
 def test_profile_fits_the_computer(memoria, video, perfil):
     assert recommend(Computador(memoria, video, "")) == perfil
@@ -109,7 +109,7 @@ def test_state_and_choice(client, ollama, settings):
     state = client.put(f"{URL}/configuracao", json={"perfil": "medio"}).json()
     assert (state["perfil"], state["pronto"]) == ("medio", False)
     # O modelo anterior sai da memória.
-    assert ollama.pedidos[-1][1] == {"model": "qwen3.5:2b-q4_K_M", "keep_alive": 0, "stream": False}
+    assert ollama.pedidos[-1][1] == {"model": "ministral-3:3b", "keep_alive": 0, "stream": False}
     assert json.loads(settings.ai_settings_path.read_text(encoding="utf-8"))["perfil"] == "medio"
     state = client.put(f"{URL}/configuracao", json={"modelo": "outro:7b"}).json()
     assert (state["perfil"], state["modelo"]) == ("leve", "outro:7b")
@@ -148,7 +148,7 @@ def test_answer_arrives_in_parts_with_book_and_page(client, ollama):
     assert (source["referencia_id"], source["referencia"]["pagina"]) == (SPELL, 5)
     assert events[-1] == {
         "tipo": "fim", "situacao": "respondida", "texto": "Causa 2d6 de dano [1].",
-        "citadas": [1], "avisos": [], "modelo": "qwen3.5:2b-q4_K_M",
+        "citadas": [1], "avisos": [], "modelo": "ministral-3:3b",
     }  # fmt: skip
     body = ollama.pedidos[-1][1]
     assert body["think"] is False and body["options"]["num_ctx"] == 4096
@@ -280,7 +280,8 @@ def test_suggestion_uses_campaign_and_saves_nothing(client, ollama):
     client.post("/api/entidades", json=lugar)
     ollama.resposta = [
         '{"nome": "Dona Fermenta", "atitude": "Furiosa", ',
-        '"medos": ["Ratos", "Mofo"], "segredo": " Sabe voar. ", "estatisticas": "CR 9"}',
+        '"medos": ["Ratos", "Mofo"], "segredo": " **Sabe** voar. ", "alinhamento": "Do contra", ',
+        '"motivacao": "Vender pão. Quer achar um", "estatisticas": "CR 9"}',
     ]
     data = {"tipo": "pnj", "pedido": "uma padeira", "campanha_id": campanha}
     proposal = client.post(f"{URL}/criar", json=data).json()
@@ -291,11 +292,16 @@ def test_suggestion_uses_campaign_and_saves_nothing(client, ollama):
         "Ratos\nMofo",
         "",
     )
+    assert fields["motivacao"] == "Vender pão."
     assert "estatisticas" not in fields and "historico" not in fields
     body = ollama.pedidos[-1][1]
     message = body["messages"][1]["content"]
     assert all(text in message for text in ("Queijaria", "Vila Broa", "uma padeira"))
-    assert "estatisticas" not in body["format"]["properties"]
+    asked = body["format"]["properties"]
+    assert "estatisticas" not in asked
+    assert next(iter(asked)) == "ideia" and "ideia" not in fields
+    assert "Neutro" in asked["alinhamento"]["enum"] and fields["alinhamento"] == ""
+    assert asked["ocupacao"]["maxLength"] == 60
     assert len(client.get("/api/entidades", params={"campanha_id": campanha}).json()) == 1
 
 

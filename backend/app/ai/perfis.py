@@ -28,13 +28,13 @@ PERFIS: tuple[Perfil, ...] = (
     ),
     Perfil(
         "leve", "Leve",
-        "Para computadores com 8 GB de memória ou sem placa de vídeo.",
-        "qwen3.5:2b-q4_K_M", 1.9, 5, 4096, 400,
+        "Para computadores com 8 GB de memória. Usa cerca de 4 GB: feche outros programas.",
+        "ministral-3:3b", 3.0, 5, 4096, 400,
     ),
     Perfil(
         "medio", "Médio",
-        "Para placas de vídeo de 6 a 8 GB.",
-        "qwen3.5:4b-q4_K_M", 3.3, 6, 8192, 600,
+        "Para 16 GB de memória, ou placa de vídeo de 6 a 8 GB, que responde bem mais rápido.",
+        "qwen3.5:4b-q4_K_M", 3.3, 5, 4096, 500,
     ),
     Perfil(
         "alto", "Alto",
@@ -49,7 +49,7 @@ def recommend(computador: Computador) -> PerfilId:
     """O Windows mostra um pouco menos que o anunciado: 8 GB aparecem como 7,8."""
     if computador.video_gb >= 9.5:
         return "alto"
-    if computador.video_gb >= 5.5:
+    if computador.video_gb >= 5.5 or computador.memoria_gb >= 12:
         return "medio"
     if computador.memoria_gb >= 7:
         return "leve"

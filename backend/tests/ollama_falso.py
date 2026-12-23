@@ -9,7 +9,7 @@ from threading import Thread
 class OllamaFalso:
     def __init__(self, url: str) -> None:
         self.url = url
-        self.modelos = ["qwen3.5:2b-q4_K_M"]
+        self.modelos = ["ministral-3:3b"]
         self.resposta = ["Não ", "sei."]
         self.erro: str | None = None
         self.pedidos: list[tuple[str, dict]] = []

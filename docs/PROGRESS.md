@@ -8,6 +8,14 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 6, assistente de regras e criação com IA**
+
+- Consultor de regras: pergunta em português, resposta com livro e página e o trecho original ao lado. Avisa quando falta citação ou quando um número não está nos trechos (D-38).
+- Funciona sem IA em qualquer computador, mostrando os trechos. Com o Ollama, quatro perfis conforme a memória e a placa de vídeo, com o download feito pela tela (D-39).
+- Usa as correções da pessoa e as regras da casa que estão valendo na campanha escolhida.
+- Criar com IA: PNJ, lugar, facção, missão, aventura ou evento, coerente com a campanha, para revisar e guardar (D-40).
+- Conjunto de 125 perguntas com página conhecida e 15 sem resposta nos livros, e um comando que mede busca e modelos.
+
 **Fase 5, regras da casa**
 
 - Regras da casa por campanha, com situação (em teste, valendo, abandonada), natureza e o que os jogadores leem (D-37).
@@ -96,6 +104,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | Bastiões | Todas as ordens das 29 instalações dadas e concluídas em teste com o livro, e todo resultado do d100 de eventos resolvido. Um bastião fundado e dois turnos jogados no Chrome, com o dinheiro conferido na ficha, em tela larga e de celular |
 | Viagens, perseguições e armadilhas | Tabelas e números comparados com o livro em teste. Uma viagem de dois estágios, uma perseguição até a fuga e uma armadilha criada no Chrome, sem erro no console, em tela larga e de celular |
 | Calendário e geradores | Os quatro geradores usados e guardados no Chrome. Um calendário de Greyhawk criado, com datas, luas e tempo passado, em tela larga e de celular, sem erro no console |
+| Assistente | Modelos executados em Linux, sem placa de vídeo. Perguntas e criação pela tela no Chrome, com o Médio e o Leve; o Alto não foi executado. **Não foi testado em Windows nem em placa AMD** |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -107,7 +116,8 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Fase 6: assistente com IA local, a começar pelo consultor de regras. Precisa saber qual computador vai rodar o Ollama.
+3. Usar o assistente em um PC com placa de vídeo: a RX 7600 de Gab ainda não foi testada.
+4. Fase 6: interpretar PNJs e resumir sessões; depois, sugestões em combate.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -132,9 +142,11 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Preço de item mágico | Vem da raridade (Mestre, p. 216-217). O livro não traz preço para artefatos; a pessoa escreve o valor combinado |
 | Kit de Explorador do Druida | O livro não traz esse item na tabela; entra no inventário sem peso |
 | Condição "Imobilizado" no PHB e "agarrado" nos outros | A busca já trata os dois como iguais. Glossário completo ao importar os outros livros (D-04) |
+| Assistente e contas | O modelo responde com o texto do livro e não calcula. Para números da ficha, use a ficha |
+| Assistente, perguntas de fora do vocabulário | Sete das 125 perguntas de teste não trazem o trecho certo entre os cinco primeiros |
 
 ## Dependências
 
 - Para usar: Python 3.12+, Node.js 22.12+. O instalador da Fase 7 vai dispensar os dois.
 - Para importar o PHB e o DMG: PyMuPDF, já em `requirements.txt`.
-- Para a Fase 6: Ollama e a configuração do computador de uso.
+- Para a IA, opcional: Ollama. Sem ele, o assistente mostra só os trechos.
