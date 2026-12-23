@@ -262,6 +262,36 @@ class PersonagemService:
         self._record(personagem, acao, {"ficha": before}, {"ficha": sent})
         self._session.flush()
 
+    # Bastião
+
+    def sheet(self, personagem_id: str) -> tuple[Personagem, Calculo]:
+        personagem = self._get_active(personagem_id)
+        return personagem, self._play(personagem)[1]
+
+    def move_coins(self, personagem_id: str, delta_pc: int) -> None:
+        """Entrada ou saída de dinheiro que não vem da loja."""
+        if not delta_pc:
+            return
+        personagem = self._get_active(personagem_id)
+        sheet = FichaDados(**personagem.ficha)
+        coins = sheet.moedas.model_dump()
+        try:
+            coins = (
+                dinheiro.receber(coins, delta_pc)
+                if delta_pc > 0
+                else dinheiro.pagar(coins, -delta_pc)
+            )
+        except dinheiro.DinheiroInsuficiente as error:
+            raise ConflictError(str(error)) from error
+        self._trade(personagem, "receber" if delta_pc > 0 else "pagar", sheet.inventario, coins)
+
+    def receive_item(self, personagem_id: str, item: ItemInventario) -> PersonagemDetalhe:
+        personagem = self._get_active(personagem_id)
+        sheet = FichaDados(**personagem.ficha)
+        coins = sheet.moedas.model_dump()
+        self._trade(personagem, "receber", _stack(sheet.inventario, item), coins)
+        return self._detail(personagem)
+
     # Combate
 
     def play(self, personagem_id: str) -> tuple[str, Estado, Calculo] | None:

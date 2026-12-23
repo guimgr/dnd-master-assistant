@@ -4,6 +4,268 @@
  */
 
 export interface paths {
+    "/api/bastioes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Bastioes */
+        get: operations["list_bastioes_api_bastioes_get"];
+        put?: never;
+        /** Create Bastiao */
+        post: operations["create_bastiao_api_bastioes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/disponiveis/{personagem_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Disponiveis */
+        get: operations["list_disponiveis_api_bastioes_disponiveis__personagem_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Bastiao */
+        get: operations["get_bastiao_api_bastioes__bastiao_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Bastiao */
+        delete: operations["delete_bastiao_api_bastioes__bastiao_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Bastiao */
+        patch: operations["update_bastiao_api_bastioes__bastiao_id__patch"];
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Bastiao */
+        post: operations["restore_bastiao_api_bastioes__bastiao_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/instalacoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Instalacao */
+        post: operations["add_instalacao_api_bastioes__bastiao_id__instalacoes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/instalacoes/{instalacao_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Instalacao */
+        delete: operations["remove_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__delete"];
+        options?: never;
+        head?: never;
+        /** Edit Instalacao */
+        patch: operations["edit_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__patch"];
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/instalacoes/{instalacao_id}/ampliar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enlarge Instalacao */
+        post: operations["enlarge_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__ampliar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/instalacoes/{instalacao_id}/ordem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Cancel Ordem
+         * @description Interrompe o trabalho. O que já foi pago não volta.
+         */
+        delete: operations["cancel_ordem_api_bastioes__bastiao_id__instalacoes__instalacao_id__ordem_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/muralha": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Build Muralha */
+        post: operations["build_muralha_api_bastioes__bastiao_id__muralha_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/obras/{obra_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel Obra */
+        delete: operations["cancel_obra_api_bastioes__bastiao_id__obras__obra_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/guardados/{guardado_id}/reivindicar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Claim Guardado */
+        post: operations["claim_guardado_api_bastioes__bastiao_id__guardados__guardado_id__reivindicar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/turnos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take Turno */
+        post: operations["take_turno_api_bastioes__bastiao_id__turnos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/orcamento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Quote Ordens */
+        post: operations["quote_ordens_api_bastioes__bastiao_id__orcamento_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/turnos/{turno_id}/evento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer Evento */
+        post: operations["answer_evento_api_bastioes__bastiao_id__turnos__turno_id__evento_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bastioes/{bastiao_id}/turnos/{turno_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Write Notas */
+        patch: operations["write_notas_api_bastioes__bastiao_id__turnos__turno_id__patch"];
+        trace?: never;
+    };
     "/api/biblioteca": {
         parameters: {
             query?: never;
@@ -591,6 +853,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/itens-magicos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Itens */
+        get: operations["list_itens_api_itens_magicos_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/itens-magicos/proprios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Proprios */
+        get: operations["list_proprios_api_itens_magicos_proprios_get"];
+        put?: never;
+        /** Create Proprio */
+        post: operations["create_proprio_api_itens_magicos_proprios_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/itens-magicos/proprios/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Proprio */
+        put: operations["update_proprio_api_itens_magicos_proprios__item_id__put"];
+        post?: never;
+        /** Delete Proprio */
+        delete: operations["delete_proprio_api_itens_magicos_proprios__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/itens-magicos/proprios/{item_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Proprio */
+        post: operations["restore_proprio_api_itens_magicos_proprios__item_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/itens-magicos/proprios/{item_id}/entregar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give Proprio */
+        post: operations["give_proprio_api_itens_magicos_proprios__item_id__entregar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/personagens": {
         parameters: {
             query?: never;
@@ -1088,6 +1437,14 @@ export interface components {
              */
             metade: boolean;
         };
+        /** Ampliar */
+        Ampliar: {
+            /**
+             * Descontar
+             * @default true
+             */
+            descontar: boolean;
+        };
         /** Anotacao */
         Anotacao: {
             /** Id */
@@ -1210,6 +1567,170 @@ export interface components {
             nome: string;
             /** Preco Pc */
             preco_pc: number;
+        };
+        /** Bastiao */
+        Bastiao: {
+            /** Instalacoes */
+            instalacoes: components["schemas"]["Instalacao"][];
+            /** Obras */
+            obras?: components["schemas"]["Obra"][];
+            /** Defensores */
+            defensores?: components["schemas"]["Defensor-Output"][];
+            /** Guardados */
+            guardados?: components["schemas"]["Guardado-Output"][];
+            /**
+             * Muralha Quadrados
+             * @default 0
+             */
+            muralha_quadrados: number;
+            /**
+             * Muralha Completa
+             * @default false
+             */
+            muralha_completa: boolean;
+            /**
+             * Tenentes
+             * @default 0
+             */
+            tenentes: number;
+            /**
+             * Tenentes Alojados
+             * @default true
+             */
+            tenentes_alojados: boolean;
+            /**
+             * Exercito
+             * @default 0
+             */
+            exercito: number;
+            /**
+             * Refugiados
+             * @default 0
+             */
+            refugiados: number;
+            /**
+             * Monstro Amigo
+             * @default false
+             */
+            monstro_amigo: boolean;
+            /**
+             * Conjurador Dias
+             * @default 0
+             */
+            conjurador_dias: number;
+            /**
+             * Paz Interior
+             * @default false
+             */
+            paz_interior: boolean;
+        };
+        /** BastiaoCriar */
+        BastiaoCriar: {
+            /** Personagem Id */
+            personagem_id: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Basicas
+             * @default []
+             */
+            basicas: components["schemas"]["NovaBasica"][];
+            /**
+             * Especiais
+             * @default []
+             */
+            especiais: string[];
+        };
+        /** BastiaoDetalhe */
+        BastiaoDetalhe: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Personagem Id */
+            personagem_id: string;
+            /** Personagem */
+            personagem: string;
+            /** Nivel */
+            nivel: number;
+            /** Especiais */
+            especiais: number;
+            /** Defensores */
+            defensores: number;
+            /** Turnos */
+            turnos: number;
+            /** Evento Pendente */
+            evento_pendente: boolean;
+            /** Excluido Em */
+            excluido_em: string | null;
+            /** Descricao */
+            descricao: string;
+            estado: components["schemas"]["Bastiao"];
+            /** Moedas Pc */
+            moedas_pc: number;
+            /** Total De Especiais */
+            total_de_especiais: number;
+            /** Avisos */
+            avisos: string[];
+            /** Funcoes */
+            funcoes: components["schemas"]["Funcao"][];
+            /** Disponiveis */
+            disponiveis: components["schemas"]["InstalacaoDisponivel"][];
+            /** Historico */
+            historico: components["schemas"]["TurnoDetalhe"][];
+        };
+        /**
+         * BastiaoEditar
+         * @description Campos ausentes não são alterados. Serve para acertar à mão o que a mesa combinou.
+         */
+        BastiaoEditar: {
+            /** Nome */
+            nome?: string | null;
+            /** Descricao */
+            descricao?: string | null;
+            /** Defensores */
+            defensores?: components["schemas"]["Defensor-Input"][] | null;
+            /** Guardados */
+            guardados?: components["schemas"]["Guardado-Input"][] | null;
+            /** Muralha Quadrados */
+            muralha_quadrados?: number | null;
+            /** Muralha Completa */
+            muralha_completa?: boolean | null;
+            /** Tenentes */
+            tenentes?: number | null;
+            /** Tenentes Alojados */
+            tenentes_alojados?: boolean | null;
+            /** Exercito */
+            exercito?: number | null;
+            /** Refugiados */
+            refugiados?: number | null;
+            /** Monstro Amigo */
+            monstro_amigo?: boolean | null;
+            /** Conjurador Dias */
+            conjurador_dias?: number | null;
+        };
+        /** BastiaoResumo */
+        BastiaoResumo: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Personagem Id */
+            personagem_id: string;
+            /** Personagem */
+            personagem: string;
+            /** Nivel */
+            nivel: number;
+            /** Especiais */
+            especiais: number;
+            /** Defensores */
+            defensores: number;
+            /** Turnos */
+            turnos: number;
+            /** Evento Pendente */
+            evento_pendente: boolean;
+            /** Excluido Em */
+            excluido_em: string | null;
         };
         /** Batalha */
         Batalha: {
@@ -1436,6 +1957,43 @@ export interface components {
              * @default []
              */
             opcoes: string[];
+        };
+        /**
+         * CampoDaOrdem
+         * @description O que a pessoa informa ao dar a ordem.
+         *
+         *     `equipamento` é a chave de um item do Livro do Jogador; `guardado`, o id de um item do bastião.
+         */
+        CampoDaOrdem: {
+            /** Nome */
+            nome: string;
+            /** Rotulo */
+            rotulo: string;
+            /**
+             * Tipo
+             * @default texto
+             */
+            tipo: string;
+            /**
+             * Opcoes
+             * @default []
+             */
+            opcoes: string[];
+            /**
+             * Minimo
+             * @default 0
+             */
+            minimo: number;
+            /**
+             * Maximo
+             * @default 1000000
+             */
+            maximo: number;
+            /**
+             * Opcional
+             * @default false
+             */
+            opcional: boolean;
         };
         /** CampoEditavel */
         CampoEditavel: {
@@ -2051,6 +2609,54 @@ export interface components {
              */
             critico: boolean;
         };
+        /** Defensor */
+        "Defensor-Input": {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Instalacao Id */
+            instalacao_id?: string | null;
+            /**
+             * Defende
+             * @default true
+             */
+            defende: boolean;
+            /**
+             * Tamanho
+             * @default
+             */
+            tamanho: string;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
+        /** Defensor */
+        "Defensor-Output": {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Instalacao Id */
+            instalacao_id?: string | null;
+            /**
+             * Defende
+             * @default true
+             */
+            defende: boolean;
+            /**
+             * Tamanho
+             * @default
+             */
+            tamanho: string;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
         /** Descansar */
         Descansar: {
             /**
@@ -2338,6 +2944,11 @@ export interface components {
             /** Renome */
             renome: components["schemas"]["RenomeVisivel"][];
         };
+        /** EntregarItem */
+        EntregarItem: {
+            /** Personagem Id */
+            personagem_id: string;
+        };
         /** EquipamentoLista */
         EquipamentoLista: {
             /** Chave */
@@ -2478,6 +3089,31 @@ export interface components {
             condicoes: string[];
             /** Concentracao */
             concentracao?: string | null;
+        };
+        /** Evento */
+        Evento: {
+            /** Nome */
+            nome: string;
+            /** Valor */
+            valor: number;
+            /** Textos */
+            textos?: string[];
+            /** Decisao */
+            decisao?: string | null;
+            /** Opcoes */
+            opcoes?: string[];
+            /**
+             * Custo Pc
+             * @default 0
+             */
+            custo_pc: number;
+            /** Instalacao Id */
+            instalacao_id?: string | null;
+            /**
+             * Tesouro
+             * @default 0
+             */
+            tesouro: number;
         };
         /** EventoFeito */
         EventoFeito: {
@@ -2663,6 +3299,22 @@ export interface components {
              */
             acao: boolean;
         };
+        /**
+         * Funcao
+         * @description O que se pode fazer com uma instalação especial agora.
+         */
+        Funcao: {
+            /** Instalacao Id */
+            instalacao_id: string;
+            ref: components["schemas"]["Ref"] | null;
+            /** Fora De Uso */
+            fora_de_uso: boolean;
+            /** Opcoes */
+            opcoes: components["schemas"]["OpcaoDeOrdem"][];
+            preparo: components["schemas"]["PreparoDaInstalacao"] | null;
+            /** Ampliar Pc */
+            ampliar_pc: number | null;
+        };
         /** Gastar */
         Gastar: {
             /**
@@ -2740,6 +3392,50 @@ export interface components {
             /** Tema */
             tema?: ("Arcanos" | "Bélicos" | "Utilitários" | "Religiosos") | null;
         };
+        /**
+         * Guardado
+         * @description O que está no bastião à espera de quem o reivindique.
+         */
+        "Guardado-Input": {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /** Chave */
+            chave?: string | null;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
+        /**
+         * Guardado
+         * @description O que está no bastião à espera de quem o reivindique.
+         */
+        "Guardado-Output": {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /** Chave */
+            chave?: string | null;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -2765,6 +3461,109 @@ export interface components {
             valores: {
                 [key: string]: number;
             };
+        };
+        /** Instalacao */
+        Instalacao: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Chave */
+            chave: string | null;
+            /** Espaco */
+            espaco: string;
+            /**
+             * Contratados
+             * @default 0
+             */
+            contratados: number;
+            /**
+             * Ampliada
+             * @default false
+             */
+            ampliada: boolean;
+            /**
+             * Fora Ate
+             * @default 0
+             */
+            fora_ate: number;
+            /**
+             * Abastecido
+             * @default false
+             */
+            abastecido: boolean;
+            /** Preparo */
+            preparo?: string[];
+            trabalho?: components["schemas"]["Trabalho"] | null;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
+        /** InstalacaoDisponivel */
+        InstalacaoDisponivel: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Nivel */
+            nivel: number;
+            /** Espaco */
+            espaco: string;
+            /** Contratados */
+            contratados: number;
+            /** Ordem */
+            ordem: string;
+            /** Pre Requisito */
+            pre_requisito: string | null;
+            /**
+             * Atende
+             * @description Vazio quando a pessoa precisa conferir.
+             */
+            atende: boolean | null;
+            /** Repetivel */
+            repetivel: boolean;
+            ref: components["schemas"]["Ref"];
+        };
+        /** InstalacaoEditar */
+        InstalacaoEditar: {
+            /** Nome */
+            nome?: string | null;
+            /** Contratados */
+            contratados?: number | null;
+            /** Preparo */
+            preparo?: string[] | null;
+            /** Notas */
+            notas?: string | null;
+            /** Abastecido */
+            abastecido?: boolean | null;
+        };
+        /**
+         * InstalacaoNova
+         * @description Sem chave é básica. As básicas podem ser construídas ou entrar já prontas.
+         */
+        InstalacaoNova: {
+            /** Chave */
+            chave?: string | null;
+            /** Nome */
+            nome?: string | null;
+            /**
+             * Espaco
+             * @default Apertado
+             * @enum {string}
+             */
+            espaco: "Apertado" | "Espaçoso" | "Vasto";
+            /**
+             * Construir
+             * @default false
+             */
+            construir: boolean;
+            /**
+             * Descontar
+             * @default true
+             */
+            descontar: boolean;
         };
         /** ItemInventario */
         ItemInventario: {
@@ -2808,6 +3607,35 @@ export interface components {
              */
             sintonizado: boolean;
         };
+        /** ItemMagicoLista */
+        ItemMagicoLista: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /** Pagina */
+            pagina: number;
+            /** Categoria */
+            categoria: string;
+            /** Subtipo */
+            subtipo: string | null;
+            /** Raridades */
+            raridades: string[];
+            /** Raridade Texto */
+            raridade_texto: string;
+            /** Sintonizacao */
+            sintonizacao: boolean;
+            /** Sintonizacao Requisito */
+            sintonizacao_requisito: string | null;
+            /** Cargas */
+            cargas: boolean;
+            /** Amaldicoado */
+            amaldicoado: boolean;
+            /** Consumivel */
+            consumivel: boolean;
+            /** Rejeitado */
+            rejeitado: boolean;
+        };
         /**
          * ItemMarcavel
          * @description Uma pista (revelada ou não) ou uma recompensa (entregue ou não).
@@ -2825,6 +3653,81 @@ export interface components {
              * @default false
              */
             feito: boolean;
+        };
+        /** ItemProprio */
+        ItemProprio: {
+            /** Nome */
+            nome: string;
+            dados: components["schemas"]["ItemProprioDados"];
+            /** Derivado De */
+            derivado_de?: string | null;
+            /** Id */
+            id: string;
+            /** Derivado De Nome */
+            derivado_de_nome: string | null;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+        };
+        /**
+         * ItemProprioDados
+         * @description Os campos que o Livro do Mestre descreve para um item mágico (p. 216 a 227).
+         */
+        ItemProprioDados: {
+            /**
+             * Categoria
+             * @default Item maravilhoso
+             * @enum {string}
+             */
+            categoria: "Anel" | "Arma" | "Armadura" | "Cajado" | "Cetro" | "Item maravilhoso" | "Pergaminho" | "Poção" | "Varinha";
+            /**
+             * Raridade
+             * @default Comum
+             * @enum {string}
+             */
+            raridade: "Comum" | "Incomum" | "Raro" | "Muito raro" | "Lendário" | "Artefato";
+            /**
+             * Sintonizacao
+             * @default false
+             */
+            sintonizacao: boolean;
+            /**
+             * Sintonizacao Requisito
+             * @default
+             */
+            sintonizacao_requisito: string;
+            /**
+             * Cargas
+             * @default 0
+             */
+            cargas: number;
+            /**
+             * Recarga
+             * @default
+             */
+            recarga: string;
+            /**
+             * Maldicao
+             * @default
+             */
+            maldicao: string;
+            /**
+             * Descricao
+             * @default
+             */
+            descricao: string;
+        };
+        /** ItemProprioGravar */
+        ItemProprioGravar: {
+            /** Nome */
+            nome: string;
+            dados: components["schemas"]["ItemProprioDados"];
+            /** Derivado De */
+            derivado_de?: string | null;
         };
         /** ItemSorteado */
         ItemSorteado: {
@@ -3021,6 +3924,21 @@ export interface components {
              */
             critico: boolean;
         };
+        /** NotasDoTurno */
+        NotasDoTurno: {
+            /** Notas */
+            notas: string;
+        };
+        /** NovaBasica */
+        NovaBasica: {
+            /** Nome */
+            nome: string;
+            /**
+             * Espaco
+             * @enum {string}
+             */
+            espaco: "Apertado" | "Espaçoso" | "Vasto";
+        };
         /**
          * NovaClasse
          * @description Classe em que dá para entrar no próximo nível. `motivo` diz o que falta.
@@ -3034,6 +3952,38 @@ export interface components {
             dado_vida: number;
             /** Motivo */
             motivo: string | null;
+        };
+        /** NovaMuralha */
+        NovaMuralha: {
+            /** Quadrados */
+            quadrados: number;
+            /**
+             * Descontar
+             * @default true
+             */
+            descontar: boolean;
+        };
+        /** Obra */
+        Obra: {
+            /** Id */
+            id: string;
+            /** Tipo */
+            tipo: string;
+            /** Nome */
+            nome: string;
+            /** Espaco */
+            espaco: string;
+            /** Dias */
+            dias: number;
+            /** Faltam */
+            faltam: number;
+            /** Instalacao Id */
+            instalacao_id?: string | null;
+            /**
+             * Quadrados
+             * @default 0
+             */
+            quadrados: number;
         };
         /** Oferta */
         Oferta: {
@@ -3114,6 +4064,21 @@ export interface components {
             /** Rejeitado */
             rejeitado: boolean;
         };
+        /** OpcaoDeOrdem */
+        OpcaoDeOrdem: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Ordem */
+            ordem: string;
+            /** Nivel */
+            nivel: number;
+            /** Aviso */
+            aviso: string;
+            /** Campos */
+            campos: components["schemas"]["CampoDaOrdem"][];
+        };
         /** OpcoesCriacao */
         OpcoesCriacao: {
             /** Classes */
@@ -3124,6 +4089,37 @@ export interface components {
             especies: components["schemas"]["OpcaoCriacao"][];
             /** Antecedentes */
             antecedentes: components["schemas"]["OpcaoCriacao"][];
+        };
+        /** OrdemDada */
+        OrdemDada: {
+            /** Instalacao */
+            instalacao: string;
+            /** Nome */
+            nome: string;
+            /** Detalhe */
+            detalhe: string;
+            /** Dias */
+            dias: number;
+            /** Custo Pc */
+            custo_pc: number;
+        };
+        /** OrdemNova */
+        OrdemNova: {
+            /** Instalacao Id */
+            instalacao_id: string;
+            /** Opcao */
+            opcao: string;
+            /**
+             * Valores
+             * @default {}
+             */
+            valores: {
+                [key: string]: string;
+            };
+            /** Custo Pc */
+            custo_pc?: number | null;
+            /** Dias */
+            dias?: number | null;
         };
         /**
          * OutraClasse
@@ -3388,6 +4384,15 @@ export interface components {
             /** Nome */
             nome: string;
         };
+        /** PreparoDaInstalacao */
+        PreparoDaInstalacao: {
+            /** Rotulo */
+            rotulo: string;
+            /** Opcoes */
+            opcoes: string[];
+            /** Quantas */
+            quantas: number;
+        };
         /** Quadro */
         Quadro: {
             /**
@@ -3503,6 +4508,14 @@ export interface components {
             /** Divergencias */
             divergencias: number;
         };
+        /** Reivindicar */
+        Reivindicar: {
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+        };
         /** RelacaoCriar */
         RelacaoCriar: {
             /** Origem Id */
@@ -3609,6 +4622,16 @@ export interface components {
             /** Valor */
             valor: number;
         };
+        /** ResponderEvento */
+        ResponderEvento: {
+            /** Resposta */
+            resposta: string;
+            /**
+             * Descontar
+             * @default true
+             */
+            descontar: boolean;
+        };
         /** Resultado */
         Resultado: {
             /** Valor */
@@ -3636,6 +4659,13 @@ export interface components {
             situacao: ("extraido" | "consistente" | "validado" | "rejeitado") | null;
             /** Trecho */
             trecho: components["schemas"]["TrechoBusca"][];
+        };
+        /** ResultadoDoTurno */
+        ResultadoDoTurno: {
+            /** Instalacao */
+            instalacao: string;
+            /** Textos */
+            textos: string[];
         };
         /** ResultadoSorteio */
         ResultadoSorteio: {
@@ -4029,6 +5059,28 @@ export interface components {
             /** Efeito Id */
             efeito_id: string;
         };
+        /**
+         * Trabalho
+         * @description Ordem em andamento. Uma instalação faz uma de cada vez.
+         */
+        Trabalho: {
+            /** Opcao */
+            opcao: string;
+            /** Nome */
+            nome: string;
+            /** Detalhe */
+            detalhe: string;
+            /** Dias */
+            dias: number;
+            /** Faltam */
+            faltam: number;
+            /** Custo Pc */
+            custo_pc: number;
+            /** Valores */
+            valores?: {
+                [key: string]: string;
+            };
+        };
         /** TrechoBusca */
         TrechoBusca: {
             /** Texto */
@@ -4042,6 +5094,67 @@ export interface components {
             nome: string;
             /** Origem */
             origem: string;
+        };
+        /** TurnoDetalhe */
+        TurnoDetalhe: {
+            /** Id */
+            id: string;
+            /** Numero */
+            numero: number;
+            /** Dias */
+            dias: number;
+            /** Zelar */
+            zelar: boolean;
+            /** Ausente */
+            ausente: boolean;
+            /** Ordens */
+            ordens: components["schemas"]["OrdemDada"][];
+            /** Resultados */
+            resultados: components["schemas"]["ResultadoDoTurno"][];
+            /** Eventos */
+            eventos: components["schemas"]["Evento"][];
+            /** Custo Pc */
+            custo_pc: number;
+            /** Renda Pc */
+            renda_pc: number;
+            /** Notas */
+            notas: string;
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+        };
+        /** TurnoNovo */
+        TurnoNovo: {
+            /**
+             * Dias
+             * @default 7
+             */
+            dias: number;
+            /**
+             * Modo
+             * @default ordens
+             * @enum {string}
+             */
+            modo: "ordens" | "zelar" | "ausente";
+            /**
+             * Ordens
+             * @default []
+             */
+            ordens: components["schemas"]["OrdemNova"][];
+            /**
+             * Trabalhos Continuam
+             * @default false
+             */
+            trabalhos_continuam: boolean;
+            /** Evento D100 */
+            evento_d100?: number | null;
+            /**
+             * Descontar
+             * @default true
+             */
+            descontar: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -4124,6 +5237,645 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_bastioes_api_bastioes_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoResumo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_bastiao_api_bastioes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BastiaoCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_disponiveis_api_bastioes_disponiveis__personagem_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                personagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstalacaoDisponivel"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_bastiao_api_bastioes__bastiao_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_bastiao_api_bastioes__bastiao_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_bastiao_api_bastioes__bastiao_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BastiaoEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_bastiao_api_bastioes__bastiao_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_instalacao_api_bastioes__bastiao_id__instalacoes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstalacaoNova"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                instalacao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                instalacao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstalacaoEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    enlarge_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__ampliar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                instalacao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Ampliar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_ordem_api_bastioes__bastiao_id__instalacoes__instalacao_id__ordem_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                instalacao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    build_muralha_api_bastioes__bastiao_id__muralha_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NovaMuralha"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_obra_api_bastioes__bastiao_id__obras__obra_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                obra_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    claim_guardado_api_bastioes__bastiao_id__guardados__guardado_id__reivindicar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                guardado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reivindicar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    take_turno_api_bastioes__bastiao_id__turnos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TurnoNovo"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quote_ordens_api_bastioes__bastiao_id__orcamento_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TurnoNovo"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrdemDada"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_evento_api_bastioes__bastiao_id__turnos__turno_id__evento_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                turno_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResponderEvento"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    write_notas_api_bastioes__bastiao_id__turnos__turno_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bastiao_id: string;
+                turno_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotasDoTurno"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BastiaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_biblioteca_api_biblioteca_get: {
         parameters: {
             query?: never;
@@ -5576,6 +7328,222 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VisaoJogadores"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_itens_api_itens_magicos_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemMagicoLista"][];
+                };
+            };
+        };
+    };
+    list_proprios_api_itens_magicos_proprios_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemProprio"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_proprio_api_itens_magicos_proprios_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemProprioGravar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemProprio"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_proprio_api_itens_magicos_proprios__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemProprioGravar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemProprio"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_proprio_api_itens_magicos_proprios__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemProprio"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_proprio_api_itens_magicos_proprios__item_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemProprio"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    give_proprio_api_itens_magicos_proprios__item_id__entregar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntregarItem"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonagemDetalhe"];
                 };
             };
             /** @description Validation Error */

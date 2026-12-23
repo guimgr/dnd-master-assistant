@@ -11,11 +11,13 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import __version__
 from app.api import (
+    bastioes,
     biblioteca,
     campanhas,
     combates,
     criaturas,
     entidades,
+    itens_magicos,
     personagens,
     sessoes,
     sistema,
@@ -92,11 +94,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             {"detail": "Erro inesperado. Os detalhes estão no arquivo de log."}, status_code=500
         )
 
+    app.include_router(bastioes.router, prefix="/api")
     app.include_router(biblioteca.router, prefix="/api")
     app.include_router(campanhas.router, prefix="/api")
     app.include_router(combates.router, prefix="/api")
     app.include_router(criaturas.router, prefix="/api")
     app.include_router(entidades.router, prefix="/api")
+    app.include_router(itens_magicos.router, prefix="/api")
     app.include_router(personagens.router, prefix="/api")
     app.include_router(sessoes.router, prefix="/api")
     app.include_router(sistema.router, prefix="/api")

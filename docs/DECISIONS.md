@@ -169,3 +169,11 @@ As tabelas vêm do livro importado, sem cópia no código. Uma tabela só é ofe
 O alinhamento de um PNJ não tem tabela no livro. Quando a pessoa não escolhe, qualquer um dos nove pode sair, e a tela diz que foi "sorteado sem tabela".
 
 Na lealdade, o livro diz "10 ou mais" e "entre 1 e 10". O 10 fica na faixa de cima.
+
+### D-34. Bastião em JSON, com um registro por turno
+
+O plano previa seis tabelas. O bastião é sempre lido e gravado inteiro pelo motor, como a ficha (D-26), e por isso o estado fica em JSON. Cada turno vira uma linha em `bastiao_turno`, que guarda o que foi pedido e o que aconteceu, com os dados jogados. Um evento que pede escolha segura o próximo turno até a resposta.
+
+As ordens são escritas em Python e comparadas com o livro nos testes. A pessoa confere custo e prazo antes de gastar, e pode trocar os dois pelo que combinou com o Mestre. As interpretações estão em RULES_ENGINE.md.
+
+Itens criados pela mesa ficam em `homebrew`. Uma variante copia os dados do original e guarda a chave dele; o registro do livro não muda.

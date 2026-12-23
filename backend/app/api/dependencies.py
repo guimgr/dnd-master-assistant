@@ -6,11 +6,13 @@ from sqlalchemy.orm import Session
 
 from app.rules_engine.catalogo import Catalogo
 from app.services.backups import BackupService
+from app.services.bastioes import BastiaoService
 from app.services.biblioteca import BibliotecaService
 from app.services.campanhas import CampanhaService
 from app.services.combates import CombateService
 from app.services.criaturas import CriaturaService
 from app.services.entidades import EntidadeService
+from app.services.itens_proprios import ItemProprioService
 from app.services.personagens import PersonagemService
 from app.services.sessoes import SessaoService
 from app.services.sorteios import SorteioService
@@ -79,6 +81,26 @@ def get_sorteios(request: Request, catalogo: CatalogoDep) -> SorteioService:
     return SorteioService(request.app.state.tabelas.load(), catalogo)
 
 
+
+def get_bastioes(
+    session: Annotated[Session, Depends(get_session, scope="function")],
+    catalogo: CatalogoDep,
+    personagens: Annotated[PersonagemService, Depends(get_personagens)],
+    sorteios: Annotated[SorteioService, Depends(get_sorteios)],
+) -> BastiaoService:
+    return BastiaoService(session, catalogo, personagens, sorteios)
+
+
+def get_itens_proprios(
+    session: Annotated[Session, Depends(get_session, scope="function")],
+    catalogo: CatalogoDep,
+    personagens: Annotated[PersonagemService, Depends(get_personagens)],
+) -> ItemProprioService:
+    return ItemProprioService(session, catalogo, personagens)
+
+
+Bastioes = Annotated[BastiaoService, Depends(get_bastioes)]
+ItensProprios = Annotated[ItemProprioService, Depends(get_itens_proprios)]
 Criaturas = Annotated[CriaturaService, Depends(get_criaturas)]
 Combates = Annotated[CombateService, Depends(get_combates)]
 Entidades = Annotated[EntidadeService, Depends(get_entidades)]

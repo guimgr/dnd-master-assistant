@@ -75,7 +75,7 @@ Uma tabela oficial só é usada em sorteio se as faixas cobrirem o dado inteiro,
 
 | Tabela | Uso |
 |---|---|
-| `homebrew` | mesma estrutura de `registro`, com `derivado_de` apontando para a chave original |
+| `homebrew` | tipo (hoje só item mágico), nome, `dados` (JSON), `derivado_de` com a chave do original e exclusão |
 | `correcao` | chave, campo, valor original, valor corrigido, motivo, data |
 | `revisao` | chave, decisão (`validado` ou `rejeitado`), observação e `impressao_digital` do conteúdo conferido |
 | `favorito`, `configuracao` | preferências |
@@ -118,7 +118,12 @@ O estado do combate não é gravado: resulta dos eventos ativos (D-31). O evento
 
 ### Bastiões
 
-`bastiao`, `bastiao_instalacao`, `bastiao_turno`, `bastiao_ordem`, `bastiao_evento`, `bastiao_defensor`. Bastiões combinados usam `bastiao_grupo`, porque cada um mantém suas instalações e ordens (DMG, p. 334).
+| Tabela | Uso |
+|---|---|
+| `bastiao` | dono (personagem), nome, descrição, `estado` (JSON), exclusão |
+| `bastiao_turno` | número, ordens, resultados e eventos do turno, custo, renda e anotações |
+
+O estado traz instalações com o trabalho em andamento, obras, defensores, depósito e muralha. O esquema é `Bastiao`, em `app/rules_engine/bastiao.py` (D-34).
 
 ### IA e auditoria
 

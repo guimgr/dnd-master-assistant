@@ -36,19 +36,9 @@ export const NAVIGATION: NavItem[] = [
   { path: '/encontros', label: 'Encontros', icon: Skull },
   { path: '/magias', label: 'Magias', icon: Sparkles },
   { path: '/equipamentos', label: 'Equipamentos', icon: Shield },
-  {
-    path: '/itens-magicos',
-    label: 'Itens mágicos',
-    icon: Gem,
-    planned: { phase: 5, summary: 'Biblioteca de itens, sintonização, cargas e gerador de tesouros.' },
-  },
+  { path: '/itens-magicos', label: 'Itens mágicos', icon: Gem },
   { path: '/pnjs', label: 'PNJs', icon: UsersRound },
-  {
-    path: '/bastioes',
-    label: 'Bastiões',
-    icon: Castle,
-    planned: { phase: 5, summary: 'Instalações, ordens, turnos e eventos de bastião.' },
-  },
+  { path: '/bastioes', label: 'Bastiões', icon: Castle },
   { path: '/ferramentas', label: 'Ferramentas do mestre', icon: Dices },
   { path: '/regras', label: 'Biblioteca de regras', icon: BookOpen },
   {

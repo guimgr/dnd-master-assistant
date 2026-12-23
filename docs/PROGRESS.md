@@ -8,6 +8,13 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 5, itens mágicos e bastiões**
+
+- Bastiões com as 29 instalações do Livro do Mestre: fundação, construção, ampliação, muralha, defensores, depósito e turnos com todas as ordens (D-34).
+- Turno com conferência antes de gastar, dinheiro na ficha do dono, tabela de eventos (p. 350-352) e histórico com anotações.
+- Página de itens mágicos com filtros por categoria, raridade, sintonização e cargas.
+- Itens criados pela mesa, do zero ou a partir de um do livro, com selo de homebrew e entrega ao inventário.
+
 **Fase 5, sorteios, PNJs e tesouros**
 
 - 142 tabelas de sorteio lidas dos dois livros, com dado, modificador e página (D-33).
@@ -37,7 +44,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 407 do backend e 52 da interface.
+- Testes de todo o aplicativo: 444 do backend e 57 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -68,6 +75,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. Multiclasse: as 66 duplas de classes completadas pelo motor, o exemplo do livro (p. 45) e um Guardião/Feiticeiro montado, descansado e com nível novo pela tela. Loja: compras, itens de graça, sintonização e venda feitas pela tela, com CA, Força, ataque e troco conferidos. **Não houve comparação com fichas feitas à mão por uma pessoa** |
 | Campanha e sessão | Criadas no Chrome do começo ao fim, em tela larga e de celular, sem erro no console; nenhum segredo na visão dos jogadores |
 | Combate | 6 personagens e 12 criaturas em teste automático, com todos os eventos desfeitos e refeitos; um combate com 7 participantes conduzido no Chrome, recarregado no meio, sem erro no console |
+| Bastiões | Todas as ordens das 29 instalações dadas e concluídas em teste com o livro, e todo resultado do d100 de eventos resolvido. Um bastião fundado e dois turnos jogados no Chrome, com o dinheiro conferido na ficha, em tela larga e de celular |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -79,7 +87,7 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Fase 5: página de itens mágicos, bastiões, armadilhas, viagens e perseguições.
+3. Fase 5: armadilhas e perigos, viagens, perseguições, calendário e os geradores que faltam.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -94,6 +102,8 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Acerto Crítico com 0 PV | O livro em português manda dobrar o dano (p. 28), e a ficha faz isso. Vale conferir com a edição oficial |
 | Baralho das Pluralidades, Idiomas Comuns | Tabelas em formato próprio, fora do sorteio. Continuam na biblioteca |
 | Ações lendárias, Resistência Lendária e recarga | Só o Livro dos Monstros traz as regras. No combate são contadores que a pessoa descreve |
+| Bastiões combinados (Mestre, p. 334) | Cada bastião tem um dono. Os jogadores que juntam os seus controlam cada um a sua parte |
+| Efeitos de itens criados pela mesa | Não entram sozinhos na ficha. Use Ajustes |
 | Preço de item mágico | Vem da raridade (Mestre, p. 216-217). O livro não traz preço para artefatos; a pessoa escreve o valor combinado |
 | Kit de Explorador do Druida | O livro não traz esse item na tabela; entra no inventário sem peso |
 | Condição "Imobilizado" no PHB e "agarrado" nos outros | A busca já trata os dois como iguais. Glossário completo ao importar os outros livros (D-04) |

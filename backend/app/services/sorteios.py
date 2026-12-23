@@ -11,6 +11,7 @@ from app.models.conhecimento import Secao
 from app.rules_engine import improviso, tesouro
 from app.rules_engine.base import Ref, normalizar
 from app.rules_engine.catalogo import Catalogo
+from app.rules_engine.ordens import ItemMagico
 from app.rules_engine.sorteio import INFINITO, Entrada, Tabela, montar
 from app.schemas.sorteio import (
     CampoPnj,
@@ -120,6 +121,24 @@ class SorteioService:
             itens=[self._item(data) for _ in range(count.total)],
             refs=[money.ref, tesouro.REF_RARIDADE, tesouro.REF_TEMA, tesouro.REF_VALOR],
         )
+
+    # Bastiões
+
+    def magic_items(self) -> dict[str, dict[str, ItemMagico]]:
+        """Itens comuns e incomuns de cada tema, que os contratados de um bastião podem criar."""
+        found: dict[str, dict[str, ItemMagico]] = {}
+        for theme in tesouro.TEMAS:
+            found[theme] = {}
+            for rarity, title in (("Comum", "Comuns"), ("Incomum", "Incomuns")):
+                for summary, table in self._tables.values():
+                    if summary.titulo == f"{theme} — {title}":
+                        names = [row.celulas[0] for row in table.entradas]
+                        found[theme] |= {n: ItemMagico(rarity, self._item_key(n)) for n in names}
+        return found
+
+    def draw_titled(self, titulo: str) -> tuple[str, str | None]:
+        text = self._draw(self._titled(titulo)[1])[0].texto
+        return text, self._item_key(text) if " — " in titulo else None
 
     # Apoio
 

@@ -55,6 +55,10 @@ O combate é gravado a cada ação e continua de onde parou. Em **Encontros** fi
 
 Em **Ferramentas do mestre** há um rolador de dados, as CDs e o dano improvisado, as tabelas de sorteio dos dois livros, um gerador de PNJs e um de tesouros. Todo resultado de tabela mostra o dado jogado e a página. Nada é gravado sozinho: use **Guardar** para levar o PNJ à campanha ou o tesouro a uma sessão.
 
+Em **Itens mágicos** você filtra os itens do Livro do Mestre e cria os da sua mesa, que podem ser entregues a um personagem.
+
+Em **Bastiões**, funde um para o personagem, dê ordens às instalações e passe o turno. O aplicativo mostra custo e prazo antes de gastar, joga os eventos e guarda o histórico.
+
 ## Encerrar e atualizar
 
 Para encerrar, feche a janela preta. Depois de atualizar os arquivos do aplicativo, execute `instalar.bat` outra vez.

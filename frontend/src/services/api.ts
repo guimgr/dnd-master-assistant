@@ -1,6 +1,10 @@
 import type {
   Backup,
   BackupRestaurado,
+  BastiaoCriar,
+  BastiaoDetalhe,
+  BastiaoEditar,
+  BastiaoResumo,
   Biblioteca,
   CampanhaCriar,
   CampanhaDetalhe,
@@ -26,12 +30,19 @@ import type {
   GerarPnj,
   GerarTesouro,
   Improviso,
+  InstalacaoDisponivel,
+  InstalacaoEditar,
+  InstalacaoNova,
+  ItemMagicoLista,
+  ItemProprio,
+  ItemProprioGravar,
   ItemSumario,
   LojaLista,
   MagiaLista,
   MudarLealdade,
   MudarPV,
   OpcoesCriacao,
+  OrdemDada,
   PaginaBusca,
   PaginaRegistros,
   PersonagemCriar,
@@ -57,6 +68,7 @@ import type {
   TabelaResumo,
   Tesouro,
   TipoEntidade,
+  TurnoNovo,
   Vender,
   VisaoJogadores,
 } from '@/types';
@@ -78,6 +90,8 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
   }
   return response.json();
 }
+
+const bastiao = (id: string) => `/bastioes/${encodeURIComponent(id)}`;
 
 const campanha = (id: string) => `/campanhas/${encodeURIComponent(id)}`;
 
@@ -183,6 +197,47 @@ export const api = {
     editarLigacao: (id: string, data: RelacaoEditar) => request<RelacaoDetalhe>(relacao(id), 'PATCH', data),
     desligar: (id: string) => request<{ ok: boolean }>(relacao(id), 'DELETE'),
     visaoDosJogadores: (campanhaId: string) => request<VisaoJogadores>(`${campanha(campanhaId)}/jogadores`),
+  },
+  bastioes: {
+    listar: (excluidos = false) => request<BastiaoResumo[]>(`/bastioes${query({ excluidos })}`),
+    abrir: (id: string) => request<BastiaoDetalhe>(bastiao(id)),
+    disponiveis: (personagemId: string) =>
+      request<InstalacaoDisponivel[]>(`/bastioes/disponiveis/${encodeURIComponent(personagemId)}`),
+    criar: (data: BastiaoCriar) => request<BastiaoDetalhe>('/bastioes', 'POST', data),
+    editar: (id: string, data: BastiaoEditar) => request<BastiaoDetalhe>(bastiao(id), 'PATCH', data),
+    excluir: (id: string) => request<BastiaoDetalhe>(bastiao(id), 'DELETE'),
+    restaurar: (id: string) => request<BastiaoDetalhe>(`${bastiao(id)}/restaurar`, 'POST'),
+    adicionar: (id: string, data: InstalacaoNova) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/instalacoes`, 'POST', data),
+    editarInstalacao: (id: string, instalacao: string, data: InstalacaoEditar) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/instalacoes/${instalacao}`, 'PATCH', data),
+    removerInstalacao: (id: string, instalacao: string) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/instalacoes/${instalacao}`, 'DELETE'),
+    ampliar: (id: string, instalacao: string, descontar: boolean) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/instalacoes/${instalacao}/ampliar`, 'POST', { descontar }),
+    cancelarOrdem: (id: string, instalacao: string) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/instalacoes/${instalacao}/ordem`, 'DELETE'),
+    muralha: (id: string, quadrados: number, descontar: boolean) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/muralha`, 'POST', { quadrados, descontar }),
+    cancelarObra: (id: string, obra: string) => request<BastiaoDetalhe>(`${bastiao(id)}/obras/${obra}`, 'DELETE'),
+    reivindicar: (id: string, item: string, quantidade: number) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/guardados/${item}/reivindicar`, 'POST', { quantidade }),
+    orcar: (id: string, data: TurnoNovo) => request<OrdemDada[]>(`${bastiao(id)}/orcamento`, 'POST', data),
+    turno: (id: string, data: TurnoNovo) => request<BastiaoDetalhe>(`${bastiao(id)}/turnos`, 'POST', data),
+    evento: (id: string, turno: string, resposta: string, descontar: boolean) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/turnos/${turno}/evento`, 'POST', { resposta, descontar }),
+    anotar: (id: string, turno: string, notas: string) =>
+      request<BastiaoDetalhe>(`${bastiao(id)}/turnos/${turno}`, 'PATCH', { notas }),
+  },
+  itensMagicos: {
+    listar: () => request<ItemMagicoLista[]>('/itens-magicos'),
+    proprios: (excluidos = false) => request<ItemProprio[]>(`/itens-magicos/proprios${query({ excluidos })}`),
+    criar: (data: ItemProprioGravar) => request<ItemProprio>('/itens-magicos/proprios', 'POST', data),
+    editar: (id: string, data: ItemProprioGravar) => request<ItemProprio>(`/itens-magicos/proprios/${id}`, 'PUT', data),
+    excluir: (id: string) => request<ItemProprio>(`/itens-magicos/proprios/${id}`, 'DELETE'),
+    restaurar: (id: string) => request<ItemProprio>(`/itens-magicos/proprios/${id}/restaurar`, 'POST'),
+    entregar: (id: string, personagem_id: string) =>
+      request<PersonagemDetalhe>(`/itens-magicos/proprios/${id}/entregar`, 'POST', { personagem_id }),
   },
   sorteios: {
     tabelas: () => request<TabelaResumo[]>('/sorteios/tabelas'),

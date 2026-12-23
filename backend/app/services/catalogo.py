@@ -15,7 +15,8 @@ from app.models.conhecimento import Registro as Linha
 from app.models.conhecimento import Secao
 from app.rules_engine.base import Ref
 from app.rules_engine.catalogo import Catalogo, Registro
-from app.rules_engine.loja import DEPARTAMENTOS, listar_ofertas
+from app.rules_engine.loja import CONSUMIVEIS, DEPARTAMENTOS, listar_ofertas
+from app.schemas.item_magico import ItemMagicoLista
 from app.schemas.personagem import EquipamentoLista, LojaLista, MagiaLista
 from app.services.biblioteca import apply_corrections
 
@@ -25,7 +26,7 @@ CATEGORIES = (
     "antecedente", "classe", "condicao", "criatura", "equipamento", "especie", "magia",
     "opcao_classe", "subclasse", "talento",
 )  # fmt: skip
-DM_CATEGORIES = ("criatura", "equipamento", "item_magico", "veneno")
+DM_CATEGORIES = ("criatura", "equipamento", "instalacao_bastiao", "item_magico", "veneno")
 WITH_TEXT = {"item_magico", "opcao_classe"}
 SPELL_FIELDS = (
     "circulo", "escola", "classes", "tempo_conjuracao", "ritual", "alcance", "duracao",
@@ -35,6 +36,12 @@ EQUIPMENT_FIELDS = (
     "tipo", "custo", "custo_pc", "peso", "dano", "tipo_dano", "propriedades", "maestria",
     "classe_armadura", "forca_minima",
 )  # fmt: skip
+MAGIC_ITEM_FIELDS = (
+    "categoria", "subtipo", "raridades", "raridade_texto", "sintonizacao",
+    "sintonizacao_requisito",
+)  # fmt: skip
+CHARGES = re.compile(r"\bcargas?\b", re.I)
+CURSE = re.compile(r"\*\*\*Maldição", re.I)
 FEATURE_TITLE = re.compile(r"^Nível \d+: (.+)$")
 
 
@@ -99,6 +106,24 @@ def list_equipment(catalogo: Catalogo) -> list[EquipamentoLista]:
             **{field: item.dados[field] for field in EQUIPMENT_FIELDS},
         )
         for item in catalogo.listar("equipamento")
+    ]
+
+
+def list_magic_items(catalogo: Catalogo) -> list[ItemMagicoLista]:
+    return [
+        ItemMagicoLista(
+            chave=item.chave,
+            nome=item.nome,
+            pagina=item.ref.pagina,
+            cargas=bool(CHARGES.search(item.texto)),
+            # O livro abre a descrição da maldição com "Maldição." em destaque.
+            amaldicoado=bool(CURSE.search(item.texto)),
+            consumivel=item.dados["categoria"] in ("Poção", "Pergaminho")
+            or item.chave in CONSUMIVEIS,
+            rejeitado=item.rejeitado,
+            **{field: item.dados[field] for field in MAGIC_ITEM_FIELDS},
+        )
+        for item in catalogo.listar("item_magico")
     ]
 
 

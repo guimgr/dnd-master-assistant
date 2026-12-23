@@ -100,6 +100,23 @@ Interpretações:
 
 Os efeitos das condições em jogadas, como Vantagem, ficam para a mesa. As ações lendárias e a recarga são contadores livres, porque as regras delas estão no Livro dos Monstros.
 
+## Bastiões
+
+| Regra | Onde | Página do Mestre |
+|---|---|---|
+| Nível mínimo, duração do turno, muralha, espaço, custo e prazo de obras, total de instalações | `bastiao.py` | 333-335 |
+| Ordens e o que cada uma das 29 instalações faz | `ordens.py` | 336-350 |
+| Ordem zelar, tabela de eventos, ataque, tesouros e abandono | `eventos_bastiao.py` | 336 e 350-352 |
+
+Interpretações:
+
+- Com a ordem zelar, os trabalhos em andamento param, porque todos os contratados cuidam da manutenção. A tela deixa a mesa decidir que continuam.
+- O livro não diz qual defensor morre em um ataque: é sorteado.
+- O livro dá o preço de ampliar uma instalação especial, mas não o prazo: a ampliação é imediata.
+- O custo de um pergaminho usa o círculo mais alto da tabela para o item.
+- O prazo de criação não é dividido entre os contratados. Para outro acordo, a ordem aceita custo e prazo combinados com o Mestre.
+- Nível, quantidade e pré-requisitos geram aviso, e não impedimento. O abandono do bastião também só gera aviso.
+
 ## O que não é calculado
 
 - A maior parte dos itens mágicos e a carga deles.

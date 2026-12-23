@@ -2,6 +2,8 @@ import { Link, Route, Routes } from 'react-router-dom';
 
 import { Layout } from '@/components/Layout';
 import { PageHeader } from '@/components/ui';
+import { BastiaoPage } from '@/features/bastioes/BastiaoPage';
+import { BastioesPage } from '@/features/bastioes/BastioesPage';
 import { BibliotecaPage } from '@/features/biblioteca/BibliotecaPage';
 import { RegistroPage } from '@/features/biblioteca/RegistroPage';
 import { RegistrosPage } from '@/features/biblioteca/RegistrosPage';
@@ -14,6 +16,7 @@ import { CombatesPage } from '@/features/combate/CombatesPage';
 import { EncontrosPage } from '@/features/combate/EncontrosPage';
 import { ConsultaProvider } from '@/features/biblioteca/Consulta';
 import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
+import { ItensMagicosPage } from '@/features/biblioteca/ItensMagicosPage';
 import { MagiasPage } from '@/features/biblioteca/MagiasPage';
 import { FerramentasPage } from '@/features/ferramentas/FerramentasPage';
 import { EntidadePage } from '@/features/mundo/EntidadePage';
@@ -49,6 +52,9 @@ export function App() {
         <Route path="encontros" element={<EncontrosPage />} />
         <Route path="magias" element={<MagiasPage />} />
         <Route path="equipamentos" element={<EquipamentosPage />} />
+        <Route path="itens-magicos" element={<ItensMagicosPage />} />
+        <Route path="bastioes" element={<BastioesPage />} />
+        <Route path="bastioes/:id" element={<BastiaoPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />
         <Route path="campanhas/:id" element={<CampanhaPage />} />
         <Route path="ferramentas" element={<FerramentasPage />} />

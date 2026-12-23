@@ -5,6 +5,981 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/bastioes": {
+      "get": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "List Bastioes",
+        "operationId": "list_bastioes_api_bastioes_get",
+        "parameters": [
+          {
+            "name": "excluidos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BastiaoResumo"
+                  },
+                  "title": "Response List Bastioes Api Bastioes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Create Bastiao",
+        "operationId": "create_bastiao_api_bastioes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BastiaoCriar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/disponiveis/{personagem_id}": {
+      "get": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "List Disponiveis",
+        "operationId": "list_disponiveis_api_bastioes_disponiveis__personagem_id__get",
+        "parameters": [
+          {
+            "name": "personagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Personagem Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstalacaoDisponivel"
+                  },
+                  "title": "Response List Disponiveis Api Bastioes Disponiveis  Personagem Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}": {
+      "get": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Get Bastiao",
+        "operationId": "get_bastiao_api_bastioes__bastiao_id__get",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Update Bastiao",
+        "operationId": "update_bastiao_api_bastioes__bastiao_id__patch",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BastiaoEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Delete Bastiao",
+        "operationId": "delete_bastiao_api_bastioes__bastiao_id__delete",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/restaurar": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Restore Bastiao",
+        "operationId": "restore_bastiao_api_bastioes__bastiao_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/instalacoes": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Add Instalacao",
+        "operationId": "add_instalacao_api_bastioes__bastiao_id__instalacoes_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstalacaoNova"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/instalacoes/{instalacao_id}": {
+      "patch": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Edit Instalacao",
+        "operationId": "edit_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__patch",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "instalacao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Instalacao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstalacaoEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Remove Instalacao",
+        "operationId": "remove_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__delete",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "instalacao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Instalacao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/instalacoes/{instalacao_id}/ampliar": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Enlarge Instalacao",
+        "operationId": "enlarge_instalacao_api_bastioes__bastiao_id__instalacoes__instalacao_id__ampliar_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "instalacao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Instalacao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ampliar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/instalacoes/{instalacao_id}/ordem": {
+      "delete": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Cancel Ordem",
+        "description": "Interrompe o trabalho. O que já foi pago não volta.",
+        "operationId": "cancel_ordem_api_bastioes__bastiao_id__instalacoes__instalacao_id__ordem_delete",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "instalacao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Instalacao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/muralha": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Build Muralha",
+        "operationId": "build_muralha_api_bastioes__bastiao_id__muralha_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovaMuralha"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/obras/{obra_id}": {
+      "delete": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Cancel Obra",
+        "operationId": "cancel_obra_api_bastioes__bastiao_id__obras__obra_id__delete",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "obra_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Obra Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/guardados/{guardado_id}/reivindicar": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Claim Guardado",
+        "operationId": "claim_guardado_api_bastioes__bastiao_id__guardados__guardado_id__reivindicar_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "guardado_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Guardado Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reivindicar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/turnos": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Take Turno",
+        "operationId": "take_turno_api_bastioes__bastiao_id__turnos_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnoNovo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/orcamento": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Quote Ordens",
+        "operationId": "quote_ordens_api_bastioes__bastiao_id__orcamento_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnoNovo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrdemDada"
+                  },
+                  "title": "Response Quote Ordens Api Bastioes  Bastiao Id  Orcamento Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/turnos/{turno_id}/evento": {
+      "post": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Answer Evento",
+        "operationId": "answer_evento_api_bastioes__bastiao_id__turnos__turno_id__evento_post",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "turno_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Turno Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResponderEvento"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bastioes/{bastiao_id}/turnos/{turno_id}": {
+      "patch": {
+        "tags": [
+          "bastiões"
+        ],
+        "summary": "Write Notas",
+        "operationId": "write_notas_api_bastioes__bastiao_id__turnos__turno_id__patch",
+        "parameters": [
+          {
+            "name": "bastiao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bastiao Id"
+            }
+          },
+          {
+            "name": "turno_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Turno Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotasDoTurno"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BastiaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/biblioteca": {
       "get": {
         "tags": [
@@ -2242,6 +3217,303 @@
         }
       }
     },
+    "/api/itens-magicos": {
+      "get": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "List Itens",
+        "operationId": "list_itens_api_itens_magicos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ItemMagicoLista"
+                  },
+                  "type": "array",
+                  "title": "Response List Itens Api Itens Magicos Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/itens-magicos/proprios": {
+      "get": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "List Proprios",
+        "operationId": "list_proprios_api_itens_magicos_proprios_get",
+        "parameters": [
+          {
+            "name": "excluidos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemProprio"
+                  },
+                  "title": "Response List Proprios Api Itens Magicos Proprios Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "Create Proprio",
+        "operationId": "create_proprio_api_itens_magicos_proprios_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemProprioGravar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemProprio"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/itens-magicos/proprios/{item_id}": {
+      "put": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "Update Proprio",
+        "operationId": "update_proprio_api_itens_magicos_proprios__item_id__put",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemProprioGravar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemProprio"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "Delete Proprio",
+        "operationId": "delete_proprio_api_itens_magicos_proprios__item_id__delete",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemProprio"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/itens-magicos/proprios/{item_id}/restaurar": {
+      "post": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "Restore Proprio",
+        "operationId": "restore_proprio_api_itens_magicos_proprios__item_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemProprio"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/itens-magicos/proprios/{item_id}/entregar": {
+      "post": {
+        "tags": [
+          "itens mágicos"
+        ],
+        "summary": "Give Proprio",
+        "operationId": "give_proprio_api_itens_magicos_proprios__item_id__entregar_post",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntregarItem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/personagens": {
       "get": {
         "tags": [
@@ -3693,6 +4965,18 @@
         ],
         "title": "AlvoDoDano"
       },
+      "Ampliar": {
+        "properties": {
+          "descontar": {
+            "type": "boolean",
+            "title": "Descontar",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Ampliar"
+      },
       "Anotacao": {
         "properties": {
           "id": {
@@ -4004,6 +5288,473 @@
         ],
         "title": "Base",
         "description": "Arma, armadura ou munição comum em que a mágica foi feita."
+      },
+      "Bastiao": {
+        "properties": {
+          "instalacoes": {
+            "items": {
+              "$ref": "#/components/schemas/Instalacao"
+            },
+            "type": "array",
+            "title": "Instalacoes"
+          },
+          "obras": {
+            "items": {
+              "$ref": "#/components/schemas/Obra"
+            },
+            "type": "array",
+            "title": "Obras"
+          },
+          "defensores": {
+            "items": {
+              "$ref": "#/components/schemas/Defensor-Output"
+            },
+            "type": "array",
+            "title": "Defensores"
+          },
+          "guardados": {
+            "items": {
+              "$ref": "#/components/schemas/Guardado-Output"
+            },
+            "type": "array",
+            "title": "Guardados"
+          },
+          "muralha_quadrados": {
+            "type": "integer",
+            "title": "Muralha Quadrados",
+            "default": 0
+          },
+          "muralha_completa": {
+            "type": "boolean",
+            "title": "Muralha Completa",
+            "default": false
+          },
+          "tenentes": {
+            "type": "integer",
+            "title": "Tenentes",
+            "default": 0
+          },
+          "tenentes_alojados": {
+            "type": "boolean",
+            "title": "Tenentes Alojados",
+            "default": true
+          },
+          "exercito": {
+            "type": "integer",
+            "title": "Exercito",
+            "default": 0
+          },
+          "refugiados": {
+            "type": "integer",
+            "title": "Refugiados",
+            "default": 0
+          },
+          "monstro_amigo": {
+            "type": "boolean",
+            "title": "Monstro Amigo",
+            "default": false
+          },
+          "conjurador_dias": {
+            "type": "integer",
+            "title": "Conjurador Dias",
+            "default": 0
+          },
+          "paz_interior": {
+            "type": "boolean",
+            "title": "Paz Interior",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "instalacoes"
+        ],
+        "title": "Bastiao"
+      },
+      "BastiaoCriar": {
+        "properties": {
+          "personagem_id": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Personagem Id"
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "basicas": {
+            "items": {
+              "$ref": "#/components/schemas/NovaBasica"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Basicas",
+            "default": []
+          },
+          "especiais": {
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Especiais",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "personagem_id",
+          "nome"
+        ],
+        "title": "BastiaoCriar"
+      },
+      "BastiaoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "personagem_id": {
+            "type": "string",
+            "title": "Personagem Id"
+          },
+          "personagem": {
+            "type": "string",
+            "title": "Personagem"
+          },
+          "nivel": {
+            "type": "integer",
+            "title": "Nivel"
+          },
+          "especiais": {
+            "type": "integer",
+            "title": "Especiais"
+          },
+          "defensores": {
+            "type": "integer",
+            "title": "Defensores"
+          },
+          "turnos": {
+            "type": "integer",
+            "title": "Turnos"
+          },
+          "evento_pendente": {
+            "type": "boolean",
+            "title": "Evento Pendente"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "estado": {
+            "$ref": "#/components/schemas/Bastiao"
+          },
+          "moedas_pc": {
+            "type": "integer",
+            "title": "Moedas Pc"
+          },
+          "total_de_especiais": {
+            "type": "integer",
+            "title": "Total De Especiais"
+          },
+          "avisos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avisos"
+          },
+          "funcoes": {
+            "items": {
+              "$ref": "#/components/schemas/Funcao"
+            },
+            "type": "array",
+            "title": "Funcoes"
+          },
+          "disponiveis": {
+            "items": {
+              "$ref": "#/components/schemas/InstalacaoDisponivel"
+            },
+            "type": "array",
+            "title": "Disponiveis"
+          },
+          "historico": {
+            "items": {
+              "$ref": "#/components/schemas/TurnoDetalhe"
+            },
+            "type": "array",
+            "title": "Historico"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "personagem_id",
+          "personagem",
+          "nivel",
+          "especiais",
+          "defensores",
+          "turnos",
+          "evento_pendente",
+          "excluido_em",
+          "descricao",
+          "estado",
+          "moedas_pc",
+          "total_de_especiais",
+          "avisos",
+          "funcoes",
+          "disponiveis",
+          "historico"
+        ],
+        "title": "BastiaoDetalhe"
+      },
+      "BastiaoEditar": {
+        "properties": {
+          "nome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome"
+          },
+          "descricao": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descricao"
+          },
+          "defensores": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Defensor-Input"
+                },
+                "type": "array",
+                "maxItems": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defensores"
+          },
+          "guardados": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Guardado-Input"
+                },
+                "type": "array",
+                "maxItems": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guardados"
+          },
+          "muralha_quadrados": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Muralha Quadrados"
+          },
+          "muralha_completa": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Muralha Completa"
+          },
+          "tenentes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tenentes"
+          },
+          "tenentes_alojados": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tenentes Alojados"
+          },
+          "exercito": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercito"
+          },
+          "refugiados": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refugiados"
+          },
+          "monstro_amigo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monstro Amigo"
+          },
+          "conjurador_dias": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 365.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conjurador Dias"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "BastiaoEditar",
+        "description": "Campos ausentes não são alterados. Serve para acertar à mão o que a mesa combinou."
+      },
+      "BastiaoResumo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "personagem_id": {
+            "type": "string",
+            "title": "Personagem Id"
+          },
+          "personagem": {
+            "type": "string",
+            "title": "Personagem"
+          },
+          "nivel": {
+            "type": "integer",
+            "title": "Nivel"
+          },
+          "especiais": {
+            "type": "integer",
+            "title": "Especiais"
+          },
+          "defensores": {
+            "type": "integer",
+            "title": "Defensores"
+          },
+          "turnos": {
+            "type": "integer",
+            "title": "Turnos"
+          },
+          "evento_pendente": {
+            "type": "boolean",
+            "title": "Evento Pendente"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "personagem_id",
+          "personagem",
+          "nivel",
+          "especiais",
+          "defensores",
+          "turnos",
+          "evento_pendente",
+          "excluido_em"
+        ],
+        "title": "BastiaoResumo"
       },
       "Batalha": {
         "properties": {
@@ -4591,6 +6342,53 @@
         ],
         "title": "Campo",
         "description": "Um campo próprio do tipo. `publico` diz se os jogadores o leem."
+      },
+      "CampoDaOrdem": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo",
+            "default": "texto"
+          },
+          "opcoes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Opcoes",
+            "default": []
+          },
+          "minimo": {
+            "type": "integer",
+            "title": "Minimo",
+            "default": 0
+          },
+          "maximo": {
+            "type": "integer",
+            "title": "Maximo",
+            "default": 1000000
+          },
+          "opcional": {
+            "type": "boolean",
+            "title": "Opcional",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "rotulo"
+        ],
+        "title": "CampoDaOrdem",
+        "description": "O que a pessoa informa ao dar a ordem.\n\n`equipamento` é a chave de um item do Livro do Jogador; `guardado`, o id de um item do bastião."
       },
       "CampoEditavel": {
         "properties": {
@@ -6018,6 +7816,95 @@
         ],
         "title": "Dano"
       },
+      "Defensor-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "instalacao_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instalacao Id"
+          },
+          "defende": {
+            "type": "boolean",
+            "title": "Defende",
+            "default": true
+          },
+          "tamanho": {
+            "type": "string",
+            "title": "Tamanho",
+            "default": ""
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Defensor"
+      },
+      "Defensor-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "instalacao_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instalacao Id"
+          },
+          "defende": {
+            "type": "boolean",
+            "title": "Defende",
+            "default": true
+          },
+          "tamanho": {
+            "type": "string",
+            "title": "Tamanho",
+            "default": ""
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Defensor"
+      },
       "Descansar": {
         "properties": {
           "tipo": {
@@ -6723,6 +8610,21 @@
         ],
         "title": "EntidadeVisivel"
       },
+      "EntregarItem": {
+        "properties": {
+          "personagem_id": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Personagem Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "personagem_id"
+        ],
+        "title": "EntregarItem"
+      },
       "EquipamentoLista": {
         "properties": {
           "chave": {
@@ -7120,6 +9022,70 @@
         "type": "object",
         "title": "EstadoDados"
       },
+      "Evento": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "valor": {
+            "type": "integer",
+            "title": "Valor"
+          },
+          "textos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Textos"
+          },
+          "decisao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisao"
+          },
+          "opcoes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Opcoes"
+          },
+          "custo_pc": {
+            "type": "integer",
+            "title": "Custo Pc",
+            "default": 0
+          },
+          "instalacao_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instalacao Id"
+          },
+          "tesouro": {
+            "type": "integer",
+            "title": "Tesouro",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "valor"
+        ],
+        "title": "Evento"
+      },
       "EventoFeito": {
         "properties": {
           "sequencia": {
@@ -7504,6 +9470,67 @@
         "title": "FiltroMagias",
         "description": "Regra que uma magia precisa cumprir. Lista vazia quer dizer sem restrição."
       },
+      "Funcao": {
+        "properties": {
+          "instalacao_id": {
+            "type": "string",
+            "title": "Instalacao Id"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fora_de_uso": {
+            "type": "boolean",
+            "title": "Fora De Uso"
+          },
+          "opcoes": {
+            "items": {
+              "$ref": "#/components/schemas/OpcaoDeOrdem"
+            },
+            "type": "array",
+            "title": "Opcoes"
+          },
+          "preparo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreparoDaInstalacao"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ampliar_pc": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ampliar Pc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instalacao_id",
+          "ref",
+          "fora_de_uso",
+          "opcoes",
+          "preparo",
+          "ampliar_pc"
+        ],
+        "title": "Funcao",
+        "description": "O que se pode fazer com uma instalação especial agora."
+      },
       "Gastar": {
         "properties": {
           "tipo": {
@@ -7688,6 +9715,87 @@
         ],
         "title": "GerarTesouro"
       },
+      "Guardado-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "default": 1
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Guardado",
+        "description": "O que está no bastião à espera de quem o reivindique."
+      },
+      "Guardado-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "default": 1
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Guardado",
+        "description": "O que está no bastião à espera de quem o reivindique."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -7763,6 +9871,280 @@
           "valores"
         ],
         "title": "Iniciativa"
+      },
+      "Instalacao": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "espaco": {
+            "type": "string",
+            "title": "Espaco"
+          },
+          "contratados": {
+            "type": "integer",
+            "title": "Contratados",
+            "default": 0
+          },
+          "ampliada": {
+            "type": "boolean",
+            "title": "Ampliada",
+            "default": false
+          },
+          "fora_ate": {
+            "type": "integer",
+            "title": "Fora Ate",
+            "default": 0
+          },
+          "abastecido": {
+            "type": "boolean",
+            "title": "Abastecido",
+            "default": false
+          },
+          "preparo": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Preparo"
+          },
+          "trabalho": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Trabalho"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "chave",
+          "espaco"
+        ],
+        "title": "Instalacao"
+      },
+      "InstalacaoDisponivel": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "nivel": {
+            "type": "integer",
+            "title": "Nivel"
+          },
+          "espaco": {
+            "type": "string",
+            "title": "Espaco"
+          },
+          "contratados": {
+            "type": "integer",
+            "title": "Contratados"
+          },
+          "ordem": {
+            "type": "string",
+            "title": "Ordem"
+          },
+          "pre_requisito": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Requisito"
+          },
+          "atende": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atende",
+            "description": "Vazio quando a pessoa precisa conferir."
+          },
+          "repetivel": {
+            "type": "boolean",
+            "title": "Repetivel"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "nivel",
+          "espaco",
+          "contratados",
+          "ordem",
+          "pre_requisito",
+          "atende",
+          "repetivel",
+          "ref"
+        ],
+        "title": "InstalacaoDisponivel"
+      },
+      "InstalacaoEditar": {
+        "properties": {
+          "nome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome"
+          },
+          "contratados": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contratados"
+          },
+          "preparo": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "type": "array",
+                "maxItems": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preparo"
+          },
+          "notas": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notas"
+          },
+          "abastecido": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abastecido"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "InstalacaoEditar"
+      },
+      "InstalacaoNova": {
+        "properties": {
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "nome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome"
+          },
+          "espaco": {
+            "type": "string",
+            "enum": [
+              "Apertado",
+              "Espaçoso",
+              "Vasto"
+            ],
+            "title": "Espaco",
+            "default": "Apertado"
+          },
+          "construir": {
+            "type": "boolean",
+            "title": "Construir",
+            "default": false
+          },
+          "descontar": {
+            "type": "boolean",
+            "title": "Descontar",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "InstalacaoNova",
+        "description": "Sem chave é básica. As básicas podem ser construídas ou entrar já prontas."
       },
       "ItemInventario": {
         "properties": {
@@ -7849,6 +10231,96 @@
         ],
         "title": "ItemInventario"
       },
+      "ItemMagicoLista": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "pagina": {
+            "type": "integer",
+            "title": "Pagina"
+          },
+          "categoria": {
+            "type": "string",
+            "title": "Categoria"
+          },
+          "subtipo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtipo"
+          },
+          "raridades": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Raridades"
+          },
+          "raridade_texto": {
+            "type": "string",
+            "title": "Raridade Texto"
+          },
+          "sintonizacao": {
+            "type": "boolean",
+            "title": "Sintonizacao"
+          },
+          "sintonizacao_requisito": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sintonizacao Requisito"
+          },
+          "cargas": {
+            "type": "boolean",
+            "title": "Cargas"
+          },
+          "amaldicoado": {
+            "type": "boolean",
+            "title": "Amaldicoado"
+          },
+          "consumivel": {
+            "type": "boolean",
+            "title": "Consumivel"
+          },
+          "rejeitado": {
+            "type": "boolean",
+            "title": "Rejeitado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "pagina",
+          "categoria",
+          "subtipo",
+          "raridades",
+          "raridade_texto",
+          "sintonizacao",
+          "sintonizacao_requisito",
+          "cargas",
+          "amaldicoado",
+          "consumivel",
+          "rejeitado"
+        ],
+        "title": "ItemMagicoLista"
+      },
       "ItemMarcavel": {
         "properties": {
           "id": {
@@ -7876,6 +10348,179 @@
         ],
         "title": "ItemMarcavel",
         "description": "Uma pista (revelada ou não) ou uma recompensa (entregue ou não)."
+      },
+      "ItemProprio": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "dados": {
+            "$ref": "#/components/schemas/ItemProprioDados"
+          },
+          "derivado_de": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derivado De"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "derivado_de_nome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derivado De Nome"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "dados",
+          "id",
+          "derivado_de_nome",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "ItemProprio"
+      },
+      "ItemProprioDados": {
+        "properties": {
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "Anel",
+              "Arma",
+              "Armadura",
+              "Cajado",
+              "Cetro",
+              "Item maravilhoso",
+              "Pergaminho",
+              "Poção",
+              "Varinha"
+            ],
+            "title": "Categoria",
+            "default": "Item maravilhoso"
+          },
+          "raridade": {
+            "type": "string",
+            "enum": [
+              "Comum",
+              "Incomum",
+              "Raro",
+              "Muito raro",
+              "Lendário",
+              "Artefato"
+            ],
+            "title": "Raridade",
+            "default": "Comum"
+          },
+          "sintonizacao": {
+            "type": "boolean",
+            "title": "Sintonizacao",
+            "default": false
+          },
+          "sintonizacao_requisito": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Sintonizacao Requisito",
+            "default": ""
+          },
+          "cargas": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Cargas",
+            "default": 0
+          },
+          "recarga": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Recarga",
+            "default": ""
+          },
+          "maldicao": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Maldicao",
+            "default": ""
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Descricao",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ItemProprioDados",
+        "description": "Os campos que o Livro do Mestre descreve para um item mágico (p. 216 a 227)."
+      },
+      "ItemProprioGravar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "dados": {
+            "$ref": "#/components/schemas/ItemProprioDados"
+          },
+          "derivado_de": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derivado De"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "dados"
+        ],
+        "title": "ItemProprioGravar"
       },
       "ItemSorteado": {
         "properties": {
@@ -8375,6 +11020,47 @@
         ],
         "title": "MudarPV"
       },
+      "NotasDoTurno": {
+        "properties": {
+          "notas": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Notas"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "notas"
+        ],
+        "title": "NotasDoTurno"
+      },
+      "NovaBasica": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "espaco": {
+            "type": "string",
+            "enum": [
+              "Apertado",
+              "Espaçoso",
+              "Vasto"
+            ],
+            "title": "Espaco"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "espaco"
+        ],
+        "title": "NovaBasica"
+      },
       "NovaClasse": {
         "properties": {
           "chave": {
@@ -8410,6 +11096,81 @@
         ],
         "title": "NovaClasse",
         "description": "Classe em que dá para entrar no próximo nível. `motivo` diz o que falta."
+      },
+      "NovaMuralha": {
+        "properties": {
+          "quadrados": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Quadrados"
+          },
+          "descontar": {
+            "type": "boolean",
+            "title": "Descontar",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quadrados"
+        ],
+        "title": "NovaMuralha"
+      },
+      "Obra": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "espaco": {
+            "type": "string",
+            "title": "Espaco"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "faltam": {
+            "type": "integer",
+            "title": "Faltam"
+          },
+          "instalacao_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instalacao Id"
+          },
+          "quadrados": {
+            "type": "integer",
+            "title": "Quadrados",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "nome",
+          "espaco",
+          "dias",
+          "faltam"
+        ],
+        "title": "Obra"
       },
       "Oferta": {
         "properties": {
@@ -8580,6 +11341,47 @@
         ],
         "title": "OpcaoCriacao"
       },
+      "OpcaoDeOrdem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "ordem": {
+            "type": "string",
+            "title": "Ordem"
+          },
+          "nivel": {
+            "type": "integer",
+            "title": "Nivel"
+          },
+          "aviso": {
+            "type": "string",
+            "title": "Aviso"
+          },
+          "campos": {
+            "items": {
+              "$ref": "#/components/schemas/CampoDaOrdem"
+            },
+            "type": "array",
+            "title": "Campos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "ordem",
+          "nivel",
+          "aviso",
+          "campos"
+        ],
+        "title": "OpcaoDeOrdem"
+      },
       "OpcoesCriacao": {
         "properties": {
           "classes": {
@@ -8619,6 +11421,98 @@
           "antecedentes"
         ],
         "title": "OpcoesCriacao"
+      },
+      "OrdemDada": {
+        "properties": {
+          "instalacao": {
+            "type": "string",
+            "title": "Instalacao"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "detalhe": {
+            "type": "string",
+            "title": "Detalhe"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "custo_pc": {
+            "type": "integer",
+            "title": "Custo Pc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instalacao",
+          "nome",
+          "detalhe",
+          "dias",
+          "custo_pc"
+        ],
+        "title": "OrdemDada"
+      },
+      "OrdemNova": {
+        "properties": {
+          "instalacao_id": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Instalacao Id"
+          },
+          "opcao": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Opcao"
+          },
+          "valores": {
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "propertyNames": {
+              "maxLength": 160
+            },
+            "type": "object",
+            "title": "Valores",
+            "default": {}
+          },
+          "custo_pc": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custo Pc"
+          },
+          "dias": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 365.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dias"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "instalacao_id",
+          "opcao"
+        ],
+        "title": "OrdemNova"
       },
       "OutraClasse": {
         "properties": {
@@ -9235,6 +12129,32 @@
         "title": "Ponta",
         "description": "Um dos lados da relação. `tipo` é \"personagem\" quando é uma ficha."
       },
+      "PreparoDaInstalacao": {
+        "properties": {
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "opcoes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Opcoes"
+          },
+          "quantas": {
+            "type": "integer",
+            "title": "Quantas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rotulo",
+          "opcoes",
+          "quantas"
+        ],
+        "title": "PreparoDaInstalacao"
+      },
       "Quadro": {
         "properties": {
           "tipo": {
@@ -9595,6 +12515,20 @@
         ],
         "title": "RegistroResumo"
       },
+      "Reivindicar": {
+        "properties": {
+          "quantidade": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Quantidade",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Reivindicar"
+      },
       "RelacaoCriar": {
         "properties": {
           "origem_id": {
@@ -9840,6 +12774,26 @@
         ],
         "title": "RenomeVisivel"
       },
+      "ResponderEvento": {
+        "properties": {
+          "resposta": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Resposta"
+          },
+          "descontar": {
+            "type": "boolean",
+            "title": "Descontar",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resposta"
+        ],
+        "title": "ResponderEvento"
+      },
       "Resultado": {
         "properties": {
           "valor": {
@@ -9930,6 +12884,27 @@
           "trecho"
         ],
         "title": "ResultadoBusca"
+      },
+      "ResultadoDoTurno": {
+        "properties": {
+          "instalacao": {
+            "type": "string",
+            "title": "Instalacao"
+          },
+          "textos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Textos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instalacao",
+          "textos"
+        ],
+        "title": "ResultadoDoTurno"
       },
       "ResultadoSorteio": {
         "properties": {
@@ -10847,6 +13822,52 @@
         ],
         "title": "TirarEfeito"
       },
+      "Trabalho": {
+        "properties": {
+          "opcao": {
+            "type": "string",
+            "title": "Opcao"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "detalhe": {
+            "type": "string",
+            "title": "Detalhe"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "faltam": {
+            "type": "integer",
+            "title": "Faltam"
+          },
+          "custo_pc": {
+            "type": "integer",
+            "title": "Custo Pc"
+          },
+          "valores": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Valores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "opcao",
+          "nome",
+          "detalhe",
+          "dias",
+          "faltam",
+          "custo_pc"
+        ],
+        "title": "Trabalho",
+        "description": "Ordem em andamento. Uma instalação faz uma de cada vez."
+      },
       "TrechoBusca": {
         "properties": {
           "texto": {
@@ -10882,6 +13903,140 @@
           "origem"
         ],
         "title": "Treinamento"
+      },
+      "TurnoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "zelar": {
+            "type": "boolean",
+            "title": "Zelar"
+          },
+          "ausente": {
+            "type": "boolean",
+            "title": "Ausente"
+          },
+          "ordens": {
+            "items": {
+              "$ref": "#/components/schemas/OrdemDada"
+            },
+            "type": "array",
+            "title": "Ordens"
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoDoTurno"
+            },
+            "type": "array",
+            "title": "Resultados"
+          },
+          "eventos": {
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            },
+            "type": "array",
+            "title": "Eventos"
+          },
+          "custo_pc": {
+            "type": "integer",
+            "title": "Custo Pc"
+          },
+          "renda_pc": {
+            "type": "integer",
+            "title": "Renda Pc"
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "numero",
+          "dias",
+          "zelar",
+          "ausente",
+          "ordens",
+          "resultados",
+          "eventos",
+          "custo_pc",
+          "renda_pc",
+          "notas",
+          "criado_em"
+        ],
+        "title": "TurnoDetalhe"
+      },
+      "TurnoNovo": {
+        "properties": {
+          "dias": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Dias",
+            "default": 7
+          },
+          "modo": {
+            "type": "string",
+            "enum": [
+              "ordens",
+              "zelar",
+              "ausente"
+            ],
+            "title": "Modo",
+            "default": "ordens"
+          },
+          "ordens": {
+            "items": {
+              "$ref": "#/components/schemas/OrdemNova"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Ordens",
+            "default": []
+          },
+          "trabalhos_continuam": {
+            "type": "boolean",
+            "title": "Trabalhos Continuam",
+            "default": false
+          },
+          "evento_d100": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evento D100"
+          },
+          "descontar": {
+            "type": "boolean",
+            "title": "Descontar",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TurnoNovo"
       },
       "ValidationError": {
         "properties": {

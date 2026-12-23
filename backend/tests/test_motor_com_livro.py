@@ -14,12 +14,15 @@ from app.models import Base
 from app.models.conhecimento import Registro as Linha
 from app.models.conhecimento import Secao
 from app.rules_engine import (
+    bastiao,
     batalha,
     dinheiro,
     encontro,
+    eventos_bastiao,
     improviso,
     itens_magicos,
     loja,
+    ordens,
     tesouro,
 )
 from app.rules_engine.base import (
@@ -484,3 +487,133 @@ def test_generators_run_with_the_real_tables(sorteaveis, catalogo):
         assert all(item.texto for item in service.npc(GerarPnj()).sugestoes)
         for level in (1, 5, 11, 17):
             service.treasure(GerarTesouro(tipo="covil", nd=level, nivel=level))
+
+
+# Bastiões
+
+
+def _section(titulo):
+    with BOOKS.session() as books:
+        query = select(Secao.blocos).where(Secao.livro_codigo == "dmg", Secao.titulo == titulo,
+                                           Secao.pagina_impressa > 332)  # fmt: skip
+        return books.scalars(query).one()
+
+
+def _lines(titulo):
+    return [b["linhas"] for b in _section(titulo) if b["tipo"] == "tabela"]
+
+
+def _facilities(catalogo):
+    found = {r.chave.rsplit(":", 1)[1]: r for r in catalogo.listar("instalacao_bastiao")}
+    if not found:
+        pytest.skip("O Livro do Mestre não foi importado")
+    return found
+
+
+def test_bastion_numbers_match_the_book(catalogo):
+    _facilities(catalogo)
+    (construir,) = _lines("Adicionando Instalações Básicas")
+    assert {a: (numero(b), numero(c)) for a, b, c in construir} == bastiao.CONSTRUIR
+    (ampliar,) = _lines("Ampliando Instalações Básicas")
+    assert {a.split(" ")[0]: (numero(b), numero(c)) for a, b, c in ampliar} == bastiao.AMPLIAR
+    (espaco,) = _lines("Espaço da Instalação")
+    assert {a: numero(b) for a, b in espaco} == bastiao.AREA
+    (apostas,) = _lines("Salão de Jogos")
+    maximo = [numero(a.split("-")[1]) or 100 for a, _ in apostas]
+    assert [*zip(maximo, (b.removesuffix(" PO") for _, b in apostas), strict=True)] == [
+        *ordens.APOSTAS
+    ]
+    criaturas, por_nd = _lines("Zoológico")
+    assert {a: (b, numero(c)) for a, b, c in criaturas} == ordens.CRIATURAS
+    assert {a: numero(b) for a, b in por_nd} == ordens.CUSTO_POR_ND
+
+
+def test_bastion_events_match_the_book(catalogo):
+    _facilities(catalogo)
+    (eventos,) = _lines("Eventos de Bastião")
+    maximo = [numero(a.split("-")[1]) or 100 for a, _ in eventos]
+    assert [*zip(maximo, (b for _, b in eventos), strict=True)] == [*eventos_bastiao.EVENTOS]
+    (tesouros,) = _lines("Tesouro")
+    for (faixa, texto), (ate, tabela) in zip(tesouros, eventos_bastiao.TESOUROS, strict=True):
+        assert (numero(faixa.split("-")[1]) or 100) == ate
+        # O livro escreve "Itens Mágicos Incomum" em uma das linhas.
+        assert normalizar(tabela).removesuffix("ns").removesuffix("s") in normalizar(texto)
+
+
+def test_every_facility_has_its_order_and_setup(catalogo):
+    especiais = _facilities(catalogo)
+    assert set(ordens.OPCOES) == set(especiais)
+    for tipo, registro in especiais.items():
+        assert {o.ordem for o in ordens.OPCOES[tipo]} - {""} == {registro.dados["ordem"]}
+        texto = normalizar(str(_section(registro.nome)))
+        assert (tipo in bastiao.REPETIVEIS) == ("pode ter mais de um" in texto)
+        assert (tipo in bastiao.AMPLIAR_ESPECIAL) == ("voce pode ampliar" in texto)
+        if tipo in bastiao.PREPARO and tipo != "sede-de-guilda":
+            assert all(normalizar(o) in texto for o in bastiao.PREPARO[tipo].opcoes)
+    assert set(especiais) >= set(bastiao.PREPARO) | set(bastiao.AMPLIAR_ESPECIAL)
+
+
+def _answer(campo, catalogo):
+    if campo.tipo == "escolha":
+        return campo.opcoes[0]
+    if campo.tipo == "numero":
+        return str(max(campo.minimo, 0))
+    return "phb:equipamento:perfume" if campo.tipo == "equipamento" else "Pato"
+
+
+def test_every_order_is_given_and_finished(catalogo, sorteaveis):
+    """Critério da Fase 5: um turno completo para cada tipo de ordem."""
+    sorteio = SorteioService(sorteaveis, catalogo)
+    feitas = set()
+    for tipo, registro in _facilities(catalogo).items():
+        for opcao in ordens.OPCOES[tipo]:
+            guildas = bastiao.GUILDAS if tipo == "sede-de-guilda" else ("",)
+            for guilda in guildas:
+                item = bastiao.abrir_especial("a", registro)
+                preparo = bastiao.PREPARO.get(tipo)
+                item.preparo = [guilda] if guilda else list(preparo.opcoes[:1]) if preparo else []
+                contexto = ordens.Contexto(
+                    bastiao.Bastiao(instalacoes=[item], tenentes=2), 17, catalogo,
+                    sorteio.magic_items(), lambda n: n, lambda: "x",
+                    sorteio.draw_titled,
+                )  # fmt: skip
+                valores = {
+                    c.nome: _answer(c, catalogo)
+                    for c in opcao.abrir_campos(contexto, item)
+                    if not c.opcional
+                }
+                trabalho = ordens.emitir(contexto, 1, item, opcao.id, valores)
+                assert trabalho.dias >= 1
+                resultados = eventos_bastiao.passar_dias(
+                    contexto, 1, trabalho.dias, zelar=False, trabalhos_continuam=False
+                )
+                assert item.trabalho is None and resultados[0][1], (tipo, opcao.id)
+                feitas.add(opcao.ordem)
+    assert feitas - {""} == {"Coletar", "Comerciar", "Criar", "Fortalecer", "Pesquisar", "Recrutar"}
+
+
+def test_every_bastion_event_can_be_resolved(catalogo, sorteaveis):
+    _facilities(catalogo)
+    sorteio, dado = SorteioService(sorteaveis, catalogo), random.Random(5)
+    for valor in range(1, 101):
+        contexto = ordens.Contexto(
+            bastiao.Bastiao(
+                [bastiao.abrir_especial("a", _facilities(catalogo)["biblioteca"])],
+                defensores=[bastiao.Defensor("d", "Pato")],
+            ),
+            17, catalogo, sorteio.magic_items(), lambda n: dado.randint(1, n), lambda: "x",
+            sorteio.draw_titled,
+        )  # fmt: skip
+        evento = eventos_bastiao.sortear_evento(contexto, 1, valor)
+        while evento and evento.decisao:
+            resposta = evento.opcoes[0] if evento.opcoes else "1"
+            seguinte = eventos_bastiao.resolver(contexto, 1, evento, resposta)[1]
+            assert evento.textos
+            evento = seguinte
+        assert evento is None or evento.textos
+
+
+def test_items_made_in_a_bastion_have_a_description(catalogo, sorteaveis):
+    itens = SorteioService(sorteaveis, catalogo).magic_items()
+    assert set(itens) == set(tesouro.TEMAS)
+    assert [n for tema in itens.values() for n, item in tema.items() if item.chave is None] == []
