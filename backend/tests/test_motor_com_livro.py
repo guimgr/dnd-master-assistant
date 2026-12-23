@@ -23,6 +23,7 @@ from app.rules_engine import (
     improviso,
     itens_magicos,
     loja,
+    lugares,
     ordens,
     perseguicao,
     tesouro,
@@ -46,9 +47,10 @@ from app.rules_engine.equipamento import ler_pacote, separar_pacotes
 from app.rules_engine.ficha import calcular
 from app.rules_engine.montagem import Montagem
 from app.rules_engine.tipos import Ficha, OutraClasse
-from app.schemas.sorteio import GerarPnj, GerarTesouro
+from app.schemas.sorteio import Gerar, GerarPnj, GerarTesouro
 from app.services.catalogo import CatalogoLoader
 from app.services.criaturas import CriaturaService
+from app.services.geradores import GeradorService
 from app.services.sorteios import SorteioService, TabelaLoader
 
 BOOKS = KnowledgeDatabase(ROOT / "data/database/conhecimento.db")
@@ -694,3 +696,27 @@ def test_trap_numbers_match_the_book(catalogo):
             assert m.nivel_maximo == maximo
             assert (f"+{m.ataque}", f"{m.cd_minima}-{m.cd_maxima}") == (ataque, cds)
             assert f"{m.media} ({m.dano})" == dano
+
+
+def test_settlement_sizes_match_the_book(catalogo):
+    lido = {
+        nome: (pessoas, int(valor.split(" ")[0].replace(".", "")))
+        for nome, pessoas, valor in _named_table("Assentamentos por Tamanho")
+    }
+    assert lido == lugares.ASSENTAMENTOS
+
+
+@pytest.mark.parametrize("tipo", ["aventura", "assentamento", "taverna", "masmorra"])
+def test_generators_find_every_table(catalogo, sorteaveis, tipo):
+    geradores = GeradorService(SorteioService(sorteaveis, catalogo))
+    for nivel in (1, 5, 11, 17):
+        for _ in range(10):
+            result = geradores.generate(Gerar(tipo=tipo, nivel=nivel))
+            assert all(item.texto and item.ref.livro for item in result.sugestoes)
+
+
+def test_table_page_is_where_the_title_is(sorteaveis):
+    paginas = {summary.titulo: summary.ref.pagina for summary, _ in sorteaveis.values()}
+    assert paginas["Traços Definidores"] == 58
+    assert paginas["Nomes de Tavernas"] == 59
+    assert paginas["Situações de Aventura dos Níveis 1 a 4"] == 107

@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from app.core.errors import ConflictError, NotFoundError
 from app.core.knowledge import KnowledgeDatabase
-from app.models.conhecimento import Secao
+from app.models.conhecimento import Pagina, Secao
 from app.rules_engine import improviso, tesouro
 from app.rules_engine.base import Ref, normalizar
 from app.rules_engine.catalogo import Catalogo
@@ -140,6 +140,15 @@ class SorteioService:
         text = self._draw(self._titled(titulo)[1])[0].texto
         return text, self._item_key(text) if " — " in titulo else None
 
+    # Geradores
+
+    def roll(self, lados: int) -> int:
+        return self._die(lados)
+
+    def pick(self, titulo: str, *, per_column: bool = False) -> tuple[str, TabelaResumo]:
+        summary, table = self._titled(titulo)
+        return " ".join(r.texto for r in self._draw(table, per_column=per_column)), summary
+
     # Apoio
 
     def _find(self, tabela_id: str) -> tuple[TabelaResumo, Tabela]:
@@ -179,8 +188,8 @@ class SorteioService:
         return results
 
     def _simple(self, label: str, titulo: str) -> tuple[str, str, list[TabelaResumo]]:
-        summary, table = self._titled(titulo)
-        return label, self._draw(table)[0].texto, [summary]
+        text, summary = self.pick(titulo)
+        return label, text, [summary]
 
     def _name(self) -> tuple[str, str, list[TabelaResumo]]:
         tables = [item for item in self._tables.values() if NOMES.match(item[0].titulo)]
@@ -256,13 +265,30 @@ def _range(item: Entrada) -> str:
 
 
 def _read(books) -> Iterator[tuple[TabelaResumo, Tabela]]:
+    pages: dict[tuple[str, int], str] = {
+        (row.livro_codigo, row.pagina_impressa): _letters(row.texto)
+        for row in books.execute(select(Pagina.livro_codigo, Pagina.pagina_impressa, Pagina.texto))
+    }
     rows = books.execute(
-        select(Secao.id, Secao.livro_codigo, Secao.titulo, Secao.pagina_impressa, Secao.blocos)
+        select(Secao.id, Secao.livro_codigo, Secao.titulo, Secao.pagina_impressa,
+               Secao.blocos)
         .where(Secao.pagina_impressa.is_not(None))
         .order_by(Secao.livro_codigo, Secao.ordem)
-    )
-    for row in rows:
+    ).all()  # fmt: skip
+    for row, following in zip(rows, [*rows[1:], None], strict=True):
+        # A tabela pode estar depois do fim do texto da seção, até onde começa a próxima.
+        same_book = following is not None and following.livro_codigo == row.livro_codigo
+        last = following.pagina_impressa if same_book else row.pagina_impressa
         for index, block in enumerate(_tables(row.blocos)):
+            name = _letters(block["titulo"])
+            page = next(
+                (
+                    number
+                    for number in range(row.pagina_impressa, last + 1)
+                    if name and name in pages.get((row.livro_codigo, number), "")
+                ),
+                row.pagina_impressa,
+            )
             for table in montar(block["colunas"], block["linhas"]):
                 title = block["titulo"].rstrip("*") or row.titulo
                 if not block["titulo"] and index:
@@ -275,9 +301,14 @@ def _read(books) -> Iterator[tuple[TabelaResumo, Tabela]]:
                     secao=row.titulo,
                     dado=table.dado,
                     colunas=table.colunas,
-                    ref=Ref(row.livro_codigo, row.pagina_impressa),
+                    ref=Ref(row.livro_codigo, page),
                 )
                 yield summary, table
+
+
+def _letters(text: str) -> str:
+    """Só letras e números, para achar um título que o PDF quebrou em linhas."""
+    return re.sub(r"[^a-z0-9]", "", normalizar(text))
 
 
 def _tables(blocks: list[dict[str, Any]]) -> Iterator[dict[str, Any]]:

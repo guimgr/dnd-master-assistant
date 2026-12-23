@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { Button, CampoSalvo, Dialog, ErrorMessage, Field, Loading, Marca, Numero, Panel, Select } from '@/components/ui';
+import { PassarNoCalendario } from '@/features/calendario/PassarDias';
 import { usePersonagens } from '@/features/personagens/queries';
 import { api } from '@/services/api';
 import { formatNumber, formatSigned } from '@/services/formato';
@@ -23,6 +24,7 @@ export function ViagemPage() {
   const estagios = data.estado.estagios ?? [];
   const km = estagios.reduce((soma, item) => soma + item.distancia_km, 0);
   const dias = data.andamentos.reduce((soma, item) => soma + item.dias, 0);
+  const ultimo = estagios.findLastIndex(({ concluido }) => concluido);
   return (
     <>
       <Cabecalho tipo="viagens" item={data} />
@@ -46,6 +48,14 @@ export function ViagemPage() {
         <div className="space-y-6">
           <Grupo viagem={data} />
           <Suprimentos viagem={data} />
+          {data.campanha_id && ultimo >= 0 && (
+            <PassarNoCalendario
+              key={ultimo}
+              campanhaId={data.campanha_id}
+              dias={data.andamentos[ultimo]!.dias}
+              motivo={`Viagem “${data.nome}”, estágio ${ultimo + 1}`.slice(0, 120)}
+            />
+          )}
         </div>
       </div>
     </>

@@ -76,6 +76,36 @@ class PnjGerado(BaseModel):
     sugestoes: list[SugestaoPnj]
 
 
+class Gerar(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tipo: Literal["aventura", "assentamento", "taverna", "masmorra"]
+    # Aventura: nível dos personagens.
+    nivel: Annotated[int, Field(ge=1, le=20)] = 1
+    # Assentamento. Vazio, o aplicativo sorteia.
+    tamanho: Literal["Aldeia", "Vila", "Cidade"] | None = None
+    # Lojas do assentamento ou áreas da masmorra.
+    quantos: Annotated[int, Field(ge=1, le=12)] = 4
+    # Só estes campos, para jogar um de novo.
+    campos: Annotated[list[Annotated[str, Field(max_length=20)]], Field(max_length=30)] | None = (
+        None
+    )
+
+
+class Sugestao(BaseModel):
+    campo: str
+    rotulo: str
+    texto: str
+    ref: Ref
+    # O que não veio da tabela citada.
+    nota: str = ""
+
+
+class Gerado(BaseModel):
+    tipo: str
+    sugestoes: list[Sugestao]
+
+
 class GerarTesouro(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

@@ -2,6 +2,8 @@ from fastapi import APIRouter
 
 from app.api.dependencies import Sorteios
 from app.schemas.sorteio import (
+    Gerado,
+    Gerar,
     GerarPnj,
     GerarTesouro,
     Improviso,
@@ -12,6 +14,7 @@ from app.schemas.sorteio import (
     TabelaResumo,
     Tesouro,
 )
+from app.services.geradores import GeradorService
 from app.services.sorteios import quick_numbers
 
 # Nada daqui é gravado: a pessoa decide o que guardar.
@@ -36,6 +39,11 @@ def draw(data: Sortear, sorteios: Sorteios):
 @router.post("/pnj", response_model=PnjGerado)
 def generate_npc(data: GerarPnj, sorteios: Sorteios):
     return sorteios.npc(data)
+
+
+@router.post("/gerar", response_model=Gerado)
+def generate(data: Gerar, sorteios: Sorteios):
+    return GeradorService(sorteios).generate(data)
 
 
 @router.post("/tesouro", response_model=Tesouro)

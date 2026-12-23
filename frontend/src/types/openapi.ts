@@ -545,6 +545,97 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/campanhas/{campanha_id}/calendario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Calendario
+         * @description Vazio enquanto a campanha não tem um. Sem ano e período, abre no mês de hoje.
+         */
+        get: operations["get_calendario_api_campanhas__campanha_id__calendario_get"];
+        put?: never;
+        /** Create Calendario */
+        post: operations["create_calendario_api_campanhas__campanha_id__calendario_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Calendario */
+        patch: operations["update_calendario_api_campanhas__campanha_id__calendario_patch"];
+        trace?: never;
+    };
+    "/api/campanhas/{campanha_id}/calendario/estrutura": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Restructure Calendario */
+        put: operations["restructure_calendario_api_campanhas__campanha_id__calendario_estrutura_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/campanhas/{campanha_id}/calendario/avancar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Advance Calendario */
+        post: operations["advance_calendario_api_campanhas__campanha_id__calendario_avancar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/campanhas/{campanha_id}/calendario/marcos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Marco */
+        post: operations["add_marco_api_campanhas__campanha_id__calendario_marcos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/campanhas/{campanha_id}/calendario/marcos/{marco_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Marco */
+        put: operations["update_marco_api_campanhas__campanha_id__calendario_marcos__marco_id__put"];
+        post?: never;
+        /** Remove Marco */
+        delete: operations["remove_marco_api_campanhas__campanha_id__calendario_marcos__marco_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/campanhas": {
         parameters: {
             query?: never;
@@ -1531,6 +1622,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/sorteios/gerar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_sorteios_gerar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/sorteios/tesouro": {
         parameters: {
             query?: never;
@@ -2040,6 +2148,16 @@ export interface components {
             /** Proficiente */
             proficiente: boolean;
         };
+        /** Avancar */
+        Avancar: {
+            /** Dias */
+            dias: number;
+            /**
+             * Motivo
+             * @default
+             */
+            motivo: string;
+        };
         /**
          * AvulsoNoCombate
          * @description Alguém que só existe neste combate.
@@ -2366,6 +2484,88 @@ export interface components {
             pendencias: components["schemas"]["Pendencia"][];
             /** Inspiracao No Descanso */
             inspiracao_no_descanso: boolean;
+        };
+        /** Calendario */
+        Calendario: {
+            /** Nome */
+            nome: string;
+            /** Origem */
+            origem: string;
+            /** Periodos */
+            periodos: components["schemas"]["Periodo"][];
+            /** Semana */
+            semana: string[];
+            /** Estacoes */
+            estacoes?: components["schemas"]["Estacao"][];
+            /** Luas */
+            luas?: components["schemas"]["Lua"][];
+            /**
+             * Hoje
+             * @default 0
+             */
+            hoje: number;
+            /**
+             * Visivel
+             * @default false
+             */
+            visivel: boolean;
+            /** Marcos */
+            marcos?: components["schemas"]["Marco"][];
+            /** Registro */
+            registro?: components["schemas"]["Passagem"][];
+        };
+        /** CalendarioCriar */
+        CalendarioCriar: {
+            /**
+             * Modelo
+             * @enum {string}
+             */
+            modelo: "greyhawk" | "comum";
+            /**
+             * Ano
+             * @default 1
+             */
+            ano: number;
+        };
+        /** CalendarioDetalhe */
+        CalendarioDetalhe: {
+            /** Campanha Id */
+            campanha_id: string;
+            calendario: components["schemas"]["Calendario"];
+            hoje: components["schemas"]["DiaVisto"];
+            mes: components["schemas"]["MesVisto"];
+            /** Marcos */
+            marcos: components["schemas"]["MarcoVisto"][];
+            /** Proximos */
+            proximos: components["schemas"]["Ocorrencia"][];
+            /** Aconteceu */
+            aconteceu: components["schemas"]["Ocorrencia"][];
+            /** Registro */
+            registro: components["schemas"]["PassagemVista"][];
+            /** Luas Cheias */
+            luas_cheias: (components["schemas"]["Data"] | null)[];
+            ref: components["schemas"]["Ref"];
+        };
+        /**
+         * CalendarioEditar
+         * @description Campos ausentes não são alterados.
+         */
+        CalendarioEditar: {
+            hoje?: components["schemas"]["DataPedida"] | null;
+            /** Visivel */
+            visivel?: boolean | null;
+        };
+        /**
+         * CalendarioVisivel
+         * @description Para os jogadores. A data só vem quando o mestre a mostra.
+         */
+        CalendarioVisivel: {
+            /** Hoje */
+            hoje: string | null;
+            /** Estacao */
+            estacao: string | null;
+            /** Marcos */
+            marcos: string[];
         };
         /** CampanhaCriar */
         CampanhaCriar: {
@@ -3380,6 +3580,24 @@ export interface components {
              */
             critico: boolean;
         };
+        /** Data */
+        Data: {
+            /** Ano */
+            ano: number;
+            /** Periodo */
+            periodo: number;
+            /** Numero */
+            numero: number;
+        };
+        /** DataPedida */
+        DataPedida: {
+            /** Ano */
+            ano: number;
+            /** Periodo */
+            periodo: number;
+            /** Numero */
+            numero: number;
+        };
         /** Defensor */
         "Defensor-Input": {
             /** Id */
@@ -3455,6 +3673,31 @@ export interface components {
              * @enum {string}
              */
             para: "antes" | "depois";
+        };
+        /** DiaDoMes */
+        DiaDoMes: {
+            /** Dia */
+            dia: number;
+            /** Numero */
+            numero: number;
+            /** Marcos */
+            marcos: string[];
+            /** Luas */
+            luas: components["schemas"]["FaseDaLua"][];
+        };
+        /** DiaVisto */
+        DiaVisto: {
+            /** Dia */
+            dia: number;
+            data: components["schemas"]["Data"];
+            /** Texto */
+            texto: string;
+            /** Semana */
+            semana: string | null;
+            /** Estacao */
+            estacao: string | null;
+            /** Luas */
+            luas: components["schemas"]["FaseDaLua"][];
         };
         /** Dificuldade */
         Dificuldade: {
@@ -3793,6 +4036,30 @@ export interface components {
             /** Id */
             id: string;
         };
+        /** Estacao */
+        Estacao: {
+            /** Nome */
+            nome: string;
+            /** Periodo */
+            periodo: number;
+            /**
+             * Dia
+             * @default 1
+             */
+            dia: number;
+        };
+        /** EstacaoPedida */
+        EstacaoPedida: {
+            /** Nome */
+            nome: string;
+            /** Periodo */
+            periodo: number;
+            /**
+             * Dia
+             * @default 1
+             */
+            dia: number;
+        };
         /** EstadoDados */
         EstadoDados: {
             /** Pv Atual */
@@ -4001,6 +4268,28 @@ export interface components {
             /** Concluido */
             concluido?: boolean | null;
         };
+        /**
+         * Estrutura
+         * @description O calendário inteiro, como a mesa quer. As datas marcadas continuam.
+         */
+        Estrutura: {
+            /** Nome */
+            nome: string;
+            /** Periodos */
+            periodos: components["schemas"]["PeriodoPedido"][];
+            /** Semana */
+            semana: string[];
+            /**
+             * Estacoes
+             * @default []
+             */
+            estacoes: components["schemas"]["EstacaoPedida"][];
+            /**
+             * Luas
+             * @default []
+             */
+            luas: components["schemas"]["LuaPedida"][];
+        };
         /** Evento */
         Evento: {
             /** Nome */
@@ -4062,6 +4351,13 @@ export interface components {
             superficial: string;
             /** Mortal */
             mortal: string;
+        };
+        /** FaseDaLua */
+        FaseDaLua: {
+            /** Nome */
+            nome: string;
+            /** Fase */
+            fase: string | null;
         };
         /** FichaDados */
         FichaDados: {
@@ -4276,6 +4572,35 @@ export interface components {
             nome: string;
             /** Gasto */
             gasto: number;
+        };
+        /** Gerado */
+        Gerado: {
+            /** Tipo */
+            tipo: string;
+            /** Sugestoes */
+            sugestoes: components["schemas"]["Sugestao"][];
+        };
+        /** Gerar */
+        Gerar: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "aventura" | "assentamento" | "taverna" | "masmorra";
+            /**
+             * Nivel
+             * @default 1
+             */
+            nivel: number;
+            /** Tamanho */
+            tamanho?: ("Aldeia" | "Vila" | "Cidade") | null;
+            /**
+             * Quantos
+             * @default 4
+             */
+            quantos: number;
+            /** Campos */
+            campos?: string[] | null;
         };
         /** GerarPnj */
         GerarPnj: {
@@ -4762,6 +5087,23 @@ export interface components {
             /** Ofertas */
             ofertas: components["schemas"]["Oferta"][];
         };
+        /** Lua */
+        Lua: {
+            /** Nome */
+            nome: string;
+            /** Ciclo */
+            ciclo: number;
+            /** Cheia */
+            cheia?: number | null;
+        };
+        /** LuaPedida */
+        LuaPedida: {
+            /** Nome */
+            nome: string;
+            /** Ciclo */
+            ciclo: number;
+            cheia?: components["schemas"]["DataPedida"] | null;
+        };
         /** MagiaFicha */
         MagiaFicha: {
             /** Nome */
@@ -4808,6 +5150,88 @@ export interface components {
             /** Rejeitado */
             rejeitado: boolean;
         };
+        /**
+         * Marco
+         * @description Uma data marcada: festival, prazo, chegada de uma tropa.
+         */
+        Marco: {
+            /** Id */
+            id: string;
+            /** Titulo */
+            titulo: string;
+            /** Dia */
+            dia: number;
+            /**
+             * Duracao
+             * @default 1
+             */
+            duracao: number;
+            /**
+             * Repete
+             * @default nunca
+             */
+            repete: string;
+            /**
+             * A Cada
+             * @default 0
+             */
+            a_cada: number;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+            /**
+             * Visivel
+             * @default false
+             */
+            visivel: boolean;
+            /** Entidade Id */
+            entidade_id?: string | null;
+        };
+        /** MarcoPedido */
+        MarcoPedido: {
+            /** Titulo */
+            titulo: string;
+            data: components["schemas"]["DataPedida"];
+            /**
+             * Duracao
+             * @default 1
+             */
+            duracao: number;
+            /**
+             * Repete
+             * @default nunca
+             * @enum {string}
+             */
+            repete: "nunca" | "ano" | "dias";
+            /**
+             * A Cada
+             * @default 0
+             */
+            a_cada: number;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+            /**
+             * Visivel
+             * @default false
+             */
+            visivel: boolean;
+            /** Entidade Id */
+            entidade_id?: string | null;
+        };
+        /** MarcoVisto */
+        MarcoVisto: {
+            marco: components["schemas"]["Marco"];
+            data: components["schemas"]["Data"];
+            /** Texto */
+            texto: string;
+            /** Entidade */
+            entidade: string | null;
+        };
         /** Medida */
         Medida: {
             /** Nivel Minimo */
@@ -4826,6 +5250,21 @@ export interface components {
             dano: string;
             /** Media */
             media: number;
+        };
+        /** MesVisto */
+        MesVisto: {
+            /** Ano */
+            ano: number;
+            /** Periodo */
+            periodo: number;
+            /** Nome */
+            nome: string;
+            /** Festival */
+            festival: boolean;
+            /** Comeca Em */
+            comeca_em: number | null;
+            /** Dias */
+            dias: components["schemas"]["DiaDoMes"][];
         };
         /** Moedas */
         Moedas: {
@@ -4943,6 +5382,19 @@ export interface components {
              * @default 0
              */
             quadrados: number;
+        };
+        /** Ocorrencia */
+        Ocorrencia: {
+            /** Marco Id */
+            marco_id: string;
+            /** Titulo */
+            titulo: string;
+            /** Dia */
+            dia: number;
+            /** Texto */
+            texto: string;
+            /** Faltam */
+            faltam: number;
         };
         /** Oferta */
         Oferta: {
@@ -5122,6 +5574,27 @@ export interface components {
             valor: number;
             ref?: components["schemas"]["Ref"] | null;
         };
+        /** Passagem */
+        Passagem: {
+            /** Dia */
+            dia: number;
+            /** Dias */
+            dias: number;
+            /**
+             * Motivo
+             * @default
+             */
+            motivo: string;
+        };
+        /** PassagemVista */
+        PassagemVista: {
+            /** Texto */
+            texto: string;
+            /** Dias */
+            dias: number;
+            /** Motivo */
+            motivo: string;
+        };
         /** PassarTurno */
         PassarTurno: {
             /**
@@ -5186,6 +5659,33 @@ export interface components {
             /** Construir */
             construir: components["schemas"]["Medida"][];
             ref_construir: components["schemas"]["Ref"];
+        };
+        /**
+         * Periodo
+         * @description Um mês, ou um festival que fica fora dos meses e dos dias da semana.
+         */
+        Periodo: {
+            /** Nome */
+            nome: string;
+            /** Dias */
+            dias: number;
+            /**
+             * Festival
+             * @default false
+             */
+            festival: boolean;
+        };
+        /** PeriodoPedido */
+        PeriodoPedido: {
+            /** Nome */
+            nome: string;
+            /** Dias */
+            dias: number;
+            /**
+             * Festival
+             * @default false
+             */
+            festival: boolean;
         };
         /** Perseguicao */
         Perseguicao: {
@@ -6030,6 +6530,21 @@ export interface components {
             /** Resultados */
             resultados: components["schemas"]["ResultadoSorteio"][];
         };
+        /** Sugestao */
+        Sugestao: {
+            /** Campo */
+            campo: string;
+            /** Rotulo */
+            rotulo: string;
+            /** Texto */
+            texto: string;
+            ref: components["schemas"]["Ref"];
+            /**
+             * Nota
+             * @default
+             */
+            nota: string;
+        };
         /** SugestaoPnj */
         SugestaoPnj: {
             /**
@@ -6503,6 +7018,7 @@ export interface components {
             relacoes: components["schemas"]["RelacaoVisivel"][];
             /** Sessoes */
             sessoes: components["schemas"]["SessaoVisivel"][];
+            calendario: components["schemas"]["CalendarioVisivel"] | null;
         };
     };
     responses: never;
@@ -7728,6 +8244,283 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_calendario_api_campanhas__campanha_id__calendario_get: {
+        parameters: {
+            query?: {
+                ano?: number | null;
+                periodo?: number | null;
+            };
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_calendario_api_campanhas__campanha_id__calendario_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarioCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_calendario_api_campanhas__campanha_id__calendario_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarioEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restructure_calendario_api_campanhas__campanha_id__calendario_estrutura_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Estrutura"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    advance_calendario_api_campanhas__campanha_id__calendario_avancar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Avancar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_marco_api_campanhas__campanha_id__calendario_marcos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarcoPedido"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_marco_api_campanhas__campanha_id__calendario_marcos__marco_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+                marco_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarcoPedido"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_marco_api_campanhas__campanha_id__calendario_marcos__marco_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+                marco_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarioDetalhe"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -10280,6 +11073,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PnjGerado"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_api_sorteios_gerar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Gerar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Gerado"];
                 };
             };
             /** @description Validation Error */

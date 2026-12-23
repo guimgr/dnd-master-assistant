@@ -187,3 +187,11 @@ A posição na perseguição é um número em uma linha, contado do ponto de par
 Armadilhas criadas pela mesa ficam em `homebrew`, como os itens. A tabela da p. 55 sugere os números, e a pessoa pode mudar todos.
 
 Na interface, as edições de uma mesma viagem, perseguição ou bastião são enviadas uma de cada vez. Duas juntas gravariam o estado inteiro uma por cima da outra.
+
+### D-36. Calendário com dias contados e geradores só com o livro
+
+Cada dia é um número contado desde o ano 0, e a data é calculada a partir dele. Somar dias, repetir datas e achar a fase da lua viram contas simples. Quando a mesa muda o tamanho de um mês, as datas são convertidas para continuar no mesmo dia do mês.
+
+O calendário comum não vem do livro e aparece assim na tela. Mudar qualquer parte do de Greyhawk também tira dele o selo do livro, menos dizer o dia da lua cheia.
+
+Os geradores juntam tabelas do Livro do Mestre e não completam o que falta. O livro não tem nomes de vilas nem mapa sorteado de masmorra, por isso o nome é escrito pela pessoa e o mapa não é desenhado.

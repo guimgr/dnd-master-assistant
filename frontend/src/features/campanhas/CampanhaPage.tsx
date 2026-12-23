@@ -5,6 +5,7 @@ import { Abas } from '@/components/Abas';
 import { Salvamento } from '@/components/Salvamento';
 import { Button, ConfirmDialog, ErrorMessage, Field, Loading, PageHeader, Panel } from '@/components/ui';
 import { useAutosave } from '@/hooks/useAutosave';
+import { Calendario } from '@/features/calendario/Calendario';
 import { ListaEntidades } from '@/features/mundo/ListaEntidades';
 import { VisaoDosJogadores } from '@/features/mundo/VisaoDosJogadores';
 import { ListaSessoes } from '@/features/sessoes/ListaSessoes';
@@ -25,6 +26,7 @@ const ABAS = [
   { id: 'geral', label: 'Dados gerais' },
   { id: 'mundo', label: 'Mundo' },
   { id: 'sessoes', label: 'Sessões' },
+  { id: 'calendario', label: 'Calendário' },
   { id: 'grupo', label: 'Grupo e combates' },
   { id: 'jogadores', label: 'Visão dos jogadores' },
 ];
@@ -40,6 +42,7 @@ function Campanha({ campanha }: { campanha: CampanhaDetalhe }) {
   const partes: Record<string, ReactNode> = {
     mundo: <ListaEntidades campanhaId={campanha.id} />,
     sessoes: <ListaSessoes campanhaId={campanha.id} />,
+    calendario: <Calendario campanhaId={campanha.id} />,
     grupo: <Grupo campanhaId={campanha.id} />,
     jogadores: <VisaoDosJogadores campanhaId={campanha.id} />,
   };

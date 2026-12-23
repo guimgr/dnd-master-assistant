@@ -138,6 +138,20 @@ Interpretações:
 - A Exaustão tira 2 por nível dos testes (Jogador, p. 368). O deslocamento só perde pelos níveis ganhos na perseguição, porque o da ficha já conta os anteriores.
 - Para dividir uma perseguição, crie duas.
 
+## Calendário e geradores
+
+| Regra | Onde | Página do Mestre |
+|---|---|---|
+| Ano de Greyhawk: meses, festivais, semana, estações e luas | `calendario.py` | 145-146 |
+| Assentamentos por tamanho e tipos de cômodo | `lugares.py` | 58 e 78 |
+
+Interpretações:
+
+- Os festivais ficam fora dos meses e não têm dia da semana. Assim cada mês de Greyhawk começa em Estelárdio, a primeira coluna da tabela.
+- No diagrama da p. 146, a troca de estação cai no meio de um mês. O aplicativo usa o dia 15.
+- Celene fica cheia nos quatro festivais. O livro não diz em que dia Luna fica cheia: a mesa informa.
+- O tipo de cômodo sai da lista da p. 78, e o tamanho do assentamento, quando não escolhido, também é sorteado. O livro não tem tabela para isso, e a tela avisa.
+
 ## O que não é calculado
 
 - A maior parte dos itens mágicos e a carga deles.

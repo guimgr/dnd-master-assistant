@@ -104,7 +104,7 @@ Os esquemas estão em `app/schemas/personagem.py` (D-26). Valores derivados, com
 
 Os personagens e combates apontam para a campanha. Visibilidade: `mestre` (padrão) ou `grupo`. Os campos de cada tipo e quais deles são públicos ficam em `CAMPOS`, em `app/schemas/entidade.py` (D-32).
 
-Ainda previstos: regras da casa por campanha, calendário e o que cada PNJ sabe com grau de certeza.
+Ainda previstos: regras da casa por campanha e o que cada PNJ sabe com grau de certeza.
 
 ### Encontros e combate
 
@@ -124,6 +124,14 @@ O estado do combate não é gravado: resulta dos eventos ativos (D-31). O evento
 | `bastiao_turno` | número, ordens, resultados e eventos do turno, custo, renda e anotações |
 
 O estado traz instalações com o trabalho em andamento, obras, defensores, depósito e muralha. O esquema é `Bastiao`, em `app/rules_engine/bastiao.py` (D-34).
+
+### Calendário
+
+| Tabela | Campos principais |
+|---|---|
+| `calendario` | campanha (uma só), `estado` (JSON) com meses, semana, estações, luas, data de hoje, datas marcadas e passagens de tempo |
+
+O esquema é `Calendario`, em `app/rules_engine/calendario.py` (D-36).
 
 ### Viagens e perseguições
 

@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import { Dices } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -8,7 +7,7 @@ import { EscolherCampanha } from '@/features/mundo/ListaEntidades';
 import { useCriarEntidade, useEditarQualquer } from '@/features/mundo/queries';
 import { api } from '@/services/api';
 import type { GerarPnj, PnjGerado } from '@/types';
-import { Oficial, SemTabela } from './Oficial';
+import { LinhaSorteada, Oficial, SemTabela } from './Oficial';
 
 type Alinhamento = PnjGerado['alinhamento'];
 const ALINHAMENTOS: Alinhamento[] = [
@@ -47,23 +46,16 @@ export function Pnj() {
           <>
             <dl className="divide-y divide-borda">
               {pnj.sugestoes.map(({ campo, rotulo, texto, fontes }) => (
-                <div key={campo} className="flex items-start justify-between gap-3 py-3">
-                  <div className="min-w-0">
-                    <dt className="text-sm text-suave">{rotulo}</dt>
-                    <dd className={`break-words ${campo === 'nome' ? 'text-xl' : ''}`}>{texto}</dd>
-                    <dd className="mt-1">
-                      <Oficial referencia={fontes[0]!.ref} />
-                    </dd>
-                  </div>
-                  <Button
-                    className="shrink-0 px-3"
-                    aria-label={`Jogar de novo: ${rotulo}`}
-                    disabled={gerar.isPending}
-                    onClick={() => gerar.mutate({ alinhamento: pnj.alinhamento, campos: [campo] })}
-                  >
-                    <Dices aria-hidden className="size-4" />
-                  </Button>
-                </div>
+                <LinhaSorteada
+                  key={campo}
+                  rotulo={rotulo}
+                  texto={texto}
+                  grande={campo === 'nome'}
+                  ocupado={gerar.isPending}
+                  onJogar={() => gerar.mutate({ alinhamento: pnj.alinhamento, campos: [campo] })}
+                >
+                  <Oficial referencia={fontes[0]!.ref} />
+                </LinhaSorteada>
               ))}
               <div className="py-3">
                 <dt className="text-sm text-suave">Alinhamento</dt>

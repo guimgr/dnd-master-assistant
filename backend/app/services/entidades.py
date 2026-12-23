@@ -27,6 +27,7 @@ from app.schemas.entidade import (
     Tipo,
     VisaoJogadores,
 )
+from app.services.calendarios import CalendarioService
 from app.services.personagens import PersonagemService
 from app.services.registro import active_campaign, apply_changes, record
 
@@ -202,6 +203,7 @@ class EntidadeService:
                 for item in self._relations(campanha_id, only_visible=True)
             ],
             sessoes=[SessaoVisivel(**row._mapping) for row in sessions],
+            calendario=CalendarioService(self._session).for_players(campanha_id),
         )  # fmt: skip
 
     # Apoio

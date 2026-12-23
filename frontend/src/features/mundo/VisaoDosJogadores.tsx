@@ -8,7 +8,7 @@ export function VisaoDosJogadores({ campanhaId }: { campanhaId: string }) {
   const { data, error, isPending, refetch } = useVisaoDosJogadores(campanhaId);
   if (isPending) return <Loading />;
   if (error) return <ErrorMessage error={error} onRetry={refetch} />;
-  const vazia = !data.entidades.length && !data.sessoes.length;
+  const vazia = !data.entidades.length && !data.sessoes.length && !data.calendario;
   return (
     <div className="space-y-8">
       {(data.cenario || data.descricao) && (
@@ -21,6 +21,16 @@ export function VisaoDosJogadores({ campanhaId }: { campanhaId: string }) {
           <p className="text-suave">
             Nada liberado ainda. Marque “Mostrar aos jogadores” em um PNJ, lugar, missão ou no resumo de uma sessão.
           </p>
+        </Panel>
+      )}
+      {data.calendario && (
+        <Panel title="Calendário">
+          {data.calendario.hoje && <p>Hoje: {[data.calendario.hoje, data.calendario.estacao].filter(Boolean).join(' · ')}</p>}
+          <ul className="mt-1 list-disc pl-5">
+            {data.calendario.marcos.map((marco) => (
+              <li key={marco}>{marco}</li>
+            ))}
+          </ul>
         </Panel>
       )}
       {data.sessoes.length > 0 && (

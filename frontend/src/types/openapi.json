@@ -1878,6 +1878,459 @@
         }
       }
     },
+    "/api/campanhas/{campanha_id}/calendario": {
+      "get": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Get Calendario",
+        "description": "Vazio enquanto a campanha não tem um. Sem ano e período, abre no mês de hoje.",
+        "operationId": "get_calendario_api_campanhas__campanha_id__calendario_get",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          },
+          {
+            "name": "ano",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 99999,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ano"
+            }
+          },
+          {
+            "name": "periodo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 59,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Periodo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CalendarioDetalhe"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Calendario Api Campanhas  Campanha Id  Calendario Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Create Calendario",
+        "operationId": "create_calendario_api_campanhas__campanha_id__calendario_post",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarioCriar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Update Calendario",
+        "operationId": "update_calendario_api_campanhas__campanha_id__calendario_patch",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarioEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}/calendario/estrutura": {
+      "put": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Restructure Calendario",
+        "operationId": "restructure_calendario_api_campanhas__campanha_id__calendario_estrutura_put",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Estrutura"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}/calendario/avancar": {
+      "post": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Advance Calendario",
+        "operationId": "advance_calendario_api_campanhas__campanha_id__calendario_avancar_post",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Avancar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}/calendario/marcos": {
+      "post": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Add Marco",
+        "operationId": "add_marco_api_campanhas__campanha_id__calendario_marcos_post",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarcoPedido"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}/calendario/marcos/{marco_id}": {
+      "put": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Update Marco",
+        "operationId": "update_marco_api_campanhas__campanha_id__calendario_marcos__marco_id__put",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          },
+          {
+            "name": "marco_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Marco Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarcoPedido"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "calendario"
+        ],
+        "summary": "Remove Marco",
+        "operationId": "remove_marco_api_campanhas__campanha_id__calendario_marcos__marco_id__delete",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          },
+          {
+            "name": "marco_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Marco Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarioDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/campanhas": {
       "get": {
         "tags": [
@@ -5521,6 +5974,47 @@
         }
       }
     },
+    "/api/sorteios/gerar": {
+      "post": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "Generate",
+        "operationId": "generate_api_sorteios_gerar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Gerar"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gerado"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/sorteios/tesouro": {
       "post": {
         "tags": [
@@ -6982,6 +7476,28 @@
         ],
         "title": "AtributoFicha"
       },
+      "Avancar": {
+        "properties": {
+          "dias": {
+            "type": "integer",
+            "maximum": 36500.0,
+            "minimum": -36500.0,
+            "title": "Dias"
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Motivo",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dias"
+        ],
+        "title": "Avancar"
+      },
       "AvulsoNoCombate": {
         "properties": {
           "dados": {
@@ -7939,6 +8455,249 @@
           "inspiracao_no_descanso"
         ],
         "title": "Calculo"
+      },
+      "Calendario": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "origem": {
+            "type": "string",
+            "title": "Origem"
+          },
+          "periodos": {
+            "items": {
+              "$ref": "#/components/schemas/Periodo"
+            },
+            "type": "array",
+            "title": "Periodos"
+          },
+          "semana": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Semana"
+          },
+          "estacoes": {
+            "items": {
+              "$ref": "#/components/schemas/Estacao"
+            },
+            "type": "array",
+            "title": "Estacoes"
+          },
+          "luas": {
+            "items": {
+              "$ref": "#/components/schemas/Lua"
+            },
+            "type": "array",
+            "title": "Luas"
+          },
+          "hoje": {
+            "type": "integer",
+            "title": "Hoje",
+            "default": 0
+          },
+          "visivel": {
+            "type": "boolean",
+            "title": "Visivel",
+            "default": false
+          },
+          "marcos": {
+            "items": {
+              "$ref": "#/components/schemas/Marco"
+            },
+            "type": "array",
+            "title": "Marcos"
+          },
+          "registro": {
+            "items": {
+              "$ref": "#/components/schemas/Passagem"
+            },
+            "type": "array",
+            "title": "Registro"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "origem",
+          "periodos",
+          "semana"
+        ],
+        "title": "Calendario"
+      },
+      "CalendarioCriar": {
+        "properties": {
+          "modelo": {
+            "type": "string",
+            "enum": [
+              "greyhawk",
+              "comum"
+            ],
+            "title": "Modelo"
+          },
+          "ano": {
+            "type": "integer",
+            "maximum": 99999.0,
+            "minimum": 0.0,
+            "title": "Ano",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "modelo"
+        ],
+        "title": "CalendarioCriar"
+      },
+      "CalendarioDetalhe": {
+        "properties": {
+          "campanha_id": {
+            "type": "string",
+            "title": "Campanha Id"
+          },
+          "calendario": {
+            "$ref": "#/components/schemas/Calendario"
+          },
+          "hoje": {
+            "$ref": "#/components/schemas/DiaVisto"
+          },
+          "mes": {
+            "$ref": "#/components/schemas/MesVisto"
+          },
+          "marcos": {
+            "items": {
+              "$ref": "#/components/schemas/MarcoVisto"
+            },
+            "type": "array",
+            "title": "Marcos"
+          },
+          "proximos": {
+            "items": {
+              "$ref": "#/components/schemas/Ocorrencia"
+            },
+            "type": "array",
+            "title": "Proximos"
+          },
+          "aconteceu": {
+            "items": {
+              "$ref": "#/components/schemas/Ocorrencia"
+            },
+            "type": "array",
+            "title": "Aconteceu"
+          },
+          "registro": {
+            "items": {
+              "$ref": "#/components/schemas/PassagemVista"
+            },
+            "type": "array",
+            "title": "Registro"
+          },
+          "luas_cheias": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Data"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Luas Cheias"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campanha_id",
+          "calendario",
+          "hoje",
+          "mes",
+          "marcos",
+          "proximos",
+          "aconteceu",
+          "registro",
+          "luas_cheias",
+          "ref"
+        ],
+        "title": "CalendarioDetalhe"
+      },
+      "CalendarioEditar": {
+        "properties": {
+          "hoje": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DataPedida"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visivel": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visivel"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CalendarioEditar",
+        "description": "Campos ausentes não são alterados."
+      },
+      "CalendarioVisivel": {
+        "properties": {
+          "hoje": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hoje"
+          },
+          "estacao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estacao"
+          },
+          "marcos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Marcos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hoje",
+          "estacao",
+          "marcos"
+        ],
+        "title": "CalendarioVisivel",
+        "description": "Para os jogadores. A data só vem quando o mestre a mostra."
       },
       "CampanhaCriar": {
         "properties": {
@@ -10076,6 +10835,59 @@
         ],
         "title": "Dano"
       },
+      "Data": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "title": "Ano"
+          },
+          "periodo": {
+            "type": "integer",
+            "title": "Periodo"
+          },
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ano",
+          "periodo",
+          "numero"
+        ],
+        "title": "Data"
+      },
+      "DataPedida": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "maximum": 99999.0,
+            "minimum": 0.0,
+            "title": "Ano"
+          },
+          "periodo": {
+            "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
+            "title": "Periodo"
+          },
+          "numero": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 1.0,
+            "title": "Numero"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano",
+          "periodo",
+          "numero"
+        ],
+        "title": "DataPedida"
+      },
       "Defensor-Input": {
         "properties": {
           "id": {
@@ -10222,6 +11034,94 @@
           "para"
         ],
         "title": "Desempatar"
+      },
+      "DiaDoMes": {
+        "properties": {
+          "dia": {
+            "type": "integer",
+            "title": "Dia"
+          },
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "marcos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Marcos"
+          },
+          "luas": {
+            "items": {
+              "$ref": "#/components/schemas/FaseDaLua"
+            },
+            "type": "array",
+            "title": "Luas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dia",
+          "numero",
+          "marcos",
+          "luas"
+        ],
+        "title": "DiaDoMes"
+      },
+      "DiaVisto": {
+        "properties": {
+          "dia": {
+            "type": "integer",
+            "title": "Dia"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Data"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "semana": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semana"
+          },
+          "estacao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estacao"
+          },
+          "luas": {
+            "items": {
+              "$ref": "#/components/schemas/FaseDaLua"
+            },
+            "type": "array",
+            "title": "Luas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dia",
+          "data",
+          "texto",
+          "semana",
+          "estacao",
+          "luas"
+        ],
+        "title": "DiaVisto"
       },
       "Dificuldade": {
         "properties": {
@@ -11158,6 +12058,59 @@
         ],
         "title": "Estabilizar"
       },
+      "Estacao": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "periodo": {
+            "type": "integer",
+            "title": "Periodo"
+          },
+          "dia": {
+            "type": "integer",
+            "title": "Dia",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "periodo"
+        ],
+        "title": "Estacao"
+      },
+      "EstacaoPedida": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "periodo": {
+            "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
+            "title": "Periodo"
+          },
+          "dia": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 1.0,
+            "title": "Dia",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "periodo"
+        ],
+        "title": "EstacaoPedida"
+      },
       "EstadoDados": {
         "properties": {
           "pv_atual": {
@@ -11662,6 +12615,62 @@
         "type": "object",
         "title": "EstagioEditar"
       },
+      "Estrutura": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "periodos": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodoPedido"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Periodos"
+          },
+          "semana": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Semana"
+          },
+          "estacoes": {
+            "items": {
+              "$ref": "#/components/schemas/EstacaoPedida"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Estacoes",
+            "default": []
+          },
+          "luas": {
+            "items": {
+              "$ref": "#/components/schemas/LuaPedida"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Luas",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "periodos",
+          "semana"
+        ],
+        "title": "Estrutura",
+        "description": "O calendário inteiro, como a mesa quer. As datas marcadas continuam."
+      },
       "Evento": {
         "properties": {
           "nome": {
@@ -11814,6 +12823,31 @@
           "mortal"
         ],
         "title": "FaixaDano"
+      },
+      "FaseDaLua": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "fase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fase"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "fase"
+        ],
+        "title": "FaseDaLua"
       },
       "FichaDados": {
         "properties": {
@@ -12283,6 +13317,93 @@
           "gasto"
         ],
         "title": "GastarContador"
+      },
+      "Gerado": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "sugestoes": {
+            "items": {
+              "$ref": "#/components/schemas/Sugestao"
+            },
+            "type": "array",
+            "title": "Sugestoes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "sugestoes"
+        ],
+        "title": "Gerado"
+      },
+      "Gerar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "aventura",
+              "assentamento",
+              "taverna",
+              "masmorra"
+            ],
+            "title": "Tipo"
+          },
+          "nivel": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Nivel",
+            "default": 1
+          },
+          "tamanho": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Aldeia",
+                  "Vila",
+                  "Cidade"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tamanho"
+          },
+          "quantos": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Quantos",
+            "default": 4
+          },
+          "campos": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "type": "array",
+                "maxItems": 30
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "Gerar"
       },
       "GerarPnj": {
         "properties": {
@@ -13486,6 +14607,68 @@
         ],
         "title": "LojaLista"
       },
+      "Lua": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "ciclo": {
+            "type": "integer",
+            "title": "Ciclo"
+          },
+          "cheia": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheia"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "ciclo"
+        ],
+        "title": "Lua"
+      },
+      "LuaPedida": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "ciclo": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 2.0,
+            "title": "Ciclo"
+          },
+          "cheia": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DataPedida"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "ciclo"
+        ],
+        "title": "LuaPedida"
+      },
       "MagiaFicha": {
         "properties": {
           "nome": {
@@ -13632,6 +14815,166 @@
         ],
         "title": "MagiaLista"
       },
+      "Marco": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "dia": {
+            "type": "integer",
+            "title": "Dia"
+          },
+          "duracao": {
+            "type": "integer",
+            "title": "Duracao",
+            "default": 1
+          },
+          "repete": {
+            "type": "string",
+            "title": "Repete",
+            "default": "nunca"
+          },
+          "a_cada": {
+            "type": "integer",
+            "title": "A Cada",
+            "default": 0
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          },
+          "visivel": {
+            "type": "boolean",
+            "title": "Visivel",
+            "default": false
+          },
+          "entidade_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entidade Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titulo",
+          "dia"
+        ],
+        "title": "Marco",
+        "description": "Uma data marcada: festival, prazo, chegada de uma tropa."
+      },
+      "MarcoPedido": {
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Titulo"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DataPedida"
+          },
+          "duracao": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 1.0,
+            "title": "Duracao",
+            "default": 1
+          },
+          "repete": {
+            "type": "string",
+            "enum": [
+              "nunca",
+              "ano",
+              "dias"
+            ],
+            "title": "Repete",
+            "default": "nunca"
+          },
+          "a_cada": {
+            "type": "integer",
+            "maximum": 36500.0,
+            "minimum": 0.0,
+            "title": "A Cada",
+            "default": 0
+          },
+          "notas": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Notas",
+            "default": ""
+          },
+          "visivel": {
+            "type": "boolean",
+            "title": "Visivel",
+            "default": false
+          },
+          "entidade_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entidade Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titulo",
+          "data"
+        ],
+        "title": "MarcoPedido"
+      },
+      "MarcoVisto": {
+        "properties": {
+          "marco": {
+            "$ref": "#/components/schemas/Marco"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Data"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "entidade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entidade"
+          }
+        },
+        "type": "object",
+        "required": [
+          "marco",
+          "data",
+          "texto",
+          "entidade"
+        ],
+        "title": "MarcoVisto"
+      },
       "Medida": {
         "properties": {
           "nivel_minimo": {
@@ -13679,6 +15022,54 @@
           "media"
         ],
         "title": "Medida"
+      },
+      "MesVisto": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "title": "Ano"
+          },
+          "periodo": {
+            "type": "integer",
+            "title": "Periodo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "festival": {
+            "type": "boolean",
+            "title": "Festival"
+          },
+          "comeca_em": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comeca Em"
+          },
+          "dias": {
+            "items": {
+              "$ref": "#/components/schemas/DiaDoMes"
+            },
+            "type": "array",
+            "title": "Dias"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ano",
+          "periodo",
+          "nome",
+          "festival",
+          "comeca_em",
+          "dias"
+        ],
+        "title": "MesVisto"
       },
       "Moedas": {
         "properties": {
@@ -13930,6 +15321,39 @@
           "faltam"
         ],
         "title": "Obra"
+      },
+      "Ocorrencia": {
+        "properties": {
+          "marco_id": {
+            "type": "string",
+            "title": "Marco Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "dia": {
+            "type": "integer",
+            "title": "Dia"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "faltam": {
+            "type": "integer",
+            "title": "Faltam"
+          }
+        },
+        "type": "object",
+        "required": [
+          "marco_id",
+          "titulo",
+          "dia",
+          "texto",
+          "faltam"
+        ],
+        "title": "Ocorrencia"
       },
       "Oferta": {
         "properties": {
@@ -14390,6 +15814,52 @@
         "title": "Parcela",
         "description": "Um pedaço de um número da ficha. Sem referência quando não vem de um livro."
       },
+      "Passagem": {
+        "properties": {
+          "dia": {
+            "type": "integer",
+            "title": "Dia"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "dia",
+          "dias"
+        ],
+        "title": "Passagem"
+      },
+      "PassagemVista": {
+        "properties": {
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "texto",
+          "dias",
+          "motivo"
+        ],
+        "title": "PassagemVista"
+      },
       "PassarTurno": {
         "properties": {
           "tipo": {
@@ -14546,6 +16016,58 @@
           "ref_construir"
         ],
         "title": "PerigosLista"
+      },
+      "Periodo": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "festival": {
+            "type": "boolean",
+            "title": "Festival",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "dias"
+        ],
+        "title": "Periodo",
+        "description": "Um mês, ou um festival que fica fora dos meses e dos dias da semana."
+      },
+      "PeriodoPedido": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "dias": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 1.0,
+            "title": "Dias"
+          },
+          "festival": {
+            "type": "boolean",
+            "title": "Festival",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "dias"
+        ],
+        "title": "PeriodoPedido"
       },
       "Perseguicao": {
         "properties": {
@@ -16632,6 +18154,38 @@
         ],
         "title": "Sorteio"
       },
+      "Sugestao": {
+        "properties": {
+          "campo": {
+            "type": "string",
+            "title": "Campo"
+          },
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "nota": {
+            "type": "string",
+            "title": "Nota",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "campo",
+          "rotulo",
+          "texto",
+          "ref"
+        ],
+        "title": "Sugestao"
+      },
       "SugestaoPnj": {
         "properties": {
           "campo": {
@@ -17829,6 +19383,16 @@
             },
             "type": "array",
             "title": "Sessoes"
+          },
+          "calendario": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CalendarioVisivel"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -17838,7 +19402,8 @@
           "descricao",
           "entidades",
           "relacoes",
-          "sessoes"
+          "sessoes",
+          "calendario"
         ],
         "title": "VisaoJogadores"
       }

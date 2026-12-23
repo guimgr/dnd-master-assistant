@@ -9,6 +9,7 @@ from app.services.armadilhas import ArmadilhaService
 from app.services.backups import BackupService
 from app.services.bastioes import BastiaoService
 from app.services.biblioteca import BibliotecaService
+from app.services.calendarios import CalendarioService
 from app.services.campanhas import CampanhaService
 from app.services.combates import CombateService
 from app.services.criaturas import CriaturaService
@@ -101,6 +102,12 @@ def get_itens_proprios(
     return ItemProprioService(session, catalogo, personagens)
 
 
+def get_calendarios(
+    session: Annotated[Session, Depends(get_session, scope="function")],
+) -> CalendarioService:
+    return CalendarioService(session)
+
+
 def get_viagens(
     session: Annotated[Session, Depends(get_session, scope="function")],
     personagens: Annotated[PersonagemService, Depends(get_personagens)],
@@ -122,6 +129,7 @@ def get_armadilhas(
 
 
 Armadilhas = Annotated[ArmadilhaService, Depends(get_armadilhas)]
+Calendarios = Annotated[CalendarioService, Depends(get_calendarios)]
 Viagens = Annotated[ViagemService, Depends(get_viagens)]
 Perseguicoes = Annotated[PerseguicaoService, Depends(get_perseguicoes)]
 Bastioes = Annotated[BastiaoService, Depends(get_bastioes)]

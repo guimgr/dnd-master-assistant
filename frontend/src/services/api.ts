@@ -1,6 +1,7 @@
 import type {
   ArmadilhaGravar,
   ArmadilhaPropria,
+  AvancarCalendario,
   Backup,
   BackupRestaurado,
   BastiaoCriar,
@@ -8,6 +9,9 @@ import type {
   BastiaoEditar,
   BastiaoResumo,
   Biblioteca,
+  CalendarioCriar,
+  CalendarioDetalhe,
+  CalendarioEditar,
   CampanhaCriar,
   CampanhaDetalhe,
   CampanhaEditar,
@@ -27,6 +31,8 @@ import type {
   Descansar,
   Dificuldade,
   EntidadeCriar,
+  EstruturaDoCalendario,
+  MarcoPedido,
   EntidadeDetalhe,
   EntidadeEditar,
   EntidadeResumo,
@@ -34,6 +40,8 @@ import type {
   EstagioEditar,
   EventoNovo,
   FugaPedida,
+  Gerado,
+  Gerar,
   GerarPnj,
   GerarTesouro,
   Improviso,
@@ -267,6 +275,23 @@ export const api = {
     excluir: (id: string) => request<ArmadilhaPropria>(`/armadilhas/proprias/${id}`, 'DELETE'),
     restaurar: (id: string) => request<ArmadilhaPropria>(`/armadilhas/proprias/${id}/restaurar`, 'POST'),
   },
+  calendario: {
+    abrir: (id: string, mes?: { ano: number; periodo: number }) =>
+      request<CalendarioDetalhe | null>(`${campanha(id)}/calendario${query({ ...mes })}`),
+    criar: (id: string, data: CalendarioCriar) => request<CalendarioDetalhe>(`${campanha(id)}/calendario`, 'POST', data),
+    editar: (id: string, data: CalendarioEditar) =>
+      request<CalendarioDetalhe>(`${campanha(id)}/calendario`, 'PATCH', data),
+    mudarEstrutura: (id: string, data: EstruturaDoCalendario) =>
+      request<CalendarioDetalhe>(`${campanha(id)}/calendario/estrutura`, 'PUT', data),
+    avancar: (id: string, data: AvancarCalendario) =>
+      request<CalendarioDetalhe>(`${campanha(id)}/calendario/avancar`, 'POST', data),
+    marcar: (id: string, data: MarcoPedido) =>
+      request<CalendarioDetalhe>(`${campanha(id)}/calendario/marcos`, 'POST', data),
+    editarMarco: (id: string, marco: string, data: MarcoPedido) =>
+      request<CalendarioDetalhe>(`${campanha(id)}/calendario/marcos/${marco}`, 'PUT', data),
+    apagarMarco: (id: string, marco: string) =>
+      request<CalendarioDetalhe>(`${campanha(id)}/calendario/marcos/${marco}`, 'DELETE'),
+  },
   viagens: {
     listar: (excluidos = false) => request<ResumoDeEstrada[]>(`/viagens${query({ excluidos })}`),
     abrir: (id: string) => request<ViagemDetalhe>(viagem(id)),
@@ -310,6 +335,7 @@ export const api = {
     tabelas: () => request<TabelaResumo[]>('/sorteios/tabelas'),
     tabela: (id: string) => request<TabelaDetalhe>(`/sorteios/tabelas/${encodeURIComponent(id)}`),
     sortear: (data: Sortear) => request<Sorteio>('/sorteios', 'POST', data),
+    gerar: (data: Gerar) => request<Gerado>('/sorteios/gerar', 'POST', data),
     pnj: (data: GerarPnj) => request<PnjGerado>('/sorteios/pnj', 'POST', data),
     tesouro: (data: GerarTesouro) => request<Tesouro>('/sorteios/tesouro', 'POST', data),
     improviso: () => request<Improviso>('/sorteios/improviso'),

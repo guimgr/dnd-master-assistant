@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from app.rules_engine.lealdade import Lealdade
 from app.rules_engine.renome import Renome
+from app.schemas.calendario import CalendarioVisivel
 from app.schemas.campanha import Nome, TextoCurto, TextoLongo
 
 Tipo = Literal["pnj", "faccao", "localizacao", "missao", "evento", "aventura"]
@@ -241,3 +242,4 @@ class VisaoJogadores(BaseModel):
     entidades: list[EntidadeVisivel]
     relacoes: list[RelacaoVisivel]
     sessoes: list[SessaoVisivel]
+    calendario: CalendarioVisivel | None

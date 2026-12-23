@@ -2,11 +2,13 @@ from itertools import cycle
 
 import pytest
 
+from app.core.errors import InvalidDataError
 from app.models import Personagem
 from app.rules_engine import lealdade, tesouro
 from app.rules_engine.catalogo import Catalogo
 from app.rules_engine.sorteio import jogar, montar
-from app.schemas.sorteio import GerarPnj, GerarTesouro, Sortear, TabelaResumo
+from app.schemas.sorteio import Gerar, GerarPnj, GerarTesouro, Sortear, TabelaResumo
+from app.services.geradores import GeradorService
 from app.services.sorteios import SorteioService
 
 
@@ -173,6 +175,13 @@ TABELAS = dict(
         duas("Atitude Inicial", "X"),
         *(duas(f"Traços de Personalidade por Alinhamento: {p}", "X")
           for p in ("Bom", "Mau", "Neutro", "Ordeiro", "Caótico")),
+        duas("Nomes de Tavernas", "Primeira", "Segunda"),
+        *(duas(titulo, "X") for titulo in (
+            "Situações de Aventura dos Níveis 5 a 10", "Clímax da Aventura", "Ganchos do Acaso",
+            "Traços Definidores", "Reivindicações de Fama", "Calamidades Atuais",
+            "Líderes Locais", "Lojas Aleatórias", "Peculiaridades da Masmorra",
+            "Relações entre os Monstros", "Estados de Ruína",
+        )),
         *(tabela(f"{tema} — {raridade}", ["1d100", "Item"], [["01-00", f"{tema} {raridade}"]])
           for tema in tesouro.TEMAS
           for raridade in ("Comuns", "Incomuns", "Raros", "Muito Raros", "Lendários")),
@@ -227,6 +236,46 @@ def test_hoard_items_follow_rarity_and_theme():
 def test_chosen_theme_needs_no_roll():
     result = servico(1, 1, 2, 60, 50).treasure(GerarTesouro(tipo="covil", nd=3, tema="Arcanos"))
     assert [(i.tema, i.tema_d4, i.item_d100) for i in result.itens] == [("Arcanos", None, 50)]
+
+
+
+# Geradores
+
+
+def gerar(*valores, **pedido):
+    return GeradorService(servico(*valores)).generate(Gerar(**pedido)).sugestoes
+
+
+def test_adventure_uses_the_table_of_the_level():
+    # O segundo dado escolhe o tipo de gancho.
+    situacao, gancho, climax = gerar(2, 3, 1, 2, tipo="aventura", nivel=7)
+    assert (situacao.rotulo, situacao.texto) == ("Situação, níveis 5 a 10", "b")
+    assert (gancho.rotulo, gancho.texto, climax.texto) == ("Gancho do Acaso", "a", "b")
+
+
+def test_settlement_size_says_when_no_table_was_used():
+    (escolhido,) = gerar(1, tipo="assentamento", tamanho="Cidade", campos=["tamanho"])
+    assert "200.000 PO" in escolhido.texto and not escolhido.nota
+    (sorteado,) = gerar(2, tipo="assentamento", campos=["tamanho"])
+    assert sorteado.texto.startswith("Vila") and "sem tabela" in sorteado.nota
+    campos = [s.campo for s in gerar(1, tipo="assentamento", quantos=2)]
+    assert campos == [
+        "tamanho", "traco", "fama", "calamidade", "lider", "taverna", "loja-1", "loja-2",
+    ]  # fmt: skip
+
+
+def test_tavern_name_rolls_each_part():
+    nome, dono, *_ = gerar(1, 2, tipo="taverna", campos=["taverna", "aparencia"])
+    assert (nome.texto, dono.rotulo) == ("a c", "Aparência")
+    assert len(gerar(1, tipo="taverna")) == 5
+
+
+def test_dungeon_areas():
+    area = gerar(5, 2, tipo="masmorra", quantos=3, campos=["area-3"])[0]
+    assert (area.rotulo, area.texto) == ("Área 3: Cripta", "b")
+    assert "sem tabela" in area.nota
+    with pytest.raises(InvalidDataError):
+        gerar(1, tipo="masmorra", quantos=3, campos=["area-4"])
 
 
 # API

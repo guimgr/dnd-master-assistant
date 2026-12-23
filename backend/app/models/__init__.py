@@ -1,5 +1,6 @@
 from app.models.base import Base
 from app.models.bastiao import Bastiao, BastiaoTurno
+from app.models.calendario import Calendario
 from app.models.campanha import Campanha
 from app.models.combate import Combate, CombateEvento
 from app.models.criatura import Criatura
@@ -14,6 +15,7 @@ __all__ = [
     "Base",
     "Bastiao",
     "BastiaoTurno",
+    "Calendario",
     "Campanha",
     "Combate",
     "CombateEvento",

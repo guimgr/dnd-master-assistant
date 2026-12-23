@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). React e FastAPI, SQLite, IA opcional via Ollama. Windows primeiro.
 
-**Fase atual:** fichas (3) prontas; da 4, combate e encontros sem o bestiário. Falta a conferência com personagens reais da mesa. Da 5, prontas campanhas, sessões, sorteios, PNJs, tesouros, itens mágicos, bastiões, armadilhas, viagens e perseguições. Próximo: calendário e os geradores que faltam. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
+**Fase atual:** fichas (3) prontas; da 4, combate e encontros sem o bestiário. Falta a conferência com personagens reais da mesa. Da 5, prontas campanhas, sessões, sorteios, PNJs, tesouros, itens mágicos, bastiões, armadilhas, viagens, perseguições, calendário e geradores. Próximo: regras da casa por campanha e, depois, a Fase 6 (IA local). O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
 
 ## Leia antes de trabalhar
 

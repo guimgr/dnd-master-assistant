@@ -14,6 +14,7 @@ from app.api import (
     armadilhas,
     bastioes,
     biblioteca,
+    calendarios,
     campanhas,
     combates,
     criaturas,
@@ -100,6 +101,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(armadilhas.router, prefix="/api")
     app.include_router(bastioes.router, prefix="/api")
     app.include_router(biblioteca.router, prefix="/api")
+    app.include_router(calendarios.router, prefix="/api")
     app.include_router(campanhas.router, prefix="/api")
     app.include_router(combates.router, prefix="/api")
     app.include_router(criaturas.router, prefix="/api")
