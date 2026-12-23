@@ -15,6 +15,10 @@
 | `dinheiro.py` | pagar e receber em moedas, com troco |
 | `batalha.py` | combate por turnos, evento a evento |
 | `encontro.py` | provisão de XP e dificuldade |
+| `sorteio.py` | jogadas e tabelas de sorteio |
+| `tesouro.py` | tesouro individual e de covil, raridade (Livro do Mestre, p. 120, 217, 218 e 326) |
+| `lealdade.py` | lealdade de PNJ (p. 97) |
+| `improviso.py` | CDs típicas e dano improvisado (p. 29-31) |
 | `renome.py` | benefícios do renome (Livro do Mestre, p. 101) |
 | `estado.py` | dano, cura, morte e descansos |
 | `catalogo.py` | acesso aos registros por chave e por nome |

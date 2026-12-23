@@ -20,7 +20,7 @@ const CAMPOS = {
 const datas = { criado_em: '2026-12-22T12:00:00Z', atualizado_em: '2026-12-22T12:00:00Z', excluido_em: null };
 const mira: EntidadeDetalhe = {
   id: 'm', campanha_id: 'c1', campanha: 'Costa da Névoa', tipo: 'pnj', nome: 'Mira', resumo: '', notas_mestre: '',
-  dados: { segredo: 'Teme gansos' }, visibilidade: 'mestre', relacoes: [], renome: [], ...datas,
+  dados: { segredo: 'Teme gansos' }, visibilidade: 'mestre', relacoes: [], renome: [], lealdade: null, ...datas,
 };
 const missao = { ...mira, id: 'q', tipo: 'missao', nome: 'Achar o sino', dados: { situacao: 'Em andamento' } };
 const sessao: SessaoDetalhe = {

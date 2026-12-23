@@ -13,7 +13,15 @@ from app.core.knowledge import KnowledgeDatabase
 from app.models import Base
 from app.models.conhecimento import Registro as Linha
 from app.models.conhecimento import Secao
-from app.rules_engine import batalha, dinheiro, encontro, itens_magicos, loja
+from app.rules_engine import (
+    batalha,
+    dinheiro,
+    encontro,
+    improviso,
+    itens_magicos,
+    loja,
+    tesouro,
+)
 from app.rules_engine.base import (
     ATRIBUTOS,
     CONJUNTO_POR_CLASSE,
@@ -32,8 +40,10 @@ from app.rules_engine.equipamento import ler_pacote, separar_pacotes
 from app.rules_engine.ficha import calcular
 from app.rules_engine.montagem import Montagem
 from app.rules_engine.tipos import Ficha, OutraClasse
+from app.schemas.sorteio import GerarPnj, GerarTesouro
 from app.services.catalogo import CatalogoLoader
 from app.services.criaturas import CriaturaService
+from app.services.sorteios import SorteioService, TabelaLoader
 
 BOOKS = KnowledgeDatabase(ROOT / "data/database/conhecimento.db")
 # Nomes que o livro escreve de um jeito no texto e de outro na lista.
@@ -400,3 +410,77 @@ def test_damage_types_and_conditions_match_the_book(catalogo):
         ).one()
     table = next(block for block in blocks if block["tipo"] == "tabela")
     assert [row[0] for row in table["linhas"]] == list(batalha.TIPOS_DE_DANO)
+
+
+@pytest.fixture(scope="module")
+def sorteaveis(catalogo):
+    found = TabelaLoader(BOOKS).load()
+    if not any(summary.titulo == "Aparência do PNJ" for summary, _ in found.values()):
+        pytest.skip("O Livro do Mestre não foi importado")
+    return found
+
+
+def _table(titulo):
+    with BOOKS.session() as books:
+        for blocks in books.scalars(select(Secao.blocos).where(Secao.livro_codigo == "dmg")):
+            for block in blocks:
+                if block["tipo"] == "tabela" and block["titulo"] == titulo:
+                    return block["linhas"]
+    raise AssertionError(titulo)
+
+
+def test_treasure_tables_match_the_book(sorteaveis):
+    """Livro do Mestre, p. 120, 217 e 218"""
+
+    def money(text):
+        rolled, average, coin = re.match(r"^(.+) \(([\d.]+)\) (P[OL])$", text).groups()
+        return rolled, int(average.replace(".", "")), coin
+
+    levels = ["0-4", "5-10", "11-16", "17+"]
+    assert _table("Tesouro Individual Aleatório") == [
+        [level, f"{row[1]} ({row[2]}) {row[3]}"]
+        for level, row in zip(levels, tesouro.INDIVIDUAL, strict=True)
+    ]
+    hoard = _table("Tesouro de Covil Aleatório")
+    assert [(row[0], *money(row[1]), row[2]) for row in hoard] == [
+        (level, *row[1:]) for level, row in zip(levels, tesouro.COVIL, strict=True)
+    ]
+    rarity = _table("Raridade Aleatória de Itens Mágicos")
+    assert tuple(row[0] for row in rarity) == tesouro.RARIDADES
+    for column, (_, limits) in enumerate(tesouro.RARIDADE_POR_NIVEL, start=1):
+        cells = [row[column] for row in rarity]
+        assert tuple(0 if c == "—" else int(c[-2:]) or 100 for c in cells) == limits
+    values = _table("Raridade e Valor de Itens Mágicos")
+    pairs = [(row[i], row[i + 1]) for i in (0, 2) for row in values]
+    assert {name: f"{value:,} PO".replace(",", ".") for name, value in tesouro.VALOR.items()} == {
+        name: value for name, value in pairs if name != "Artefato"
+    }
+
+
+def test_quick_numbers_match_the_book(sorteaveis):
+    """p. 29 e 31"""
+    pairs = [(row[i], int(row[i + 1])) for i in (0, 2) for row in _table("CDs Típicas")]
+    assert tuple(pairs) == improviso.CDS
+    assert [[r[0], *(re.search(r"\((.+)\)", c)[1] for c in r[1:])] for r in
+            _table("Nível e Gravidade do Dano")] == [
+        [f"{low}-{high}", light, deadly] for low, high, light, deadly in improviso.GRAVIDADE
+    ]  # fmt: skip
+
+
+def test_every_treasure_item_has_its_description(sorteaveis, catalogo):
+    service = SorteioService(sorteaveis, catalogo)
+    themed = [table for summary, table in sorteaveis.values() if " — " in summary.titulo]
+    assert len(themed) == 20
+    names = {entry.celulas[0] for table in themed for entry in table.entradas}
+    assert [name for name in sorted(names) if service._item_key(name) is None] == []
+    fire = service._item_key("Cinturão da força de gigante do fogo")
+    assert catalogo.nome(fire) == "Cinturão da Força de Gigante"
+    assert catalogo.nome(service._item_key("Armadura +3")) == "Armadura +1, +2 ou +3"
+
+
+def test_generators_run_with_the_real_tables(sorteaveis, catalogo):
+    service = SorteioService(sorteaveis, catalogo)
+    for _ in range(30):
+        assert all(item.texto for item in service.npc(GerarPnj()).sugestoes)
+        for level in (1, 5, 11, 17):
+            service.treasure(GerarTesouro(tipo="covil", nd=level, nivel=level))

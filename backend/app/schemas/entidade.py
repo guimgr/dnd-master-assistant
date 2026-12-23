@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from app.rules_engine.lealdade import Lealdade
 from app.rules_engine.renome import Renome
 from app.schemas.campanha import Nome, TextoCurto, TextoLongo
 
@@ -166,6 +167,13 @@ class RenomeDe(BaseModel):
 class EntidadeDetalhe(EntidadeResumo):
     relacoes: list[RelacaoDetalhe]
     renome: list[RenomeDe]
+    lealdade: Lealdade | None
+
+
+class MudarLealdade(_Entrada):
+    acao: Literal["comecar", "mudar", "parar"]
+    # Quanto somar ou tirar, em "mudar".
+    valor: Annotated[int, Field(ge=-20, le=20)] = 0
 
 
 class RelacaoCriar(_Entrada):

@@ -8,6 +8,7 @@ from app.schemas.entidade import (
     EntidadeDetalhe,
     EntidadeEditar,
     EntidadeResumo,
+    MudarLealdade,
     RelacaoCriar,
     RelacaoDetalhe,
     RelacaoEditar,
@@ -56,6 +57,11 @@ def delete_entidade(entidade_id: str, entidades: Entidades):
 @router.post("/entidades/{entidade_id}/restaurar", response_model=EntidadeDetalhe)
 def restore_entidade(entidade_id: str, entidades: Entidades):
     return entidades.restore(entidade_id)
+
+
+@router.post("/entidades/{entidade_id}/lealdade", response_model=EntidadeDetalhe)
+def change_loyalty(entidade_id: str, data: MudarLealdade, entidades: Entidades):
+    return entidades.change_loyalty(entidade_id, data)
 
 
 @router.post("/relacoes", response_model=EntidadeDetalhe, status_code=status.HTTP_201_CREATED)

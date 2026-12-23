@@ -75,11 +75,11 @@ Pronta quando:
 
 Ordem: campanhas e relações; sessões; PNJs; aventuras; tesouros e itens; bastiões; armadilhas, viagens, perseguições e geradores.
 
-Prontas: campanhas e relações; sessões; cadastro de PNJs e de aventuras.
+Prontas: campanhas e relações; sessões; PNJs, com gerador e lealdade; cadastro de aventuras; sorteios e tesouros.
 
 Pronta quando:
 - [x] Dados de mestre nunca aparecem na visão de jogador, com teste por tipo de entidade.
-- [ ] Sorteios em tabelas oficiais e geração criativa têm selos diferentes.
+- [x] Sorteios em tabelas oficiais e geração criativa têm selos diferentes.
 - [ ] Um turno de bastião completo é resolvido e registrado para cada tipo de ordem.
 
 ## Fase 6. Inteligência artificial

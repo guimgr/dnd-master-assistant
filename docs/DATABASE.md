@@ -98,7 +98,7 @@ Os esquemas estão em `app/schemas/personagem.py` (D-26). Valores derivados, com
 | Tabela | Uso |
 |---|---|
 | `campanha` | nome, descrição, cenário, notas do mestre, exclusão |
-| `entidade` | PNJ, facção, lugar, missão, evento ou aventura: tipo, nome, resumo, `dados` (JSON), `renome` (JSON), notas, visibilidade |
+| `entidade` | PNJ, facção, lugar, missão, evento ou aventura: tipo, nome, resumo, `dados` (JSON), `renome` (JSON), `lealdade`, notas, visibilidade |
 | `relacao` | entidade de origem, verbo, destino (entidade ou personagem), descrição, visibilidade |
 | `sessao` | número, título, data, situação, `dados` (JSON: objetivos, cenas, pistas, recompensas, registro), resumo, notas, visibilidade |
 

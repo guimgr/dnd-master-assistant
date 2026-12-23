@@ -40,11 +40,12 @@ export const useExcluirEntidade = () => useEntidadeMutation(api.entidades.exclui
 export const useRestaurarEntidade = () => useEntidadeMutation(api.entidades.restaurar);
 export const useLigar = () => useEntidadeMutation(api.entidades.ligar);
 
-export function useEditarEntidade(id: string) {
+/** Para quando a entidade acabou de ser criada. */
+export function useEditarQualquer() {
   const client = useQueryClient();
-  return async (changes: EntidadeEditar) => {
+  return async (id: string, changes: EntidadeEditar) => {
     const { renome: _, dados, ...base } = changes;
-    // Reabrir a página durante a gravação já mostra o texto novo.
+    // Abrir a página durante a gravação já mostra o texto novo.
     client.setQueryData<EntidadeDetalhe>(
       detailKey(id),
       (old) => old && { ...old, ...base, dados: { ...old.dados, ...dados } },
@@ -52,6 +53,11 @@ export function useEditarEntidade(id: string) {
     client.setQueryData(detailKey(id), await api.entidades.editar(id, changes));
     await client.invalidateQueries({ queryKey: [ROOT, 'lista'] });
   };
+}
+
+export function useEditarEntidade(id: string) {
+  const editar = useEditarQualquer();
+  return (changes: EntidadeEditar) => editar(id, changes);
 }
 
 export function useMudarRelacao() {

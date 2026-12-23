@@ -516,6 +516,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/entidades/{entidade_id}/lealdade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Loyalty */
+        post: operations["change_loyalty_api_entidades__entidade_id__lealdade_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/relacoes": {
         parameters: {
             query?: never;
@@ -881,6 +898,111 @@ export interface paths {
         put?: never;
         /** Restore Backup */
         post: operations["restore_backup_api_backups__nome__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sorteios/tabelas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tabelas */
+        get: operations["list_tabelas_api_sorteios_tabelas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sorteios/tabelas/{tabela_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Tabela */
+        get: operations["get_tabela_api_sorteios_tabelas__tabela_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sorteios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Draw */
+        post: operations["draw_api_sorteios_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sorteios/pnj": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate Npc */
+        post: operations["generate_npc_api_sorteios_pnj_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sorteios/tesouro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate Treasure */
+        post: operations["generate_treasure_api_sorteios_tesouro_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sorteios/improviso": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Improviso
+         * @description CDs típicas e dano improvisado. Livro do Mestre, p. 29 a 31.
+         */
+        get: operations["get_improviso_api_sorteios_improviso_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1418,6 +1540,13 @@ export interface components {
             ref: components["schemas"]["Ref"];
             /** Situacao */
             situacao: string;
+        };
+        /** CdTipica */
+        CdTipica: {
+            /** Tarefa */
+            tarefa: string;
+            /** Cd */
+            cd: number;
         };
         /** Cena */
         Cena: {
@@ -1972,6 +2101,23 @@ export interface components {
              */
             ref: components["schemas"]["Ref"];
         };
+        /** Dinheiro */
+        Dinheiro: {
+            jogada: components["schemas"]["Jogada"] | null;
+            /** Criaturas */
+            criaturas: number;
+            /** Total */
+            total: number;
+            /** Moeda */
+            moeda: string;
+            /**
+             * @default {
+             *       "livro": "dmg",
+             *       "pagina": 120
+             *     }
+             */
+            ref: components["schemas"]["Ref"];
+        };
         /** Editar */
         Editar: {
             /**
@@ -2090,6 +2236,7 @@ export interface components {
             relacoes: components["schemas"]["RelacaoDetalhe"][];
             /** Renome */
             renome: components["schemas"]["RenomeDe"][];
+            lealdade: components["schemas"]["Lealdade"] | null;
         };
         /**
          * EntidadeEditar
@@ -2358,6 +2505,17 @@ export interface components {
             /** Nivel */
             nivel: number;
         };
+        /** FaixaDano */
+        FaixaDano: {
+            /** Minimo */
+            minimo: number;
+            /** Maximo */
+            maximo: number;
+            /** Superficial */
+            superficial: string;
+            /** Mortal */
+            mortal: string;
+        };
         /** FichaDados */
         FichaDados: {
             /**
@@ -2539,10 +2697,62 @@ export interface components {
             /** Gasto */
             gasto: number;
         };
+        /** GerarPnj */
+        GerarPnj: {
+            /** Alinhamento */
+            alinhamento?: ("Ordeiro e Bom" | "Neutro e Bom" | "Caótico e Bom" | "Ordeiro e Neutro" | "Neutro" | "Caótico e Neutro" | "Ordeiro e Mau" | "Neutro e Mau" | "Caótico e Mau") | null;
+            /**
+             * Campos
+             * @default [
+             *       "nome",
+             *       "aparencia",
+             *       "personalidade",
+             *       "segredo",
+             *       "atitude"
+             *     ]
+             */
+            campos: ("nome" | "aparencia" | "personalidade" | "segredo" | "atitude")[];
+        };
+        /** GerarTesouro */
+        GerarTesouro: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "individual" | "covil";
+            /** Nd */
+            nd: number;
+            /**
+             * Criaturas
+             * @default 1
+             */
+            criaturas: number;
+            /**
+             * Media
+             * @default false
+             */
+            media: boolean;
+            /**
+             * Nivel
+             * @default 1
+             */
+            nivel: number;
+            /** Tema */
+            tema?: ("Arcanos" | "Bélicos" | "Utilitários" | "Religiosos") | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Improviso */
+        Improviso: {
+            /** Cds */
+            cds: components["schemas"]["CdTipica"][];
+            /** Dano */
+            dano: components["schemas"]["FaixaDano"][];
+            ref_cd: components["schemas"]["Ref"];
+            ref_dano: components["schemas"]["Ref"];
         };
         /** Iniciativa */
         Iniciativa: {
@@ -2616,6 +2826,25 @@ export interface components {
              */
             feito: boolean;
         };
+        /** ItemSorteado */
+        ItemSorteado: {
+            /** Texto */
+            texto: string;
+            /** Chave */
+            chave: string | null;
+            /** Raridade */
+            raridade: string;
+            /** Raridade D100 */
+            raridade_d100: number;
+            /** Tema */
+            tema: string;
+            /** Tema D4 */
+            tema_d4: number | null;
+            /** Item D100 */
+            item_d100: number;
+            /** Valor Po */
+            valor_po: number;
+        };
         /** ItemSumario */
         ItemSumario: {
             /** Id */
@@ -2628,6 +2857,38 @@ export interface components {
             nivel: number;
             /** Pagina */
             pagina: number;
+        };
+        /** Jogada */
+        Jogada: {
+            /** Expressao */
+            expressao: string;
+            /** Dados */
+            dados: number[];
+            /** Total */
+            total: number;
+        };
+        /** Lealdade */
+        Lealdade: {
+            /** Valor */
+            valor: number;
+            /** Maximo */
+            maximo: number;
+            /** Significado */
+            significado: string;
+            /**
+             * @default {
+             *       "livro": "dmg",
+             *       "pagina": 97
+             *     }
+             */
+            ref: components["schemas"]["Ref"];
+        };
+        /** LinhaTabela */
+        LinhaTabela: {
+            /** Faixa */
+            faixa: string;
+            /** Celulas */
+            celulas: string[];
         };
         /** LivroImportado */
         LivroImportado: {
@@ -2731,6 +2992,19 @@ export interface components {
              * @default 0
              */
             pl: number;
+        };
+        /** MudarLealdade */
+        MudarLealdade: {
+            /**
+             * Acao
+             * @enum {string}
+             */
+            acao: "comecar" | "mudar" | "parar";
+            /**
+             * Valor
+             * @default 0
+             */
+            valor: number;
         };
         /** MudarPV */
         MudarPV: {
@@ -3090,6 +3364,18 @@ export interface components {
             /** Excluido Em */
             excluido_em: string | null;
         };
+        /** PnjGerado */
+        PnjGerado: {
+            /**
+             * Alinhamento
+             * @enum {string}
+             */
+            alinhamento: "Ordeiro e Bom" | "Neutro e Bom" | "Caótico e Bom" | "Ordeiro e Neutro" | "Neutro" | "Caótico e Neutro" | "Ordeiro e Mau" | "Neutro e Mau" | "Caótico e Mau";
+            /** Alinhamento Sorteado */
+            alinhamento_sorteado: boolean;
+            /** Sugestoes */
+            sugestoes: components["schemas"]["SugestaoPnj"][];
+        };
         /**
          * Ponta
          * @description Um dos lados da relação. `tipo` é "personagem" quando é uma ficha.
@@ -3351,6 +3637,22 @@ export interface components {
             /** Trecho */
             trecho: components["schemas"]["TrechoBusca"][];
         };
+        /** ResultadoSorteio */
+        ResultadoSorteio: {
+            /** Coluna */
+            coluna: string;
+            /** Texto */
+            texto: string;
+            /** Dado */
+            dado: string;
+            /** Valor */
+            valor: number;
+            /**
+             * Modificador
+             * @default 0
+             */
+            modificador: number;
+        };
         /** RevisaoGravar */
         RevisaoGravar: {
             /**
@@ -3605,6 +3907,41 @@ export interface components {
             /** Pasta Dados */
             pasta_dados: string;
         };
+        /** Sortear */
+        Sortear: {
+            /** Tabela */
+            tabela: string;
+            /**
+             * Modificador
+             * @default 0
+             */
+            modificador: number;
+            /**
+             * Por Coluna
+             * @default false
+             */
+            por_coluna: boolean;
+        };
+        /** Sorteio */
+        Sorteio: {
+            tabela: components["schemas"]["TabelaResumo"];
+            /** Resultados */
+            resultados: components["schemas"]["ResultadoSorteio"][];
+        };
+        /** SugestaoPnj */
+        SugestaoPnj: {
+            /**
+             * Campo
+             * @enum {string}
+             */
+            campo: "nome" | "aparencia" | "personalidade" | "segredo" | "atitude";
+            /** Rotulo */
+            rotulo: string;
+            /** Texto */
+            texto: string;
+            /** Fontes */
+            fontes: components["schemas"]["TabelaResumo"][];
+        };
         /** Tabela */
         Tabela: {
             /**
@@ -3619,6 +3956,36 @@ export interface components {
             /** Linhas */
             linhas: string[][];
         };
+        /** TabelaDetalhe */
+        TabelaDetalhe: {
+            /** Id */
+            id: string;
+            /** Titulo */
+            titulo: string;
+            /** Secao */
+            secao: string;
+            /** Dado */
+            dado: string;
+            /** Colunas */
+            colunas: string[];
+            ref: components["schemas"]["Ref"];
+            /** Linhas */
+            linhas: components["schemas"]["LinhaTabela"][];
+        };
+        /** TabelaResumo */
+        TabelaResumo: {
+            /** Id */
+            id: string;
+            /** Titulo */
+            titulo: string;
+            /** Secao */
+            secao: string;
+            /** Dado */
+            dado: string;
+            /** Colunas */
+            colunas: string[];
+            ref: components["schemas"]["Ref"];
+        };
         /** Temporarios */
         Temporarios: {
             /**
@@ -3630,6 +3997,15 @@ export interface components {
             ids: string[];
             /** Valor */
             valor: number;
+        };
+        /** Tesouro */
+        Tesouro: {
+            dinheiro: components["schemas"]["Dinheiro"];
+            quantos_itens: components["schemas"]["Jogada"] | null;
+            /** Itens */
+            itens: components["schemas"]["ItemSorteado"][];
+            /** Refs */
+            refs: components["schemas"]["Ref"][];
         };
         /** Texto */
         Texto: {
@@ -5046,6 +5422,41 @@ export interface operations {
             };
         };
     };
+    change_loyalty_api_entidades__entidade_id__lealdade_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entidade_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MudarLealdade"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_relacao_api_relacoes_post: {
         parameters: {
             query?: never;
@@ -5940,6 +6351,176 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tabelas_api_sorteios_tabelas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TabelaResumo"][];
+                };
+            };
+        };
+    };
+    get_tabela_api_sorteios_tabelas__tabela_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tabela_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TabelaDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    draw_api_sorteios_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Sortear"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sorteio"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_npc_api_sorteios_pnj_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GerarPnj"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PnjGerado"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_treasure_api_sorteios_tesouro_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GerarTesouro"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tesouro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_improviso_api_sorteios_improviso_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Improviso"];
                 };
             };
         };

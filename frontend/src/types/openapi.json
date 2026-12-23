@@ -2009,6 +2009,58 @@
         }
       }
     },
+    "/api/entidades/{entidade_id}/lealdade": {
+      "post": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Change Loyalty",
+        "operationId": "change_loyalty_api_entidades__entidade_id__lealdade_post",
+        "parameters": [
+          {
+            "name": "entidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entidade Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MudarLealdade"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/relacoes": {
       "post": {
         "tags": [
@@ -3232,6 +3284,218 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sorteios/tabelas": {
+      "get": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "List Tabelas",
+        "operationId": "list_tabelas_api_sorteios_tabelas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TabelaResumo"
+                  },
+                  "type": "array",
+                  "title": "Response List Tabelas Api Sorteios Tabelas Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sorteios/tabelas/{tabela_id}": {
+      "get": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "Get Tabela",
+        "operationId": "get_tabela_api_sorteios_tabelas__tabela_id__get",
+        "parameters": [
+          {
+            "name": "tabela_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tabela Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TabelaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sorteios": {
+      "post": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "Draw",
+        "operationId": "draw_api_sorteios_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sortear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sorteio"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sorteios/pnj": {
+      "post": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "Generate Npc",
+        "operationId": "generate_npc_api_sorteios_pnj_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GerarPnj"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PnjGerado"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sorteios/tesouro": {
+      "post": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "Generate Treasure",
+        "operationId": "generate_treasure_api_sorteios_tesouro_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GerarTesouro"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tesouro"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sorteios/improviso": {
+      "get": {
+        "tags": [
+          "sorteios"
+        ],
+        "summary": "Get Improviso",
+        "description": "CDs típicas e dano improvisado. Livro do Mestre, p. 29 a 31.",
+        "operationId": "get_improviso_api_sorteios_improviso_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Improviso"
                 }
               }
             }
@@ -4551,6 +4815,24 @@
         ],
         "title": "Caracteristica"
       },
+      "CdTipica": {
+        "properties": {
+          "tarefa": {
+            "type": "string",
+            "title": "Tarefa"
+          },
+          "cd": {
+            "type": "integer",
+            "title": "Cd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tarefa",
+          "cd"
+        ],
+        "title": "CdTipica"
+      },
       "Cena": {
         "properties": {
           "id": {
@@ -5849,6 +6131,47 @@
         ],
         "title": "Dificuldade"
       },
+      "Dinheiro": {
+        "properties": {
+          "jogada": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Jogada"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "criaturas": {
+            "type": "integer",
+            "title": "Criaturas"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "moeda": {
+            "type": "string",
+            "title": "Moeda"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref",
+            "default": {
+              "livro": "dmg",
+              "pagina": 120
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "jogada",
+          "criaturas",
+          "total",
+          "moeda"
+        ],
+        "title": "Dinheiro"
+      },
       "Editar": {
         "properties": {
           "tipo": {
@@ -6154,6 +6477,16 @@
             },
             "type": "array",
             "title": "Renome"
+          },
+          "lealdade": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Lealdade"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -6171,7 +6504,8 @@
           "atualizado_em",
           "excluido_em",
           "relacoes",
-          "renome"
+          "renome",
+          "lealdade"
         ],
         "title": "EntidadeDetalhe"
       },
@@ -6847,6 +7181,34 @@
         ],
         "title": "Exaustao"
       },
+      "FaixaDano": {
+        "properties": {
+          "minimo": {
+            "type": "integer",
+            "title": "Minimo"
+          },
+          "maximo": {
+            "type": "integer",
+            "title": "Maximo"
+          },
+          "superficial": {
+            "type": "string",
+            "title": "Superficial"
+          },
+          "mortal": {
+            "type": "string",
+            "title": "Mortal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "minimo",
+          "maximo",
+          "superficial",
+          "mortal"
+        ],
+        "title": "FaixaDano"
+      },
       "FichaDados": {
         "properties": {
           "versao": {
@@ -7215,6 +7577,117 @@
         ],
         "title": "GastarContador"
       },
+      "GerarPnj": {
+        "properties": {
+          "alinhamento": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Ordeiro e Bom",
+                  "Neutro e Bom",
+                  "Caótico e Bom",
+                  "Ordeiro e Neutro",
+                  "Neutro",
+                  "Caótico e Neutro",
+                  "Ordeiro e Mau",
+                  "Neutro e Mau",
+                  "Caótico e Mau"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alinhamento"
+          },
+          "campos": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "nome",
+                "aparencia",
+                "personalidade",
+                "segredo",
+                "atitude"
+              ]
+            },
+            "type": "array",
+            "title": "Campos",
+            "default": [
+              "nome",
+              "aparencia",
+              "personalidade",
+              "segredo",
+              "atitude"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GerarPnj"
+      },
+      "GerarTesouro": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "covil"
+            ],
+            "title": "Tipo"
+          },
+          "nd": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Nd"
+          },
+          "criaturas": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Criaturas",
+            "default": 1
+          },
+          "media": {
+            "type": "boolean",
+            "title": "Media",
+            "default": false
+          },
+          "nivel": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Nivel",
+            "default": 1
+          },
+          "tema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Arcanos",
+                  "Bélicos",
+                  "Utilitários",
+                  "Religiosos"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tema"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "nd"
+        ],
+        "title": "GerarTesouro"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -7227,6 +7700,38 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "Improviso": {
+        "properties": {
+          "cds": {
+            "items": {
+              "$ref": "#/components/schemas/CdTipica"
+            },
+            "type": "array",
+            "title": "Cds"
+          },
+          "dano": {
+            "items": {
+              "$ref": "#/components/schemas/FaixaDano"
+            },
+            "type": "array",
+            "title": "Dano"
+          },
+          "ref_cd": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "ref_dano": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cds",
+          "dano",
+          "ref_cd",
+          "ref_dano"
+        ],
+        "title": "Improviso"
       },
       "Iniciativa": {
         "properties": {
@@ -7372,6 +7877,68 @@
         "title": "ItemMarcavel",
         "description": "Uma pista (revelada ou não) ou uma recompensa (entregue ou não)."
       },
+      "ItemSorteado": {
+        "properties": {
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "raridade": {
+            "type": "string",
+            "title": "Raridade"
+          },
+          "raridade_d100": {
+            "type": "integer",
+            "title": "Raridade D100"
+          },
+          "tema": {
+            "type": "string",
+            "title": "Tema"
+          },
+          "tema_d4": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tema D4"
+          },
+          "item_d100": {
+            "type": "integer",
+            "title": "Item D100"
+          },
+          "valor_po": {
+            "type": "integer",
+            "title": "Valor Po"
+          }
+        },
+        "type": "object",
+        "required": [
+          "texto",
+          "chave",
+          "raridade",
+          "raridade_d100",
+          "tema",
+          "tema_d4",
+          "item_d100",
+          "valor_po"
+        ],
+        "title": "ItemSorteado"
+      },
       "ItemSumario": {
         "properties": {
           "id": {
@@ -7411,6 +7978,83 @@
           "pagina"
         ],
         "title": "ItemSumario"
+      },
+      "Jogada": {
+        "properties": {
+          "expressao": {
+            "type": "string",
+            "title": "Expressao"
+          },
+          "dados": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "expressao",
+          "dados",
+          "total"
+        ],
+        "title": "Jogada"
+      },
+      "Lealdade": {
+        "properties": {
+          "valor": {
+            "type": "integer",
+            "title": "Valor"
+          },
+          "maximo": {
+            "type": "integer",
+            "title": "Maximo"
+          },
+          "significado": {
+            "type": "string",
+            "title": "Significado"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref",
+            "default": {
+              "livro": "dmg",
+              "pagina": 97
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "valor",
+          "maximo",
+          "significado"
+        ],
+        "title": "Lealdade"
+      },
+      "LinhaTabela": {
+        "properties": {
+          "faixa": {
+            "type": "string",
+            "title": "Faixa"
+          },
+          "celulas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Celulas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "faixa",
+          "celulas"
+        ],
+        "title": "LinhaTabela"
       },
       "LivroImportado": {
         "properties": {
@@ -7673,6 +8317,32 @@
         "additionalProperties": false,
         "type": "object",
         "title": "Moedas"
+      },
+      "MudarLealdade": {
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "comecar",
+              "mudar",
+              "parar"
+            ],
+            "title": "Acao"
+          },
+          "valor": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": -20.0,
+            "title": "Valor",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "acao"
+        ],
+        "title": "MudarLealdade"
       },
       "MudarPV": {
         "properties": {
@@ -8488,6 +9158,43 @@
         ],
         "title": "PersonagemResumo"
       },
+      "PnjGerado": {
+        "properties": {
+          "alinhamento": {
+            "type": "string",
+            "enum": [
+              "Ordeiro e Bom",
+              "Neutro e Bom",
+              "Caótico e Bom",
+              "Ordeiro e Neutro",
+              "Neutro",
+              "Caótico e Neutro",
+              "Ordeiro e Mau",
+              "Neutro e Mau",
+              "Caótico e Mau"
+            ],
+            "title": "Alinhamento"
+          },
+          "alinhamento_sorteado": {
+            "type": "boolean",
+            "title": "Alinhamento Sorteado"
+          },
+          "sugestoes": {
+            "items": {
+              "$ref": "#/components/schemas/SugestaoPnj"
+            },
+            "type": "array",
+            "title": "Sugestoes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alinhamento",
+          "alinhamento_sorteado",
+          "sugestoes"
+        ],
+        "title": "PnjGerado"
+      },
       "Ponta": {
         "properties": {
           "id": {
@@ -9224,6 +9931,39 @@
         ],
         "title": "ResultadoBusca"
       },
+      "ResultadoSorteio": {
+        "properties": {
+          "coluna": {
+            "type": "string",
+            "title": "Coluna"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "dado": {
+            "type": "string",
+            "title": "Dado"
+          },
+          "valor": {
+            "type": "integer",
+            "title": "Valor"
+          },
+          "modificador": {
+            "type": "integer",
+            "title": "Modificador",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "coluna",
+          "texto",
+          "dado",
+          "valor"
+        ],
+        "title": "ResultadoSorteio"
+      },
       "RevisaoGravar": {
         "properties": {
           "decisao": {
@@ -9771,6 +10511,90 @@
         ],
         "title": "Situacao"
       },
+      "Sortear": {
+        "properties": {
+          "tabela": {
+            "type": "string",
+            "title": "Tabela"
+          },
+          "modificador": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": -50.0,
+            "title": "Modificador",
+            "default": 0
+          },
+          "por_coluna": {
+            "type": "boolean",
+            "title": "Por Coluna",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tabela"
+        ],
+        "title": "Sortear"
+      },
+      "Sorteio": {
+        "properties": {
+          "tabela": {
+            "$ref": "#/components/schemas/TabelaResumo"
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoSorteio"
+            },
+            "type": "array",
+            "title": "Resultados"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tabela",
+          "resultados"
+        ],
+        "title": "Sorteio"
+      },
+      "SugestaoPnj": {
+        "properties": {
+          "campo": {
+            "type": "string",
+            "enum": [
+              "nome",
+              "aparencia",
+              "personalidade",
+              "segredo",
+              "atitude"
+            ],
+            "title": "Campo"
+          },
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "fontes": {
+            "items": {
+              "$ref": "#/components/schemas/TabelaResumo"
+            },
+            "type": "array",
+            "title": "Fontes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campo",
+          "rotulo",
+          "texto",
+          "fontes"
+        ],
+        "title": "SugestaoPnj"
+      },
       "Tabela": {
         "properties": {
           "tipo": {
@@ -9810,6 +10634,94 @@
         ],
         "title": "Tabela"
       },
+      "TabelaDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "secao": {
+            "type": "string",
+            "title": "Secao"
+          },
+          "dado": {
+            "type": "string",
+            "title": "Dado"
+          },
+          "colunas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Colunas"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "linhas": {
+            "items": {
+              "$ref": "#/components/schemas/LinhaTabela"
+            },
+            "type": "array",
+            "title": "Linhas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titulo",
+          "secao",
+          "dado",
+          "colunas",
+          "ref",
+          "linhas"
+        ],
+        "title": "TabelaDetalhe"
+      },
+      "TabelaResumo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "secao": {
+            "type": "string",
+            "title": "Secao"
+          },
+          "dado": {
+            "type": "string",
+            "title": "Dado"
+          },
+          "colunas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Colunas"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titulo",
+          "secao",
+          "dado",
+          "colunas",
+          "ref"
+        ],
+        "title": "TabelaResumo"
+      },
       "Temporarios": {
         "properties": {
           "tipo": {
@@ -9843,6 +10755,45 @@
           "valor"
         ],
         "title": "Temporarios"
+      },
+      "Tesouro": {
+        "properties": {
+          "dinheiro": {
+            "$ref": "#/components/schemas/Dinheiro"
+          },
+          "quantos_itens": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Jogada"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/ItemSorteado"
+            },
+            "type": "array",
+            "title": "Itens"
+          },
+          "refs": {
+            "items": {
+              "$ref": "#/components/schemas/Ref"
+            },
+            "type": "array",
+            "title": "Refs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dinheiro",
+          "quantos_itens",
+          "itens",
+          "refs"
+        ],
+        "title": "Tesouro"
       },
       "Texto": {
         "properties": {

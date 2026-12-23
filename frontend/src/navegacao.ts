@@ -49,12 +49,7 @@ export const NAVIGATION: NavItem[] = [
     icon: Castle,
     planned: { phase: 5, summary: 'Instalações, ordens, turnos e eventos de bastião.' },
   },
-  {
-    path: '/ferramentas',
-    label: 'Ferramentas do mestre',
-    icon: Dices,
-    planned: { phase: 5, summary: 'Dados, geradores, armadilhas, viagens e perseguições.' },
-  },
+  { path: '/ferramentas', label: 'Ferramentas do mestre', icon: Dices },
   { path: '/regras', label: 'Biblioteca de regras', icon: BookOpen },
   {
     path: '/assistente',

@@ -51,6 +51,10 @@ O combate é gravado a cada ação e continua de onde parou. Em **Encontros** fi
 4. **Preparar a próxima** cria a sessão seguinte com o que ficou pendente.
 5. Os personagens entram na campanha pela aba Detalhes da ficha.
 
+## Sortear e improvisar
+
+Em **Ferramentas do mestre** há um rolador de dados, as CDs e o dano improvisado, as tabelas de sorteio dos dois livros, um gerador de PNJs e um de tesouros. Todo resultado de tabela mostra o dado jogado e a página. Nada é gravado sozinho: use **Guardar** para levar o PNJ à campanha ou o tesouro a uma sessão.
+
 ## Encerrar e atualizar
 
 Para encerrar, feche a janela preta. Depois de atualizar os arquivos do aplicativo, execute `instalar.bat` outra vez.

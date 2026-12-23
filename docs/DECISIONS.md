@@ -161,3 +161,11 @@ O personagem continua tendo uma só fonte: a ficha. Cada evento leva PV, condiç
 PNJs, facções, lugares, missões, eventos e aventuras ficam em `entidade`, com os campos de cada tipo em JSON, em vez de uma tabela por tipo. São textos que a pessoa escreve, sem cálculo, e as relações precisam ligar qualquer tipo a qualquer outro.
 
 A lista `CAMPOS` é a fonte única: valida o que chega, monta os formulários e diz o que é público. A visão dos jogadores é uma rota própria, que filtra pela visibilidade na consulta e devolve modelos próprios. Uma relação só aparece quando ela e os dois lados estão liberados. Tudo começa escondido.
+
+### D-33. Tabelas de sorteio lidas do livro, só quando completas
+
+As tabelas vêm do livro importado, sem cópia no código. Uma tabela só é oferecida se os seus resultados cobrem o dado inteiro, sem falta nem repetição; uma leitura ruim some da lista em vez de sortear errado. As tabelas curtas de que o cálculo de tesouro depende ficam em `rules_engine/tesouro.py` e são comparadas com o livro nos testes.
+
+O alinhamento de um PNJ não tem tabela no livro. Quando a pessoa não escolhe, qualquer um dos nove pode sair, e a tela diz que foi "sorteado sem tabela".
+
+Na lealdade, o livro diz "10 ou mais" e "entre 1 e 10". O 10 fica na faixa de cima.

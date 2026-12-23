@@ -8,6 +8,13 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 5, sorteios, PNJs e tesouros**
+
+- 142 tabelas de sorteio lidas dos dois livros, com dado, modificador e página (D-33).
+- Gerador de PNJs com nome, aparência, personalidade, segredo e atitude; cada campo pode ser jogado de novo.
+- Tesouro individual e de covil, com raridade pelo nível do grupo e item das tabelas por tema, ligado à descrição.
+- Lealdade de PNJs que andam com o grupo, CDs típicas e dano improvisado.
+
 **Fase 5, campanhas e sessões**
 
 - PNJs, facções, lugares, missões, eventos e aventuras, com campos próprios, lixeira e relações entre si e com os personagens (D-32).
@@ -30,7 +37,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 348 do backend e 49 da interface.
+- Testes de todo o aplicativo: 407 do backend e 52 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -72,7 +79,7 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Fase 5: gerador de PNJs e lealdade; depois tesouros e itens, bastiões, armadilhas, viagens, perseguições e geradores.
+3. Fase 5: página de itens mágicos, bastiões, armadilhas, viagens e perseguições.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -85,6 +92,7 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Duas abas editando a mesma campanha ou ficha | Vale a última gravação em cada campo |
 | Características só em texto | 190 das 416 características de classe, subclasse e espécie não mudam a ficha, e 152 mudam só em parte. A ficha avisa em cada uma |
 | Acerto Crítico com 0 PV | O livro em português manda dobrar o dano (p. 28), e a ficha faz isso. Vale conferir com a edição oficial |
+| Baralho das Pluralidades, Idiomas Comuns | Tabelas em formato próprio, fora do sorteio. Continuam na biblioteca |
 | Ações lendárias, Resistência Lendária e recarga | Só o Livro dos Monstros traz as regras. No combate são contadores que a pessoa descreve |
 | Preço de item mágico | Vem da raridade (Mestre, p. 216-217). O livro não traz preço para artefatos; a pessoa escreve o valor combinado |
 | Kit de Explorador do Druida | O livro não traz esse item na tabela; entra no inventário sem peso |

@@ -21,6 +21,8 @@ class Entidade(IdMixin, TimestampMixin, Base):
     dados: Mapped[dict[str, str]] = mapped_column(JSON, default=dict)
     # Só nas facções: valor por personagem, ou "grupo" para o grupo inteiro.
     renome: Mapped[dict[str, int]] = mapped_column(JSON, default=dict)
+    # Só nos PNJs que andam com o grupo. Nunca aparece para os jogadores.
+    lealdade: Mapped[int | None] = mapped_column(default=None)
     notas_mestre: Mapped[str] = mapped_column(Text, default="")
     visibilidade: Mapped[str] = mapped_column(String(20), default="mestre")
     excluido_em: Mapped[datetime | None] = mapped_column(UtcDateTime, default=None, index=True)

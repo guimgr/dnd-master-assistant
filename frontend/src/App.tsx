@@ -15,6 +15,7 @@ import { EncontrosPage } from '@/features/combate/EncontrosPage';
 import { ConsultaProvider } from '@/features/biblioteca/Consulta';
 import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
 import { MagiasPage } from '@/features/biblioteca/MagiasPage';
+import { FerramentasPage } from '@/features/ferramentas/FerramentasPage';
 import { EntidadePage } from '@/features/mundo/EntidadePage';
 import { EntidadesPage } from '@/features/mundo/ListaEntidades';
 import { SessoesPage } from '@/features/sessoes/ListaSessoes';
@@ -50,6 +51,7 @@ export function App() {
         <Route path="equipamentos" element={<EquipamentosPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />
         <Route path="campanhas/:id" element={<CampanhaPage />} />
+        <Route path="ferramentas" element={<FerramentasPage />} />
         <Route path="mundo/:id" element={<EntidadePage />} />
         <Route path="pnjs" element={<EntidadesPage key="pnj" tipo="pnj" />} />
         <Route path="aventuras" element={<EntidadesPage key="aventura" tipo="aventura" />} />

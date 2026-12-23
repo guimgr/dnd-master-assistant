@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import ConflictError, InvalidDataError, NotFoundError
 from app.models import Campanha, Entidade, Personagem, Relacao, Sessao
 from app.models.base import utc_now
-from app.rules_engine import renome
+from app.rules_engine import lealdade, renome
 from app.schemas.entidade import (
     CAMPOS,
     CampoVisivel,
@@ -15,6 +15,7 @@ from app.schemas.entidade import (
     EntidadeEditar,
     EntidadeResumo,
     EntidadeVisivel,
+    MudarLealdade,
     Ponta,
     RelacaoCriar,
     RelacaoDetalhe,
@@ -26,6 +27,7 @@ from app.schemas.entidade import (
     Tipo,
     VisaoJogadores,
 )
+from app.services.personagens import PersonagemService
 from app.services.registro import active_campaign, apply_changes, record
 
 GRUPO = "grupo"
@@ -36,8 +38,9 @@ Relacoes = list[RelacaoDetalhe]
 class EntidadeService:
     """O que existe em uma campanha e como as coisas se ligam."""
 
-    def __init__(self, session: Session) -> None:
+    def __init__(self, session: Session, personagens: PersonagemService) -> None:
         self._session = session
+        self._personagens = personagens
 
     def list(
         self, *, campanha_id: str | None, tipo: Tipo | None, excluidas: bool = False
@@ -97,6 +100,24 @@ class EntidadeService:
         entidade.excluido_em = None
         record(self._session, entidade, "restaurar", {}, {})
         self._session.flush()
+        return self._detail(entidade)
+
+    def change_loyalty(self, entidade_id: str, data: MudarLealdade) -> EntidadeDetalhe:
+        entidade = self._get_active(entidade_id)
+        if entidade.tipo != "pnj":
+            raise InvalidDataError("Só PNJs têm lealdade.")
+        limit = self._loyalty_limit(entidade.campanha_id)
+        if data.acao == "parar":
+            value = None
+        elif data.acao == "comecar":
+            if not limit:
+                raise InvalidDataError("Coloque os personagens na campanha: o Carisma define isso.")
+            value = lealdade.inicial(limit)
+        elif entidade.lealdade is None:
+            raise ConflictError("A lealdade deste PNJ não está sendo acompanhada.")
+        else:
+            value = lealdade.avaliar(entidade.lealdade + data.valor, limit).valor
+        apply_changes(self._session, entidade, {"lealdade": value})
         return self._detail(entidade)
 
     # Relações
@@ -213,6 +234,18 @@ class EntidadeService:
         )
         return {GRUPO: "Grupo", **{row.id: row.nome for row in rows}}
 
+    def _loyalty_limit(self, campanha_id: str) -> int:
+        ids = [key for key in self._character_names(campanha_id) if key != GRUPO]
+        sheets = [self._personagens.get(key).calculo for key in ids]
+        return lealdade.maximo(
+            [
+                int(item.valor.valor)
+                for sheet in sheets
+                for item in sheet.atributos
+                if item.nome == "Carisma"
+            ]
+        )
+
     def _check_renown(self, entidade: Entidade, sent: dict[str, int | None]) -> None:
         if entidade.tipo != "faccao":
             raise InvalidDataError("Só facções têm renome.")
@@ -262,6 +295,9 @@ class EntidadeService:
                 for key, name in names.items()
                 if key in entidade.renome
             ],
+            lealdade=None
+            if entidade.lealdade is None
+            else lealdade.avaliar(entidade.lealdade, self._loyalty_limit(campanha.id)),
         )
 
 
