@@ -42,18 +42,8 @@ export const NAVIGATION: NavItem[] = [
     icon: Map,
     planned: { phase: 5, summary: 'Planejamento de premissa, conflitos, ganchos, encontros e desfechos.' },
   },
-  {
-    path: '/combate',
-    label: 'Combate',
-    icon: Swords,
-    planned: { phase: 4, summary: 'Iniciativa, turnos, pontos de vida, condições e efeitos, com desfazer e refazer.' },
-  },
-  {
-    path: '/encontros',
-    label: 'Encontros',
-    icon: Skull,
-    planned: { phase: 4, summary: 'Montagem de encontros com a provisão de XP do Livro do Mestre de 2024.' },
-  },
+  { path: '/combate', label: 'Combate', icon: Swords },
+  { path: '/encontros', label: 'Encontros', icon: Skull },
   { path: '/magias', label: 'Magias', icon: Sparkles },
   { path: '/equipamentos', label: 'Equipamentos', icon: Shield },
   {

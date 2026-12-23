@@ -267,6 +267,184 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/combates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Combates */
+        get: operations["list_combates_api_combates_get"];
+        put?: never;
+        /** Create Combate */
+        post: operations["create_combate_api_combates_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/combates/provisao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Encounter Budget
+         * @description Provisão de XP para um grupo, sem precisar de um combate.
+         */
+        post: operations["encounter_budget_api_combates_provisao_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/combates/{combate_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Combate */
+        get: operations["get_combate_api_combates__combate_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Combate */
+        delete: operations["delete_combate_api_combates__combate_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Combate */
+        patch: operations["update_combate_api_combates__combate_id__patch"];
+        trace?: never;
+    };
+    "/api/combates/{combate_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Combate */
+        post: operations["restore_combate_api_combates__combate_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/combates/{combate_id}/eventos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Event */
+        post: operations["add_event_api_combates__combate_id__eventos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/combates/{combate_id}/desfazer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo Event */
+        post: operations["undo_event_api_combates__combate_id__desfazer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/combates/{combate_id}/refazer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Redo Event */
+        post: operations["redo_event_api_combates__combate_id__refazer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/criaturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Criaturas */
+        get: operations["list_criaturas_api_criaturas_get"];
+        put?: never;
+        /** Create Criatura */
+        post: operations["create_criatura_api_criaturas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/criaturas/{criatura_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Criatura */
+        put: operations["update_criatura_api_criaturas__criatura_id__put"];
+        post?: never;
+        /** Delete Criatura */
+        delete: operations["delete_criatura_api_criaturas__criatura_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/criaturas/{criatura_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Criatura */
+        post: operations["restore_criatura_api_criaturas__criatura_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/personagens": {
         parameters: {
             query?: never;
@@ -513,6 +691,56 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Acao */
+        Acao: {
+            /** Nome */
+            nome: string;
+            /** Texto */
+            texto: string;
+            /**
+             * Secao
+             * @default Ações
+             */
+            secao: string;
+        };
+        /** AcaoDados */
+        AcaoDados: {
+            /** Nome */
+            nome: string;
+            /**
+             * Texto
+             * @default
+             */
+            texto: string;
+            /**
+             * Secao
+             * @default Ações
+             */
+            secao: string;
+        };
+        /** Adicionar */
+        Adicionar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "adicionar";
+            /**
+             * Personagens
+             * @default []
+             */
+            personagens: string[];
+            /**
+             * Criaturas
+             * @default []
+             */
+            criaturas: components["schemas"]["CriaturaNoCombate"][];
+            /**
+             * Avulsos
+             * @default []
+             */
+            avulsos: components["schemas"]["AvulsoNoCombate"][];
+        };
         /** AjusteManual */
         AjusteManual: {
             /**
@@ -527,6 +755,37 @@ export interface components {
              * @default
              */
             motivo: string;
+        };
+        /** AlvoDoDano */
+        AlvoDoDano: {
+            /** Id */
+            id: string;
+            /**
+             * Metade
+             * @default false
+             */
+            metade: boolean;
+        };
+        /** Anotar */
+        Anotar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "anotar";
+            /** Texto */
+            texto: string;
+        };
+        /** AplicarEfeito */
+        AplicarEfeito: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "efeito";
+            /** Ids */
+            ids: string[];
+            efeito: components["schemas"]["EfeitoNovo"];
         };
         /** Ataque */
         Ataque: {
@@ -561,6 +820,26 @@ export interface components {
             salvaguarda: components["schemas"]["Resultado"];
             /** Proficiente */
             proficiente: boolean;
+        };
+        /**
+         * AvulsoNoCombate
+         * @description Alguém que só existe neste combate.
+         */
+        AvulsoNoCombate: {
+            dados: components["schemas"]["CriaturaDados"];
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /**
+             * Lado
+             * @default inimigos
+             * @enum {string}
+             */
+            lado: "grupo" | "inimigos";
+            /** Nivel */
+            nivel?: number | null;
         };
         /** Backup */
         Backup: {
@@ -597,6 +876,25 @@ export interface components {
             nome: string;
             /** Preco Pc */
             preco_pc: number;
+        };
+        /** Batalha */
+        Batalha: {
+            /**
+             * Situacao
+             * @default preparacao
+             */
+            situacao: string;
+            /**
+             * Rodada
+             * @default 0
+             */
+            rodada: number;
+            /** Vez */
+            vez?: string | null;
+            /** Combatentes */
+            combatentes?: components["schemas"]["Combatente"][];
+            /** Ordem */
+            ordem?: string[];
         };
         /** Biblioteca */
         Biblioteca: {
@@ -787,6 +1085,80 @@ export interface components {
             /** Valor */
             valor: string | number | boolean | null;
         };
+        /**
+         * CamposDoCombatente
+         * @description Só entram os campos enviados.
+         */
+        CamposDoCombatente: {
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /**
+             * Lado
+             * @default inimigos
+             * @enum {string}
+             */
+            lado: "grupo" | "inimigos";
+            /** Nivel */
+            nivel?: number | null;
+            /**
+             * Pv Maximo
+             * @default 1
+             */
+            pv_maximo: number;
+            /**
+             * Pv Atual
+             * @default 0
+             */
+            pv_atual: number;
+            /**
+             * Classe Armadura
+             * @default 10
+             */
+            classe_armadura: number;
+            /**
+             * Bonus Iniciativa
+             * @default 0
+             */
+            bonus_iniciativa: number;
+            /**
+             * Xp
+             * @default 0
+             */
+            xp: number;
+            /**
+             * Cai Inconsciente
+             * @default false
+             */
+            cai_inconsciente: boolean;
+            /**
+             * Resistencias
+             * @default []
+             */
+            resistencias: string[];
+            /**
+             * Vulnerabilidades
+             * @default []
+             */
+            vulnerabilidades: string[];
+            /**
+             * Imunidades
+             * @default []
+             */
+            imunidades: string[];
+            /**
+             * Contadores
+             * @default []
+             */
+            contadores: components["schemas"]["ContadorDados"][];
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
         /** Caracteristica */
         Caracteristica: {
             /** Nome */
@@ -816,6 +1188,215 @@ export interface components {
             /** Dado Vida */
             dado_vida: number;
         };
+        /** CombateCriar */
+        CombateCriar: {
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id?: string | null;
+        };
+        /** CombateDetalhe */
+        CombateDetalhe: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            /** Campanha */
+            campanha: string | null;
+            /** Situacao */
+            situacao: string;
+            /** Rodada */
+            rodada: number;
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+            batalha: components["schemas"]["Batalha"];
+            dificuldade: components["schemas"]["Dificuldade"];
+            /** Historico */
+            historico: components["schemas"]["EventoFeito"][];
+            /** Avisos */
+            avisos: string[];
+            /** Pode Desfazer */
+            pode_desfazer: boolean;
+            /** Pode Refazer */
+            pode_refazer: boolean;
+        };
+        /**
+         * CombateEditar
+         * @description Campos ausentes não são alterados.
+         */
+        CombateEditar: {
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /** Campanha Id */
+            campanha_id?: string | null;
+        };
+        /** CombateResumo */
+        CombateResumo: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            /** Campanha */
+            campanha: string | null;
+            /** Situacao */
+            situacao: string;
+            /** Rodada */
+            rodada: number;
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+        };
+        /** Combatente */
+        Combatente: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Lado */
+            lado: string;
+            /** Pv Maximo */
+            pv_maximo: number;
+            /** Pv Atual */
+            pv_atual: number;
+            /** Classe Armadura */
+            classe_armadura: number;
+            /** Personagem Id */
+            personagem_id?: string | null;
+            /** Chave */
+            chave?: string | null;
+            /**
+             * Especie
+             * @default
+             */
+            especie: string;
+            /** Nivel */
+            nivel?: number | null;
+            /**
+             * Xp
+             * @default 0
+             */
+            xp: number;
+            /**
+             * Nivel Desafio
+             * @default
+             */
+            nivel_desafio: string;
+            /**
+             * Bonus Iniciativa
+             * @default 0
+             */
+            bonus_iniciativa: number;
+            /** Iniciativa */
+            iniciativa?: number | null;
+            /**
+             * Pv Temporarios
+             * @default 0
+             */
+            pv_temporarios: number;
+            /**
+             * Cai Inconsciente
+             * @default false
+             */
+            cai_inconsciente: boolean;
+            /**
+             * Sucessos Morte
+             * @default 0
+             */
+            sucessos_morte: number;
+            /**
+             * Falhas Morte
+             * @default 0
+             */
+            falhas_morte: number;
+            /**
+             * Morto
+             * @default false
+             */
+            morto: boolean;
+            /**
+             * Exaustao
+             * @default 0
+             */
+            exaustao: number;
+            /** Concentracao */
+            concentracao?: string | null;
+            /** Efeitos */
+            efeitos?: components["schemas"]["Efeito"][];
+            /** Resistencias */
+            resistencias?: string[];
+            /** Vulnerabilidades */
+            vulnerabilidades?: string[];
+            /** Imunidades */
+            imunidades?: string[];
+            /** Contadores */
+            contadores?: components["schemas"]["Contador"][];
+            /** Acoes */
+            acoes?: components["schemas"]["Acao"][];
+            /**
+             * Deslocamento
+             * @default
+             */
+            deslocamento: string;
+            /**
+             * Detalhes
+             * @default
+             */
+            detalhes: string;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+            /**
+             * Acao Usada
+             * @default false
+             */
+            acao_usada: boolean;
+            /**
+             * Acao Bonus Usada
+             * @default false
+             */
+            acao_bonus_usada: boolean;
+            /**
+             * Reacao Usada
+             * @default false
+             */
+            reacao_usada: boolean;
+        };
+        /** Comecar */
+        Comecar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "comecar";
+        };
         /**
          * Comprar
          * @description Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça.
@@ -838,6 +1419,18 @@ export interface components {
             /** Preco Pc */
             preco_pc?: number | null;
         };
+        /** Concentracao */
+        Concentracao: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "concentracao";
+            /** Id */
+            id: string;
+            /** Em */
+            em?: string | null;
+        };
         /** Conjuracao */
         Conjuracao: {
             /** Origem */
@@ -846,6 +1439,44 @@ export interface components {
             atributo: string;
             cd: components["schemas"]["Resultado"];
             ataque: components["schemas"]["Resultado"];
+        };
+        /**
+         * Contador
+         * @description Usos de uma habilidade. O que cada uma faz fica na descrição dela.
+         */
+        Contador: {
+            /** Nome */
+            nome: string;
+            /** Total */
+            total: number;
+            /**
+             * Gasto
+             * @default 0
+             */
+            gasto: number;
+            /**
+             * Volta
+             * @default manual
+             */
+            volta: string;
+        };
+        /** ContadorDados */
+        ContadorDados: {
+            /** Nome */
+            nome: string;
+            /** Total */
+            total: number;
+            /**
+             * Gasto
+             * @default 0
+             */
+            gasto: number;
+            /**
+             * Volta
+             * @default manual
+             * @enum {string}
+             */
+            volta: "manual" | "turno";
         };
         /** CorrecaoGravar */
         CorrecaoGravar: {
@@ -875,6 +1506,111 @@ export interface components {
              */
             atual: boolean;
         };
+        /**
+         * CriaturaDados
+         * @description O que a pessoa digita de uma criatura. Serve também para quem luta ao lado do grupo.
+         */
+        CriaturaDados: {
+            /** Nome */
+            nome: string;
+            /**
+             * Classe Armadura
+             * @default 10
+             */
+            classe_armadura: number;
+            /** Pv Maximo */
+            pv_maximo: number;
+            /**
+             * Bonus Iniciativa
+             * @default 0
+             */
+            bonus_iniciativa: number;
+            /**
+             * Xp
+             * @default 0
+             */
+            xp: number;
+            /**
+             * Nivel Desafio
+             * @default
+             */
+            nivel_desafio: string;
+            /**
+             * Deslocamento
+             * @default
+             */
+            deslocamento: string;
+            /**
+             * Resistencias
+             * @default []
+             */
+            resistencias: string[];
+            /**
+             * Vulnerabilidades
+             * @default []
+             */
+            vulnerabilidades: string[];
+            /**
+             * Imunidades
+             * @default []
+             */
+            imunidades: string[];
+            /**
+             * Contadores
+             * @default []
+             */
+            contadores: components["schemas"]["ContadorDados"][];
+            /**
+             * Acoes
+             * @default []
+             */
+            acoes: components["schemas"]["AcaoDados"][];
+            /**
+             * Detalhes
+             * @default
+             */
+            detalhes: string;
+        };
+        /**
+         * CriaturaDetalhe
+         * @description Do livro quando tem `ref`; da pessoa quando não tem.
+         */
+        CriaturaDetalhe: {
+            /** Chave */
+            chave: string;
+            ref: components["schemas"]["Ref"] | null;
+            dados: components["schemas"]["CriaturaDados"];
+            /** Excluido Em */
+            excluido_em?: string | null;
+        };
+        /** CriaturaNoCombate */
+        CriaturaNoCombate: {
+            /** Chave */
+            chave: string;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /**
+             * Lado
+             * @default inimigos
+             * @enum {string}
+             */
+            lado: "grupo" | "inimigos";
+        };
+        /** Cura */
+        Cura: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "cura";
+            /** Ids */
+            ids: string[];
+            /** Valor */
+            valor: number;
+        };
         /** DadoJogado */
         DadoJogado: {
             /** Lados */
@@ -889,6 +1625,25 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** Dano */
+        Dano: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "dano";
+            /** Alvos */
+            alvos: components["schemas"]["AlvoDoDano"][];
+            /** Valor */
+            valor: number;
+            /** Tipo Dano */
+            tipo_dano?: ("Ácido" | "Contundente" | "Cortante" | "Elétrico" | "Energético" | "Gélido" | "Ígneo" | "Necrótico" | "Perfurante" | "Psíquico" | "Radiante" | "Trovejante" | "Venenoso") | null;
+            /**
+             * Critico
+             * @default false
+             */
+            critico: boolean;
+        };
         /** Descansar */
         Descansar: {
             /**
@@ -901,6 +1656,105 @@ export interface components {
              * @default []
              */
             dados: components["schemas"]["DadoJogado"][];
+        };
+        /** Desempatar */
+        Desempatar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "desempatar";
+            /** Id */
+            id: string;
+            /**
+             * Para
+             * @enum {string}
+             */
+            para: "antes" | "depois";
+        };
+        /** Dificuldade */
+        Dificuldade: {
+            /** Baixa */
+            baixa: number;
+            /** Moderada */
+            moderada: number;
+            /** Alta */
+            alta: number;
+            /** Xp */
+            xp: number;
+            /** Classificacao */
+            classificacao: string | null;
+            /** Alertas */
+            alertas: string[];
+            /**
+             * @default {
+             *       "livro": "dmg",
+             *       "pagina": 115
+             *     }
+             */
+            ref: components["schemas"]["Ref"];
+        };
+        /** Editar */
+        Editar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "editar";
+            /** Id */
+            id: string;
+            campos: components["schemas"]["CamposDoCombatente"];
+        };
+        /**
+         * Efeito
+         * @description Condição do livro ou efeito escrito pela pessoa.
+         */
+        Efeito: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Chave */
+            chave?: string | null;
+            /** Rodadas */
+            rodadas?: number | null;
+            /**
+             * Momento
+             * @default fim
+             */
+            momento: string;
+            /** De */
+            de?: string | null;
+        };
+        /** EfeitoNovo */
+        EfeitoNovo: {
+            /** Nome */
+            nome: string;
+            /** Chave */
+            chave?: string | null;
+            /** Rodadas */
+            rodadas?: number | null;
+            /**
+             * Momento
+             * @default fim
+             * @enum {string}
+             */
+            momento: "inicio" | "fim";
+            /** De */
+            de?: string | null;
+        };
+        /** Encerrar */
+        Encerrar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "encerrar";
+        };
+        /** EncontroConta */
+        EncontroConta: {
+            /** Niveis */
+            niveis: number[];
         };
         /** EquipamentoLista */
         EquipamentoLista: {
@@ -964,6 +1818,16 @@ export interface components {
             circulo: number;
             /** Total */
             total: number;
+        };
+        /** Estabilizar */
+        Estabilizar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "estabilizar";
+            /** Id */
+            id: string;
         };
         /** EstadoDados */
         EstadoDados: {
@@ -1032,6 +1896,32 @@ export interface components {
             condicoes: string[];
             /** Concentracao */
             concentracao?: string | null;
+        };
+        /** EventoFeito */
+        EventoFeito: {
+            /** Sequencia */
+            sequencia: number;
+            /** Tipo */
+            tipo: string;
+            /** Linhas */
+            linhas: string[];
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+        };
+        /** Exaustao */
+        Exaustao: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "exaustao";
+            /** Id */
+            id: string;
+            /** Nivel */
+            nivel: number;
         };
         /** FichaDados */
         FichaDados: {
@@ -1180,10 +2070,56 @@ export interface components {
              */
             acao: boolean;
         };
+        /** Gastar */
+        Gastar: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "gastar";
+            /** Id */
+            id: string;
+            /**
+             * O Que
+             * @enum {string}
+             */
+            o_que: "acao" | "acao_bonus" | "reacao";
+            /**
+             * Usada
+             * @default true
+             */
+            usada: boolean;
+        };
+        /** GastarContador */
+        GastarContador: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "contador";
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Gasto */
+            gasto: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Iniciativa */
+        Iniciativa: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "iniciativa";
+            /** Valores */
+            valores: {
+                [key: string]: number;
+            };
         };
         /** ItemInventario */
         ItemInventario: {
@@ -1504,6 +2440,14 @@ export interface components {
             valor: number;
             ref?: components["schemas"]["Ref"] | null;
         };
+        /** PassarTurno */
+        PassarTurno: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "passar_turno";
+        };
         /** Pendencia */
         Pendencia: {
             /** Etapa */
@@ -1808,6 +2752,16 @@ export interface components {
             /** Divergencias */
             divergencias: number;
         };
+        /** Remover */
+        Remover: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "remover";
+            /** Id */
+            id: string;
+        };
         /** Resultado */
         Resultado: {
             /** Valor */
@@ -1848,6 +2802,18 @@ export interface components {
              * @default
              */
             observacao: string;
+        };
+        /** SalvaguardaMorte */
+        SalvaguardaMorte: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "salvaguarda_morte";
+            /** Id */
+            id: string;
+            /** D20 */
+            d20: number;
         };
         /** SecaoDetalhe */
         SecaoDetalhe: {
@@ -1894,6 +2860,18 @@ export interface components {
             /** Linhas */
             linhas: string[][];
         };
+        /** Temporarios */
+        Temporarios: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "temporarios";
+            /** Ids */
+            ids: string[];
+            /** Valor */
+            valor: number;
+        };
         /** Texto */
         Texto: {
             /**
@@ -1903,6 +2881,18 @@ export interface components {
             tipo: "item" | "paragrafo" | "titulo";
             /** Texto */
             texto: string;
+        };
+        /** TirarEfeito */
+        TirarEfeito: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "tirar_efeito";
+            /** Id */
+            id: string;
+            /** Efeito Id */
+            efeito_id: string;
         };
         /** TrechoBusca */
         TrechoBusca: {
@@ -1962,6 +2952,18 @@ export interface components {
             quantidade: number;
             /** Valor Pc */
             valor_pc?: number | null;
+        };
+        /** Vida */
+        Vida: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "vida";
+            /** Id */
+            id: string;
+            /** Morto */
+            morto: boolean;
         };
     };
     responses: never;
@@ -2558,6 +3560,489 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CampanhaDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_combates_api_combates_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateResumo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_combate_api_combates_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CombateCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    encounter_budget_api_combates_provisao_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EncontroConta"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dificuldade"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_combate_api_combates__combate_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_combate_api_combates__combate_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_combate_api_combates__combate_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CombateEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_combate_api_combates__combate_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_event_api_combates__combate_id__eventos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Adicionar"] | components["schemas"]["Remover"] | components["schemas"]["Editar"] | components["schemas"]["Iniciativa"] | components["schemas"]["Desempatar"] | components["schemas"]["Comecar"] | components["schemas"]["PassarTurno"] | components["schemas"]["Gastar"] | components["schemas"]["GastarContador"] | components["schemas"]["Dano"] | components["schemas"]["Cura"] | components["schemas"]["Temporarios"] | components["schemas"]["SalvaguardaMorte"] | components["schemas"]["Estabilizar"] | components["schemas"]["Vida"] | components["schemas"]["AplicarEfeito"] | components["schemas"]["TirarEfeito"] | components["schemas"]["Exaustao"] | components["schemas"]["Concentracao"] | components["schemas"]["Anotar"] | components["schemas"]["Encerrar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_event_api_combates__combate_id__desfazer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    redo_event_api_combates__combate_id__refazer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                combate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CombateDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_criaturas_api_criaturas_get: {
+        parameters: {
+            query?: {
+                excluidas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriaturaDetalhe"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_criatura_api_criaturas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriaturaDados"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriaturaDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_criatura_api_criaturas__criatura_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                criatura_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriaturaDados"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriaturaDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_criatura_api_criaturas__criatura_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                criatura_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriaturaDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_criatura_api_criaturas__criatura_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                criatura_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriaturaDetalhe"];
                 };
             };
             /** @description Validation Error */

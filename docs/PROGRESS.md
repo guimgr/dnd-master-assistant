@@ -1,12 +1,19 @@
 # Progresso
 
-Última atualização: 22/12/2026
+Última atualização: 23/12/2026
 
 ## Situação
 
-Fases 0, 1, 2A e 2B concluídas. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
+Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de encontros, sem o bestiário. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
 
 ## Concluído
+
+**Fase 4, parte sem o bestiário**
+
+- Combate com Iniciativa, empates, surpresa, rodadas, turnos, dano em vários alvos, defesas, cura, morte, condições com prazo, Concentração, Exaustão, ação, Reação e usos limitados (D-31).
+- Desfazer e refazer para todos os eventos, com a ficha do personagem acompanhando. O combate continua depois de fechar o aplicativo.
+- Criaturas digitadas pela pessoa, com lixeira, e 52 criaturas dos dois livros com números prontos.
+- Provisão de XP do Livro do Mestre, com os três exemplos da p. 115 reproduzidos.
 
 **Fase 3**
 
@@ -16,7 +23,7 @@ Fases 0, 1, 2A e 2B concluídas. Fase 3 pronta para uso, com multiclasse, loja e
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- 282 testes do backend e 36 da interface.
+- Testes de todo o aplicativo: 319 do backend e 42 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -45,6 +52,7 @@ Fases 0, 1, 2A e 2B concluídas. Fase 3 pronta para uso, com multiclasse, loja e
 | `instalar.bat` e `iniciar.bat` | Executados no Windows do GitHub Actions; o servidor abre e entrega a interface |
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
 | Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. Multiclasse: as 66 duplas de classes completadas pelo motor, o exemplo do livro (p. 45) e um Guardião/Feiticeiro montado, descansado e com nível novo pela tela. Loja: compras, itens de graça, sintonização e venda feitas pela tela, com CA, Força, ataque e troco conferidos. **Não houve comparação com fichas feitas à mão por uma pessoa** |
+| Combate | 6 personagens e 12 criaturas em teste automático, com todos os eventos desfeitos e refeitos; um combate com 7 participantes conduzido no Chrome, recarregado no meio, sem erro no console |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -56,6 +64,7 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
+3. Fase 5, ferramentas do mestre: campanhas e relações, sessões, PNJs.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -68,6 +77,7 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Duas abas editando a mesma campanha ou ficha | Vale a última gravação em cada campo |
 | Características só em texto | 190 das 416 características de classe, subclasse e espécie não mudam a ficha, e 152 mudam só em parte. A ficha avisa em cada uma |
 | Acerto Crítico com 0 PV | O livro em português manda dobrar o dano (p. 28), e a ficha faz isso. Vale conferir com a edição oficial |
+| Ações lendárias, Resistência Lendária e recarga | Só o Livro dos Monstros traz as regras. No combate são contadores que a pessoa descreve |
 | Preço de item mágico | Vem da raridade (Mestre, p. 216-217). O livro não traz preço para artefatos; a pessoa escreve o valor combinado |
 | Kit de Explorador do Druida | O livro não traz esse item na tabela; entra no inventário sem peso |
 | Condição "Imobilizado" no PHB e "agarrado" nos outros | A busca já trata os dois como iguais. Glossário completo ao importar os outros livros (D-04) |

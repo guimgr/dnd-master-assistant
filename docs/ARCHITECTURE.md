@@ -7,7 +7,7 @@ As razões de cada escolha estão em [DECISIONS.md](DECISIONS.md); os códigos `
 
 ```text
 Navegador ou janela do app (React)
-        │  HTTP em 127.0.0.1 + WebSocket no combate
+        │  HTTP em 127.0.0.1 
         ▼
 API FastAPI ──► serviços ──► repositórios ──► campanhas.db    (dados do usuário)
                   │                      └──► conhecimento.db (livros, só leitura)
@@ -113,7 +113,7 @@ O que é calculado está em RULES_ENGINE.md.
 
 ## Combate
 
-O combate é uma sequência de eventos (`dano_aplicado`, `turno_iniciado`, `condicao_adicionada`). O estado atual resulta da aplicação dos eventos, com um instantâneo periódico. Isso fornece histórico, desfazer, refazer e recuperação após falha com o mesmo mecanismo (D-06).
+O combate é uma sequência de eventos (`dano`, `passar_turno`, `efeito`). O estado atual resulta da aplicação dos eventos por `rules_engine/batalha.py`. Dados jogados chegam prontos no evento, por isso o resultado é sempre o mesmo. Isso fornece histórico, desfazer, refazer e recuperação após falha com o mesmo mecanismo (D-06).
 
 ## Busca e IA
 

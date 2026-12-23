@@ -922,6 +922,755 @@
         }
       }
     },
+    "/api/combates": {
+      "get": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "List Combates",
+        "operationId": "list_combates_api_combates_get",
+        "parameters": [
+          {
+            "name": "excluidos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CombateResumo"
+                  },
+                  "title": "Response List Combates Api Combates Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Create Combate",
+        "operationId": "create_combate_api_combates_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CombateCriar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/combates/provisao": {
+      "post": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Encounter Budget",
+        "description": "Provisão de XP para um grupo, sem precisar de um combate.",
+        "operationId": "encounter_budget_api_combates_provisao_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EncontroConta"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dificuldade"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/combates/{combate_id}": {
+      "get": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Get Combate",
+        "operationId": "get_combate_api_combates__combate_id__get",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Update Combate",
+        "operationId": "update_combate_api_combates__combate_id__patch",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CombateEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Delete Combate",
+        "operationId": "delete_combate_api_combates__combate_id__delete",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/combates/{combate_id}/restaurar": {
+      "post": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Restore Combate",
+        "operationId": "restore_combate_api_combates__combate_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/combates/{combate_id}/eventos": {
+      "post": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Add Event",
+        "operationId": "add_event_api_combates__combate_id__eventos_post",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Adicionar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Remover"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Editar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Iniciativa"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Desempatar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Comecar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PassarTurno"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Gastar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GastarContador"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Dano"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Cura"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Temporarios"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SalvaguardaMorte"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Estabilizar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Vida"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AplicarEfeito"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TirarEfeito"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Exaustao"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Concentracao"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Anotar"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Encerrar"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "tipo",
+                  "mapping": {
+                    "adicionar": "#/components/schemas/Adicionar",
+                    "remover": "#/components/schemas/Remover",
+                    "editar": "#/components/schemas/Editar",
+                    "iniciativa": "#/components/schemas/Iniciativa",
+                    "desempatar": "#/components/schemas/Desempatar",
+                    "comecar": "#/components/schemas/Comecar",
+                    "passar_turno": "#/components/schemas/PassarTurno",
+                    "gastar": "#/components/schemas/Gastar",
+                    "contador": "#/components/schemas/GastarContador",
+                    "dano": "#/components/schemas/Dano",
+                    "cura": "#/components/schemas/Cura",
+                    "temporarios": "#/components/schemas/Temporarios",
+                    "salvaguarda_morte": "#/components/schemas/SalvaguardaMorte",
+                    "estabilizar": "#/components/schemas/Estabilizar",
+                    "vida": "#/components/schemas/Vida",
+                    "efeito": "#/components/schemas/AplicarEfeito",
+                    "tirar_efeito": "#/components/schemas/TirarEfeito",
+                    "exaustao": "#/components/schemas/Exaustao",
+                    "concentracao": "#/components/schemas/Concentracao",
+                    "anotar": "#/components/schemas/Anotar",
+                    "encerrar": "#/components/schemas/Encerrar"
+                  }
+                },
+                "title": "Data"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/combates/{combate_id}/desfazer": {
+      "post": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Undo Event",
+        "operationId": "undo_event_api_combates__combate_id__desfazer_post",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/combates/{combate_id}/refazer": {
+      "post": {
+        "tags": [
+          "combates"
+        ],
+        "summary": "Redo Event",
+        "operationId": "redo_event_api_combates__combate_id__refazer_post",
+        "parameters": [
+          {
+            "name": "combate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Combate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CombateDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/criaturas": {
+      "get": {
+        "tags": [
+          "criaturas"
+        ],
+        "summary": "List Criaturas",
+        "operationId": "list_criaturas_api_criaturas_get",
+        "parameters": [
+          {
+            "name": "excluidas",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidas"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CriaturaDetalhe"
+                  },
+                  "title": "Response List Criaturas Api Criaturas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "criaturas"
+        ],
+        "summary": "Create Criatura",
+        "operationId": "create_criatura_api_criaturas_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriaturaDados"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CriaturaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/criaturas/{criatura_id}": {
+      "put": {
+        "tags": [
+          "criaturas"
+        ],
+        "summary": "Update Criatura",
+        "operationId": "update_criatura_api_criaturas__criatura_id__put",
+        "parameters": [
+          {
+            "name": "criatura_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Criatura Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriaturaDados"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CriaturaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "criaturas"
+        ],
+        "summary": "Delete Criatura",
+        "operationId": "delete_criatura_api_criaturas__criatura_id__delete",
+        "parameters": [
+          {
+            "name": "criatura_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Criatura Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CriaturaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/criaturas/{criatura_id}/restaurar": {
+      "post": {
+        "tags": [
+          "criaturas"
+        ],
+        "summary": "Restore Criatura",
+        "operationId": "restore_criatura_api_criaturas__criatura_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "criatura_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Criatura Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CriaturaDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/personagens": {
       "get": {
         "tags": [
@@ -1656,6 +2405,102 @@
   },
   "components": {
     "schemas": {
+      "Acao": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "secao": {
+            "type": "string",
+            "title": "Secao",
+            "default": "Ações"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "texto"
+        ],
+        "title": "Acao"
+      },
+      "AcaoDados": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Texto",
+            "default": ""
+          },
+          "secao": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Secao",
+            "default": "Ações"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "AcaoDados"
+      },
+      "Adicionar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "adicionar",
+            "title": "Tipo"
+          },
+          "personagens": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Personagens",
+            "default": []
+          },
+          "criaturas": {
+            "items": {
+              "$ref": "#/components/schemas/CriaturaNoCombate"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Criaturas",
+            "default": []
+          },
+          "avulsos": {
+            "items": {
+              "$ref": "#/components/schemas/AvulsoNoCombate"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Avulsos",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "Adicionar"
+      },
       "AjusteManual": {
         "properties": {
           "alvo": {
@@ -1725,6 +2570,80 @@
           "valor"
         ],
         "title": "AjusteManual"
+      },
+      "AlvoDoDano": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "metade": {
+            "type": "boolean",
+            "title": "Metade",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "AlvoDoDano"
+      },
+      "Anotar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "anotar",
+            "title": "Tipo"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Texto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "texto"
+        ],
+        "title": "Anotar"
+      },
+      "AplicarEfeito": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "efeito",
+            "title": "Tipo"
+          },
+          "ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Ids"
+          },
+          "efeito": {
+            "$ref": "#/components/schemas/EfeitoNovo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "ids",
+          "efeito"
+        ],
+        "title": "AplicarEfeito"
       },
       "Ataque": {
         "properties": {
@@ -1838,6 +2757,49 @@
         ],
         "title": "AtributoFicha"
       },
+      "AvulsoNoCombate": {
+        "properties": {
+          "dados": {
+            "$ref": "#/components/schemas/CriaturaDados"
+          },
+          "quantidade": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Quantidade",
+            "default": 1
+          },
+          "lado": {
+            "type": "string",
+            "enum": [
+              "grupo",
+              "inimigos"
+            ],
+            "title": "Lado",
+            "default": "inimigos"
+          },
+          "nivel": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nivel"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dados"
+        ],
+        "title": "AvulsoNoCombate",
+        "description": "Alguém que só existe neste combate."
+      },
       "Backup": {
         "properties": {
           "nome": {
@@ -1913,6 +2875,47 @@
         ],
         "title": "Base",
         "description": "Arma, armadura ou munição comum em que a mágica foi feita."
+      },
+      "Batalha": {
+        "properties": {
+          "situacao": {
+            "type": "string",
+            "title": "Situacao",
+            "default": "preparacao"
+          },
+          "rodada": {
+            "type": "integer",
+            "title": "Rodada",
+            "default": 0
+          },
+          "vez": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vez"
+          },
+          "combatentes": {
+            "items": {
+              "$ref": "#/components/schemas/Combatente"
+            },
+            "type": "array",
+            "title": "Combatentes"
+          },
+          "ordem": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ordem"
+          }
+        },
+        "type": "object",
+        "title": "Batalha"
       },
       "Biblioteca": {
         "properties": {
@@ -2454,6 +3457,131 @@
         ],
         "title": "CampoEditavel"
       },
+      "CamposDoCombatente": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome",
+            "default": ""
+          },
+          "lado": {
+            "type": "string",
+            "enum": [
+              "grupo",
+              "inimigos"
+            ],
+            "title": "Lado",
+            "default": "inimigos"
+          },
+          "nivel": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nivel"
+          },
+          "pv_maximo": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 1.0,
+            "title": "Pv Maximo",
+            "default": 1
+          },
+          "pv_atual": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 0.0,
+            "title": "Pv Atual",
+            "default": 0
+          },
+          "classe_armadura": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Classe Armadura",
+            "default": 10
+          },
+          "bonus_iniciativa": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -10.0,
+            "title": "Bonus Iniciativa",
+            "default": 0
+          },
+          "xp": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Xp",
+            "default": 0
+          },
+          "cai_inconsciente": {
+            "type": "boolean",
+            "title": "Cai Inconsciente",
+            "default": false
+          },
+          "resistencias": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Resistencias",
+            "default": []
+          },
+          "vulnerabilidades": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Vulnerabilidades",
+            "default": []
+          },
+          "imunidades": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Imunidades",
+            "default": []
+          },
+          "contadores": {
+            "items": {
+              "$ref": "#/components/schemas/ContadorDados"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Contadores",
+            "default": []
+          },
+          "notas": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CamposDoCombatente",
+        "description": "Só entram os campos enviados."
+      },
       "Caracteristica": {
         "properties": {
           "nome": {
@@ -2543,6 +3671,479 @@
         ],
         "title": "ClasseFicha"
       },
+      "CombateCriar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "CombateCriar"
+      },
+      "CombateDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha"
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao"
+          },
+          "rodada": {
+            "type": "integer",
+            "title": "Rodada"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "batalha": {
+            "$ref": "#/components/schemas/Batalha"
+          },
+          "dificuldade": {
+            "$ref": "#/components/schemas/Dificuldade"
+          },
+          "historico": {
+            "items": {
+              "$ref": "#/components/schemas/EventoFeito"
+            },
+            "type": "array",
+            "title": "Historico"
+          },
+          "avisos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avisos"
+          },
+          "pode_desfazer": {
+            "type": "boolean",
+            "title": "Pode Desfazer"
+          },
+          "pode_refazer": {
+            "type": "boolean",
+            "title": "Pode Refazer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "campanha_id",
+          "campanha",
+          "situacao",
+          "rodada",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em",
+          "batalha",
+          "dificuldade",
+          "historico",
+          "avisos",
+          "pode_desfazer",
+          "pode_refazer"
+        ],
+        "title": "CombateDetalhe"
+      },
+      "CombateEditar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome",
+            "default": ""
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CombateEditar",
+        "description": "Campos ausentes não são alterados."
+      },
+      "CombateResumo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha"
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao"
+          },
+          "rodada": {
+            "type": "integer",
+            "title": "Rodada"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "campanha_id",
+          "campanha",
+          "situacao",
+          "rodada",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "CombateResumo"
+      },
+      "Combatente": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "lado": {
+            "type": "string",
+            "title": "Lado"
+          },
+          "pv_maximo": {
+            "type": "integer",
+            "title": "Pv Maximo"
+          },
+          "pv_atual": {
+            "type": "integer",
+            "title": "Pv Atual"
+          },
+          "classe_armadura": {
+            "type": "integer",
+            "title": "Classe Armadura"
+          },
+          "personagem_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personagem Id"
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "especie": {
+            "type": "string",
+            "title": "Especie",
+            "default": ""
+          },
+          "nivel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nivel"
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp",
+            "default": 0
+          },
+          "nivel_desafio": {
+            "type": "string",
+            "title": "Nivel Desafio",
+            "default": ""
+          },
+          "bonus_iniciativa": {
+            "type": "integer",
+            "title": "Bonus Iniciativa",
+            "default": 0
+          },
+          "iniciativa": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iniciativa"
+          },
+          "pv_temporarios": {
+            "type": "integer",
+            "title": "Pv Temporarios",
+            "default": 0
+          },
+          "cai_inconsciente": {
+            "type": "boolean",
+            "title": "Cai Inconsciente",
+            "default": false
+          },
+          "sucessos_morte": {
+            "type": "integer",
+            "title": "Sucessos Morte",
+            "default": 0
+          },
+          "falhas_morte": {
+            "type": "integer",
+            "title": "Falhas Morte",
+            "default": 0
+          },
+          "morto": {
+            "type": "boolean",
+            "title": "Morto",
+            "default": false
+          },
+          "exaustao": {
+            "type": "integer",
+            "title": "Exaustao",
+            "default": 0
+          },
+          "concentracao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concentracao"
+          },
+          "efeitos": {
+            "items": {
+              "$ref": "#/components/schemas/Efeito"
+            },
+            "type": "array",
+            "title": "Efeitos"
+          },
+          "resistencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resistencias"
+          },
+          "vulnerabilidades": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Vulnerabilidades"
+          },
+          "imunidades": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Imunidades"
+          },
+          "contadores": {
+            "items": {
+              "$ref": "#/components/schemas/Contador"
+            },
+            "type": "array",
+            "title": "Contadores"
+          },
+          "acoes": {
+            "items": {
+              "$ref": "#/components/schemas/Acao"
+            },
+            "type": "array",
+            "title": "Acoes"
+          },
+          "deslocamento": {
+            "type": "string",
+            "title": "Deslocamento",
+            "default": ""
+          },
+          "detalhes": {
+            "type": "string",
+            "title": "Detalhes",
+            "default": ""
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          },
+          "acao_usada": {
+            "type": "boolean",
+            "title": "Acao Usada",
+            "default": false
+          },
+          "acao_bonus_usada": {
+            "type": "boolean",
+            "title": "Acao Bonus Usada",
+            "default": false
+          },
+          "reacao_usada": {
+            "type": "boolean",
+            "title": "Reacao Usada",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "lado",
+          "pv_maximo",
+          "pv_atual",
+          "classe_armadura"
+        ],
+        "title": "Combatente"
+      },
+      "Comecar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "comecar",
+            "title": "Tipo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "Comecar"
+      },
       "Comprar": {
         "properties": {
           "chave": {
@@ -2597,6 +4198,41 @@
         "title": "Comprar",
         "description": "Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça."
       },
+      "Concentracao": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "concentracao",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Em"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id"
+        ],
+        "title": "Concentracao"
+      },
       "Conjuracao": {
         "properties": {
           "origem": {
@@ -2622,6 +4258,74 @@
           "ataque"
         ],
         "title": "Conjuracao"
+      },
+      "Contador": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "gasto": {
+            "type": "integer",
+            "title": "Gasto",
+            "default": 0
+          },
+          "volta": {
+            "type": "string",
+            "title": "Volta",
+            "default": "manual"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "total"
+        ],
+        "title": "Contador",
+        "description": "Usos de uma habilidade. O que cada uma faz fica na descrição dela."
+      },
+      "ContadorDados": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "total": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 1.0,
+            "title": "Total"
+          },
+          "gasto": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Gasto",
+            "default": 0
+          },
+          "volta": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "turno"
+            ],
+            "title": "Volta",
+            "default": "manual"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "total"
+        ],
+        "title": "ContadorDados"
       },
       "CorrecaoGravar": {
         "properties": {
@@ -2721,6 +4425,226 @@
         ],
         "title": "CorrecaoLida"
       },
+      "CriaturaDados": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "classe_armadura": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Classe Armadura",
+            "default": 10
+          },
+          "pv_maximo": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 1.0,
+            "title": "Pv Maximo"
+          },
+          "bonus_iniciativa": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -10.0,
+            "title": "Bonus Iniciativa",
+            "default": 0
+          },
+          "xp": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Xp",
+            "default": 0
+          },
+          "nivel_desafio": {
+            "type": "string",
+            "pattern": "^(|\\d{1,2}|1/[248])$",
+            "title": "Nivel Desafio",
+            "default": ""
+          },
+          "deslocamento": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Deslocamento",
+            "default": ""
+          },
+          "resistencias": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Resistencias",
+            "default": []
+          },
+          "vulnerabilidades": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Vulnerabilidades",
+            "default": []
+          },
+          "imunidades": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Imunidades",
+            "default": []
+          },
+          "contadores": {
+            "items": {
+              "$ref": "#/components/schemas/ContadorDados"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Contadores",
+            "default": []
+          },
+          "acoes": {
+            "items": {
+              "$ref": "#/components/schemas/AcaoDados"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "title": "Acoes",
+            "default": []
+          },
+          "detalhes": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Detalhes",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "pv_maximo"
+        ],
+        "title": "CriaturaDados",
+        "description": "O que a pessoa digita de uma criatura. Serve também para quem luta ao lado do grupo."
+      },
+      "CriaturaDetalhe": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dados": {
+            "$ref": "#/components/schemas/CriaturaDados"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "ref",
+          "dados"
+        ],
+        "title": "CriaturaDetalhe",
+        "description": "Do livro quando tem `ref`; da pessoa quando não tem."
+      },
+      "CriaturaNoCombate": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Chave"
+          },
+          "quantidade": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Quantidade",
+            "default": 1
+          },
+          "lado": {
+            "type": "string",
+            "enum": [
+              "grupo",
+              "inimigos"
+            ],
+            "title": "Lado",
+            "default": "inimigos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "chave"
+        ],
+        "title": "CriaturaNoCombate"
+      },
+      "Cura": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "cura",
+            "title": "Tipo"
+          },
+          "ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Ids"
+          },
+          "valor": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 0.0,
+            "title": "Valor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "ids",
+          "valor"
+        ],
+        "title": "Cura"
+      },
       "DadoJogado": {
         "properties": {
           "lados": {
@@ -2762,6 +4686,69 @@
         ],
         "title": "DadosVida"
       },
+      "Dano": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "dano",
+            "title": "Tipo"
+          },
+          "alvos": {
+            "items": {
+              "$ref": "#/components/schemas/AlvoDoDano"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Alvos"
+          },
+          "valor": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 0.0,
+            "title": "Valor"
+          },
+          "tipo_dano": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Ácido",
+                  "Contundente",
+                  "Cortante",
+                  "Elétrico",
+                  "Energético",
+                  "Gélido",
+                  "Ígneo",
+                  "Necrótico",
+                  "Perfurante",
+                  "Psíquico",
+                  "Radiante",
+                  "Trovejante",
+                  "Venenoso"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tipo Dano"
+          },
+          "critico": {
+            "type": "boolean",
+            "title": "Critico",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "alvos",
+          "valor"
+        ],
+        "title": "Dano"
+      },
       "Descansar": {
         "properties": {
           "tipo": {
@@ -2788,6 +4775,273 @@
           "tipo"
         ],
         "title": "Descansar"
+      },
+      "Desempatar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "desempatar",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "para": {
+            "type": "string",
+            "enum": [
+              "antes",
+              "depois"
+            ],
+            "title": "Para"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "para"
+        ],
+        "title": "Desempatar"
+      },
+      "Dificuldade": {
+        "properties": {
+          "baixa": {
+            "type": "integer",
+            "title": "Baixa"
+          },
+          "moderada": {
+            "type": "integer",
+            "title": "Moderada"
+          },
+          "alta": {
+            "type": "integer",
+            "title": "Alta"
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp"
+          },
+          "classificacao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Classificacao"
+          },
+          "alertas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alertas"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref",
+            "default": {
+              "livro": "dmg",
+              "pagina": 115
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "baixa",
+          "moderada",
+          "alta",
+          "xp",
+          "classificacao",
+          "alertas"
+        ],
+        "title": "Dificuldade"
+      },
+      "Editar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "editar",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "campos": {
+            "$ref": "#/components/schemas/CamposDoCombatente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "campos"
+        ],
+        "title": "Editar"
+      },
+      "Efeito": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "rodadas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rodadas"
+          },
+          "momento": {
+            "type": "string",
+            "title": "Momento",
+            "default": "fim"
+          },
+          "de": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "De"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Efeito",
+        "description": "Condição do livro ou efeito escrito pela pessoa."
+      },
+      "EfeitoNovo": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "chave": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chave"
+          },
+          "rodadas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 999.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rodadas"
+          },
+          "momento": {
+            "type": "string",
+            "enum": [
+              "inicio",
+              "fim"
+            ],
+            "title": "Momento",
+            "default": "fim"
+          },
+          "de": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "De"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "EfeitoNovo"
+      },
+      "Encerrar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "encerrar",
+            "title": "Tipo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "Encerrar"
+      },
+      "EncontroConta": {
+        "properties": {
+          "niveis": {
+            "items": {
+              "type": "integer",
+              "maximum": 20.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Niveis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "niveis"
+        ],
+        "title": "EncontroConta"
       },
       "EquipamentoLista": {
         "properties": {
@@ -3040,6 +5294,28 @@
         ],
         "title": "EspacoMagia"
       },
+      "Estabilizar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "estabilizar",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id"
+        ],
+        "title": "Estabilizar"
+      },
       "EstadoDados": {
         "properties": {
           "pv_atual": {
@@ -3163,6 +5439,67 @@
         "additionalProperties": false,
         "type": "object",
         "title": "EstadoDados"
+      },
+      "EventoFeito": {
+        "properties": {
+          "sequencia": {
+            "type": "integer",
+            "title": "Sequencia"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "linhas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Linhas"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sequencia",
+          "tipo",
+          "linhas",
+          "criado_em"
+        ],
+        "title": "EventoFeito"
+      },
+      "Exaustao": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "exaustao",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "nivel": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Nivel"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "nivel"
+        ],
+        "title": "Exaustao"
       },
       "FichaDados": {
         "properties": {
@@ -3459,6 +5796,79 @@
         "title": "FiltroMagias",
         "description": "Regra que uma magia precisa cumprir. Lista vazia quer dizer sem restrição."
       },
+      "Gastar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "gastar",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "o_que": {
+            "type": "string",
+            "enum": [
+              "acao",
+              "acao_bonus",
+              "reacao"
+            ],
+            "title": "O Que"
+          },
+          "usada": {
+            "type": "boolean",
+            "title": "Usada",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "o_que"
+        ],
+        "title": "Gastar"
+      },
+      "GastarContador": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "contador",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "gasto": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Gasto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "nome",
+          "gasto"
+        ],
+        "title": "GastarContador"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -3471,6 +5881,37 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "Iniciativa": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "iniciativa",
+            "title": "Tipo"
+          },
+          "valores": {
+            "additionalProperties": {
+              "type": "integer",
+              "maximum": 99.0,
+              "minimum": -20.0
+            },
+            "propertyNames": {
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 100,
+            "minProperties": 1,
+            "title": "Valores"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "valores"
+        ],
+        "title": "Iniciativa"
       },
       "ItemInventario": {
         "properties": {
@@ -4252,6 +6693,21 @@
         "title": "Parcela",
         "description": "Um pedaço de um número da ficha. Sem referência quando não vem de um livro."
       },
+      "PassarTurno": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "passar_turno",
+            "title": "Tipo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "PassarTurno"
+      },
       "Pendencia": {
         "properties": {
           "etapa": {
@@ -5018,6 +7474,28 @@
         ],
         "title": "RegistroResumo"
       },
+      "Remover": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "remover",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id"
+        ],
+        "title": "Remover"
+      },
       "Resultado": {
         "properties": {
           "valor": {
@@ -5132,6 +7610,35 @@
           "decisao"
         ],
         "title": "RevisaoGravar"
+      },
+      "SalvaguardaMorte": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "salvaguarda_morte",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "d20": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "D20"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "d20"
+        ],
+        "title": "SalvaguardaMorte"
       },
       "SecaoDetalhe": {
         "properties": {
@@ -5279,6 +7786,40 @@
         ],
         "title": "Tabela"
       },
+      "Temporarios": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "temporarios",
+            "title": "Tipo"
+          },
+          "ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Ids"
+          },
+          "valor": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 0.0,
+            "title": "Valor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "ids",
+          "valor"
+        ],
+        "title": "Temporarios"
+      },
       "Texto": {
         "properties": {
           "tipo": {
@@ -5302,6 +7843,34 @@
           "texto"
         ],
         "title": "Texto"
+      },
+      "TirarEfeito": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "tirar_efeito",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "efeito_id": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Efeito Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "efeito_id"
+        ],
+        "title": "TirarEfeito"
       },
       "TrechoBusca": {
         "properties": {
@@ -5458,6 +8027,33 @@
         ],
         "title": "Vender",
         "description": "Sem `valor_pc`, vale metade do preço do livro."
+      },
+      "Vida": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "vida",
+            "title": "Tipo"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "morto": {
+            "type": "boolean",
+            "title": "Morto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "id",
+          "morto"
+        ],
+        "title": "Vida"
       }
     }
   }

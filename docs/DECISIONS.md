@@ -149,3 +149,9 @@ A ordem dos níveis importa para o pré-requisito, os Pontos de Vida e o dado jo
 Pedido de Gab em 22/12/2026. As ofertas são montadas na leitura a partir dos registros dos dois livros, sem tabela nova. Compra e venda acontecem no servidor, em uma só gravação com o dinheiro, e entram no histórico. O pagamento usa primeiro as Peças de Ouro e devolve troco. "De graça" é uma compra por zero. O livro deixa com o mestre a disponibilidade e o preço, por isso a tela aceita outro valor.
 
 O preço de item mágico é o valor por raridade do Livro do Mestre (p. 216-217). As interpretações estão em RULES_ENGINE.md.
+
+### D-31. Combate reaplica os eventos, sem instantâneos
+
+Detalha a D-06. Um combate longo tem poucas centenas de eventos, e reaplicá-los é rápido, então não há instantâneo periódico nem tabela de combatentes. Desfazer marca o evento como `desfeito`; uma ação nova depois disso marca a fila como `descartado`, sem apagar.
+
+O personagem continua tendo uma só fonte: a ficha. Cada evento leva PV, condições, morte, Exaustão e Concentração para ela. O que muda na ficha por fora entra no combate como evento `ficha`. Quando só os números calculados mudam, como a CA, esse evento não conta para desfazer nem refazer. Depois de encerrado, o combate deixa de acompanhar as fichas.

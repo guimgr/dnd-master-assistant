@@ -262,6 +262,24 @@ class PersonagemService:
         self._record(personagem, acao, {"ficha": before}, {"ficha": sent})
         self._session.flush()
 
+    # Combate
+
+    def play(self, personagem_id: str) -> tuple[str, Estado, Calculo] | None:
+        """Nome, estado e números de quem está em jogo. Vazio se saiu ou foi para a lixeira."""
+        personagem = self._personagens.get(personagem_id)
+        if personagem is None or personagem.excluido_em is not None:
+            return None
+        return personagem.nome, *self._play(personagem)
+
+    def store_play(self, personagem_id: str, changes: dict[str, Any]) -> None:
+        """Grava na ficha o que aconteceu com o personagem no combate."""
+        personagem = self._personagens.get(personagem_id)
+        if personagem is None or personagem.excluido_em is not None:
+            return
+        state, sheet = self._play(personagem)
+        personagem.estado = _stored(replace(state, **changes), int(sheet.pontos_vida.valor))
+        self._session.flush()
+
     def delete(self, personagem_id: str) -> PersonagemDetalhe:
         """Move para a lixeira. Nada é apagado do banco."""
         personagem = self._get_active(personagem_id)

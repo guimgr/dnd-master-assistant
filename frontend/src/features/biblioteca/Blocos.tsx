@@ -19,7 +19,7 @@ export function RichText({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
-const clean = (text: string) => text.replaceAll('\\*', '*');
+export const clean = (text: string) => text.replaceAll('\\*', '*');
 
 export function Blocos({ blocos }: { blocos: Bloco[] }) {
   return (

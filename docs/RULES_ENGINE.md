@@ -13,6 +13,8 @@
 | `itens_magicos.py` | bônus fixos de itens mágicos e sintonização |
 | `loja.py` | ofertas, categorias, preços e valor de venda |
 | `dinheiro.py` | pagar e receber em moedas, com troco |
+| `batalha.py` | combate por turnos, evento a evento |
+| `encontro.py` | provisão de XP e dificuldade |
 | `estado.py` | dano, cura, morte e descansos |
 | `catalogo.py` | acesso aos registros por chave e por nome |
 
@@ -73,6 +75,25 @@ Interpretações, porque o livro não detalha:
 
 - Quais itens maravilhosos são consumíveis: a lista `CONSUMIVEIS`, em `loja.py`.
 - Item mágico também é vendido pela metade. O valor pode ser trocado na tela.
+
+## Combate e encontros
+
+| Regra | Página |
+|---|---|
+| Ordem, empates, surpresa, Iniciativa única para criaturas iguais | 23 |
+| Ordem dos ajustes de dano; metade, Resistência, Vulnerabilidade, Imunidade | 28 |
+| Monstro morre com 0 PV, a menos que o mestre o trate como personagem | 28 |
+| Salvaguarda Contra a Morte, estabilizar, PV Temporários, condição não acumula | 28-29 |
+| Concentração: CD 10 ou metade do dano, até 30; Incapacitado a interrompe | 364 e 369 |
+| Reação volta no início do próprio turno | 374 |
+| Provisão de XP, alertas de criaturas demais e de ND 0 | Mestre, 114-115 |
+
+Interpretações:
+
+- A dificuldade mostrada é a menor provisão em que o XP das criaturas cabe. O livro só ensina o caminho inverso, da dificuldade para o XP.
+- O prazo de um efeito é contado no turno de alguém. Se esse alguém morre, a contagem continua no lugar dele na ordem.
+
+Os efeitos das condições em jogadas, como Vantagem, ficam para a mesa. As ações lendárias e a recarga são contadores livres, porque as regras delas estão no Livro dos Monstros.
 
 ## O que não é calculado
 

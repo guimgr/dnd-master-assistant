@@ -8,6 +8,8 @@ from app.rules_engine.catalogo import Catalogo
 from app.services.backups import BackupService
 from app.services.biblioteca import BibliotecaService
 from app.services.campanhas import CampanhaService
+from app.services.combates import CombateService
+from app.services.criaturas import CriaturaService
 from app.services.personagens import PersonagemService
 
 
@@ -47,6 +49,20 @@ def get_personagens(
     return PersonagemService(session, catalogo)
 
 
+def get_criaturas(
+    session: Annotated[Session, Depends(get_session, scope="function")], catalogo: CatalogoDep
+) -> CriaturaService:
+    return CriaturaService(session, catalogo)
+
+
+def get_combates(
+    session: Annotated[Session, Depends(get_session, scope="function")], catalogo: CatalogoDep
+) -> CombateService:
+    return CombateService(session, catalogo)
+
+
+Criaturas = Annotated[CriaturaService, Depends(get_criaturas)]
+Combates = Annotated[CombateService, Depends(get_combates)]
 Personagens = Annotated[PersonagemService, Depends(get_personagens)]
 BibliotecaDep = Annotated[BibliotecaService, Depends(get_biblioteca)]
 Campanhas = Annotated[CampanhaService, Depends(get_campanhas)]

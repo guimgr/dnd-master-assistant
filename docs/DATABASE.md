@@ -113,13 +113,11 @@ Visibilidade: `mestre`, `grupo` ou `personagem:<id>`. O padrão é `mestre`.
 
 | Tabela | Uso |
 |---|---|
-| `encontro`, `encontro_criatura` | composição e quantidade |
-| `combate` | encontro, rodada, turno, ponteiro do último evento ativo |
-| `combatente` | instância própria: origem, cópia congelada das estatísticas, iniciativa, ordem |
-| `combate_evento` | sequência, tipo, dados, desfeito |
-| `combate_instantaneo` | estado completo a cada N eventos |
+| `combate` | nome, campanha, situação e rodada para a lista, exclusão |
+| `combate_evento` | sequência, tipo, dados e situação: `ativo`, `desfeito` ou `descartado` |
+| `criatura` | criatura digitada pela pessoa: nome, `dados` (JSON), exclusão |
 
-A cópia congelada evita que uma correção no bestiário mude um combate em andamento.
+O estado do combate não é gravado: resulta dos eventos ativos (D-31). O evento `adicionar` guarda uma cópia das estatísticas, e por isso uma correção na criatura não muda um combate em andamento. O evento `ficha` registra o que mudou na ficha do personagem fora do combate. Os esquemas estão em `app/schemas/combate.py`.
 
 ### Bastiões
 

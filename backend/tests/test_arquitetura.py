@@ -14,6 +14,7 @@ ENGINE_ALLOWED = {
     "abc",
     "collections",
     "contextlib",
+    "copy",
     "dataclasses",
     "enum",
     "fractions",

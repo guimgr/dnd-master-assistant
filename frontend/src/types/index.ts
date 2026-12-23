@@ -48,6 +48,39 @@ export type Ref = Schemas['Ref'];
 export type ItemInventario = Schemas['ItemInventario'];
 export type MagiaLista = Schemas['MagiaLista'];
 export type EquipamentoLista = Schemas['EquipamentoLista'];
+type Evento<T extends { tipo: string }> = Pick<T, 'tipo'> & Partial<T>;
+/** O servidor confere os campos de cada evento. */
+export type EventoNovo =
+  | Evento<Schemas['Adicionar']>
+  | Schemas['Remover']
+  | { tipo: 'editar'; id: string; campos: Partial<Schemas['CamposDoCombatente']> }
+  | Schemas['Iniciativa']
+  | Schemas['Desempatar']
+  | Schemas['Comecar']
+  | Schemas['PassarTurno']
+  | (Schemas['Gastar'] & { usada: boolean })
+  | Schemas['GastarContador']
+  | { tipo: 'dano'; alvos: { id: string; metade?: boolean }[]; valor: number; tipo_dano?: Schemas['Dano']['tipo_dano']; critico?: boolean }
+  | Schemas['Cura']
+  | Schemas['Temporarios']
+  | Schemas['SalvaguardaMorte']
+  | Schemas['Estabilizar']
+  | Schemas['Vida']
+  | { tipo: 'efeito'; ids: string[]; efeito: Pick<Schemas['EfeitoNovo'], 'nome'> & Partial<Schemas['EfeitoNovo']> }
+  | Schemas['TirarEfeito']
+  | Schemas['Exaustao']
+  | Schemas['Concentracao']
+  | Schemas['Anotar']
+  | Schemas['Encerrar'];
+export type TipoDano = NonNullable<Schemas['Dano']['tipo_dano']>;
+export type CombateCriar = Pick<Schemas['CombateCriar'], 'nome'> & Partial<Schemas['CombateCriar']>;
+export type CombateEditar = Partial<Schemas['CombateEditar']>;
+export type CombateResumo = Schemas['CombateResumo'];
+export type CombateDetalhe = Schemas['CombateDetalhe'];
+export type Combatente = Schemas['Combatente'];
+export type CriaturaDados = Pick<Schemas['CriaturaDados'], 'nome' | 'pv_maximo'> & Partial<Schemas['CriaturaDados']>;
+export type CriaturaDetalhe = Schemas['CriaturaDetalhe'];
+export type Dificuldade = Schemas['Dificuldade'];
 export type Backup = Schemas['Backup'];
 export type BackupRestaurado = Schemas['BackupRestaurado'];
 export type Situacao = Schemas['Situacao'];

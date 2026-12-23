@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). React e FastAPI, SQLite, IA opcional via Ollama. Windows primeiro.
 
-**Fase atual:** 3, fichas de personagem, com a Biblioteca de regras para consulta. Falta a conferência com personagens reais da mesa. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
+**Fase atual:** fichas (3) prontas; da 4, combate e encontros sem o bestiário. Falta a conferência com personagens reais da mesa. Próxima: 5, ferramentas do mestre. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
 
 ## Leia antes de trabalhar
 

@@ -22,10 +22,10 @@ from app.services.biblioteca import apply_corrections
 RULEBOOK = "phb"
 DM_BOOK = "dmg"
 CATEGORIES = (
-    "antecedente", "classe", "equipamento", "especie", "magia", "opcao_classe", "subclasse",
-    "talento",
+    "antecedente", "classe", "condicao", "criatura", "equipamento", "especie", "magia",
+    "opcao_classe", "subclasse", "talento",
 )  # fmt: skip
-DM_CATEGORIES = ("equipamento", "item_magico", "veneno")
+DM_CATEGORIES = ("criatura", "equipamento", "item_magico", "veneno")
 WITH_TEXT = {"item_magico", "opcao_classe"}
 SPELL_FIELDS = (
     "circulo", "escola", "classes", "tempo_conjuracao", "ritual", "alcance", "duracao",

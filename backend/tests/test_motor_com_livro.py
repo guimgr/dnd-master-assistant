@@ -11,8 +11,9 @@ from sqlalchemy.orm import Session
 from app.core.config import ROOT
 from app.core.knowledge import KnowledgeDatabase
 from app.models import Base
+from app.models.conhecimento import Registro as Linha
 from app.models.conhecimento import Secao
-from app.rules_engine import dinheiro, itens_magicos, loja
+from app.rules_engine import batalha, dinheiro, encontro, itens_magicos, loja
 from app.rules_engine.base import (
     ATRIBUTOS,
     CONJUNTO_POR_CLASSE,
@@ -32,6 +33,7 @@ from app.rules_engine.ficha import calcular
 from app.rules_engine.montagem import Montagem
 from app.rules_engine.tipos import Ficha, OutraClasse
 from app.services.catalogo import CatalogoLoader
+from app.services.criaturas import CriaturaService
 
 BOOKS = KnowledgeDatabase(ROOT / "data/database/conhecimento.db")
 # Nomes que o livro escreve de um jeito no texto e de outro na lista.
@@ -358,3 +360,41 @@ def test_magic_bonuses_read_from_the_book(catalogo):
             "Vingadora Sagrada"),
     }  # fmt: skip
     assert lidos == {nome: valor for valor, nomes in esperados.items() for nome in nomes}
+
+
+def test_encounter_budget_matches_the_book():
+    """Livro do Mestre, p. 115"""
+    with BOOKS.session() as books:
+        tables = [
+            block
+            for blocks in books.scalars(select(Secao.blocos).where(Secao.livro_codigo == "dmg"))
+            for block in blocks
+            if block["tipo"] == "tabela" and "provisao de xp" in normalizar(block["titulo"] or "")
+        ]
+    if not tables:
+        pytest.skip("Livro do Mestre não importado")
+    rows = [[int(cell.replace(".", "")) for cell in row] for row in tables[0]["linhas"]]
+    assert [tuple(row[1:]) for row in rows[-20:]] == list(encontro.PROVISAO)
+
+
+def test_book_creatures_are_ready_for_combat(catalogo):
+    prontas = {i.dados.nome: i.dados for i in CriaturaService(None, catalogo)._from_books()}
+    assert len(prontas) >= 50
+    esqueleto = prontas["Esqueleto"]
+    assert (esqueleto.pv_maximo, esqueleto.classe_armadura, esqueleto.bonus_iniciativa) == (
+        13, 14, 3,
+    )  # fmt: skip
+    assert esqueleto.vulnerabilidades == ["Contundente"]
+    assert esqueleto.imunidades == ["Venenoso", "Envenenado", "Exaustão"]
+    assert not {"Espírito Bestial", "Objetos Animados"} & prontas.keys()
+
+
+def test_damage_types_and_conditions_match_the_book(catalogo):
+    """p. 377 e 363-372"""
+    assert batalha.INCAPACITANTES <= {item.chave for item in catalogo.listar("condicao")}
+    with BOOKS.session() as books:
+        blocks = books.scalars(
+            select(Linha.blocos).where(Linha.chave == "phb:glossario:tipos-de-dano")
+        ).one()
+    table = next(block for block in blocks if block["tipo"] == "tabela")
+    assert [row[0] for row in table["linhas"]] == list(batalha.TIPOS_DE_DANO)

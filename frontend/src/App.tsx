@@ -9,6 +9,9 @@ import { SecaoPage } from '@/features/biblioteca/SecaoPage';
 import { SumarioPage } from '@/features/biblioteca/SumarioPage';
 import { CampanhaPage } from '@/features/campanhas/CampanhaPage';
 import { CampanhasPage } from '@/features/campanhas/CampanhasPage';
+import { CombatePage } from '@/features/combate/CombatePage';
+import { CombatesPage } from '@/features/combate/CombatesPage';
+import { EncontrosPage } from '@/features/combate/EncontrosPage';
 import { ConsultaProvider } from '@/features/biblioteca/Consulta';
 import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
 import { MagiasPage } from '@/features/biblioteca/MagiasPage';
@@ -36,6 +39,9 @@ export function App() {
         <Route path="personagens/:id" element={<FichaPage />} />
         <Route path="personagens/:id/criar" element={<CriarPage />} />
         <Route path="personagens/:id/loja" element={<LojaPage />} />
+        <Route path="combate" element={<CombatesPage />} />
+        <Route path="combate/:id" element={<CombatePage />} />
+        <Route path="encontros" element={<EncontrosPage />} />
         <Route path="magias" element={<MagiasPage />} />
         <Route path="equipamentos" element={<EquipamentosPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />

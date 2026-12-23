@@ -65,11 +65,11 @@ Pronta quando:
 ## Fase 4. Bestiário, encontros e combate
 
 Pronta quando:
-- Todos os filtros pedidos funcionam, e variantes nunca alteram o original.
-- Os três exemplos de encontro do DMG (p. 115) são reproduzidos exatamente.
-- Um combate com 6 personagens e 12 criaturas roda com instâncias independentes.
-- Desfazer e refazer funcionam para todos os tipos de evento.
-- Fechar o app no meio do combate não perde o estado.
+- [ ] (espera a 2C) Todos os filtros pedidos funcionam, e variantes nunca alteram o original.
+- [x] Os três exemplos de encontro do DMG (p. 115) são reproduzidos exatamente.
+- [x] Um combate com 6 personagens e 12 criaturas roda com instâncias independentes.
+- [x] Desfazer e refazer funcionam para todos os tipos de evento.
+- [x] Fechar o app no meio do combate não perde o estado.
 
 ## Fase 5. Ferramentas do mestre
 

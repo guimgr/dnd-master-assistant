@@ -107,6 +107,19 @@ def _espacos(nivel, circulo):
     return 2 if nivel >= 2 * circulo - 1 else "—"
 
 
+def criatura(sufixo, nome, pontos_vida, **detalhes):
+    atributos = ("Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma")
+    return registro(
+        "criatura", sufixo, nome,
+        {
+            "classe_armadura": "12", "iniciativa": "+2 (12)", "pontos_vida": pontos_vida,
+            "deslocamento": "9 m", "nivel_desafio": "1/4", "xp": 50, "detalhes": detalhes,
+            "atributos": {n: {"valor": 10, "modificador": 0, "salvaguarda": 0} for n in atributos},
+            "acoes": [{"nome": "Bicada", "texto": "Dói.", "secao": "Ações"}],
+        },
+    )  # fmt: skip
+
+
 def montar_catalogo() -> Catalogo:
     espacos = {
         f"Espaços de Magia por Círculo de Magia: {circulo}": (lambda n, c=circulo: _espacos(n, c))
@@ -263,5 +276,9 @@ def montar_catalogo() -> Catalogo:
             magia("sopa-eterna", 1, "Mago"),
             magia("ponte-de-mel", 2, "Mago"),
             magia("reza-forte", 1, "Clérigo"),
+            registro("condicao", "caido", "Caído", {}),
+            registro("condicao", "atordoado", "Atordoado", {}),
+            criatura("pato", "Pato Bravo", "7 (2d4 + 2)", Imunidades="Venenoso; Envenenado"),
+            criatura("sombra", "Sombra Chamada", "5 por círculo da magia"),
         ]
     )  # fmt: skip

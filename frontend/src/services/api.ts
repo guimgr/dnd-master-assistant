@@ -7,9 +7,17 @@ import type {
   CampanhaEditar,
   CampanhaResumo,
   CorrecaoGravar,
+  CombateCriar,
+  CombateDetalhe,
+  CombateEditar,
+  CombateResumo,
   Comprar,
+  CriaturaDados,
+  CriaturaDetalhe,
   Descansar,
+  Dificuldade,
   EquipamentoLista,
+  EventoNovo,
   ItemSumario,
   LojaLista,
   MagiaLista,
@@ -50,6 +58,10 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
 const campanha = (id: string) => `/campanhas/${encodeURIComponent(id)}`;
 
 const personagem = (id: string) => `/personagens/${encodeURIComponent(id)}`;
+
+const combate = (id: string) => `/combates/${encodeURIComponent(id)}`;
+
+const criatura = (id: string) => `/criaturas/${encodeURIComponent(id)}`;
 
 const registro = (chave: string) => `/biblioteca/registros/${encodeURIComponent(chave)}`;
 
@@ -100,6 +112,25 @@ export const api = {
     vender: (id: string, data: Vender) => request<PersonagemDetalhe>(`${personagem(id)}/venda`, 'POST', data),
     exportar: (id: string) => request<PersonagemExportado>(`${personagem(id)}/exportar`),
     importar: (data: unknown) => request<PersonagemDetalhe>('/personagens/importar', 'POST', data),
+  },
+  combates: {
+    listar: (excluidos: boolean) => request<CombateResumo[]>(`/combates?excluidos=${excluidos}`),
+    abrir: (id: string) => request<CombateDetalhe>(combate(id)),
+    criar: (data: CombateCriar) => request<CombateDetalhe>('/combates', 'POST', data),
+    editar: (id: string, data: CombateEditar) => request<CombateDetalhe>(combate(id), 'PATCH', data),
+    excluir: (id: string) => request<CombateDetalhe>(combate(id), 'DELETE'),
+    restaurar: (id: string) => request<CombateDetalhe>(`${combate(id)}/restaurar`, 'POST'),
+    agir: (id: string, data: EventoNovo) => request<CombateDetalhe>(`${combate(id)}/eventos`, 'POST', data),
+    desfazer: (id: string) => request<CombateDetalhe>(`${combate(id)}/desfazer`, 'POST'),
+    refazer: (id: string) => request<CombateDetalhe>(`${combate(id)}/refazer`, 'POST'),
+    provisao: (niveis: number[]) => request<Dificuldade>('/combates/provisao', 'POST', { niveis }),
+  },
+  criaturas: {
+    listar: (excluidas: boolean) => request<CriaturaDetalhe[]>(`/criaturas?excluidas=${excluidas}`),
+    criar: (data: CriaturaDados) => request<CriaturaDetalhe>('/criaturas', 'POST', data),
+    editar: (id: string, data: CriaturaDados) => request<CriaturaDetalhe>(criatura(id), 'PUT', data),
+    excluir: (id: string) => request<CriaturaDetalhe>(criatura(id), 'DELETE'),
+    restaurar: (id: string) => request<CriaturaDetalhe>(`${criatura(id)}/restaurar`, 'POST'),
   },
   biblioteca: {
     magias: () => request<MagiaLista[]>('/biblioteca/magias'),

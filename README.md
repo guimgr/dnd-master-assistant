@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu computador, e o uso não depende de internet depois da instalação.
 
-**Situação:** Fase 3. Já é possível criar personagens do nível 1 ao 20 e usar a ficha durante o jogo, consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
+**Situação:** Já é possível criar personagens do nível 1 ao 20, usar a ficha durante o jogo, conduzir combates, consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
 
 ## Instalar no Windows
 
@@ -27,12 +27,21 @@ Precisa do Livro do Jogador importado.
 2. Na ficha, clique em qualquer número sublinhado para ver a conta e a página do livro.
 3. **Consultar regras** (ou Ctrl+K) abre a biblioteca por cima da ficha. O botão de informação ao lado de uma opção abre o texto dela.
 4. **Subir de nível** soma os Pontos de Vida e leva à próxima escolha.
-5. Itens mágicos, regras da mesa e o que a ficha não calcula entram na aba **Ajustes**. Características marcadas com "Aplique na mesa" não mudam os números.
+5. Regras da mesa, itens mágicos sem bônus fixo e o que a ficha não calcula entram na aba **Ajustes**. Características marcadas com "Aplique na mesa" não mudam os números.
 6. **Exportar** gera um arquivo que outra pessoa pode importar.
 
 No Inventário, **Abrir a loja** mostra os itens dos livros por categoria, para comprar com o dinheiro do personagem ou pegar de graça.
 
 Para multiclasse, divida os níveis na etapa Classe do criador ou escolha a classe ao subir de nível.
+
+## Conduzir um combate
+
+1. Em **Combate**, crie um combate e adicione personagens com ficha, criaturas dos livros ou criaturas que você digita.
+2. Grave a **Iniciativa** e clique em **Começar**. **Próximo turno** segue a ordem.
+3. Marque os alvos na lista para aplicar dano, cura ou condições. Clicar nos dados de uma ação joga e já preenche o valor.
+4. O que acontece com um personagem vai para a ficha dele na hora. **Desfazer** e **Refazer** valem para tudo, também na ficha.
+
+O combate é gravado a cada ação e continua de onde parou. Em **Encontros** ficam a provisão de XP e as suas criaturas.
 
 ## Encerrar e atualizar
 
