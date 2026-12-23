@@ -15,6 +15,10 @@ import { EncontrosPage } from '@/features/combate/EncontrosPage';
 import { ConsultaProvider } from '@/features/biblioteca/Consulta';
 import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
 import { MagiasPage } from '@/features/biblioteca/MagiasPage';
+import { EntidadePage } from '@/features/mundo/EntidadePage';
+import { EntidadesPage } from '@/features/mundo/ListaEntidades';
+import { SessoesPage } from '@/features/sessoes/ListaSessoes';
+import { SessaoPage } from '@/features/sessoes/SessaoPage';
 import { CriarPage } from '@/features/personagens/CriarPage';
 import { FichaPage } from '@/features/personagens/FichaPage';
 import { LojaPage } from '@/features/personagens/LojaPage';
@@ -46,6 +50,11 @@ export function App() {
         <Route path="equipamentos" element={<EquipamentosPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />
         <Route path="campanhas/:id" element={<CampanhaPage />} />
+        <Route path="mundo/:id" element={<EntidadePage />} />
+        <Route path="pnjs" element={<EntidadesPage key="pnj" tipo="pnj" />} />
+        <Route path="aventuras" element={<EntidadesPage key="aventura" tipo="aventura" />} />
+        <Route path="sessoes" element={<SessoesPage />} />
+        <Route path="sessoes/:id" element={<SessaoPage />} />
         <Route path="regras" element={<BibliotecaPage />} />
         <Route path="regras/registros" element={<RegistrosPage />} />
         <Route path="regras/registros/:chave" element={<RegistroPage />} />

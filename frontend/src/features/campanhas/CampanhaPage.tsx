@@ -1,17 +1,16 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useState, type ReactNode } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
+import { Abas } from '@/components/Abas';
+import { Salvamento } from '@/components/Salvamento';
 import { Button, ConfirmDialog, ErrorMessage, Field, Loading, PageHeader, Panel } from '@/components/ui';
-import { useAutosave, type AutosaveStatus } from '@/hooks/useAutosave';
+import { useAutosave } from '@/hooks/useAutosave';
+import { ListaEntidades } from '@/features/mundo/ListaEntidades';
+import { VisaoDosJogadores } from '@/features/mundo/VisaoDosJogadores';
+import { ListaSessoes } from '@/features/sessoes/ListaSessoes';
 import type { CampanhaDetalhe, CampanhaEditar } from '@/types';
+import { Grupo } from './Grupo';
 import { useCampanha, useEditarCampanha, useExcluirCampanha, useRestaurarCampanha } from './queries';
-
-const STATUS: Record<AutosaveStatus, string> = {
-  salvo: 'Tudo salvo',
-  pendente: 'Alterações não salvas',
-  salvando: 'Salvando…',
-  erro: 'Não foi possível salvar',
-};
 
 export function CampanhaPage() {
   const { id = '' } = useParams();
@@ -19,7 +18,39 @@ export function CampanhaPage() {
   if (isPending) return <Loading />;
   if (error) return <ErrorMessage error={error} onRetry={refetch} />;
   if (data.excluido_em) return <Deleted campanha={data} />;
-  return <Editor key={id} campanha={data} />;
+  return <Campanha key={id} campanha={data} />;
+}
+
+const ABAS = [
+  { id: 'geral', label: 'Dados gerais' },
+  { id: 'mundo', label: 'Mundo' },
+  { id: 'sessoes', label: 'Sessões' },
+  { id: 'grupo', label: 'Grupo e combates' },
+  { id: 'jogadores', label: 'Visão dos jogadores' },
+];
+
+function Campanha({ campanha }: { campanha: CampanhaDetalhe }) {
+  const [params, setParams] = useSearchParams();
+  const aba = params.get('aba') ?? 'geral';
+  const abas = (
+    <div className="mb-6">
+      <Abas label="Partes da campanha" abas={ABAS} atual={aba} onChange={(id) => setParams({ aba: id }, { replace: true })} />
+    </div>
+  );
+  const partes: Record<string, ReactNode> = {
+    mundo: <ListaEntidades campanhaId={campanha.id} />,
+    sessoes: <ListaSessoes campanhaId={campanha.id} />,
+    grupo: <Grupo campanhaId={campanha.id} />,
+    jogadores: <VisaoDosJogadores campanhaId={campanha.id} />,
+  };
+  if (!partes[aba]) return <Editor campanha={campanha} abas={abas} />;
+  return (
+    <>
+      <PageHeader title={campanha.nome} />
+      {abas}
+      {partes[aba]}
+    </>
+  );
 }
 
 function Deleted({ campanha }: { campanha: CampanhaDetalhe }) {
@@ -38,7 +69,7 @@ function Deleted({ campanha }: { campanha: CampanhaDetalhe }) {
   );
 }
 
-function Editor({ campanha }: { campanha: CampanhaDetalhe }) {
+function Editor({ campanha, abas }: { campanha: CampanhaDetalhe; abas: ReactNode }) {
   const [form, setForm] = useState({
     nome: campanha.nome,
     cenario: campanha.cenario,
@@ -72,12 +103,8 @@ function Editor({ campanha }: { campanha: CampanhaDetalhe }) {
           Excluir
         </Button>
       </PageHeader>
-      <div className="mb-4 flex min-h-10 flex-wrap items-center gap-3 text-sm">
-        <p role="status" className={status === 'erro' ? 'text-perigo' : 'text-suave'}>
-          {STATUS[status]}
-        </p>
-        {status === 'erro' && <Button onClick={flush}>Tentar de novo</Button>}
-      </div>
+      {abas}
+      <Salvamento status={status} onRetry={flush} />
       <div className="space-y-6">
         <Panel title="Dados gerais">
           <div className="space-y-4">
@@ -94,7 +121,7 @@ function Editor({ campanha }: { campanha: CampanhaDetalhe }) {
         <Panel title="Anotações do mestre">
           <Field
             label="Notas privadas"
-            hint="Ficam separadas do que os jogadores poderão ver nas próximas fases."
+            hint="Nunca aparecem na visão dos jogadores. A descrição, o nome e o cenário aparecem."
             multiline={10}
             maxLength={100_000}
             {...bind('notas_mestre')}

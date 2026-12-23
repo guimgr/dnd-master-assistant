@@ -97,17 +97,14 @@ Os esquemas estão em `app/schemas/personagem.py` (D-26). Valores derivados, com
 
 | Tabela | Uso |
 |---|---|
-| `campanha`, `campanha_regra` | dados gerais; substituições explícitas de regra, com justificativa |
-| `jogador`, `campanha_personagem` | participação |
-| `entidade` | base comum: tipo, nome, resumo, notas, visibilidade |
-| `pnj`, `faccao`, `localizacao`, `missao`, `aventura`, `evento` | detalhes, com `entidade_id` |
-| `relacao` | entidade de origem, tipo, entidade de destino, descrição, visibilidade, período |
-| `conhecimento_pnj` | PNJ, fato, grau de certeza, como soube |
-| `sessao`, `cena`, `pista`, `registro_sessao` | preparação e acompanhamento |
-| `recompensa`, `renome` | tesouro distribuído e reputação por facção |
-| `calendario`, `data_campanha` | calendário configurável |
+| `campanha` | nome, descrição, cenário, notas do mestre, exclusão |
+| `entidade` | PNJ, facção, lugar, missão, evento ou aventura: tipo, nome, resumo, `dados` (JSON), `renome` (JSON), notas, visibilidade |
+| `relacao` | entidade de origem, verbo, destino (entidade ou personagem), descrição, visibilidade |
+| `sessao` | número, título, data, situação, `dados` (JSON: objetivos, cenas, pistas, recompensas, registro), resumo, notas, visibilidade |
 
-Visibilidade: `mestre`, `grupo` ou `personagem:<id>`. O padrão é `mestre`.
+Os personagens e combates apontam para a campanha. Visibilidade: `mestre` (padrão) ou `grupo`. Os campos de cada tipo e quais deles são públicos ficam em `CAMPOS`, em `app/schemas/entidade.py` (D-32).
+
+Ainda previstos: regras da casa por campanha, calendário e o que cada PNJ sabe com grau de certeza.
 
 ### Encontros e combate
 

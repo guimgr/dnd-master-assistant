@@ -10,7 +10,9 @@ from app.services.biblioteca import BibliotecaService
 from app.services.campanhas import CampanhaService
 from app.services.combates import CombateService
 from app.services.criaturas import CriaturaService
+from app.services.entidades import EntidadeService
 from app.services.personagens import PersonagemService
+from app.services.sessoes import SessaoService
 
 
 def get_session(request: Request) -> Iterator[Session]:
@@ -19,6 +21,14 @@ def get_session(request: Request) -> Iterator[Session]:
 
 def get_campanhas(session: Annotated[Session, Depends(get_session, scope="function")]):
     return CampanhaService(session)
+
+
+def get_entidades(session: Annotated[Session, Depends(get_session, scope="function")]):
+    return EntidadeService(session)
+
+
+def get_sessoes(session: Annotated[Session, Depends(get_session, scope="function")]):
+    return SessaoService(session)
 
 
 def get_backups(request: Request) -> BackupService:
@@ -63,6 +73,8 @@ def get_combates(
 
 Criaturas = Annotated[CriaturaService, Depends(get_criaturas)]
 Combates = Annotated[CombateService, Depends(get_combates)]
+Entidades = Annotated[EntidadeService, Depends(get_entidades)]
+Sessoes = Annotated[SessaoService, Depends(get_sessoes)]
 Personagens = Annotated[PersonagemService, Depends(get_personagens)]
 BibliotecaDep = Annotated[BibliotecaService, Depends(get_biblioteca)]
 Campanhas = Annotated[CampanhaService, Depends(get_campanhas)]

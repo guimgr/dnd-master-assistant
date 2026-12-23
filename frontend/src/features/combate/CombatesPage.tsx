@@ -48,7 +48,7 @@ export function CombatesPage() {
           </p>
         </Panel>
       )}
-      {trash ? <TrashList combates={data ?? []} /> : <Lista combates={data ?? []} />}
+      {trash ? <TrashList combates={data ?? []} /> : <CombatesLista combates={data ?? []} />}
       <Dialog title="Novo combate" open={creating} onClose={() => setCreating(false)}>
         <NovoCombate onClose={() => setCreating(false)} />
       </Dialog>
@@ -56,7 +56,7 @@ export function CombatesPage() {
   );
 }
 
-const Lista = ({ combates }: { combates: CombateResumo[] }) => (
+export const CombatesLista = ({ combates }: { combates: CombateResumo[] }) => (
   <ul className="grid gap-4 sm:grid-cols-2">
     {combates.map((combate) => (
       <li key={combate.id} className="min-w-0">

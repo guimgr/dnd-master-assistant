@@ -155,3 +155,9 @@ O preço de item mágico é o valor por raridade do Livro do Mestre (p. 216-217)
 Detalha a D-06. Um combate longo tem poucas centenas de eventos, e reaplicá-los é rápido, então não há instantâneo periódico nem tabela de combatentes. Desfazer marca o evento como `desfeito`; uma ação nova depois disso marca a fila como `descartado`, sem apagar.
 
 O personagem continua tendo uma só fonte: a ficha. Cada evento leva PV, condições, morte, Exaustão e Concentração para ela. O que muda na ficha por fora entra no combate como evento `ficha`. Quando só os números calculados mudam, como a CA, esse evento não conta para desfazer nem refazer. Depois de encerrado, o combate deixa de acompanhar as fichas.
+
+### D-32. Uma tabela para tudo o que existe na campanha
+
+PNJs, facções, lugares, missões, eventos e aventuras ficam em `entidade`, com os campos de cada tipo em JSON, em vez de uma tabela por tipo. São textos que a pessoa escreve, sem cálculo, e as relações precisam ligar qualquer tipo a qualquer outro.
+
+A lista `CAMPOS` é a fonte única: valida o que chega, monta os formulários e diz o que é público. A visão dos jogadores é uma rota própria, que filtra pela visibilidade na consulta e devolve modelos próprios. Uma relação só aparece quando ela e os dois lados estão liberados. Tudo começa escondido.

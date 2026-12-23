@@ -14,3 +14,7 @@ class NotFoundError(AppError):
 
 class ConflictError(AppError):
     status_code = 409
+
+
+class InvalidDataError(AppError):
+    status_code = 422

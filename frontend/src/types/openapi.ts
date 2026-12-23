@@ -445,6 +445,135 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/entidades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Entidades */
+        get: operations["list_entidades_api_entidades_get"];
+        put?: never;
+        /** Create Entidade */
+        post: operations["create_entidade_api_entidades_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/entidades/campos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Campos */
+        get: operations["list_campos_api_entidades_campos_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/entidades/{entidade_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Entidade */
+        get: operations["get_entidade_api_entidades__entidade_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Entidade */
+        delete: operations["delete_entidade_api_entidades__entidade_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Entidade */
+        patch: operations["update_entidade_api_entidades__entidade_id__patch"];
+        trace?: never;
+    };
+    "/api/entidades/{entidade_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Entidade */
+        post: operations["restore_entidade_api_entidades__entidade_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/relacoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Relacao
+         * @description Devolve a origem da relação.
+         */
+        post: operations["create_relacao_api_relacoes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/relacoes/{relacao_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Relacao */
+        delete: operations["delete_relacao_api_relacoes__relacao_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Relacao */
+        patch: operations["update_relacao_api_relacoes__relacao_id__patch"];
+        trace?: never;
+    };
+    "/api/campanhas/{campanha_id}/jogadores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * View For Players
+         * @description Só o que os jogadores podem ver.
+         */
+        get: operations["view_for_players_api_campanhas__campanha_id__jogadores_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/personagens": {
         parameters: {
             query?: never;
@@ -635,6 +764,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/sessoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sessoes */
+        get: operations["list_sessoes_api_sessoes_get"];
+        put?: never;
+        /** Create Sessao */
+        post: operations["create_sessao_api_sessoes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessoes/{sessao_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sessao */
+        get: operations["get_sessao_api_sessoes__sessao_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Sessao */
+        delete: operations["delete_sessao_api_sessoes__sessao_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Sessao */
+        patch: operations["update_sessao_api_sessoes__sessao_id__patch"];
+        trace?: never;
+    };
+    "/api/sessoes/{sessao_id}/proxima": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Next Sessao */
+        post: operations["create_next_sessao_api_sessoes__sessao_id__proxima_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessoes/{sessao_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Sessao */
+        post: operations["restore_sessao_api_sessoes__sessao_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/situacao": {
         parameters: {
             query?: never;
@@ -765,6 +965,18 @@ export interface components {
              * @default false
              */
             metade: boolean;
+        };
+        /** Anotacao */
+        Anotacao: {
+            /** Id */
+            id: string;
+            /** Texto */
+            texto: string;
+            /**
+             * Em
+             * Format: date-time
+             */
+            em: string;
         };
         /** Anotar */
         Anotar: {
@@ -1078,12 +1290,44 @@ export interface components {
             /** Excluido Em */
             excluido_em: string | null;
         };
+        /**
+         * Campo
+         * @description Um campo próprio do tipo. `publico` diz se os jogadores o leem.
+         */
+        Campo: {
+            /** Chave */
+            chave: string;
+            /** Rotulo */
+            rotulo: string;
+            /**
+             * Publico
+             * @default false
+             */
+            publico: boolean;
+            /**
+             * Linhas
+             * @default 1
+             */
+            linhas: number;
+            /**
+             * Opcoes
+             * @default []
+             */
+            opcoes: string[];
+        };
         /** CampoEditavel */
         CampoEditavel: {
             /** Campo */
             campo: string;
             /** Valor */
             valor: string | number | boolean | null;
+        };
+        /** CampoVisivel */
+        CampoVisivel: {
+            /** Rotulo */
+            rotulo: string;
+            /** Texto */
+            texto: string;
         };
         /**
          * CamposDoCombatente
@@ -1174,6 +1418,40 @@ export interface components {
             ref: components["schemas"]["Ref"];
             /** Situacao */
             situacao: string;
+        };
+        /** Cena */
+        Cena: {
+            /** Id */
+            id: string;
+            /**
+             * Titulo
+             * @default
+             */
+            titulo: string;
+            /**
+             * Tipo
+             * @default
+             * @enum {string}
+             */
+            tipo: "" | "combate" | "social" | "exploracao";
+            /**
+             * Chance
+             * @default certo
+             * @enum {string}
+             */
+            chance: "certo" | "possivel" | "improvavel";
+            /**
+             * Texto
+             * @default
+             */
+            texto: string;
+            /** Combate Id */
+            combate_id?: string | null;
+            /**
+             * Feita
+             * @default false
+             */
+            feita: boolean;
         };
         /** ClasseFicha */
         ClasseFicha: {
@@ -1756,6 +2034,163 @@ export interface components {
             /** Niveis */
             niveis: number[];
         };
+        /** EntidadeCriar */
+        EntidadeCriar: {
+            /** Campanha Id */
+            campanha_id: string;
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            /** Nome */
+            nome: string;
+        };
+        /** EntidadeDetalhe */
+        EntidadeDetalhe: {
+            /** Id */
+            id: string;
+            /** Campanha Id */
+            campanha_id: string;
+            /** Campanha */
+            campanha: string;
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            /** Nome */
+            nome: string;
+            /** Resumo */
+            resumo: string;
+            /** Dados */
+            dados: {
+                [key: string]: string;
+            };
+            /** Notas Mestre */
+            notas_mestre: string;
+            /**
+             * Visibilidade
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+            /** Relacoes */
+            relacoes: components["schemas"]["RelacaoDetalhe"][];
+            /** Renome */
+            renome: components["schemas"]["RenomeDe"][];
+        };
+        /**
+         * EntidadeEditar
+         * @description Campos ausentes não são alterados. `dados` e `renome` são mesclados chave a chave.
+         */
+        EntidadeEditar: {
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /**
+             * Resumo
+             * @default
+             */
+            resumo: string;
+            /**
+             * Dados
+             * @default {}
+             */
+            dados: {
+                [key: string]: string;
+            };
+            /**
+             * Renome
+             * @default {}
+             */
+            renome: {
+                [key: string]: number | null;
+            };
+            /**
+             * Notas Mestre
+             * @default
+             */
+            notas_mestre: string;
+            /**
+             * Visibilidade
+             * @default mestre
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+        };
+        /** EntidadeResumo */
+        EntidadeResumo: {
+            /** Id */
+            id: string;
+            /** Campanha Id */
+            campanha_id: string;
+            /** Campanha */
+            campanha: string;
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            /** Nome */
+            nome: string;
+            /** Resumo */
+            resumo: string;
+            /** Dados */
+            dados: {
+                [key: string]: string;
+            };
+            /** Notas Mestre */
+            notas_mestre: string;
+            /**
+             * Visibilidade
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+        };
+        /** EntidadeVisivel */
+        EntidadeVisivel: {
+            /** Id */
+            id: string;
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            /** Nome */
+            nome: string;
+            /** Resumo */
+            resumo: string;
+            /** Campos */
+            campos: components["schemas"]["CampoVisivel"][];
+            /** Renome */
+            renome: components["schemas"]["RenomeVisivel"][];
+        };
         /** EquipamentoLista */
         EquipamentoLista: {
             /** Chave */
@@ -2162,6 +2597,24 @@ export interface components {
              * @default false
              */
             sintonizado: boolean;
+        };
+        /**
+         * ItemMarcavel
+         * @description Uma pista (revelada ou não) ou uma recompensa (entregue ou não).
+         */
+        ItemMarcavel: {
+            /** Id */
+            id: string;
+            /**
+             * Texto
+             * @default
+             */
+            texto: string;
+            /**
+             * Feito
+             * @default false
+             */
+            feito: boolean;
         };
         /** ItemSumario */
         ItemSumario: {
@@ -2637,6 +3090,18 @@ export interface components {
             /** Excluido Em */
             excluido_em: string | null;
         };
+        /**
+         * Ponta
+         * @description Um dos lados da relação. `tipo` é "personagem" quando é uma ficha.
+         */
+        Ponta: {
+            /** Id */
+            id: string;
+            /** Tipo */
+            tipo: ("pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura") | "personagem";
+            /** Nome */
+            nome: string;
+        };
         /** Quadro */
         Quadro: {
             /**
@@ -2752,6 +3217,70 @@ export interface components {
             /** Divergencias */
             divergencias: number;
         };
+        /** RelacaoCriar */
+        RelacaoCriar: {
+            /** Origem Id */
+            origem_id: string;
+            /** Destino Id */
+            destino_id?: string | null;
+            /** Personagem Id */
+            personagem_id?: string | null;
+            /** Tipo */
+            tipo: string;
+            /**
+             * Descricao
+             * @default
+             */
+            descricao: string;
+            /**
+             * Visibilidade
+             * @default mestre
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+        };
+        /** RelacaoDetalhe */
+        RelacaoDetalhe: {
+            /** Id */
+            id: string;
+            origem: components["schemas"]["Ponta"];
+            /** Tipo */
+            tipo: string;
+            destino: components["schemas"]["Ponta"];
+            /** Descricao */
+            descricao: string;
+            /**
+             * Visibilidade
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+        };
+        /** RelacaoEditar */
+        RelacaoEditar: {
+            /**
+             * Tipo
+             * @default
+             */
+            tipo: string;
+            /**
+             * Descricao
+             * @default
+             */
+            descricao: string;
+            /**
+             * Visibilidade
+             * @default mestre
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+        };
+        /** RelacaoVisivel */
+        RelacaoVisivel: {
+            origem: components["schemas"]["Ponta"];
+            /** Tipo */
+            tipo: string;
+            destino: components["schemas"]["Ponta"];
+        };
         /** Remover */
         Remover: {
             /**
@@ -2761,6 +3290,38 @@ export interface components {
             tipo: "remover";
             /** Id */
             id: string;
+        };
+        /** Renome */
+        Renome: {
+            /** Valor */
+            valor: number;
+            /** Beneficios */
+            beneficios: string[];
+            /**
+             * @default {
+             *       "livro": "dmg",
+             *       "pagina": 101
+             *     }
+             */
+            ref: components["schemas"]["Ref"];
+        };
+        /**
+         * RenomeDe
+         * @description `chave` é "grupo" ou o personagem.
+         */
+        RenomeDe: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            renome: components["schemas"]["Renome"];
+        };
+        /** RenomeVisivel */
+        RenomeVisivel: {
+            /** Nome */
+            nome: string;
+            /** Valor */
+            valor: number;
         };
         /** Resultado */
         Resultado: {
@@ -2830,6 +3391,204 @@ export interface components {
             blocos: (components["schemas"]["Texto"] | components["schemas"]["Tabela"] | components["schemas"]["Quadro"])[];
             /** Filhas */
             filhas: components["schemas"]["ItemSumario"][];
+        };
+        /** SessaoCriar */
+        SessaoCriar: {
+            /** Campanha Id */
+            campanha_id: string;
+            /**
+             * Titulo
+             * @default
+             */
+            titulo: string | "";
+            /**
+             * Data
+             * @default
+             */
+            data: string;
+        };
+        /** SessaoDados */
+        SessaoDados: {
+            /**
+             * Objetivos
+             * @default
+             */
+            objetivos: string;
+            /**
+             * Cenas
+             * @default []
+             */
+            cenas: components["schemas"]["Cena"][];
+            /**
+             * Pistas
+             * @default []
+             */
+            pistas: components["schemas"]["ItemMarcavel"][];
+            /**
+             * Recompensas
+             * @default []
+             */
+            recompensas: components["schemas"]["ItemMarcavel"][];
+            /**
+             * Registro
+             * @default []
+             */
+            registro: components["schemas"]["Anotacao"][];
+        };
+        /** SessaoDetalhe */
+        SessaoDetalhe: {
+            /** Id */
+            id: string;
+            /** Campanha Id */
+            campanha_id: string;
+            /** Campanha */
+            campanha: string;
+            /** Numero */
+            numero: number;
+            /** Titulo */
+            titulo: string;
+            /** Data */
+            data: string;
+            /**
+             * Situacao
+             * @enum {string}
+             */
+            situacao: "planejada" | "realizada";
+            /**
+             * Visibilidade
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+            dados: components["schemas"]["SessaoDados"];
+            /** Resumo */
+            resumo: string;
+            /** Notas Mestre */
+            notas_mestre: string;
+            /** Anterior */
+            anterior: string;
+        };
+        /**
+         * SessaoEditar
+         * @description Campos ausentes não são alterados. Uma lista enviada substitui a anterior.
+         */
+        SessaoEditar: {
+            /**
+             * Objetivos
+             * @default
+             */
+            objetivos: string;
+            /**
+             * Cenas
+             * @default []
+             */
+            cenas: components["schemas"]["Cena"][];
+            /**
+             * Pistas
+             * @default []
+             */
+            pistas: components["schemas"]["ItemMarcavel"][];
+            /**
+             * Recompensas
+             * @default []
+             */
+            recompensas: components["schemas"]["ItemMarcavel"][];
+            /**
+             * Registro
+             * @default []
+             */
+            registro: components["schemas"]["Anotacao"][];
+            /**
+             * Titulo
+             * @default
+             */
+            titulo: string;
+            /**
+             * Data
+             * @default
+             */
+            data: string;
+            /**
+             * Situacao
+             * @default planejada
+             * @enum {string}
+             */
+            situacao: "planejada" | "realizada";
+            /**
+             * Resumo
+             * @default
+             */
+            resumo: string;
+            /**
+             * Notas Mestre
+             * @default
+             */
+            notas_mestre: string;
+            /**
+             * Visibilidade
+             * @default mestre
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+        };
+        /** SessaoResumo */
+        SessaoResumo: {
+            /** Id */
+            id: string;
+            /** Campanha Id */
+            campanha_id: string;
+            /** Campanha */
+            campanha: string;
+            /** Numero */
+            numero: number;
+            /** Titulo */
+            titulo: string;
+            /** Data */
+            data: string;
+            /**
+             * Situacao
+             * @enum {string}
+             */
+            situacao: "planejada" | "realizada";
+            /**
+             * Visibilidade
+             * @enum {string}
+             */
+            visibilidade: "mestre" | "grupo";
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+        };
+        /** SessaoVisivel */
+        SessaoVisivel: {
+            /** Numero */
+            numero: number;
+            /** Titulo */
+            titulo: string;
+            /** Data */
+            data: string;
+            /** Resumo */
+            resumo: string;
         };
         /** Situacao */
         Situacao: {
@@ -2964,6 +3723,21 @@ export interface components {
             id: string;
             /** Morto */
             morto: boolean;
+        };
+        /** VisaoJogadores */
+        VisaoJogadores: {
+            /** Nome */
+            nome: string;
+            /** Cenario */
+            cenario: string;
+            /** Descricao */
+            descricao: string;
+            /** Entidades */
+            entidades: components["schemas"]["EntidadeVisivel"][];
+            /** Relacoes */
+            relacoes: components["schemas"]["RelacaoVisivel"][];
+            /** Sessoes */
+            sessoes: components["schemas"]["SessaoVisivel"][];
         };
     };
     responses: never;
@@ -4056,6 +4830,354 @@ export interface operations {
             };
         };
     };
+    list_entidades_api_entidades_get: {
+        parameters: {
+            query?: {
+                campanha_id?: string | null;
+                tipo?: ("pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura") | null;
+                excluidas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeResumo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_entidade_api_entidades_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntidadeCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_campos_api_entidades_campos_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: components["schemas"]["Campo"][];
+                    };
+                };
+            };
+        };
+    };
+    get_entidade_api_entidades__entidade_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entidade_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_entidade_api_entidades__entidade_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entidade_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_entidade_api_entidades__entidade_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entidade_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntidadeEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_entidade_api_entidades__entidade_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entidade_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_relacao_api_relacoes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelacaoCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntidadeDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_relacao_api_relacoes__relacao_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                relacao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_relacao_api_relacoes__relacao_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                relacao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelacaoEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RelacaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    view_for_players_api_campanhas__campanha_id__jogadores_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campanha_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisaoJogadores"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_personagens_api_personagens_get: {
         parameters: {
             query?: {
@@ -4494,6 +5616,230 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PersonagemExportado"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sessoes_api_sessoes_get: {
+        parameters: {
+            query?: {
+                campanha_id?: string | null;
+                excluidas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoResumo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_sessao_api_sessoes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessaoCriar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sessao_api_sessoes__sessao_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_sessao_api_sessoes__sessao_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_sessao_api_sessoes__sessao_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessaoEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_next_sessao_api_sessoes__sessao_id__proxima_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_sessao_api_sessoes__sessao_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoDetalhe"];
                 };
             };
             /** @description Validation Error */

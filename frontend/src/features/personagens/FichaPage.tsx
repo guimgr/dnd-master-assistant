@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
+import { Abas } from '@/components/Abas';
 import { Button, ConfirmDialog, Dialog, ErrorMessage, Loading, NumberInput, PageHeader, Panel } from '@/components/ui';
 import { api } from '@/services/api';
 import { formatNumber, formatSigned, plural } from '@/services/formato';
@@ -98,19 +99,7 @@ function FichaDeJogo() {
         <AtributosEPericias />
         <div className="min-w-0 space-y-6">
           {!imprimindo && (
-            <nav aria-label="Partes da ficha" className="flex flex-wrap gap-1 border-b border-borda">
-              {abas.map(({ id, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-current={id === atual.id ? 'true' : undefined}
-                  onClick={() => setParams({ aba: id }, { replace: true })}
-                  className={`min-h-10 border-b-2 px-3 text-sm ${id === atual.id ? 'border-destaque font-semibold text-destaque' : 'border-transparent hover:border-borda'}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </nav>
+            <Abas label="Partes da ficha" abas={abas} atual={atual.id} onChange={(aba) => setParams({ aba }, { replace: true })} />
           )}
           {imprimindo ? abas[0]!.conteudo : atual.conteudo}
         </div>

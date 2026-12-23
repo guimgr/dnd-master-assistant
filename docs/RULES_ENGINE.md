@@ -15,6 +15,7 @@
 | `dinheiro.py` | pagar e receber em moedas, com troco |
 | `batalha.py` | combate por turnos, evento a evento |
 | `encontro.py` | provisão de XP e dificuldade |
+| `renome.py` | benefícios do renome (Livro do Mestre, p. 101) |
 | `estado.py` | dano, cura, morte e descansos |
 | `catalogo.py` | acesso aos registros por chave e por nome |
 

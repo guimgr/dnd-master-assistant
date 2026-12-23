@@ -1671,6 +1671,525 @@
         }
       }
     },
+    "/api/entidades": {
+      "get": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "List Entidades",
+        "operationId": "list_entidades_api_entidades_get",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campanha Id"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pnj",
+                    "faccao",
+                    "localizacao",
+                    "missao",
+                    "evento",
+                    "aventura"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tipo"
+            }
+          },
+          {
+            "name": "excluidas",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidas"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EntidadeResumo"
+                  },
+                  "title": "Response List Entidades Api Entidades Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Create Entidade",
+        "operationId": "create_entidade_api_entidades_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntidadeCriar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entidades/campos": {
+      "get": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "List Campos",
+        "operationId": "list_campos_api_entidades_campos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "items": {
+                      "$ref": "#/components/schemas/Campo"
+                    },
+                    "type": "array"
+                  },
+                  "propertyNames": {
+                    "enum": [
+                      "pnj",
+                      "faccao",
+                      "localizacao",
+                      "missao",
+                      "evento",
+                      "aventura"
+                    ]
+                  },
+                  "type": "object",
+                  "title": "Response List Campos Api Entidades Campos Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entidades/{entidade_id}": {
+      "get": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Get Entidade",
+        "operationId": "get_entidade_api_entidades__entidade_id__get",
+        "parameters": [
+          {
+            "name": "entidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entidade Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Update Entidade",
+        "operationId": "update_entidade_api_entidades__entidade_id__patch",
+        "parameters": [
+          {
+            "name": "entidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entidade Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntidadeEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Delete Entidade",
+        "operationId": "delete_entidade_api_entidades__entidade_id__delete",
+        "parameters": [
+          {
+            "name": "entidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entidade Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entidades/{entidade_id}/restaurar": {
+      "post": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Restore Entidade",
+        "operationId": "restore_entidade_api_entidades__entidade_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "entidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entidade Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relacoes": {
+      "post": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Create Relacao",
+        "description": "Devolve a origem da relação.",
+        "operationId": "create_relacao_api_relacoes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelacaoCriar"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntidadeDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relacoes/{relacao_id}": {
+      "patch": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Update Relacao",
+        "operationId": "update_relacao_api_relacoes__relacao_id__patch",
+        "parameters": [
+          {
+            "name": "relacao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Relacao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelacaoEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelacaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "Delete Relacao",
+        "operationId": "delete_relacao_api_relacoes__relacao_id__delete",
+        "parameters": [
+          {
+            "name": "relacao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Relacao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Delete Relacao Api Relacoes  Relacao Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/campanhas/{campanha_id}/jogadores": {
+      "get": {
+        "tags": [
+          "entidades"
+        ],
+        "summary": "View For Players",
+        "description": "Só o que os jogadores podem ver.",
+        "operationId": "view_for_players_api_campanhas__campanha_id__jogadores_get",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campanha Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisaoJogadores"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/personagens": {
       "get": {
         "tags": [
@@ -2295,6 +2814,324 @@
         }
       }
     },
+    "/api/sessoes": {
+      "get": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "List Sessoes",
+        "operationId": "list_sessoes_api_sessoes_get",
+        "parameters": [
+          {
+            "name": "campanha_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campanha Id"
+            }
+          },
+          {
+            "name": "excluidas",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidas"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SessaoResumo"
+                  },
+                  "title": "Response List Sessoes Api Sessoes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "Create Sessao",
+        "operationId": "create_sessao_api_sessoes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessaoCriar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessoes/{sessao_id}": {
+      "get": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "Get Sessao",
+        "operationId": "get_sessao_api_sessoes__sessao_id__get",
+        "parameters": [
+          {
+            "name": "sessao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sessao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "Update Sessao",
+        "operationId": "update_sessao_api_sessoes__sessao_id__patch",
+        "parameters": [
+          {
+            "name": "sessao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sessao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessaoEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "Delete Sessao",
+        "operationId": "delete_sessao_api_sessoes__sessao_id__delete",
+        "parameters": [
+          {
+            "name": "sessao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sessao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessoes/{sessao_id}/proxima": {
+      "post": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "Create Next Sessao",
+        "operationId": "create_next_sessao_api_sessoes__sessao_id__proxima_post",
+        "parameters": [
+          {
+            "name": "sessao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sessao Id"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessoes/{sessao_id}/restaurar": {
+      "post": {
+        "tags": [
+          "sessoes"
+        ],
+        "summary": "Restore Sessao",
+        "operationId": "restore_sessao_api_sessoes__sessao_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "sessao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sessao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/situacao": {
       "get": {
         "tags": [
@@ -2591,6 +3428,34 @@
           "id"
         ],
         "title": "AlvoDoDano"
+      },
+      "Anotacao": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Texto"
+          },
+          "em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Em"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "texto",
+          "em"
+        ],
+        "title": "Anotacao"
       },
       "Anotar": {
         "properties": {
@@ -3426,6 +4291,43 @@
         ],
         "title": "CampanhaResumo"
       },
+      "Campo": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "publico": {
+            "type": "boolean",
+            "title": "Publico",
+            "default": false
+          },
+          "linhas": {
+            "type": "integer",
+            "title": "Linhas",
+            "default": 1
+          },
+          "opcoes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Opcoes",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "rotulo"
+        ],
+        "title": "Campo",
+        "description": "Um campo próprio do tipo. `publico` diz se os jogadores o leem."
+      },
       "CampoEditavel": {
         "properties": {
           "campo": {
@@ -3456,6 +4358,24 @@
           "valor"
         ],
         "title": "CampoEditavel"
+      },
+      "CampoVisivel": {
+        "properties": {
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rotulo",
+          "texto"
+        ],
+        "title": "CampoVisivel"
       },
       "CamposDoCombatente": {
         "properties": {
@@ -3630,6 +4550,73 @@
           "situacao"
         ],
         "title": "Caracteristica"
+      },
+      "Cena": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "titulo": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Titulo",
+            "default": ""
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "",
+              "combate",
+              "social",
+              "exploracao"
+            ],
+            "title": "Tipo",
+            "default": ""
+          },
+          "chance": {
+            "type": "string",
+            "enum": [
+              "certo",
+              "possivel",
+              "improvavel"
+            ],
+            "title": "Chance",
+            "default": "certo"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Texto",
+            "default": ""
+          },
+          "combate_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Combate Id"
+          },
+          "feita": {
+            "type": "boolean",
+            "title": "Feita",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "Cena"
       },
       "ClasseFicha": {
         "properties": {
@@ -5043,6 +6030,365 @@
         ],
         "title": "EncontroConta"
       },
+      "EntidadeCriar": {
+        "properties": {
+          "campanha_id": {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Campanha Id"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "pnj",
+              "faccao",
+              "localizacao",
+              "missao",
+              "evento",
+              "aventura"
+            ],
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "campanha_id",
+          "tipo",
+          "nome"
+        ],
+        "title": "EntidadeCriar"
+      },
+      "EntidadeDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "campanha_id": {
+            "type": "string",
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "type": "string",
+            "title": "Campanha"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "pnj",
+              "faccao",
+              "localizacao",
+              "missao",
+              "evento",
+              "aventura"
+            ],
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "resumo": {
+            "type": "string",
+            "title": "Resumo"
+          },
+          "dados": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Dados"
+          },
+          "notas_mestre": {
+            "type": "string",
+            "title": "Notas Mestre"
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "relacoes": {
+            "items": {
+              "$ref": "#/components/schemas/RelacaoDetalhe"
+            },
+            "type": "array",
+            "title": "Relacoes"
+          },
+          "renome": {
+            "items": {
+              "$ref": "#/components/schemas/RenomeDe"
+            },
+            "type": "array",
+            "title": "Renome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "campanha_id",
+          "campanha",
+          "tipo",
+          "nome",
+          "resumo",
+          "dados",
+          "notas_mestre",
+          "visibilidade",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em",
+          "relacoes",
+          "renome"
+        ],
+        "title": "EntidadeDetalhe"
+      },
+      "EntidadeEditar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome",
+            "default": ""
+          },
+          "resumo": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Resumo",
+            "default": ""
+          },
+          "dados": {
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 100000
+            },
+            "propertyNames": {
+              "maxLength": 120
+            },
+            "type": "object",
+            "title": "Dados",
+            "default": {}
+          },
+          "renome": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 999.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "propertyNames": {
+              "maxLength": 36,
+              "minLength": 1
+            },
+            "type": "object",
+            "title": "Renome",
+            "default": {}
+          },
+          "notas_mestre": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Notas Mestre",
+            "default": ""
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade",
+            "default": "mestre"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "EntidadeEditar",
+        "description": "Campos ausentes não são alterados. `dados` e `renome` são mesclados chave a chave."
+      },
+      "EntidadeResumo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "campanha_id": {
+            "type": "string",
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "type": "string",
+            "title": "Campanha"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "pnj",
+              "faccao",
+              "localizacao",
+              "missao",
+              "evento",
+              "aventura"
+            ],
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "resumo": {
+            "type": "string",
+            "title": "Resumo"
+          },
+          "dados": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Dados"
+          },
+          "notas_mestre": {
+            "type": "string",
+            "title": "Notas Mestre"
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "campanha_id",
+          "campanha",
+          "tipo",
+          "nome",
+          "resumo",
+          "dados",
+          "notas_mestre",
+          "visibilidade",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "EntidadeResumo"
+      },
+      "EntidadeVisivel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "pnj",
+              "faccao",
+              "localizacao",
+              "missao",
+              "evento",
+              "aventura"
+            ],
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "resumo": {
+            "type": "string",
+            "title": "Resumo"
+          },
+          "campos": {
+            "items": {
+              "$ref": "#/components/schemas/CampoVisivel"
+            },
+            "type": "array",
+            "title": "Campos"
+          },
+          "renome": {
+            "items": {
+              "$ref": "#/components/schemas/RenomeVisivel"
+            },
+            "type": "array",
+            "title": "Renome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "nome",
+          "resumo",
+          "campos",
+          "renome"
+        ],
+        "title": "EntidadeVisivel"
+      },
       "EquipamentoLista": {
         "properties": {
           "chave": {
@@ -5997,6 +7343,34 @@
           "nome"
         ],
         "title": "ItemInventario"
+      },
+      "ItemMarcavel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Texto",
+            "default": ""
+          },
+          "feito": {
+            "type": "boolean",
+            "title": "Feito",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "ItemMarcavel",
+        "description": "Uma pista (revelada ou não) ou uma recompensa (entregue ou não)."
       },
       "ItemSumario": {
         "properties": {
@@ -7114,6 +8488,46 @@
         ],
         "title": "PersonagemResumo"
       },
+      "Ponta": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "tipo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pnj",
+                  "faccao",
+                  "localizacao",
+                  "missao",
+                  "evento",
+                  "aventura"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "personagem"
+              }
+            ],
+            "title": "Tipo"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "nome"
+        ],
+        "title": "Ponta",
+        "description": "Um dos lados da relação. `tipo` é \"personagem\" quando é uma ficha."
+      },
       "Quadro": {
         "properties": {
           "tipo": {
@@ -7474,6 +8888,160 @@
         ],
         "title": "RegistroResumo"
       },
+      "RelacaoCriar": {
+        "properties": {
+          "origem_id": {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Origem Id"
+          },
+          "destino_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destino Id"
+          },
+          "personagem_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personagem Id"
+          },
+          "tipo": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Tipo"
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Descricao",
+            "default": ""
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade",
+            "default": "mestre"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "origem_id",
+          "tipo"
+        ],
+        "title": "RelacaoCriar"
+      },
+      "RelacaoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "origem": {
+            "$ref": "#/components/schemas/Ponta"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "destino": {
+            "$ref": "#/components/schemas/Ponta"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "origem",
+          "tipo",
+          "destino",
+          "descricao",
+          "visibilidade"
+        ],
+        "title": "RelacaoDetalhe"
+      },
+      "RelacaoEditar": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Tipo",
+            "default": ""
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Descricao",
+            "default": ""
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade",
+            "default": "mestre"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RelacaoEditar"
+      },
+      "RelacaoVisivel": {
+        "properties": {
+          "origem": {
+            "$ref": "#/components/schemas/Ponta"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "destino": {
+            "$ref": "#/components/schemas/Ponta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origem",
+          "tipo",
+          "destino"
+        ],
+        "title": "RelacaoVisivel"
+      },
       "Remover": {
         "properties": {
           "tipo": {
@@ -7495,6 +9063,75 @@
           "id"
         ],
         "title": "Remover"
+      },
+      "Renome": {
+        "properties": {
+          "valor": {
+            "type": "integer",
+            "title": "Valor"
+          },
+          "beneficios": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Beneficios"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref",
+            "default": {
+              "livro": "dmg",
+              "pagina": 101
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "valor",
+          "beneficios"
+        ],
+        "title": "Renome"
+      },
+      "RenomeDe": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "renome": {
+            "$ref": "#/components/schemas/Renome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "renome"
+        ],
+        "title": "RenomeDe",
+        "description": "`chave` é \"grupo\" ou o personagem."
+      },
+      "RenomeVisivel": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "valor": {
+            "type": "integer",
+            "title": "Valor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "valor"
+        ],
+        "title": "RenomeVisivel"
       },
       "Resultado": {
         "properties": {
@@ -7710,6 +9347,393 @@
           "filhas"
         ],
         "title": "SecaoDetalhe"
+      },
+      "SessaoCriar": {
+        "properties": {
+          "campanha_id": {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Campanha Id"
+          },
+          "titulo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Titulo",
+            "default": ""
+          },
+          "data": {
+            "type": "string",
+            "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+            "title": "Data",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "campanha_id"
+        ],
+        "title": "SessaoCriar"
+      },
+      "SessaoDados": {
+        "properties": {
+          "objetivos": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Objetivos",
+            "default": ""
+          },
+          "cenas": {
+            "items": {
+              "$ref": "#/components/schemas/Cena"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Cenas",
+            "default": []
+          },
+          "pistas": {
+            "items": {
+              "$ref": "#/components/schemas/ItemMarcavel"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Pistas",
+            "default": []
+          },
+          "recompensas": {
+            "items": {
+              "$ref": "#/components/schemas/ItemMarcavel"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Recompensas",
+            "default": []
+          },
+          "registro": {
+            "items": {
+              "$ref": "#/components/schemas/Anotacao"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Registro",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SessaoDados"
+      },
+      "SessaoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "campanha_id": {
+            "type": "string",
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "type": "string",
+            "title": "Campanha"
+          },
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "data": {
+            "type": "string",
+            "title": "Data"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "planejada",
+              "realizada"
+            ],
+            "title": "Situacao"
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "dados": {
+            "$ref": "#/components/schemas/SessaoDados"
+          },
+          "resumo": {
+            "type": "string",
+            "title": "Resumo"
+          },
+          "notas_mestre": {
+            "type": "string",
+            "title": "Notas Mestre"
+          },
+          "anterior": {
+            "type": "string",
+            "title": "Anterior"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "campanha_id",
+          "campanha",
+          "numero",
+          "titulo",
+          "data",
+          "situacao",
+          "visibilidade",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em",
+          "dados",
+          "resumo",
+          "notas_mestre",
+          "anterior"
+        ],
+        "title": "SessaoDetalhe"
+      },
+      "SessaoEditar": {
+        "properties": {
+          "objetivos": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Objetivos",
+            "default": ""
+          },
+          "cenas": {
+            "items": {
+              "$ref": "#/components/schemas/Cena"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Cenas",
+            "default": []
+          },
+          "pistas": {
+            "items": {
+              "$ref": "#/components/schemas/ItemMarcavel"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Pistas",
+            "default": []
+          },
+          "recompensas": {
+            "items": {
+              "$ref": "#/components/schemas/ItemMarcavel"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Recompensas",
+            "default": []
+          },
+          "registro": {
+            "items": {
+              "$ref": "#/components/schemas/Anotacao"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Registro",
+            "default": []
+          },
+          "titulo": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Titulo",
+            "default": ""
+          },
+          "data": {
+            "type": "string",
+            "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+            "title": "Data",
+            "default": ""
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "planejada",
+              "realizada"
+            ],
+            "title": "Situacao",
+            "default": "planejada"
+          },
+          "resumo": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Resumo",
+            "default": ""
+          },
+          "notas_mestre": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Notas Mestre",
+            "default": ""
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade",
+            "default": "mestre"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SessaoEditar",
+        "description": "Campos ausentes não são alterados. Uma lista enviada substitui a anterior."
+      },
+      "SessaoResumo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "campanha_id": {
+            "type": "string",
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "type": "string",
+            "title": "Campanha"
+          },
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "data": {
+            "type": "string",
+            "title": "Data"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "planejada",
+              "realizada"
+            ],
+            "title": "Situacao"
+          },
+          "visibilidade": {
+            "type": "string",
+            "enum": [
+              "mestre",
+              "grupo"
+            ],
+            "title": "Visibilidade"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "campanha_id",
+          "campanha",
+          "numero",
+          "titulo",
+          "data",
+          "situacao",
+          "visibilidade",
+          "criado_em",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "SessaoResumo"
+      },
+      "SessaoVisivel": {
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "data": {
+            "type": "string",
+            "title": "Data"
+          },
+          "resumo": {
+            "type": "string",
+            "title": "Resumo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "numero",
+          "titulo",
+          "data",
+          "resumo"
+        ],
+        "title": "SessaoVisivel"
       },
       "Situacao": {
         "properties": {
@@ -8054,6 +10078,53 @@
           "morto"
         ],
         "title": "Vida"
+      },
+      "VisaoJogadores": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "cenario": {
+            "type": "string",
+            "title": "Cenario"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "entidades": {
+            "items": {
+              "$ref": "#/components/schemas/EntidadeVisivel"
+            },
+            "type": "array",
+            "title": "Entidades"
+          },
+          "relacoes": {
+            "items": {
+              "$ref": "#/components/schemas/RelacaoVisivel"
+            },
+            "type": "array",
+            "title": "Relacoes"
+          },
+          "sessoes": {
+            "items": {
+              "$ref": "#/components/schemas/SessaoVisivel"
+            },
+            "type": "array",
+            "title": "Sessoes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "cenario",
+          "descricao",
+          "entidades",
+          "relacoes",
+          "sessoes"
+        ],
+        "title": "VisaoJogadores"
       }
     }
   }

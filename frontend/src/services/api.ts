@@ -6,6 +6,7 @@ import type {
   CampanhaDetalhe,
   CampanhaEditar,
   CampanhaResumo,
+  Campo,
   CorrecaoGravar,
   CombateCriar,
   CombateDetalhe,
@@ -16,6 +17,10 @@ import type {
   CriaturaDetalhe,
   Descansar,
   Dificuldade,
+  EntidadeCriar,
+  EntidadeDetalhe,
+  EntidadeEditar,
+  EntidadeResumo,
   EquipamentoLista,
   EventoNovo,
   ItemSumario,
@@ -31,10 +36,19 @@ import type {
   PersonagemExportado,
   PersonagemResumo,
   RegistroDetalhe,
+  RelacaoCriar,
+  RelacaoDetalhe,
+  RelacaoEditar,
   RevisaoGravar,
   SecaoDetalhe,
+  SessaoCriar,
+  SessaoDetalhe,
+  SessaoEditar,
+  SessaoResumo,
   Situacao,
+  TipoEntidade,
   Vender,
+  VisaoJogadores,
 } from '@/types';
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
@@ -63,6 +77,12 @@ const combate = (id: string) => `/combates/${encodeURIComponent(id)}`;
 
 const criatura = (id: string) => `/criaturas/${encodeURIComponent(id)}`;
 
+const entidade = (id: string) => `/entidades/${encodeURIComponent(id)}`;
+
+const relacao = (id: string) => `/relacoes/${encodeURIComponent(id)}`;
+
+const sessao = (id: string) => `/sessoes/${encodeURIComponent(id)}`;
+
 const registro = (chave: string) => `/biblioteca/registros/${encodeURIComponent(chave)}`;
 
 /** Monta a parte "?a=1&b=2" só com os filtros preenchidos. */
@@ -83,6 +103,14 @@ export interface FiltroRegistros {
   apenas_divergentes?: boolean;
   inicio?: number;
 }
+
+export interface FiltroEntidades {
+  campanha_id?: string;
+  tipo?: TipoEntidade;
+  excluidas?: boolean;
+}
+
+export type FiltroSessoes = Pick<FiltroEntidades, 'campanha_id' | 'excluidas'>;
 
 export const api = {
   situacao: () => request<Situacao>('/situacao'),
@@ -131,6 +159,28 @@ export const api = {
     editar: (id: string, data: CriaturaDados) => request<CriaturaDetalhe>(criatura(id), 'PUT', data),
     excluir: (id: string) => request<CriaturaDetalhe>(criatura(id), 'DELETE'),
     restaurar: (id: string) => request<CriaturaDetalhe>(`${criatura(id)}/restaurar`, 'POST'),
+  },
+  entidades: {
+    campos: () => request<Record<TipoEntidade, Campo[]>>('/entidades/campos'),
+    listar: (filtro: FiltroEntidades) => request<EntidadeResumo[]>(`/entidades${query({ ...filtro })}`),
+    abrir: (id: string) => request<EntidadeDetalhe>(entidade(id)),
+    criar: (data: EntidadeCriar) => request<EntidadeDetalhe>('/entidades', 'POST', data),
+    editar: (id: string, data: EntidadeEditar) => request<EntidadeDetalhe>(entidade(id), 'PATCH', data),
+    excluir: (id: string) => request<EntidadeDetalhe>(entidade(id), 'DELETE'),
+    restaurar: (id: string) => request<EntidadeDetalhe>(`${entidade(id)}/restaurar`, 'POST'),
+    ligar: (data: RelacaoCriar) => request<EntidadeDetalhe>('/relacoes', 'POST', data),
+    editarLigacao: (id: string, data: RelacaoEditar) => request<RelacaoDetalhe>(relacao(id), 'PATCH', data),
+    desligar: (id: string) => request<{ ok: boolean }>(relacao(id), 'DELETE'),
+    visaoDosJogadores: (campanhaId: string) => request<VisaoJogadores>(`${campanha(campanhaId)}/jogadores`),
+  },
+  sessoes: {
+    listar: (filtro: FiltroSessoes) => request<SessaoResumo[]>(`/sessoes${query({ ...filtro })}`),
+    abrir: (id: string) => request<SessaoDetalhe>(sessao(id)),
+    criar: (data: SessaoCriar) => request<SessaoDetalhe>('/sessoes', 'POST', data),
+    editar: (id: string, data: SessaoEditar) => request<SessaoDetalhe>(sessao(id), 'PATCH', data),
+    proxima: (id: string) => request<SessaoDetalhe>(`${sessao(id)}/proxima`, 'POST'),
+    excluir: (id: string) => request<SessaoDetalhe>(sessao(id), 'DELETE'),
+    restaurar: (id: string) => request<SessaoDetalhe>(`${sessao(id)}/restaurar`, 'POST'),
   },
   biblioteca: {
     magias: () => request<MagiaLista[]>('/biblioteca/magias'),

@@ -16,3 +16,6 @@ export const formatNumber = (value: number) => value.toLocaleString('pt-BR', { m
 export const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+
+/** Um dia sem hora, como "2026-12-23". Não passa por fuso, para não mudar de data. */
+export const formatDay = (day: string) => day.split('-').reverse().join('/');

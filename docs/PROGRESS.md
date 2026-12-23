@@ -8,6 +8,13 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 5, campanhas e sessões**
+
+- PNJs, facções, lugares, missões, eventos e aventuras, com campos próprios, lixeira e relações entre si e com os personagens (D-32).
+- Visão dos jogadores montada no servidor só com o que o mestre liberou, com teste para cada tipo.
+- Renome por grupo e por personagem, com os benefícios da p. 101 do Livro do Mestre.
+- Sessões com cenas, pistas, recompensas, registro, resumo e consulta rápida; a sessão seguinte herda o que ficou pendente.
+
 **Fase 4, parte sem o bestiário**
 
 - Combate com Iniciativa, empates, surpresa, rodadas, turnos, dano em vários alvos, defesas, cura, morte, condições com prazo, Concentração, Exaustão, ação, Reação e usos limitados (D-31).
@@ -23,7 +30,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 319 do backend e 42 da interface.
+- Testes de todo o aplicativo: 348 do backend e 49 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -52,6 +59,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | `instalar.bat` e `iniciar.bat` | Executados no Windows do GitHub Actions; o servidor abre e entrega a interface |
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
 | Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. Multiclasse: as 66 duplas de classes completadas pelo motor, o exemplo do livro (p. 45) e um Guardião/Feiticeiro montado, descansado e com nível novo pela tela. Loja: compras, itens de graça, sintonização e venda feitas pela tela, com CA, Força, ataque e troco conferidos. **Não houve comparação com fichas feitas à mão por uma pessoa** |
+| Campanha e sessão | Criadas no Chrome do começo ao fim, em tela larga e de celular, sem erro no console; nenhum segredo na visão dos jogadores |
 | Combate | 6 personagens e 12 criaturas em teste automático, com todos os eventos desfeitos e refeitos; um combate com 7 participantes conduzido no Chrome, recarregado no meio, sem erro no console |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
@@ -64,7 +72,7 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Fase 5, ferramentas do mestre: campanhas e relações, sessões, PNJs.
+3. Fase 5: gerador de PNJs e lealdade; depois tesouros e itens, bastiões, armadilhas, viagens, perseguições e geradores.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 

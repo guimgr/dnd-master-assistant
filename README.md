@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e. Os dados ficam no seu computador, e o uso não depende de internet depois da instalação.
 
-**Situação:** Já é possível criar personagens do nível 1 ao 20, usar a ficha durante o jogo, conduzir combates, consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, criar campanhas, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
+**Situação:** Já é possível criar personagens do nível 1 ao 20, usar a ficha durante o jogo, conduzir combates, organizar campanhas e sessões, consultar as regras do Livro do Jogador e do Livro do Mestre, com livro e página, fazer e restaurar backups e trocar o tema. Os outros módulos aparecem no menu com a fase prevista.
 
 ## Instalar no Windows
 
@@ -42,6 +42,14 @@ Para multiclasse, divida os níveis na etapa Classe do criador ou escolha a clas
 4. O que acontece com um personagem vai para a ficha dele na hora. **Desfazer** e **Refazer** valem para tudo, também na ficha.
 
 O combate é gravado a cada ação e continua de onde parou. Em **Encontros** ficam a provisão de XP e as suas criaturas.
+
+## Organizar uma campanha
+
+1. Em **Campanhas**, abra a campanha. A aba **Mundo** guarda PNJs, facções, lugares, missões, eventos e aventuras, e as relações entre eles.
+2. Tudo começa escondido. **Mostrar aos jogadores** libera só o quadro "O que os jogadores podem saber". A aba **Visão dos jogadores** mostra exatamente o que está liberado.
+3. Em **Sessões**, prepare cenas, pistas e recompensas. Durante o jogo, marque o que foi feito, anote e use **À mão** para consultar alguém sem sair da tela.
+4. **Preparar a próxima** cria a sessão seguinte com o que ficou pendente.
+5. Os personagens entram na campanha pela aba Detalhes da ficha.
 
 ## Encerrar e atualizar
 
