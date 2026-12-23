@@ -19,7 +19,8 @@ test('a barra lateral tem os módulos atuais, sem o Bestiário', () => {
   renderApp('/');
   const links = within(screen.getByRole('navigation', { name: 'Principal' })).getAllByRole('link');
   expect(links.map((link) => link.textContent)).toEqual([
-    'Painel inicial', 'Personagens', 'Campanhas', 'Sessões', 'Aventuras', 'Combate', 'Encontros', 'Magias',
+    'Painel inicial', 'Personagens', 'Campanhas', 'Sessões', 'Aventuras', 'Combate', 'Encontros',
+      'Viagens e perseguições', 'Magias',
     'Equipamentos', 'Itens mágicos', 'PNJs', 'Bastiões', 'Ferramentas do mestre', 'Biblioteca de regras',
     'Assistente IA', 'Configurações',
   ]);

@@ -177,3 +177,13 @@ O plano previa seis tabelas. O bastião é sempre lido e gravado inteiro pelo mo
 As ordens são escritas em Python e comparadas com o livro nos testes. A pessoa confere custo e prazo antes de gastar, e pode trocar os dois pelo que combinou com o Mestre. As interpretações estão em RULES_ENGINE.md.
 
 Itens criados pela mesa ficam em `homebrew`. Uma variante copia os dados do original e guarda a chave dele; o registro do livro não muda.
+
+### D-35. Viagens e perseguições em JSON, armadilhas como homebrew
+
+Viagem e perseguição são lidas e gravadas inteiras pelo motor, como o bastião (D-34). A perseguição é curta e desfaz com cópias do estado anterior, até 30; o combate continua com eventos (D-31), porque mexe na ficha.
+
+A posição na perseguição é um número em uma linha, contado do ponto de partida. O livro só usa a distância entre os participantes, e um mapa não mudaria nenhuma regra.
+
+Armadilhas criadas pela mesa ficam em `homebrew`, como os itens. A tabela da p. 55 sugere os números, e a pessoa pode mudar todos.
+
+Na interface, as edições de uma mesma viagem, perseguição ou bastião são enviadas uma de cada vez. Duas juntas gravariam o estado inteiro uma por cima da outra.

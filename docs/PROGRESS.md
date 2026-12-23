@@ -8,6 +8,12 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 5, armadilhas, viagens e perseguições**
+
+- Viagens por estágios, com terreno, ritmo, veículo, clima, testes, atraso, viagem prolongada, comida e água (D-35).
+- Perseguições com distância, Iniciativa, Correr e Exaustão, complicações urbanas e naturais, fuga e desfazer.
+- Armadilhas, perigos, doenças e venenos do livro reunidos por nível do grupo, e armadilhas criadas pela mesa com os números da p. 55 do Livro do Mestre.
+
 **Fase 5, itens mágicos e bastiões**
 
 - Bastiões com as 29 instalações do Livro do Mestre: fundação, construção, ampliação, muralha, defensores, depósito e turnos com todas as ordens (D-34).
@@ -44,7 +50,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 444 do backend e 57 da interface.
+- Testes de todo o aplicativo: 479 do backend e 60 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -76,6 +82,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | Campanha e sessão | Criadas no Chrome do começo ao fim, em tela larga e de celular, sem erro no console; nenhum segredo na visão dos jogadores |
 | Combate | 6 personagens e 12 criaturas em teste automático, com todos os eventos desfeitos e refeitos; um combate com 7 participantes conduzido no Chrome, recarregado no meio, sem erro no console |
 | Bastiões | Todas as ordens das 29 instalações dadas e concluídas em teste com o livro, e todo resultado do d100 de eventos resolvido. Um bastião fundado e dois turnos jogados no Chrome, com o dinheiro conferido na ficha, em tela larga e de celular |
+| Viagens, perseguições e armadilhas | Tabelas e números comparados com o livro em teste. Uma viagem de dois estágios, uma perseguição até a fuga e uma armadilha criada no Chrome, sem erro no console, em tela larga e de celular |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -87,7 +94,7 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Fase 5: armadilhas e perigos, viagens, perseguições, calendário e os geradores que faltam.
+3. Fase 5: calendário e os geradores que faltam (missões, assentamentos, tavernas e masmorras).
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -103,6 +110,8 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Baralho das Pluralidades, Idiomas Comuns | Tabelas em formato próprio, fora do sorteio. Continuam na biblioteca |
 | Ações lendárias, Resistência Lendária e recarga | Só o Livro dos Monstros traz as regras. No combate são contadores que a pessoa descreve |
 | Bastiões combinados (Mestre, p. 334) | Cada bastião tem um dono. Os jogadores que juntam os seus controlam cada um a sua parte |
+| Exaustão ganha em perseguição | Aparece no fim, e a pessoa marca na ficha |
+| Montaria em ritmo dobrado (Jogador, p. 20) | A hora com o dobro da distância não é calculada |
 | Efeitos de itens criados pela mesa | Não entram sozinhos na ficha. Use Ajustes |
 | Preço de item mágico | Vem da raridade (Mestre, p. 216-217). O livro não traz preço para artefatos; a pessoa escreve o valor combinado |
 | Kit de Explorador do Druida | O livro não traz esse item na tabela; entra no inventário sem peso |

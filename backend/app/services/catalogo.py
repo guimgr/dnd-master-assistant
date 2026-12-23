@@ -26,7 +26,10 @@ CATEGORIES = (
     "antecedente", "classe", "condicao", "criatura", "equipamento", "especie", "magia",
     "opcao_classe", "subclasse", "talento",
 )  # fmt: skip
-DM_CATEGORIES = ("criatura", "equipamento", "instalacao_bastiao", "item_magico", "veneno")
+DM_CATEGORIES = (
+    "armadilha", "contagio", "criatura", "equipamento", "instalacao_bastiao", "item_magico",
+    "perigo", "veneno",
+)  # fmt: skip
 WITH_TEXT = {"item_magico", "opcao_classe"}
 SPELL_FIELDS = (
     "circulo", "escola", "classes", "tempo_conjuracao", "ritual", "alcance", "duracao",

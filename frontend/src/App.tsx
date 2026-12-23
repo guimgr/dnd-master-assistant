@@ -18,6 +18,9 @@ import { ConsultaProvider } from '@/features/biblioteca/Consulta';
 import { EquipamentosPage } from '@/features/biblioteca/EquipamentosPage';
 import { ItensMagicosPage } from '@/features/biblioteca/ItensMagicosPage';
 import { MagiasPage } from '@/features/biblioteca/MagiasPage';
+import { EstradaPage } from '@/features/estrada/EstradaPage';
+import { PerseguicaoPage } from '@/features/estrada/PerseguicaoPage';
+import { ViagemPage } from '@/features/estrada/ViagemPage';
 import { FerramentasPage } from '@/features/ferramentas/FerramentasPage';
 import { EntidadePage } from '@/features/mundo/EntidadePage';
 import { EntidadesPage } from '@/features/mundo/ListaEntidades';
@@ -55,6 +58,9 @@ export function App() {
         <Route path="itens-magicos" element={<ItensMagicosPage />} />
         <Route path="bastioes" element={<BastioesPage />} />
         <Route path="bastioes/:id" element={<BastiaoPage />} />
+        <Route path="viagens" element={<EstradaPage />} />
+        <Route path="viagens/:id" element={<ViagemPage />} />
+        <Route path="perseguicoes/:id" element={<PerseguicaoPage />} />
         <Route path="campanhas" element={<CampanhasPage />} />
         <Route path="campanhas/:id" element={<CampanhaPage />} />
         <Route path="ferramentas" element={<FerramentasPage />} />

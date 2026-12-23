@@ -5,6 +5,247 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/armadilhas": {
+      "get": {
+        "tags": [
+          "armadilhas e perigos"
+        ],
+        "summary": "List Perigos",
+        "operationId": "list_perigos_api_armadilhas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerigosLista"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/armadilhas/proprias": {
+      "get": {
+        "tags": [
+          "armadilhas e perigos"
+        ],
+        "summary": "List Proprias",
+        "operationId": "list_proprias_api_armadilhas_proprias_get",
+        "parameters": [
+          {
+            "name": "excluidos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArmadilhaPropria"
+                  },
+                  "title": "Response List Proprias Api Armadilhas Proprias Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "armadilhas e perigos"
+        ],
+        "summary": "Create Propria",
+        "operationId": "create_propria_api_armadilhas_proprias_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArmadilhaGravar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArmadilhaPropria"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/armadilhas/proprias/{item_id}": {
+      "put": {
+        "tags": [
+          "armadilhas e perigos"
+        ],
+        "summary": "Update Propria",
+        "operationId": "update_propria_api_armadilhas_proprias__item_id__put",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArmadilhaGravar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArmadilhaPropria"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "armadilhas e perigos"
+        ],
+        "summary": "Delete Propria",
+        "operationId": "delete_propria_api_armadilhas_proprias__item_id__delete",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArmadilhaPropria"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/armadilhas/proprias/{item_id}/restaurar": {
+      "post": {
+        "tags": [
+          "armadilhas e perigos"
+        ],
+        "summary": "Restore Propria",
+        "operationId": "restore_propria_api_armadilhas_proprias__item_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArmadilhaPropria"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/bastioes": {
       "get": {
         "tags": [
@@ -3514,6 +3755,574 @@
         }
       }
     },
+    "/api/perseguicoes": {
+      "get": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "List Perseguicoes",
+        "operationId": "list_perseguicoes_api_perseguicoes_get",
+        "parameters": [
+          {
+            "name": "excluidos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResumoDeEstrada"
+                  },
+                  "title": "Response List Perseguicoes Api Perseguicoes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Create Perseguicao",
+        "operationId": "create_perseguicao_api_perseguicoes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarNaCampanha"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}": {
+      "get": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Get Perseguicao",
+        "operationId": "get_perseguicao_api_perseguicoes__perseguicao_id__get",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Update Perseguicao",
+        "operationId": "update_perseguicao_api_perseguicoes__perseguicao_id__patch",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerseguicaoEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Delete Perseguicao",
+        "operationId": "delete_perseguicao_api_perseguicoes__perseguicao_id__delete",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}/restaurar": {
+      "post": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Restore Perseguicao",
+        "operationId": "restore_perseguicao_api_perseguicoes__perseguicao_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}/participantes": {
+      "post": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Add Participante",
+        "operationId": "add_participante_api_perseguicoes__perseguicao_id__participantes_post",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorredorNovo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}/participantes/{corredor_id}": {
+      "patch": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Update Participante",
+        "operationId": "update_participante_api_perseguicoes__perseguicao_id__participantes__corredor_id__patch",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          },
+          {
+            "name": "corredor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Corredor Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorredorEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Remove Participante",
+        "operationId": "remove_participante_api_perseguicoes__perseguicao_id__participantes__corredor_id__delete",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          },
+          {
+            "name": "corredor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Corredor Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}/turno": {
+      "post": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Play Turno",
+        "operationId": "play_turno_api_perseguicoes__perseguicao_id__turno_post",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnoDePerseguicao"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}/fuga": {
+      "post": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Try Fuga",
+        "operationId": "try_fuga_api_perseguicoes__perseguicao_id__fuga_post",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TentarFuga"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perseguicoes/{perseguicao_id}/desfazer": {
+      "post": {
+        "tags": [
+          "perseguições"
+        ],
+        "summary": "Undo Perseguicao",
+        "operationId": "undo_perseguicao_api_perseguicoes__perseguicao_id__desfazer_post",
+        "parameters": [
+          {
+            "name": "perseguicao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Perseguicao Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerseguicaoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/personagens": {
       "get": {
         "tags": [
@@ -4774,6 +5583,735 @@
           }
         }
       }
+    },
+    "/api/viagens": {
+      "get": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "List Viagens",
+        "operationId": "list_viagens_api_viagens_get",
+        "parameters": [
+          {
+            "name": "excluidos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Excluidos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResumoDeEstrada"
+                  },
+                  "title": "Response List Viagens Api Viagens Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Create Viagem",
+        "operationId": "create_viagem_api_viagens_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarNaCampanha"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}": {
+      "get": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Get Viagem",
+        "operationId": "get_viagem_api_viagens__viagem_id__get",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Update Viagem",
+        "operationId": "update_viagem_api_viagens__viagem_id__patch",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViagemEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Delete Viagem",
+        "operationId": "delete_viagem_api_viagens__viagem_id__delete",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/restaurar": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Restore Viagem",
+        "operationId": "restore_viagem_api_viagens__viagem_id__restaurar_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/viajantes": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Add Viajante",
+        "operationId": "add_viajante_api_viagens__viagem_id__viajantes_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViajanteNovo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/viajantes/{viajante_id}": {
+      "delete": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Remove Viajante",
+        "operationId": "remove_viajante_api_viagens__viagem_id__viajantes__viajante_id__delete",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "viajante_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viajante Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/estagios": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Add Estagio",
+        "operationId": "add_estagio_api_viagens__viagem_id__estagios_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}": {
+      "patch": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Update Estagio",
+        "operationId": "update_estagio_api_viagens__viagem_id__estagios__estagio_id__patch",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "estagio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Estagio Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstagioEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Remove Estagio",
+        "operationId": "remove_estagio_api_viagens__viagem_id__estagios__estagio_id__delete",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "estagio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Estagio Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/clima": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Roll Clima",
+        "operationId": "roll_clima_api_viagens__viagem_id__estagios__estagio_id__clima_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "estagio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Estagio Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/distancia": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Roll Distancia",
+        "operationId": "roll_distancia_api_viagens__viagem_id__estagios__estagio_id__distancia_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "estagio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Estagio Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/testes": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Roll Teste",
+        "operationId": "roll_teste_api_viagens__viagem_id__estagios__estagio_id__testes_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "estagio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Estagio Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TesteDeViagem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/concluir": {
+      "post": {
+        "tags": [
+          "viagens"
+        ],
+        "summary": "Finish Estagio",
+        "operationId": "finish_estagio_api_viagens__viagem_id__estagios__estagio_id__concluir_post",
+        "parameters": [
+          {
+            "name": "viagem_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Viagem Id"
+            }
+          },
+          {
+            "name": "estagio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Estagio Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViagemDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4977,6 +6515,70 @@
         "type": "object",
         "title": "Ampliar"
       },
+      "Andamento": {
+        "properties": {
+          "ritmo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ritmo"
+          },
+          "km_por_dia": {
+            "type": "number",
+            "title": "Km Por Dia"
+          },
+          "horas": {
+            "type": "number",
+            "title": "Horas"
+          },
+          "dias": {
+            "type": "number",
+            "title": "Dias"
+          },
+          "cds_prolongada": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cds Prolongada"
+          },
+          "cds": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Cds"
+          },
+          "encontro": {
+            "type": "string",
+            "title": "Encontro"
+          },
+          "avisos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avisos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ritmo",
+          "km_por_dia",
+          "horas",
+          "dias",
+          "cds_prolongada",
+          "cds",
+          "encontro",
+          "avisos"
+        ],
+        "title": "Andamento"
+      },
       "Anotacao": {
         "properties": {
           "id": {
@@ -5057,6 +6659,216 @@
           "efeito"
         ],
         "title": "AplicarEfeito"
+      },
+      "ArmadilhaDados": {
+        "properties": {
+          "gravidade": {
+            "type": "string",
+            "enum": [
+              "incômoda",
+              "mortal"
+            ],
+            "title": "Gravidade",
+            "default": "incômoda"
+          },
+          "nivel_minimo": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Nivel Minimo",
+            "default": 1
+          },
+          "nivel_maximo": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Nivel Maximo",
+            "default": 4
+          },
+          "gatilho": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Gatilho",
+            "default": ""
+          },
+          "duracao": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Duracao",
+            "default": "Instantânea"
+          },
+          "resolucao": {
+            "type": "string",
+            "enum": [
+              "salvaguarda",
+              "ataque",
+              "nenhum"
+            ],
+            "title": "Resolucao",
+            "default": "salvaguarda"
+          },
+          "atributo": {
+            "type": "string",
+            "enum": [
+              "",
+              "Força",
+              "Destreza",
+              "Constituição",
+              "Inteligência",
+              "Sabedoria",
+              "Carisma"
+            ],
+            "title": "Atributo",
+            "default": "Destreza"
+          },
+          "cd": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Cd",
+            "default": 10
+          },
+          "ataque": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": -5.0,
+            "title": "Ataque",
+            "default": 4
+          },
+          "dano": {
+            "type": "string",
+            "pattern": "^$|^\\d{0,3}d\\d{1,3}( ?[+−-] ?\\d{1,3})?$",
+            "title": "Dano",
+            "default": ""
+          },
+          "tipo_dano": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Tipo Dano",
+            "default": ""
+          },
+          "metade": {
+            "type": "boolean",
+            "title": "Metade",
+            "default": true
+          },
+          "efeito": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Efeito",
+            "default": ""
+          },
+          "detectar": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Detectar",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ArmadilhaDados",
+        "description": "As partes de uma armadilha (p. 52) e os números da tabela da p. 55."
+      },
+      "ArmadilhaGravar": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "dados": {
+            "$ref": "#/components/schemas/ArmadilhaDados"
+          },
+          "derivado_de": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derivado De"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "dados"
+        ],
+        "title": "ArmadilhaGravar"
+      },
+      "ArmadilhaPropria": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "dados": {
+            "$ref": "#/components/schemas/ArmadilhaDados"
+          },
+          "derivado_de": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derivado De"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "derivado_de_nome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derivado De Nome"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "dados",
+          "id",
+          "derivado_de_nome",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "ArmadilhaPropria"
       },
       "Ataque": {
         "properties": {
@@ -6738,6 +8550,49 @@
         ],
         "title": "ClasseFicha"
       },
+      "Clima-Input": {
+        "properties": {
+          "temperatura": {
+            "type": "string",
+            "title": "Temperatura",
+            "default": "Normal para a estação"
+          },
+          "vento": {
+            "type": "string",
+            "title": "Vento",
+            "default": "Nenhum"
+          },
+          "precipitacao": {
+            "type": "string",
+            "title": "Precipitacao",
+            "default": "Nenhuma"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Clima"
+      },
+      "Clima-Output": {
+        "properties": {
+          "temperatura": {
+            "type": "string",
+            "title": "Temperatura",
+            "default": "Normal para a estação"
+          },
+          "vento": {
+            "type": "string",
+            "title": "Vento",
+            "default": "Nenhum"
+          },
+          "precipitacao": {
+            "type": "string",
+            "title": "Precipitacao",
+            "default": "Nenhuma"
+          }
+        },
+        "type": "object",
+        "title": "Clima"
+      },
       "CombateCriar": {
         "properties": {
           "nome": {
@@ -7211,6 +9066,67 @@
         ],
         "title": "Comecar"
       },
+      "Complicacao": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "cd": {
+            "type": "integer",
+            "title": "Cd",
+            "default": 0
+          },
+          "atributos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Atributos",
+            "default": []
+          },
+          "custo": {
+            "type": "number",
+            "title": "Custo",
+            "default": 0
+          },
+          "dano": {
+            "type": "string",
+            "title": "Dano",
+            "default": ""
+          },
+          "tipo_dano": {
+            "type": "string",
+            "title": "Tipo Dano",
+            "default": ""
+          },
+          "caido": {
+            "type": "boolean",
+            "title": "Caido",
+            "default": false
+          },
+          "cego": {
+            "type": "boolean",
+            "title": "Cego",
+            "default": false
+          },
+          "evitar": {
+            "type": "number",
+            "title": "Evitar",
+            "default": 0
+          },
+          "lembrete": {
+            "type": "string",
+            "title": "Lembrete",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "Complicacao"
+      },
       "Comprar": {
         "properties": {
           "chave": {
@@ -7491,6 +9407,350 @@
           "atual"
         ],
         "title": "CorrecaoLida"
+      },
+      "Corredor": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "lado": {
+            "type": "string",
+            "title": "Lado"
+          },
+          "iniciativa": {
+            "type": "integer",
+            "title": "Iniciativa"
+          },
+          "deslocamento": {
+            "type": "number",
+            "title": "Deslocamento",
+            "default": 9
+          },
+          "posicao": {
+            "type": "number",
+            "title": "Posicao",
+            "default": 0
+          },
+          "salvaguardas": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Salvaguardas"
+          },
+          "furtividade": {
+            "type": "integer",
+            "title": "Furtividade",
+            "default": 0
+          },
+          "percepcao_passiva": {
+            "type": "integer",
+            "title": "Percepcao Passiva",
+            "default": 10
+          },
+          "constituicao": {
+            "type": "integer",
+            "title": "Constituicao",
+            "default": 0
+          },
+          "personagem_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personagem Id"
+          },
+          "exaustao_inicial": {
+            "type": "integer",
+            "title": "Exaustao Inicial",
+            "default": 0
+          },
+          "exaustao": {
+            "type": "integer",
+            "title": "Exaustao",
+            "default": 0
+          },
+          "corridas": {
+            "type": "integer",
+            "title": "Corridas",
+            "default": 0
+          },
+          "agiu": {
+            "type": "boolean",
+            "title": "Agiu",
+            "default": false
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao",
+            "default": "ativo"
+          },
+          "complicacao": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Complicacao"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "lado",
+          "iniciativa"
+        ],
+        "title": "Corredor"
+      },
+      "CorredorAgora": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "metros": {
+            "type": "number",
+            "title": "Metros"
+          },
+          "corridas_livres": {
+            "type": "integer",
+            "title": "Corridas Livres"
+          },
+          "alvo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alvo"
+          },
+          "distancia": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distancia"
+          },
+          "complicacao": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Complicacao"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "metros",
+          "corridas_livres",
+          "alvo",
+          "distancia",
+          "complicacao"
+        ],
+        "title": "CorredorAgora",
+        "description": "O que se calcula para um participante."
+      },
+      "CorredorEditar": {
+        "properties": {
+          "posicao": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posicao"
+          },
+          "situacao": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ativo",
+                  "alcancada",
+                  "desistiu",
+                  "escapou",
+                  "fora"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Situacao"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CorredorEditar"
+      },
+      "CorredorNovo": {
+        "properties": {
+          "personagem_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personagem Id"
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Nome",
+            "default": ""
+          },
+          "lado": {
+            "type": "string",
+            "enum": [
+              "presa",
+              "perseguidor"
+            ],
+            "title": "Lado"
+          },
+          "posicao": {
+            "type": "number",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Posicao",
+            "default": 0
+          },
+          "iniciativa": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": -20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iniciativa"
+          },
+          "bonus_iniciativa": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -20.0,
+            "title": "Bonus Iniciativa",
+            "default": 0
+          },
+          "deslocamento": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Deslocamento",
+            "default": 9
+          },
+          "furtividade": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -20.0,
+            "title": "Furtividade",
+            "default": 0
+          },
+          "percepcao_passiva": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Percepcao Passiva",
+            "default": 10
+          },
+          "salvaguardas": {
+            "additionalProperties": {
+              "type": "integer",
+              "maximum": 40.0,
+              "minimum": -20.0
+            },
+            "propertyNames": {
+              "enum": [
+                "Força",
+                "Destreza",
+                "Constituição",
+                "Inteligência",
+                "Sabedoria",
+                "Carisma"
+              ]
+            },
+            "type": "object",
+            "title": "Salvaguardas",
+            "default": {}
+          },
+          "constituicao": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": -5.0,
+            "title": "Constituicao",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lado"
+        ],
+        "title": "CorredorNovo",
+        "description": "Com personagem, os números vêm da ficha e os daqui são ignorados, menos a posição."
+      },
+      "CriarNaCampanha": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "CriarNaCampanha"
       },
       "CriaturaDados": {
         "properties": {
@@ -9022,6 +11282,386 @@
         "type": "object",
         "title": "EstadoDados"
       },
+      "Estagio": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "inicio": {
+            "type": "string",
+            "title": "Inicio",
+            "default": ""
+          },
+          "fim": {
+            "type": "string",
+            "title": "Fim",
+            "default": ""
+          },
+          "distancia_km": {
+            "type": "number",
+            "title": "Distancia Km",
+            "default": 0
+          },
+          "terreno": {
+            "type": "string",
+            "title": "Terreno",
+            "default": "Pradaria"
+          },
+          "movimento": {
+            "type": "string",
+            "title": "Movimento",
+            "default": "ritmo"
+          },
+          "ritmo": {
+            "type": "string",
+            "title": "Ritmo",
+            "default": "Normal"
+          },
+          "estrada_boa": {
+            "type": "boolean",
+            "title": "Estrada Boa",
+            "default": false
+          },
+          "viajante_lento": {
+            "type": "boolean",
+            "title": "Viajante Lento",
+            "default": false
+          },
+          "equipamento_artico": {
+            "type": "boolean",
+            "title": "Equipamento Artico",
+            "default": false
+          },
+          "deslocamento": {
+            "type": "number",
+            "title": "Deslocamento",
+            "default": 18
+          },
+          "ignora_terreno": {
+            "type": "boolean",
+            "title": "Ignora Terreno",
+            "default": true
+          },
+          "km_h": {
+            "type": "number",
+            "title": "Km H",
+            "default": 3
+          },
+          "horas_por_dia": {
+            "type": "integer",
+            "title": "Horas Por Dia",
+            "default": 8
+          },
+          "altitude_elevada": {
+            "type": "boolean",
+            "title": "Altitude Elevada",
+            "default": false
+          },
+          "clima": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Clima-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "atraso_pct": {
+            "type": "integer",
+            "title": "Atraso Pct",
+            "default": 0
+          },
+          "atraso_horas": {
+            "type": "number",
+            "title": "Atraso Horas",
+            "default": 0
+          },
+          "forragearam": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Forragearam"
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          },
+          "concluido": {
+            "type": "boolean",
+            "title": "Concluido",
+            "default": false
+          },
+          "registro": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Registro"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "Estagio"
+      },
+      "EstagioEditar": {
+        "properties": {
+          "inicio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inicio"
+          },
+          "fim": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fim"
+          },
+          "distancia_km": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distancia Km"
+          },
+          "terreno": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Aquático",
+                  "Ártico",
+                  "Colina",
+                  "Deserto",
+                  "Floresta",
+                  "Litoral",
+                  "Montanha",
+                  "Pântano",
+                  "Pradaria",
+                  "Subterrâneo",
+                  "Urbano"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terreno"
+          },
+          "movimento": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ritmo",
+                  "especial",
+                  "veiculo"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Movimento"
+          },
+          "ritmo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Lento",
+                  "Normal",
+                  "Rápido"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ritmo"
+          },
+          "estrada_boa": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estrada Boa"
+          },
+          "viajante_lento": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Viajante Lento"
+          },
+          "equipamento_artico": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipamento Artico"
+          },
+          "deslocamento": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deslocamento"
+          },
+          "ignora_terreno": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ignora Terreno"
+          },
+          "km_h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Km H"
+          },
+          "horas_por_dia": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 24.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horas Por Dia"
+          },
+          "altitude_elevada": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altitude Elevada"
+          },
+          "clima": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Clima-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "atraso_pct": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atraso Pct"
+          },
+          "atraso_horas": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atraso Horas"
+          },
+          "notas": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notas"
+          },
+          "concluido": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concluido"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "EstagioEditar"
+      },
       "Evento": {
         "properties": {
           "nome": {
@@ -9470,6 +12110,46 @@
         "title": "FiltroMagias",
         "description": "Regra que uma magia precisa cumprir. Lista vazia quer dizer sem restrição."
       },
+      "FugaPedida": {
+        "properties": {
+          "corredor_id": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Corredor Id"
+          },
+          "a_vista": {
+            "type": "boolean",
+            "title": "A Vista",
+            "default": false
+          },
+          "vantagem": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Vantagem",
+            "default": 0
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": -20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "corredor_id"
+        ],
+        "title": "FugaPedida"
+      },
       "Funcao": {
         "properties": {
           "instalacao_id": {
@@ -9714,6 +12394,37 @@
           "nd"
         ],
         "title": "GerarTesouro"
+      },
+      "Gravidade": {
+        "properties": {
+          "gravidade": {
+            "type": "string",
+            "enum": [
+              "incômoda",
+              "mortal"
+            ],
+            "title": "Gravidade"
+          },
+          "nivel_minimo": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Nivel Minimo"
+          },
+          "nivel_maximo": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Nivel Maximo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "gravidade",
+          "nivel_minimo",
+          "nivel_maximo"
+        ],
+        "title": "Gravidade"
       },
       "Guardado-Input": {
         "properties": {
@@ -10921,6 +13632,54 @@
         ],
         "title": "MagiaLista"
       },
+      "Medida": {
+        "properties": {
+          "nivel_minimo": {
+            "type": "integer",
+            "title": "Nivel Minimo"
+          },
+          "nivel_maximo": {
+            "type": "integer",
+            "title": "Nivel Maximo"
+          },
+          "gravidade": {
+            "type": "string",
+            "title": "Gravidade"
+          },
+          "ataque": {
+            "type": "integer",
+            "title": "Ataque"
+          },
+          "cd_minima": {
+            "type": "integer",
+            "title": "Cd Minima"
+          },
+          "cd_maxima": {
+            "type": "integer",
+            "title": "Cd Maxima"
+          },
+          "dano": {
+            "type": "string",
+            "title": "Dano"
+          },
+          "media": {
+            "type": "integer",
+            "title": "Media"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nivel_minimo",
+          "nivel_maximo",
+          "gravidade",
+          "ataque",
+          "cd_minima",
+          "cd_maxima",
+          "dano",
+          "media"
+        ],
+        "title": "Medida"
+      },
       "Moedas": {
         "properties": {
           "pc": {
@@ -11713,6 +14472,281 @@
           "grau"
         ],
         "title": "PericiaFicha"
+      },
+      "PerigoDoLivro": {
+        "properties": {
+          "chave": {
+            "type": "string",
+            "title": "Chave"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "armadilha",
+              "perigo",
+              "veneno",
+              "contagio"
+            ],
+            "title": "Tipo"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "gravidades": {
+            "items": {
+              "$ref": "#/components/schemas/Gravidade"
+            },
+            "type": "array",
+            "title": "Gravidades",
+            "default": []
+          },
+          "detalhe": {
+            "type": "string",
+            "title": "Detalhe",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "chave",
+          "nome",
+          "tipo",
+          "ref"
+        ],
+        "title": "PerigoDoLivro"
+      },
+      "PerigosLista": {
+        "properties": {
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/PerigoDoLivro"
+            },
+            "type": "array",
+            "title": "Itens"
+          },
+          "construir": {
+            "items": {
+              "$ref": "#/components/schemas/Medida"
+            },
+            "type": "array",
+            "title": "Construir"
+          },
+          "ref_construir": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "itens",
+          "construir",
+          "ref_construir"
+        ],
+        "title": "PerigosLista"
+      },
+      "Perseguicao": {
+        "properties": {
+          "ambiente": {
+            "type": "string",
+            "title": "Ambiente",
+            "default": "urbana"
+          },
+          "corredores": {
+            "items": {
+              "$ref": "#/components/schemas/Corredor"
+            },
+            "type": "array",
+            "title": "Corredores"
+          },
+          "rodada": {
+            "type": "integer",
+            "title": "Rodada",
+            "default": 1
+          },
+          "fase": {
+            "type": "string",
+            "title": "Fase",
+            "default": "turnos"
+          },
+          "registro": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Registro"
+          }
+        },
+        "type": "object",
+        "title": "Perseguicao"
+      },
+      "PerseguicaoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha"
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "estado": {
+            "$ref": "#/components/schemas/Perseguicao"
+          },
+          "ordem": {
+            "items": {
+              "$ref": "#/components/schemas/CorredorAgora"
+            },
+            "type": "array",
+            "title": "Ordem"
+          },
+          "da_vez": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Da Vez"
+          },
+          "lider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lider"
+          },
+          "percepcao_do_grupo": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percepcao Do Grupo"
+          },
+          "pode_desfazer": {
+            "type": "boolean",
+            "title": "Pode Desfazer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "campanha_id",
+          "campanha",
+          "situacao",
+          "atualizado_em",
+          "excluido_em",
+          "estado",
+          "ordem",
+          "da_vez",
+          "lider",
+          "percepcao_do_grupo",
+          "pode_desfazer"
+        ],
+        "title": "PerseguicaoDetalhe"
+      },
+      "PerseguicaoEditar": {
+        "properties": {
+          "nome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "ambiente": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "urbana",
+                  "natureza"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ambiente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PerseguicaoEditar"
       },
       "PersonagemCriar": {
         "properties": {
@@ -12939,6 +15973,72 @@
         ],
         "title": "ResultadoSorteio"
       },
+      "ResumoDeEstrada": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha"
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "campanha_id",
+          "campanha",
+          "situacao",
+          "atualizado_em",
+          "excluido_em"
+        ],
+        "title": "ResumoDeEstrada"
+      },
       "RevisaoGravar": {
         "properties": {
           "decisao": {
@@ -13731,6 +16831,67 @@
         ],
         "title": "Temporarios"
       },
+      "TentarFuga": {
+        "properties": {
+          "fugas": {
+            "items": {
+              "$ref": "#/components/schemas/FugaPedida"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Fugas",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TentarFuga"
+      },
+      "TerrenoDeViagem": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "ritmo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ritmo"
+          },
+          "encontro": {
+            "type": "string",
+            "title": "Encontro"
+          },
+          "forragear": {
+            "type": "integer",
+            "title": "Forragear"
+          },
+          "orientar": {
+            "type": "integer",
+            "title": "Orientar"
+          },
+          "procurar": {
+            "type": "integer",
+            "title": "Procurar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "ritmo",
+          "encontro",
+          "forragear",
+          "orientar",
+          "procurar"
+        ],
+        "title": "TerrenoDeViagem"
+      },
       "Tesouro": {
         "properties": {
           "dinheiro": {
@@ -13769,6 +16930,52 @@
           "refs"
         ],
         "title": "Tesouro"
+      },
+      "TesteDeViagem": {
+        "properties": {
+          "desafio": {
+            "type": "string",
+            "enum": [
+              "orientar",
+              "forragear",
+              "procurar",
+              "rastrear"
+            ],
+            "title": "Desafio"
+          },
+          "viajante_id": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Viajante Id"
+          },
+          "vantagem": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Vantagem",
+            "default": 0
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": -20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "desafio",
+          "viajante_id"
+        ],
+        "title": "TesteDeViagem"
       },
       "Texto": {
         "properties": {
@@ -13903,6 +17110,58 @@
           "origem"
         ],
         "title": "Treinamento"
+      },
+      "TurnoDePerseguicao": {
+        "properties": {
+          "corridas": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Corridas",
+            "default": 1
+          },
+          "resposta": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resposta"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": -20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "metros": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metros"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TurnoDePerseguicao"
       },
       "TurnoDetalhe": {
         "properties": {
@@ -14157,6 +17416,357 @@
         ],
         "title": "Vender",
         "description": "Sem `valor_pc`, vale metade do preço do livro."
+      },
+      "Viagem": {
+        "properties": {
+          "viajantes": {
+            "items": {
+              "$ref": "#/components/schemas/Viajante"
+            },
+            "type": "array",
+            "title": "Viajantes"
+          },
+          "estagios": {
+            "items": {
+              "$ref": "#/components/schemas/Estagio"
+            },
+            "type": "array",
+            "title": "Estagios"
+          },
+          "contar_suprimentos": {
+            "type": "boolean",
+            "title": "Contar Suprimentos",
+            "default": true
+          },
+          "comida_kg": {
+            "type": "number",
+            "title": "Comida Kg",
+            "default": 0
+          },
+          "agua_l": {
+            "type": "number",
+            "title": "Agua L",
+            "default": 0
+          },
+          "notas": {
+            "type": "string",
+            "title": "Notas",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "Viagem"
+      },
+      "ViagemDetalhe": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "campanha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha"
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "excluido_em": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluido Em"
+          },
+          "estado": {
+            "$ref": "#/components/schemas/Viagem"
+          },
+          "viajantes": {
+            "items": {
+              "$ref": "#/components/schemas/Viajante"
+            },
+            "type": "array",
+            "title": "Viajantes"
+          },
+          "andamentos": {
+            "items": {
+              "$ref": "#/components/schemas/Andamento"
+            },
+            "type": "array",
+            "title": "Andamentos"
+          },
+          "comida_por_dia": {
+            "type": "number",
+            "title": "Comida Por Dia"
+          },
+          "agua_por_dia": {
+            "type": "number",
+            "title": "Agua Por Dia"
+          },
+          "terrenos": {
+            "items": {
+              "$ref": "#/components/schemas/TerrenoDeViagem"
+            },
+            "type": "array",
+            "title": "Terrenos"
+          },
+          "ref_terreno": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "campanha_id",
+          "campanha",
+          "situacao",
+          "atualizado_em",
+          "excluido_em",
+          "estado",
+          "viajantes",
+          "andamentos",
+          "comida_por_dia",
+          "agua_por_dia",
+          "terrenos",
+          "ref_terreno"
+        ],
+        "title": "ViagemDetalhe"
+      },
+      "ViagemEditar": {
+        "properties": {
+          "nome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome"
+          },
+          "campanha_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campanha Id"
+          },
+          "contar_suprimentos": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contar Suprimentos"
+          },
+          "comida_kg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comida Kg"
+          },
+          "agua_l": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agua L"
+          },
+          "notas": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notas"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ViagemEditar",
+        "description": "Campos ausentes não são alterados."
+      },
+      "Viajante": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "personagem_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personagem Id"
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "default": 1
+          },
+          "tamanho": {
+            "type": "string",
+            "title": "Tamanho",
+            "default": "Médio"
+          },
+          "sobrevivencia": {
+            "type": "integer",
+            "title": "Sobrevivencia",
+            "default": 0
+          },
+          "percepcao": {
+            "type": "integer",
+            "title": "Percepcao",
+            "default": 0
+          },
+          "sabedoria": {
+            "type": "integer",
+            "title": "Sabedoria",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Viajante"
+      },
+      "ViajanteNovo": {
+        "properties": {
+          "personagem_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personagem Id"
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Nome",
+            "default": ""
+          },
+          "quantidade": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Quantidade",
+            "default": 1
+          },
+          "tamanho": {
+            "type": "string",
+            "enum": [
+              "Minúsculo",
+              "Pequeno",
+              "Médio",
+              "Grande",
+              "Enorme",
+              "Colossal"
+            ],
+            "title": "Tamanho",
+            "default": "Médio"
+          },
+          "sobrevivencia": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -20.0,
+            "title": "Sobrevivencia",
+            "default": 0
+          },
+          "percepcao": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -20.0,
+            "title": "Percepcao",
+            "default": 0
+          },
+          "sabedoria": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": -20.0,
+            "title": "Sabedoria",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ViajanteNovo",
+        "description": "Com personagem, os números vêm da ficha e os daqui são ignorados."
       },
       "Vida": {
         "properties": {

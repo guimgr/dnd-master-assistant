@@ -75,7 +75,7 @@ Uma tabela oficial só é usada em sorteio se as faixas cobrirem o dado inteiro,
 
 | Tabela | Uso |
 |---|---|
-| `homebrew` | tipo (hoje só item mágico), nome, `dados` (JSON), `derivado_de` com a chave do original e exclusão |
+| `homebrew` | tipo (item mágico ou armadilha), nome, `dados` (JSON), `derivado_de` com a chave do original e exclusão |
 | `correcao` | chave, campo, valor original, valor corrigido, motivo, data |
 | `revisao` | chave, decisão (`validado` ou `rejeitado`), observação e `impressao_digital` do conteúdo conferido |
 | `favorito`, `configuracao` | preferências |
@@ -124,6 +124,15 @@ O estado do combate não é gravado: resulta dos eventos ativos (D-31). O evento
 | `bastiao_turno` | número, ordens, resultados e eventos do turno, custo, renda e anotações |
 
 O estado traz instalações com o trabalho em andamento, obras, defensores, depósito e muralha. O esquema é `Bastiao`, em `app/rules_engine/bastiao.py` (D-34).
+
+### Viagens e perseguições
+
+| Tabela | Campos principais |
+|---|---|
+| `viagem` | campanha, nome, `estado` (JSON) com viajantes, suprimentos e estágios, exclusão |
+| `perseguicao` | campanha, nome, `estado` (JSON) com participantes, rodada e registro, `anteriores` com os últimos 30 estados para desfazer, exclusão |
+
+Os esquemas são `Viagem` e `Perseguicao`, em `app/rules_engine/` (D-35).
 
 ### IA e auditoria
 

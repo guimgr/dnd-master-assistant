@@ -11,6 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import __version__
 from app.api import (
+    armadilhas,
     bastioes,
     biblioteca,
     campanhas,
@@ -18,10 +19,12 @@ from app.api import (
     criaturas,
     entidades,
     itens_magicos,
+    perseguicoes,
     personagens,
     sessoes,
     sistema,
     sorteios,
+    viagens,
 )
 from app.core.config import Settings, get_settings
 from app.core.database import Database
@@ -94,6 +97,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             {"detail": "Erro inesperado. Os detalhes estão no arquivo de log."}, status_code=500
         )
 
+    app.include_router(armadilhas.router, prefix="/api")
     app.include_router(bastioes.router, prefix="/api")
     app.include_router(biblioteca.router, prefix="/api")
     app.include_router(campanhas.router, prefix="/api")
@@ -101,10 +105,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(criaturas.router, prefix="/api")
     app.include_router(entidades.router, prefix="/api")
     app.include_router(itens_magicos.router, prefix="/api")
+    app.include_router(perseguicoes.router, prefix="/api")
     app.include_router(personagens.router, prefix="/api")
     app.include_router(sessoes.router, prefix="/api")
     app.include_router(sistema.router, prefix="/api")
     app.include_router(sorteios.router, prefix="/api")
+    app.include_router(viagens.router, prefix="/api")
     _serve_frontend(app, settings.frontend_dist)
     return app
 

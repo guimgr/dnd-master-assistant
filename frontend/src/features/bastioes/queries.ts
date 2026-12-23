@@ -23,6 +23,8 @@ export function useMudarBastiao<T>(mutationFn: (input: T) => Promise<BastiaoDeta
   const client = useQueryClient();
   return useMutation({
     mutationFn,
+    // Uma de cada vez: o servidor grava o estado inteiro, e duas juntas perderiam uma das mudanças.
+    scope: { id: ROOT },
     onSuccess: (bastiao) => {
       client.setQueryData(detailKey(bastiao.id), bastiao);
       void client.invalidateQueries({ queryKey: ['personagens'] });

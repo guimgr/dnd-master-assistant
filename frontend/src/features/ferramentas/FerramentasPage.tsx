@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 
 import { Abas } from '@/components/Abas';
 import { PageHeader } from '@/components/ui';
+import { Armadilhas } from './Armadilhas';
 import { Dados } from './Dados';
 import { Pnj } from './Pnj';
 import { Tabelas } from './Tabelas';
@@ -12,6 +13,7 @@ const ABAS = [
   { id: 'tabelas', label: 'Tabelas dos livros', conteudo: <Tabelas /> },
   { id: 'pnj', label: 'Gerar PNJ', conteudo: <Pnj /> },
   { id: 'tesouro', label: 'Gerar tesouro', conteudo: <Tesouros /> },
+  { id: 'armadilhas', label: 'Armadilhas e perigos', conteudo: <Armadilhas /> },
 ];
 
 export function FerramentasPage() {

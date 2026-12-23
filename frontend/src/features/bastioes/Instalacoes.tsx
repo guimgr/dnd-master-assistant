@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 
-import { Button, ConfirmDialog, Dialog, ErrorMessage, Field, NumberInput, Panel, Select } from '@/components/ui';
+import { Button, CampoSalvo, ConfirmDialog, Dialog, ErrorMessage, NumberInput, Panel, Select } from '@/components/ui';
 import { LerNoLivro } from '@/features/personagens/partes';
 import { api } from '@/services/api';
 import { formatPreco } from '@/services/dinheiro';
@@ -116,7 +116,7 @@ function Cartao({ item, bastiao, funcao }: { item: Instalacao; bastiao: BastiaoD
           ))}
         </div>
       )}
-      <Texto label={funcao ? `Nome e história dos contratados de ${item.nome}` : `Anotações de ${item.nome}`} valor={item.notas ?? ''} onSalvar={(notas) => editar.mutate({ notas })} />
+      <CampoSalvo multiline={2} label={funcao ? `Nome e história dos contratados de ${item.nome}` : `Anotações de ${item.nome}`} valor={item.notas ?? ''} onSalvar={(notas) => editar.mutate({ notas })} />
       {(editar.error ?? ampliar.error) && <ErrorMessage error={(editar.error ?? ampliar.error)!} />}
       <div className="flex flex-wrap gap-2">
         {preco && !emObras && (
@@ -143,12 +143,6 @@ function Cartao({ item, bastiao, funcao }: { item: Instalacao; bastiao: BastiaoD
       </ConfirmDialog>
     </li>
   );
-}
-
-/** Grava ao sair do campo. */
-export function Texto({ label, valor, onSalvar }: { label: string; valor: string; onSalvar: (texto: string) => void }) {
-  const [texto, setTexto] = useState(valor);
-  return <Field label={label} multiline={2} value={texto} onChange={(event) => setTexto(event.target.value)} onBlur={() => texto !== valor && onSalvar(texto)} />;
 }
 
 function NovaEspecial({ bastiao, onClose }: { bastiao: BastiaoDetalhe; onClose: () => void }) {

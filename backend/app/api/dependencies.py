@@ -5,6 +5,7 @@ from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from app.rules_engine.catalogo import Catalogo
+from app.services.armadilhas import ArmadilhaService
 from app.services.backups import BackupService
 from app.services.bastioes import BastiaoService
 from app.services.biblioteca import BibliotecaService
@@ -13,9 +14,11 @@ from app.services.combates import CombateService
 from app.services.criaturas import CriaturaService
 from app.services.entidades import EntidadeService
 from app.services.itens_proprios import ItemProprioService
+from app.services.perseguicoes import PerseguicaoService
 from app.services.personagens import PersonagemService
 from app.services.sessoes import SessaoService
 from app.services.sorteios import SorteioService
+from app.services.viagens import ViagemService
 
 
 def get_session(request: Request) -> Iterator[Session]:
@@ -81,7 +84,6 @@ def get_sorteios(request: Request, catalogo: CatalogoDep) -> SorteioService:
     return SorteioService(request.app.state.tabelas.load(), catalogo)
 
 
-
 def get_bastioes(
     session: Annotated[Session, Depends(get_session, scope="function")],
     catalogo: CatalogoDep,
@@ -99,6 +101,29 @@ def get_itens_proprios(
     return ItemProprioService(session, catalogo, personagens)
 
 
+def get_viagens(
+    session: Annotated[Session, Depends(get_session, scope="function")],
+    personagens: Annotated[PersonagemService, Depends(get_personagens)],
+) -> ViagemService:
+    return ViagemService(session, personagens)
+
+
+def get_perseguicoes(
+    session: Annotated[Session, Depends(get_session, scope="function")],
+    personagens: Annotated[PersonagemService, Depends(get_personagens)],
+) -> PerseguicaoService:
+    return PerseguicaoService(session, personagens)
+
+
+def get_armadilhas(
+    session: Annotated[Session, Depends(get_session, scope="function")], catalogo: CatalogoDep
+) -> ArmadilhaService:
+    return ArmadilhaService(session, catalogo)
+
+
+Armadilhas = Annotated[ArmadilhaService, Depends(get_armadilhas)]
+Viagens = Annotated[ViagemService, Depends(get_viagens)]
+Perseguicoes = Annotated[PerseguicaoService, Depends(get_perseguicoes)]
 Bastioes = Annotated[BastiaoService, Depends(get_bastioes)]
 ItensProprios = Annotated[ItemProprioService, Depends(get_itens_proprios)]
 Criaturas = Annotated[CriaturaService, Depends(get_criaturas)]

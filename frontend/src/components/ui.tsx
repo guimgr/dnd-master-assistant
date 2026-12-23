@@ -55,6 +55,43 @@ export function Field({
   );
 }
 
+/** `NumberInput` com o nome em cima. */
+export const Numero = ({
+  label,
+  onChange,
+  ...props
+}: { label: string; value: number; min?: number; max?: number; decimais?: number; disabled?: boolean; onChange: (valor: number) => void }) => (
+  <label className="space-y-1.5 text-sm font-medium">
+    <span className="block">{label}</span>
+    <NumberInput className="w-24 font-normal" onCommit={onChange} {...props} />
+  </label>
+);
+
+/** Texto gravado ao sair do campo. */
+export function CampoSalvo({
+  valor,
+  onSalvar,
+  ...props
+}: { label: string; hint?: string; multiline?: number; valor: string; onSalvar: (texto: string) => void }) {
+  const [texto, setTexto] = useState(valor);
+  return (
+    <Field
+      {...props}
+      value={texto}
+      onChange={(event) => setTexto(event.target.value)}
+      onBlur={() => texto !== valor && onSalvar(texto)}
+    />
+  );
+}
+
+/** Caixa de marcar com o texto ao lado. */
+export const Marca = ({ children, checked, onChange }: { children: ReactNode; checked: boolean; onChange: (marcada: boolean) => void }) => (
+  <label className="flex min-h-9 items-center gap-2 text-sm">
+    <input type="checkbox" className="size-4 shrink-0 accent-destaque" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+    {children}
+  </label>
+);
+
 export function Select({
   label,
   hint,
@@ -84,6 +121,7 @@ export function NumberInput({
   value,
   min = 0,
   max = 9999,
+  decimais = 0,
   onCommit,
   className = '',
   ...props
@@ -91,22 +129,23 @@ export function NumberInput({
   value: number;
   min?: number;
   max?: number;
+  decimais?: number;
   onCommit: (value: number) => void;
 } & Omit<ComponentProps<'input'>, 'value' | 'min' | 'max' | 'type' | 'onChange'>) {
   const [draft, setDraft] = useState<string | null>(null);
   const commit = () => {
     const parsed = Number(draft?.replace(',', '.'));
     if (draft !== null && draft.trim() !== '' && Number.isFinite(parsed)) {
-      const next = Math.min(max, Math.max(min, Math.round(parsed)));
+      const next = Math.min(max, Math.max(min, Number(parsed.toFixed(decimais))));
       if (next !== value) onCommit(next);
     }
     setDraft(null);
   };
   return (
     <input
-      inputMode="numeric"
+      inputMode={decimais ? 'decimal' : 'numeric'}
       className={`min-h-10 rounded-md border border-borda bg-painel px-2 py-1 text-center ${className}`}
-      value={draft ?? String(value)}
+      value={draft ?? String(value).replace('.', ',')}
       onFocus={(event) => event.target.select()}
       onChange={(event) => setDraft(event.target.value)}
       onBlur={commit}

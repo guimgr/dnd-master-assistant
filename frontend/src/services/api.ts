@@ -1,4 +1,6 @@
 import type {
+  ArmadilhaGravar,
+  ArmadilhaPropria,
   Backup,
   BackupRestaurado,
   BastiaoCriar,
@@ -11,12 +13,15 @@ import type {
   CampanhaEditar,
   CampanhaResumo,
   Campo,
-  CorrecaoGravar,
   CombateCriar,
   CombateDetalhe,
   CombateEditar,
   CombateResumo,
   Comprar,
+  CorrecaoGravar,
+  CorredorEditar,
+  CorredorNovo,
+  CriarNaCampanha,
   CriaturaDados,
   CriaturaDetalhe,
   Descansar,
@@ -26,7 +31,9 @@ import type {
   EntidadeEditar,
   EntidadeResumo,
   EquipamentoLista,
+  EstagioEditar,
   EventoNovo,
+  FugaPedida,
   GerarPnj,
   GerarTesouro,
   Improviso,
@@ -45,6 +52,9 @@ import type {
   OrdemDada,
   PaginaBusca,
   PaginaRegistros,
+  PerigosLista,
+  PerseguicaoDetalhe,
+  PerseguicaoEditar,
   PersonagemCriar,
   PersonagemDetalhe,
   PersonagemEditar,
@@ -55,6 +65,7 @@ import type {
   RelacaoCriar,
   RelacaoDetalhe,
   RelacaoEditar,
+  ResumoDeEstrada,
   RevisaoGravar,
   SecaoDetalhe,
   SessaoCriar,
@@ -67,9 +78,14 @@ import type {
   TabelaDetalhe,
   TabelaResumo,
   Tesouro,
+  TesteDeViagem,
   TipoEntidade,
+  TurnoDePerseguicao,
   TurnoNovo,
   Vender,
+  ViagemDetalhe,
+  ViagemEditar,
+  ViajanteNovo,
   VisaoJogadores,
 } from '@/types';
 
@@ -92,6 +108,10 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
 }
 
 const bastiao = (id: string) => `/bastioes/${encodeURIComponent(id)}`;
+
+const viagem = (id: string) => `/viagens/${encodeURIComponent(id)}`;
+
+const perseguicao = (id: string) => `/perseguicoes/${encodeURIComponent(id)}`;
 
 const campanha = (id: string) => `/campanhas/${encodeURIComponent(id)}`;
 
@@ -238,6 +258,53 @@ export const api = {
     restaurar: (id: string) => request<ItemProprio>(`/itens-magicos/proprios/${id}/restaurar`, 'POST'),
     entregar: (id: string, personagem_id: string) =>
       request<PersonagemDetalhe>(`/itens-magicos/proprios/${id}/entregar`, 'POST', { personagem_id }),
+  },
+  armadilhas: {
+    doLivro: () => request<PerigosLista>('/armadilhas'),
+    proprias: (excluidos = false) => request<ArmadilhaPropria[]>(`/armadilhas/proprias${query({ excluidos })}`),
+    criar: (data: ArmadilhaGravar) => request<ArmadilhaPropria>('/armadilhas/proprias', 'POST', data),
+    editar: (id: string, data: ArmadilhaGravar) => request<ArmadilhaPropria>(`/armadilhas/proprias/${id}`, 'PUT', data),
+    excluir: (id: string) => request<ArmadilhaPropria>(`/armadilhas/proprias/${id}`, 'DELETE'),
+    restaurar: (id: string) => request<ArmadilhaPropria>(`/armadilhas/proprias/${id}/restaurar`, 'POST'),
+  },
+  viagens: {
+    listar: (excluidos = false) => request<ResumoDeEstrada[]>(`/viagens${query({ excluidos })}`),
+    abrir: (id: string) => request<ViagemDetalhe>(viagem(id)),
+    criar: (data: CriarNaCampanha) => request<ViagemDetalhe>('/viagens', 'POST', data),
+    editar: (id: string, data: ViagemEditar) => request<ViagemDetalhe>(viagem(id), 'PATCH', data),
+    excluir: (id: string) => request<ViagemDetalhe>(viagem(id), 'DELETE'),
+    restaurar: (id: string) => request<ViagemDetalhe>(`${viagem(id)}/restaurar`, 'POST'),
+    adicionarViajante: (id: string, data: ViajanteNovo) =>
+      request<ViagemDetalhe>(`${viagem(id)}/viajantes`, 'POST', data),
+    retirarViajante: (id: string, viajante: string) =>
+      request<ViagemDetalhe>(`${viagem(id)}/viajantes/${viajante}`, 'DELETE'),
+    novoEstagio: (id: string) => request<ViagemDetalhe>(`${viagem(id)}/estagios`, 'POST'),
+    editarEstagio: (id: string, estagio: string, data: EstagioEditar) =>
+      request<ViagemDetalhe>(`${viagem(id)}/estagios/${estagio}`, 'PATCH', data),
+    retirarEstagio: (id: string, estagio: string) =>
+      request<ViagemDetalhe>(`${viagem(id)}/estagios/${estagio}`, 'DELETE'),
+    acao: (id: string, estagio: string, acao: 'clima' | 'distancia' | 'concluir') =>
+      request<ViagemDetalhe>(`${viagem(id)}/estagios/${estagio}/${acao}`, 'POST'),
+    testar: (id: string, estagio: string, data: TesteDeViagem) =>
+      request<ViagemDetalhe>(`${viagem(id)}/estagios/${estagio}/testes`, 'POST', data),
+  },
+  perseguicoes: {
+    listar: (excluidos = false) => request<ResumoDeEstrada[]>(`/perseguicoes${query({ excluidos })}`),
+    abrir: (id: string) => request<PerseguicaoDetalhe>(perseguicao(id)),
+    criar: (data: CriarNaCampanha) => request<PerseguicaoDetalhe>('/perseguicoes', 'POST', data),
+    editar: (id: string, data: PerseguicaoEditar) => request<PerseguicaoDetalhe>(perseguicao(id), 'PATCH', data),
+    excluir: (id: string) => request<PerseguicaoDetalhe>(perseguicao(id), 'DELETE'),
+    restaurar: (id: string) => request<PerseguicaoDetalhe>(`${perseguicao(id)}/restaurar`, 'POST'),
+    entrar: (id: string, data: CorredorNovo) =>
+      request<PerseguicaoDetalhe>(`${perseguicao(id)}/participantes`, 'POST', data),
+    editarParticipante: (id: string, corredor: string, data: CorredorEditar) =>
+      request<PerseguicaoDetalhe>(`${perseguicao(id)}/participantes/${corredor}`, 'PATCH', data),
+    retirar: (id: string, corredor: string) =>
+      request<PerseguicaoDetalhe>(`${perseguicao(id)}/participantes/${corredor}`, 'DELETE'),
+    turno: (id: string, data: TurnoDePerseguicao) =>
+      request<PerseguicaoDetalhe>(`${perseguicao(id)}/turno`, 'POST', data),
+    fuga: (id: string, fugas: FugaPedida[]) => request<PerseguicaoDetalhe>(`${perseguicao(id)}/fuga`, 'POST', { fugas }),
+    desfazer: (id: string) => request<PerseguicaoDetalhe>(`${perseguicao(id)}/desfazer`, 'POST'),
   },
   sorteios: {
     tabelas: () => request<TabelaResumo[]>('/sorteios/tabelas'),

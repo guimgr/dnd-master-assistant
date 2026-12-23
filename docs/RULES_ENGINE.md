@@ -117,6 +117,27 @@ Interpretações:
 - O prazo de criação não é dividido entre os contratados. Para outro acordo, a ordem aceita custo e prazo combinados com o Mestre.
 - Nível, quantidade e pré-requisitos geram aviso, e não impedimento. O abandono do bastião também só gera aviso.
 
+## Viagens, perseguições e armadilhas
+
+| Regra | Onde | Página |
+|---|---|---|
+| Estágios, terreno, ritmo, atraso, testes de viagem e distância de encontro | `viagem.py` | Mestre 36-41; Jogador 20 |
+| Clima, altitude elevada e efeitos de chuva e vento | `viagem.py` | Mestre 66-67 |
+| Comida e água por tamanho | `viagem.py` | Jogador 366-367 |
+| Correr e Exaustão, complicações, fuga e fim | `perseguicao.py` | Mestre 89-91 |
+| CD, ataque e dano por nível e gravidade | `armadilha.py` | Mestre 55 |
+
+Interpretações:
+
+- Viajar mais ou menos de 8 horas muda a distância do dia na mesma proporção.
+- Fração de dia gasta a mesma fração de comida e água. Quem acha suprimentos acha ao menos o de um dia.
+- Em altitude elevada, cada hora conta em dobro para a viagem prolongada.
+- "Chuva ou neve forte" na tabela de clima usa os efeitos de precipitação forte da p. 67.
+- Na perseguição, todos ficam em uma linha. Quem persegue para ao lado da presa mais próxima à frente.
+- Uma complicação com 3 metros de terreno difícil custa 3 metros a mais. Levantar custa metade do deslocamento (Jogador, p. 364), e a queda de 3 metros causa 1d6 (Jogador, p. 374).
+- A Exaustão tira 2 por nível dos testes (Jogador, p. 368). O deslocamento só perde pelos níveis ganhos na perseguição, porque o da ficha já conta os anteriores.
+- Para dividir uma perseguição, crie duas.
+
 ## O que não é calculado
 
 - A maior parte dos itens mágicos e a carga deles.

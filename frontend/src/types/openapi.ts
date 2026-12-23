@@ -4,6 +4,76 @@
  */
 
 export interface paths {
+    "/api/armadilhas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Perigos */
+        get: operations["list_perigos_api_armadilhas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/armadilhas/proprias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Proprias */
+        get: operations["list_proprias_api_armadilhas_proprias_get"];
+        put?: never;
+        /** Create Propria */
+        post: operations["create_propria_api_armadilhas_proprias_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/armadilhas/proprias/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Propria */
+        put: operations["update_propria_api_armadilhas_proprias__item_id__put"];
+        post?: never;
+        /** Delete Propria */
+        delete: operations["delete_propria_api_armadilhas_proprias__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/armadilhas/proprias/{item_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Propria */
+        post: operations["restore_propria_api_armadilhas_proprias__item_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bastioes": {
         parameters: {
             query?: never;
@@ -940,6 +1010,146 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/perseguicoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Perseguicoes */
+        get: operations["list_perseguicoes_api_perseguicoes_get"];
+        put?: never;
+        /** Create Perseguicao */
+        post: operations["create_perseguicao_api_perseguicoes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Perseguicao */
+        get: operations["get_perseguicao_api_perseguicoes__perseguicao_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Perseguicao */
+        delete: operations["delete_perseguicao_api_perseguicoes__perseguicao_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Perseguicao */
+        patch: operations["update_perseguicao_api_perseguicoes__perseguicao_id__patch"];
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Perseguicao */
+        post: operations["restore_perseguicao_api_perseguicoes__perseguicao_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}/participantes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Participante */
+        post: operations["add_participante_api_perseguicoes__perseguicao_id__participantes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}/participantes/{corredor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Participante */
+        delete: operations["remove_participante_api_perseguicoes__perseguicao_id__participantes__corredor_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Participante */
+        patch: operations["update_participante_api_perseguicoes__perseguicao_id__participantes__corredor_id__patch"];
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}/turno": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Play Turno */
+        post: operations["play_turno_api_perseguicoes__perseguicao_id__turno_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}/fuga": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Try Fuga */
+        post: operations["try_fuga_api_perseguicoes__perseguicao_id__fuga_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perseguicoes/{perseguicao_id}/desfazer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo Perseguicao */
+        post: operations["undo_perseguicao_api_perseguicoes__perseguicao_id__desfazer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/personagens": {
         parameters: {
             query?: never;
@@ -1358,6 +1568,197 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/viagens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Viagens */
+        get: operations["list_viagens_api_viagens_get"];
+        put?: never;
+        /** Create Viagem */
+        post: operations["create_viagem_api_viagens_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Viagem */
+        get: operations["get_viagem_api_viagens__viagem_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Viagem */
+        delete: operations["delete_viagem_api_viagens__viagem_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Viagem */
+        patch: operations["update_viagem_api_viagens__viagem_id__patch"];
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/restaurar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Viagem */
+        post: operations["restore_viagem_api_viagens__viagem_id__restaurar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/viajantes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Viajante */
+        post: operations["add_viajante_api_viagens__viagem_id__viajantes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/viajantes/{viajante_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Viajante */
+        delete: operations["remove_viajante_api_viagens__viagem_id__viajantes__viajante_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/estagios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Estagio */
+        post: operations["add_estagio_api_viagens__viagem_id__estagios_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Estagio */
+        delete: operations["remove_estagio_api_viagens__viagem_id__estagios__estagio_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Estagio */
+        patch: operations["update_estagio_api_viagens__viagem_id__estagios__estagio_id__patch"];
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/clima": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Roll Clima */
+        post: operations["roll_clima_api_viagens__viagem_id__estagios__estagio_id__clima_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/distancia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Roll Distancia */
+        post: operations["roll_distancia_api_viagens__viagem_id__estagios__estagio_id__distancia_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/testes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Roll Teste */
+        post: operations["roll_teste_api_viagens__viagem_id__estagios__estagio_id__testes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/viagens/{viagem_id}/estagios/{estagio_id}/concluir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish Estagio */
+        post: operations["finish_estagio_api_viagens__viagem_id__estagios__estagio_id__concluir_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1445,6 +1846,27 @@ export interface components {
              */
             descontar: boolean;
         };
+        /** Andamento */
+        Andamento: {
+            /** Ritmo */
+            ritmo: string | null;
+            /** Km Por Dia */
+            km_por_dia: number;
+            /** Horas */
+            horas: number;
+            /** Dias */
+            dias: number;
+            /** Cds Prolongada */
+            cds_prolongada: number[];
+            /** Cds */
+            cds: {
+                [key: string]: number;
+            };
+            /** Encontro */
+            encontro: string;
+            /** Avisos */
+            avisos: string[];
+        };
         /** Anotacao */
         Anotacao: {
             /** Id */
@@ -1477,6 +1899,112 @@ export interface components {
             /** Ids */
             ids: string[];
             efeito: components["schemas"]["EfeitoNovo"];
+        };
+        /**
+         * ArmadilhaDados
+         * @description As partes de uma armadilha (p. 52) e os números da tabela da p. 55.
+         */
+        ArmadilhaDados: {
+            /**
+             * Gravidade
+             * @default incômoda
+             * @enum {string}
+             */
+            gravidade: "incômoda" | "mortal";
+            /**
+             * Nivel Minimo
+             * @default 1
+             */
+            nivel_minimo: number;
+            /**
+             * Nivel Maximo
+             * @default 4
+             */
+            nivel_maximo: number;
+            /**
+             * Gatilho
+             * @default
+             */
+            gatilho: string;
+            /**
+             * Duracao
+             * @default Instantânea
+             */
+            duracao: string;
+            /**
+             * Resolucao
+             * @default salvaguarda
+             * @enum {string}
+             */
+            resolucao: "salvaguarda" | "ataque" | "nenhum";
+            /**
+             * Atributo
+             * @default Destreza
+             * @enum {string}
+             */
+            atributo: "" | "Força" | "Destreza" | "Constituição" | "Inteligência" | "Sabedoria" | "Carisma";
+            /**
+             * Cd
+             * @default 10
+             */
+            cd: number;
+            /**
+             * Ataque
+             * @default 4
+             */
+            ataque: number;
+            /**
+             * Dano
+             * @default
+             */
+            dano: string;
+            /**
+             * Tipo Dano
+             * @default
+             */
+            tipo_dano: string;
+            /**
+             * Metade
+             * @default true
+             */
+            metade: boolean;
+            /**
+             * Efeito
+             * @default
+             */
+            efeito: string;
+            /**
+             * Detectar
+             * @default
+             */
+            detectar: string;
+        };
+        /** ArmadilhaGravar */
+        ArmadilhaGravar: {
+            /** Nome */
+            nome: string;
+            dados: components["schemas"]["ArmadilhaDados"];
+            /** Derivado De */
+            derivado_de?: string | null;
+        };
+        /** ArmadilhaPropria */
+        ArmadilhaPropria: {
+            /** Nome */
+            nome: string;
+            dados: components["schemas"]["ArmadilhaDados"];
+            /** Derivado De */
+            derivado_de?: string | null;
+            /** Id */
+            id: string;
+            /** Derivado De Nome */
+            derivado_de_nome: string | null;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
         };
         /** Ataque */
         Ataque: {
@@ -2153,6 +2681,42 @@ export interface components {
             /** Dado Vida */
             dado_vida: number;
         };
+        /** Clima */
+        "Clima-Input": {
+            /**
+             * Temperatura
+             * @default Normal para a estação
+             */
+            temperatura: string;
+            /**
+             * Vento
+             * @default Nenhum
+             */
+            vento: string;
+            /**
+             * Precipitacao
+             * @default Nenhuma
+             */
+            precipitacao: string;
+        };
+        /** Clima */
+        "Clima-Output": {
+            /**
+             * Temperatura
+             * @default Normal para a estação
+             */
+            temperatura: string;
+            /**
+             * Vento
+             * @default Nenhum
+             */
+            vento: string;
+            /**
+             * Precipitacao
+             * @default Nenhuma
+             */
+            precipitacao: string;
+        };
         /** CombateCriar */
         CombateCriar: {
             /** Nome */
@@ -2362,6 +2926,56 @@ export interface components {
              */
             tipo: "comecar";
         };
+        /** Complicacao */
+        Complicacao: {
+            /** Nome */
+            nome: string;
+            /**
+             * Cd
+             * @default 0
+             */
+            cd: number;
+            /**
+             * Atributos
+             * @default []
+             */
+            atributos: string[];
+            /**
+             * Custo
+             * @default 0
+             */
+            custo: number;
+            /**
+             * Dano
+             * @default
+             */
+            dano: string;
+            /**
+             * Tipo Dano
+             * @default
+             */
+            tipo_dano: string;
+            /**
+             * Caido
+             * @default false
+             */
+            caido: boolean;
+            /**
+             * Cego
+             * @default false
+             */
+            cego: boolean;
+            /**
+             * Evitar
+             * @default 0
+             */
+            evitar: number;
+            /**
+             * Lembrete
+             * @default
+             */
+            lembrete: string;
+        };
         /**
          * Comprar
          * @description Sem `preco_pc`, vale o preço do livro. Zero é um item recebido de graça.
@@ -2470,6 +3084,163 @@ export interface components {
              * @description Falso quando o livro foi lido de novo e o valor mudou.
              */
             atual: boolean;
+        };
+        /** Corredor */
+        Corredor: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Lado */
+            lado: string;
+            /** Iniciativa */
+            iniciativa: number;
+            /**
+             * Deslocamento
+             * @default 9
+             */
+            deslocamento: number;
+            /**
+             * Posicao
+             * @default 0
+             */
+            posicao: number;
+            /** Salvaguardas */
+            salvaguardas?: {
+                [key: string]: number;
+            };
+            /**
+             * Furtividade
+             * @default 0
+             */
+            furtividade: number;
+            /**
+             * Percepcao Passiva
+             * @default 10
+             */
+            percepcao_passiva: number;
+            /**
+             * Constituicao
+             * @default 0
+             */
+            constituicao: number;
+            /** Personagem Id */
+            personagem_id?: string | null;
+            /**
+             * Exaustao Inicial
+             * @default 0
+             */
+            exaustao_inicial: number;
+            /**
+             * Exaustao
+             * @default 0
+             */
+            exaustao: number;
+            /**
+             * Corridas
+             * @default 0
+             */
+            corridas: number;
+            /**
+             * Agiu
+             * @default false
+             */
+            agiu: boolean;
+            /**
+             * Situacao
+             * @default ativo
+             */
+            situacao: string;
+            /** Complicacao */
+            complicacao?: number | null;
+        };
+        /**
+         * CorredorAgora
+         * @description O que se calcula para um participante.
+         */
+        CorredorAgora: {
+            /** Id */
+            id: string;
+            /** Metros */
+            metros: number;
+            /** Corridas Livres */
+            corridas_livres: number;
+            /** Alvo */
+            alvo: string | null;
+            /** Distancia */
+            distancia: number | null;
+            complicacao: components["schemas"]["Complicacao"] | null;
+        };
+        /** CorredorEditar */
+        CorredorEditar: {
+            /** Posicao */
+            posicao?: number | null;
+            /** Situacao */
+            situacao?: ("ativo" | "alcancada" | "desistiu" | "escapou" | "fora") | null;
+        };
+        /**
+         * CorredorNovo
+         * @description Com personagem, os números vêm da ficha e os daqui são ignorados, menos a posição.
+         */
+        CorredorNovo: {
+            /** Personagem Id */
+            personagem_id?: string | null;
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /**
+             * Lado
+             * @enum {string}
+             */
+            lado: "presa" | "perseguidor";
+            /**
+             * Posicao
+             * @default 0
+             */
+            posicao: number;
+            /** Iniciativa */
+            iniciativa?: number | null;
+            /**
+             * Bonus Iniciativa
+             * @default 0
+             */
+            bonus_iniciativa: number;
+            /**
+             * Deslocamento
+             * @default 9
+             */
+            deslocamento: number;
+            /**
+             * Furtividade
+             * @default 0
+             */
+            furtividade: number;
+            /**
+             * Percepcao Passiva
+             * @default 10
+             */
+            percepcao_passiva: number;
+            /**
+             * Salvaguardas
+             * @default {}
+             */
+            salvaguardas: {
+                [key: string]: number;
+            };
+            /**
+             * Constituicao
+             * @default 0
+             */
+            constituicao: number;
+        };
+        /** CriarNaCampanha */
+        CriarNaCampanha: {
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id?: string | null;
         };
         /**
          * CriaturaDados
@@ -3090,6 +3861,146 @@ export interface components {
             /** Concentracao */
             concentracao?: string | null;
         };
+        /** Estagio */
+        Estagio: {
+            /** Id */
+            id: string;
+            /**
+             * Inicio
+             * @default
+             */
+            inicio: string;
+            /**
+             * Fim
+             * @default
+             */
+            fim: string;
+            /**
+             * Distancia Km
+             * @default 0
+             */
+            distancia_km: number;
+            /**
+             * Terreno
+             * @default Pradaria
+             */
+            terreno: string;
+            /**
+             * Movimento
+             * @default ritmo
+             */
+            movimento: string;
+            /**
+             * Ritmo
+             * @default Normal
+             */
+            ritmo: string;
+            /**
+             * Estrada Boa
+             * @default false
+             */
+            estrada_boa: boolean;
+            /**
+             * Viajante Lento
+             * @default false
+             */
+            viajante_lento: boolean;
+            /**
+             * Equipamento Artico
+             * @default false
+             */
+            equipamento_artico: boolean;
+            /**
+             * Deslocamento
+             * @default 18
+             */
+            deslocamento: number;
+            /**
+             * Ignora Terreno
+             * @default true
+             */
+            ignora_terreno: boolean;
+            /**
+             * Km H
+             * @default 3
+             */
+            km_h: number;
+            /**
+             * Horas Por Dia
+             * @default 8
+             */
+            horas_por_dia: number;
+            /**
+             * Altitude Elevada
+             * @default false
+             */
+            altitude_elevada: boolean;
+            clima?: components["schemas"]["Clima-Output"] | null;
+            /**
+             * Atraso Pct
+             * @default 0
+             */
+            atraso_pct: number;
+            /**
+             * Atraso Horas
+             * @default 0
+             */
+            atraso_horas: number;
+            /** Forragearam */
+            forragearam?: string[];
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+            /**
+             * Concluido
+             * @default false
+             */
+            concluido: boolean;
+            /** Registro */
+            registro?: string[];
+        };
+        /** EstagioEditar */
+        EstagioEditar: {
+            /** Inicio */
+            inicio?: string | null;
+            /** Fim */
+            fim?: string | null;
+            /** Distancia Km */
+            distancia_km?: number | null;
+            /** Terreno */
+            terreno?: ("Aquático" | "Ártico" | "Colina" | "Deserto" | "Floresta" | "Litoral" | "Montanha" | "Pântano" | "Pradaria" | "Subterrâneo" | "Urbano") | null;
+            /** Movimento */
+            movimento?: ("ritmo" | "especial" | "veiculo") | null;
+            /** Ritmo */
+            ritmo?: ("Lento" | "Normal" | "Rápido") | null;
+            /** Estrada Boa */
+            estrada_boa?: boolean | null;
+            /** Viajante Lento */
+            viajante_lento?: boolean | null;
+            /** Equipamento Artico */
+            equipamento_artico?: boolean | null;
+            /** Deslocamento */
+            deslocamento?: number | null;
+            /** Ignora Terreno */
+            ignora_terreno?: boolean | null;
+            /** Km H */
+            km_h?: number | null;
+            /** Horas Por Dia */
+            horas_por_dia?: number | null;
+            /** Altitude Elevada */
+            altitude_elevada?: boolean | null;
+            clima?: components["schemas"]["Clima-Input"] | null;
+            /** Atraso Pct */
+            atraso_pct?: number | null;
+            /** Atraso Horas */
+            atraso_horas?: number | null;
+            /** Notas */
+            notas?: string | null;
+            /** Concluido */
+            concluido?: boolean | null;
+        };
         /** Evento */
         Evento: {
             /** Nome */
@@ -3299,6 +4210,23 @@ export interface components {
              */
             acao: boolean;
         };
+        /** FugaPedida */
+        FugaPedida: {
+            /** Corredor Id */
+            corredor_id: string;
+            /**
+             * A Vista
+             * @default false
+             */
+            a_vista: boolean;
+            /**
+             * Vantagem
+             * @default 0
+             */
+            vantagem: number;
+            /** Total */
+            total?: number | null;
+        };
         /**
          * Funcao
          * @description O que se pode fazer com uma instalação especial agora.
@@ -3391,6 +4319,18 @@ export interface components {
             nivel: number;
             /** Tema */
             tema?: ("Arcanos" | "Bélicos" | "Utilitários" | "Religiosos") | null;
+        };
+        /** Gravidade */
+        Gravidade: {
+            /**
+             * Gravidade
+             * @enum {string}
+             */
+            gravidade: "incômoda" | "mortal";
+            /** Nivel Minimo */
+            nivel_minimo: number;
+            /** Nivel Maximo */
+            nivel_maximo: number;
         };
         /**
          * Guardado
@@ -3868,6 +4808,25 @@ export interface components {
             /** Rejeitado */
             rejeitado: boolean;
         };
+        /** Medida */
+        Medida: {
+            /** Nivel Minimo */
+            nivel_minimo: number;
+            /** Nivel Maximo */
+            nivel_maximo: number;
+            /** Gravidade */
+            gravidade: string;
+            /** Ataque */
+            ataque: number;
+            /** Cd Minima */
+            cd_minima: number;
+            /** Cd Maxima */
+            cd_maxima: number;
+            /** Dano */
+            dano: string;
+            /** Media */
+            media: number;
+        };
         /** Moedas */
         Moedas: {
             /**
@@ -4196,6 +5155,99 @@ export interface components {
             total: components["schemas"]["Resultado"];
             /** Grau */
             grau: string;
+        };
+        /** PerigoDoLivro */
+        PerigoDoLivro: {
+            /** Chave */
+            chave: string;
+            /** Nome */
+            nome: string;
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "armadilha" | "perigo" | "veneno" | "contagio";
+            ref: components["schemas"]["Ref"];
+            /**
+             * Gravidades
+             * @default []
+             */
+            gravidades: components["schemas"]["Gravidade"][];
+            /**
+             * Detalhe
+             * @default
+             */
+            detalhe: string;
+        };
+        /** PerigosLista */
+        PerigosLista: {
+            /** Itens */
+            itens: components["schemas"]["PerigoDoLivro"][];
+            /** Construir */
+            construir: components["schemas"]["Medida"][];
+            ref_construir: components["schemas"]["Ref"];
+        };
+        /** Perseguicao */
+        Perseguicao: {
+            /**
+             * Ambiente
+             * @default urbana
+             */
+            ambiente: string;
+            /** Corredores */
+            corredores?: components["schemas"]["Corredor"][];
+            /**
+             * Rodada
+             * @default 1
+             */
+            rodada: number;
+            /**
+             * Fase
+             * @default turnos
+             */
+            fase: string;
+            /** Registro */
+            registro?: string[];
+        };
+        /** PerseguicaoDetalhe */
+        PerseguicaoDetalhe: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            /** Campanha */
+            campanha: string | null;
+            /** Situacao */
+            situacao: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+            estado: components["schemas"]["Perseguicao"];
+            /** Ordem */
+            ordem: components["schemas"]["CorredorAgora"][];
+            /** Da Vez */
+            da_vez: string | null;
+            /** Lider */
+            lider: string | null;
+            /** Percepcao Do Grupo */
+            percepcao_do_grupo: number | null;
+            /** Pode Desfazer */
+            pode_desfazer: boolean;
+        };
+        /** PerseguicaoEditar */
+        PerseguicaoEditar: {
+            /** Nome */
+            nome?: string | null;
+            /** Campanha Id */
+            campanha_id?: string | null;
+            /** Ambiente */
+            ambiente?: ("urbana" | "natureza") | null;
         };
         /** PersonagemCriar */
         PersonagemCriar: {
@@ -4683,6 +5735,26 @@ export interface components {
              */
             modificador: number;
         };
+        /** ResumoDeEstrada */
+        ResumoDeEstrada: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            /** Campanha */
+            campanha: string | null;
+            /** Situacao */
+            situacao: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+        };
         /** RevisaoGravar */
         RevisaoGravar: {
             /**
@@ -5028,6 +6100,29 @@ export interface components {
             /** Valor */
             valor: number;
         };
+        /** TentarFuga */
+        TentarFuga: {
+            /**
+             * Fugas
+             * @default []
+             */
+            fugas: components["schemas"]["FugaPedida"][];
+        };
+        /** TerrenoDeViagem */
+        TerrenoDeViagem: {
+            /** Nome */
+            nome: string;
+            /** Ritmo */
+            ritmo: string | null;
+            /** Encontro */
+            encontro: string;
+            /** Forragear */
+            forragear: number;
+            /** Orientar */
+            orientar: number;
+            /** Procurar */
+            procurar: number;
+        };
         /** Tesouro */
         Tesouro: {
             dinheiro: components["schemas"]["Dinheiro"];
@@ -5036,6 +6131,23 @@ export interface components {
             itens: components["schemas"]["ItemSorteado"][];
             /** Refs */
             refs: components["schemas"]["Ref"][];
+        };
+        /** TesteDeViagem */
+        TesteDeViagem: {
+            /**
+             * Desafio
+             * @enum {string}
+             */
+            desafio: "orientar" | "forragear" | "procurar" | "rastrear";
+            /** Viajante Id */
+            viajante_id: string;
+            /**
+             * Vantagem
+             * @default 0
+             */
+            vantagem: number;
+            /** Total */
+            total?: number | null;
         };
         /** Texto */
         Texto: {
@@ -5094,6 +6206,20 @@ export interface components {
             nome: string;
             /** Origem */
             origem: string;
+        };
+        /** TurnoDePerseguicao */
+        TurnoDePerseguicao: {
+            /**
+             * Corridas
+             * @default 1
+             */
+            corridas: number;
+            /** Resposta */
+            resposta?: string | null;
+            /** Total */
+            total?: number | null;
+            /** Metros */
+            metros?: number | null;
         };
         /** TurnoDetalhe */
         TurnoDetalhe: {
@@ -5201,6 +6327,156 @@ export interface components {
             /** Valor Pc */
             valor_pc?: number | null;
         };
+        /** Viagem */
+        Viagem: {
+            /** Viajantes */
+            viajantes?: components["schemas"]["Viajante"][];
+            /** Estagios */
+            estagios?: components["schemas"]["Estagio"][];
+            /**
+             * Contar Suprimentos
+             * @default true
+             */
+            contar_suprimentos: boolean;
+            /**
+             * Comida Kg
+             * @default 0
+             */
+            comida_kg: number;
+            /**
+             * Agua L
+             * @default 0
+             */
+            agua_l: number;
+            /**
+             * Notas
+             * @default
+             */
+            notas: string;
+        };
+        /** ViagemDetalhe */
+        ViagemDetalhe: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Campanha Id */
+            campanha_id: string | null;
+            /** Campanha */
+            campanha: string | null;
+            /** Situacao */
+            situacao: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /** Excluido Em */
+            excluido_em: string | null;
+            estado: components["schemas"]["Viagem"];
+            /** Viajantes */
+            viajantes: components["schemas"]["Viajante"][];
+            /** Andamentos */
+            andamentos: components["schemas"]["Andamento"][];
+            /** Comida Por Dia */
+            comida_por_dia: number;
+            /** Agua Por Dia */
+            agua_por_dia: number;
+            /** Terrenos */
+            terrenos: components["schemas"]["TerrenoDeViagem"][];
+            ref_terreno: components["schemas"]["Ref"];
+        };
+        /**
+         * ViagemEditar
+         * @description Campos ausentes não são alterados.
+         */
+        ViagemEditar: {
+            /** Nome */
+            nome?: string | null;
+            /** Campanha Id */
+            campanha_id?: string | null;
+            /** Contar Suprimentos */
+            contar_suprimentos?: boolean | null;
+            /** Comida Kg */
+            comida_kg?: number | null;
+            /** Agua L */
+            agua_l?: number | null;
+            /** Notas */
+            notas?: string | null;
+        };
+        /** Viajante */
+        Viajante: {
+            /** Id */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Personagem Id */
+            personagem_id?: string | null;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /**
+             * Tamanho
+             * @default Médio
+             */
+            tamanho: string;
+            /**
+             * Sobrevivencia
+             * @default 0
+             */
+            sobrevivencia: number;
+            /**
+             * Percepcao
+             * @default 0
+             */
+            percepcao: number;
+            /**
+             * Sabedoria
+             * @default 0
+             */
+            sabedoria: number;
+        };
+        /**
+         * ViajanteNovo
+         * @description Com personagem, os números vêm da ficha e os daqui são ignorados.
+         */
+        ViajanteNovo: {
+            /** Personagem Id */
+            personagem_id?: string | null;
+            /**
+             * Nome
+             * @default
+             */
+            nome: string;
+            /**
+             * Quantidade
+             * @default 1
+             */
+            quantidade: number;
+            /**
+             * Tamanho
+             * @default Médio
+             * @enum {string}
+             */
+            tamanho: "Minúsculo" | "Pequeno" | "Médio" | "Grande" | "Enorme" | "Colossal";
+            /**
+             * Sobrevivencia
+             * @default 0
+             */
+            sobrevivencia: number;
+            /**
+             * Percepcao
+             * @default 0
+             */
+            percepcao: number;
+            /**
+             * Sabedoria
+             * @default 0
+             */
+            sabedoria: number;
+        };
         /** Vida */
         Vida: {
             /**
@@ -5237,6 +6513,187 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_perigos_api_armadilhas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerigosLista"];
+                };
+            };
+        };
+    };
+    list_proprias_api_armadilhas_proprias_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmadilhaPropria"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_propria_api_armadilhas_proprias_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArmadilhaGravar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmadilhaPropria"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_propria_api_armadilhas_proprias__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArmadilhaGravar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmadilhaPropria"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_propria_api_armadilhas_proprias__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmadilhaPropria"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_propria_api_armadilhas_proprias__item_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmadilhaPropria"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_bastioes_api_bastioes_get: {
         parameters: {
             query?: {
@@ -7557,6 +9014,402 @@ export interface operations {
             };
         };
     };
+    list_perseguicoes_api_perseguicoes_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResumoDeEstrada"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_perseguicao_api_perseguicoes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriarNaCampanha"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_perseguicao_api_perseguicoes__perseguicao_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_perseguicao_api_perseguicoes__perseguicao_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_perseguicao_api_perseguicoes__perseguicao_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PerseguicaoEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_perseguicao_api_perseguicoes__perseguicao_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_participante_api_perseguicoes__perseguicao_id__participantes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorredorNovo"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_participante_api_perseguicoes__perseguicao_id__participantes__corredor_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+                corredor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_participante_api_perseguicoes__perseguicao_id__participantes__corredor_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+                corredor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorredorEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    play_turno_api_perseguicoes__perseguicao_id__turno_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TurnoDePerseguicao"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    try_fuga_api_perseguicoes__perseguicao_id__fuga_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TentarFuga"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_perseguicao_api_perseguicoes__perseguicao_id__desfazer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perseguicao_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerseguicaoDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_personagens_api_personagens_get: {
         parameters: {
             query?: {
@@ -8489,6 +10342,496 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Improviso"];
+                };
+            };
+        };
+    };
+    list_viagens_api_viagens_get: {
+        parameters: {
+            query?: {
+                excluidos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResumoDeEstrada"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_viagem_api_viagens_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriarNaCampanha"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_viagem_api_viagens__viagem_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_viagem_api_viagens__viagem_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_viagem_api_viagens__viagem_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ViagemEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_viagem_api_viagens__viagem_id__restaurar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_viajante_api_viagens__viagem_id__viajantes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ViajanteNovo"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_viajante_api_viagens__viagem_id__viajantes__viajante_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                viajante_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_estagio_api_viagens__viagem_id__estagios_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_estagio_api_viagens__viagem_id__estagios__estagio_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                estagio_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_estagio_api_viagens__viagem_id__estagios__estagio_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                estagio_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EstagioEditar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    roll_clima_api_viagens__viagem_id__estagios__estagio_id__clima_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                estagio_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    roll_distancia_api_viagens__viagem_id__estagios__estagio_id__distancia_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                estagio_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    roll_teste_api_viagens__viagem_id__estagios__estagio_id__testes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                estagio_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TesteDeViagem"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finish_estagio_api_viagens__viagem_id__estagios__estagio_id__concluir_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                viagem_id: string;
+                estagio_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViagemDetalhe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

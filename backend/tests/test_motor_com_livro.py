@@ -14,6 +14,7 @@ from app.models import Base
 from app.models.conhecimento import Registro as Linha
 from app.models.conhecimento import Secao
 from app.rules_engine import (
+    armadilha,
     bastiao,
     batalha,
     dinheiro,
@@ -23,7 +24,9 @@ from app.rules_engine import (
     itens_magicos,
     loja,
     ordens,
+    perseguicao,
     tesouro,
+    viagem,
 )
 from app.rules_engine.base import (
     ATRIBUTOS,
@@ -617,3 +620,77 @@ def test_items_made_in_a_bastion_have_a_description(catalogo, sorteaveis):
     itens = SorteioService(sorteaveis, catalogo).magic_items()
     assert set(itens) == set(tesouro.TEMAS)
     assert [n for tema in itens.values() for n, item in tema.items() if item.chave is None] == []
+
+
+def _named_table(titulo, livro="dmg"):
+    """Uma tabela pelo título, em qualquer seção ou registro. Desce nos quadros."""
+
+    def tables(blocks):
+        for block in blocks:
+            if block["tipo"] == "tabela":
+                yield block
+            yield from tables(block.get("blocos", []))
+
+    with BOOKS.session() as books:
+        queries = (select(kind.blocos).where(kind.livro_codigo == livro) for kind in (Secao, Linha))
+        blocks = (item for query in queries for item in books.scalars(query))
+        found = next((t for item in blocks for t in tables(item) if t["titulo"] == titulo), None)
+    if found is None:
+        pytest.skip("Livro não importado")
+    return [[re.sub(r"[\\*†]", "", celula) for celula in linha] for linha in found["linhas"]]
+
+
+def test_travel_tables_match_the_books(catalogo):
+    linhas = _named_table("Terreno de Viagem")
+    terrenos = {
+        nome: viagem.Terreno(
+            ritmo if ritmo in viagem.RITMOS else None, encontro.replace(" x ", " × ")[:-7],
+            int(forragear), int(orientar), int(procurar),
+        )
+        for nome, ritmo, encontro, forragear, orientar, procurar in linhas
+    }  # fmt: skip
+    assert terrenos == viagem.TERRENOS
+    faixas = [int(linha[0].split("-")[1]) for linha in _named_table("Clima")]
+    assert faixas == [maximo for maximo, _ in viagem.TEMPERATURA]
+    ritmos = {a: numero(dias) for a, *_, dias in _named_table("Ritmo de Viagem", "phb")}
+    assert ritmos == viagem.RITMOS
+    for nome, tabela in (("Água", viagem.AGUA), ("Comida", viagem.COMIDA)):
+        linhas = _named_table(f"Necessidade de {nome} por Dia", "phb")
+        lido = {a: float(b.split(" ")[0].replace(",", ".")) for a, b in linhas}
+        # O livro escreve a comida do Minúsculo em gramas.
+        assert {a: b / 1_000 if b == 125 else b for a, b in lido.items()} == tabela
+
+
+def test_chase_complications_match_the_book(catalogo):
+    titulos = {"urbana": "Urbana", "natureza": "na Natureza"}
+    for ambiente, nome in titulos.items():
+        linhas = _named_table(f"Complicações da Perseguição {nome}")
+        assert [a for a, _ in linhas] == ["1", "2", "3", "4", "5", "6", "7-12"]
+        for faixa, texto in linhas[:6]:
+            item = perseguicao.COMPLICACOES[ambiente][int(faixa)]
+            cd = re.search(r"CD (\d+)", texto)
+            assert item.cd == (int(cd[1]) if cd else 0), texto
+            assert set(item.atributos) == {a for a in ATRIBUTOS if a in texto}, texto
+            assert (item.custo == 3) == ("3 metros de terreno difícil" in texto), texto
+            assert (item.evitar == 3) == ("use 3 metros de movimento" in texto), texto
+            dano = re.search(r"\d+d\d+", texto)
+            # A queda de 3 metros tem o dano no Livro do Jogador.
+            assert item.dano == (dano[0] if dano else "1d6" if "cai 3 metros" in texto else "")
+            assert item.tipo_dano in texto or "cai 3 metros" in texto
+            assert item.cego == ("cego" in texto)
+            assert item.caido == ("caído" in texto or "cai 3 metros" in texto)
+
+
+def test_trap_numbers_match_the_book(catalogo):
+    medidas = {(m.nivel_minimo, m.gravidade): m for m in armadilha.CONSTRUIR}
+    linhas = _named_table("Construindo uma Armadilha")
+    assert len(linhas) * 2 == len(medidas)
+    for niveis, *numeros in linhas:
+        minimo, maximo = map(int, niveis.split("-"))
+        for gravidade, (ataque, cds, dano) in zip(
+            (armadilha.INCOMODA, armadilha.MORTAL), (numeros[:3], numeros[3:]), strict=True
+        ):
+            m = medidas[minimo, gravidade]
+            assert m.nivel_maximo == maximo
+            assert (f"+{m.ataque}", f"{m.cd_minima}-{m.cd_maxima}") == (ataque, cds)
+            assert f"{m.media} ({m.dano})" == dano
