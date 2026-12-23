@@ -2,6 +2,8 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 
+import { NAVIGATION } from '@/navegacao';
+import { MANUAL } from '@/pages/textoDoManual';
 import { campanha, mockApi, renderApp } from './preparo';
 
 const LIST = 'GET /campanhas?excluidas=false';
@@ -21,7 +23,7 @@ test('a barra lateral tem os módulos atuais, sem o Bestiário', () => {
     'Painel inicial', 'Personagens', 'Campanhas', 'Sessões', 'Aventuras', 'Combate', 'Encontros',
       'Viagens e perseguições', 'Magias',
     'Equipamentos', 'Itens mágicos', 'PNJs', 'Bastiões', 'Ferramentas do mestre', 'Biblioteca de regras',
-    'Assistente IA', 'Configurações',
+    'Assistente IA', 'Configurações', 'Manual',
   ]);
 });
 
@@ -112,4 +114,16 @@ test('avisa quando o servidor não responde', async () => {
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('falha')));
   renderApp('/campanhas');
   expect((await screen.findByRole('alert')).textContent).toMatch(/não está respondendo/);
+});
+
+test('manual: todo assunto leva a uma tela que existe', async () => {
+  mockApi({});
+  renderApp('/manual');
+  expect(await screen.findByRole('heading', { level: 1, name: 'Manual' })).toBeTruthy();
+  expect(document.title).toBe('Manual · Master Assistant');
+  const menu = NAVIGATION.map(({ path }) => path);
+  for (const { id, abrir } of MANUAL) {
+    expect(document.getElementById(id)).toBeTruthy();
+    if (abrir) expect(menu).toContain(abrir.path);
+  }
 });

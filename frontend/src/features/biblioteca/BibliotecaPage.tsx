@@ -58,7 +58,8 @@ function HowToImport({ pasta }: { pasta: string }) {
           Copie os PDFs do Livro do Jogador e do Livro do Mestre para a pasta <code className="break-all">{pasta}</code>
         </li>
         <li>
-          Abra a pasta do aplicativo e dê dois cliques em <strong>importar_livros.bat</strong>.
+          No menu Iniciar, abra <strong>Importar livros</strong>. Sem o instalador, dê dois cliques em{' '}
+          <strong>importar_livros.bat</strong>, na pasta do aplicativo.
         </li>
         <li>Quando terminar, recarregue esta página.</li>
       </ol>

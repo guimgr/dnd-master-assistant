@@ -1,5 +1,5 @@
 import { BookOpenText, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
 import { useConsulta } from '@/features/biblioteca/Consulta';
@@ -10,9 +10,16 @@ export function Layout() {
   const { pathname } = useLocation();
   const { buscar } = useConsulta();
 
+  const conteudo = useRef<HTMLElement>(null);
+  const anterior = useRef(pathname);
+
   useEffect(() => {
+    if (anterior.current === pathname) return;
+    anterior.current = pathname;
     setOpen(false);
     window.scrollTo(0, 0);
+    // Quem usa leitor de tela ou teclado continua da página nova, e não do menu.
+    if (!conteudo.current?.contains(document.activeElement)) conteudo.current?.focus({ preventScroll: true });
   }, [pathname]);
 
   return (
@@ -23,7 +30,7 @@ export function Layout() {
       >
         Ir para o conteúdo
       </a>
-      <div className="border-b border-borda bg-painel print:hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
+      <header className="border-b border-borda bg-painel print:hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between px-4 py-3">
           <p className="font-titulo text-lg leading-tight text-destaque">Master Assistant</p>
           <button
@@ -72,8 +79,8 @@ export function Layout() {
             ))}
           </ul>
         </nav>
-      </div>
-      <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-5xl p-4 outline-none sm:p-8 print:max-w-none print:p-0">
+      </header>
+      <main ref={conteudo} id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-5xl p-4 outline-none sm:p-8 print:max-w-none print:p-0">
         <Outlet />
       </main>
     </div>

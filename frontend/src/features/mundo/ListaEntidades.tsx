@@ -90,7 +90,7 @@ export function ListaEntidades({ campanhaId, tipo: fixo }: { campanhaId?: string
                   </Button>
                 </li>
               ) : (
-                <Cartao key={item.id} item={item} comCampanha={!campanhaId} />
+                <Cartao key={item.id} item={item} comCampanha={!campanhaId} titulo={fixo ? 'h2' : 'h3'} />
               ),
             )}
           </ul>
@@ -103,7 +103,7 @@ export function ListaEntidades({ campanhaId, tipo: fixo }: { campanhaId?: string
   );
 }
 
-function Cartao({ item, comCampanha }: { item: EntidadeResumo; comCampanha: boolean }) {
+function Cartao({ item, comCampanha, titulo: Titulo }: { item: EntidadeResumo; comCampanha: boolean; titulo: 'h2' | 'h3' }) {
   const detalhe = item.dados.situacao || item.dados.ocupacao || item.dados.tipo_lugar || item.dados.data;
   return (
     <li className="min-w-0">
@@ -111,12 +111,12 @@ function Cartao({ item, comCampanha }: { item: EntidadeResumo; comCampanha: bool
         to={`/mundo/${item.id}`}
         className="block h-full rounded-lg border border-borda bg-painel p-4 transition hover:border-destaque"
       >
-        <h3 className="flex items-center gap-2 break-words">
+        <Titulo className="flex items-center gap-2 break-words">
           <span className="min-w-0">{item.nome}</span>
           {item.visibilidade === 'grupo' && (
             <Eye role="img" aria-label="Visível para os jogadores" className="size-4 shrink-0 text-suave" />
           )}
-        </h3>
+        </Titulo>
         {detalhe && <p className="text-sm text-destaque">{detalhe}</p>}
         {item.resumo && <p className="mt-1 line-clamp-2 text-sm break-words">{item.resumo}</p>}
         {comCampanha && <p className="mt-2 text-sm text-suave">{item.campanha}</p>}

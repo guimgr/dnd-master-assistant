@@ -161,6 +161,9 @@ export function NumberInput({
 }
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} · Master Assistant`;
+  }, [title]);
   return (
     <header className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-borda pb-4">
       <h1 className="min-w-0 text-2xl break-words sm:text-3xl">{title}</h1>

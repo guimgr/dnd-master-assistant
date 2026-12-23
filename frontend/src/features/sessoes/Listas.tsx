@@ -88,7 +88,7 @@ export function Cenas({ cenas, campanhaId, onChange }: { cenas: Cena[]; campanha
     <div className="space-y-3">
       <ol className="space-y-3">
         {cenas.map((cena, index) => (
-          <li key={cena.id} className={`rounded-md border border-borda p-3 ${cena.feita ? 'opacity-60' : ''}`}>
+          <li key={cena.id} className={`rounded-md border border-borda p-3 ${cena.feita ? 'border-dashed bg-fundo' : ''}`}>
             <div className="flex flex-wrap items-center gap-2">
               <input
                 type="checkbox"

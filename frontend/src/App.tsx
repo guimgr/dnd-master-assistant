@@ -32,6 +32,7 @@ import { FichaPage } from '@/features/personagens/FichaPage';
 import { LojaPage } from '@/features/personagens/LojaPage';
 import { PersonagensPage } from '@/features/personagens/PersonagensPage';
 import { ConfiguracoesPage } from '@/pages/ConfiguracoesPage';
+import { ManualPage } from '@/pages/ManualPage';
 import { PainelPage } from '@/pages/PainelPage';
 
 export function App() {
@@ -74,6 +75,7 @@ export function App() {
         <Route path="regras/secoes/:id" element={<SecaoPage />} />
         <Route path="regras/livros/:livro" element={<SumarioPage />} />
         <Route path="configuracoes" element={<ConfiguracoesPage />} />
+        <Route path="manual" element={<ManualPage />} />
         <Route path="assistente" element={<AssistentePage />} />
         <Route
           path="*"

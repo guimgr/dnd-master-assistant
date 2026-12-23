@@ -46,7 +46,7 @@ export function PerseguicaoPage() {
           )}
           <Panel title="O que aconteceu">
             {registro.length === 0 && <p className="text-suave">Nada ainda.</p>}
-            <ol aria-live="polite" className="max-h-80 space-y-1 overflow-y-auto text-sm">
+            <ol aria-live="polite" tabIndex={0} aria-label="O que aconteceu" className="max-h-80 space-y-1 overflow-y-auto text-sm">
               {registro.toReversed().map((linha, index) => (
                 <li key={registro.length - index} className={index > 3 ? 'text-suave' : ''}>
                   {linha}

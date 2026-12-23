@@ -46,7 +46,7 @@ function Linha({ perseguicao, corredor, agora, maior }: { perseguicao: Perseguic
   const ativo = corredor.situacao === 'ativo';
   const exaustao = corredor.exaustao + corredor.exaustao_inicial;
   return (
-    <li className={`space-y-2 py-3 ${ativo ? '' : 'opacity-60'}`}>
+    <li className={`space-y-2 py-3 ${ativo ? '' : 'text-suave'}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="font-medium break-words">

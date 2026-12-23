@@ -3,6 +3,7 @@ import {
   Bot,
   CalendarDays,
   Castle,
+  CircleHelp,
   Dices,
   Gem,
   House,
@@ -43,4 +44,5 @@ export const NAVIGATION: NavItem[] = [
   { path: '/regras', label: 'Biblioteca de regras', icon: BookOpen },
   { path: '/assistente', label: 'Assistente IA', icon: Bot },
   { path: '/configuracoes', label: 'Configurações', icon: Settings },
+  { path: '/manual', label: 'Manual', icon: CircleHelp },
 ];

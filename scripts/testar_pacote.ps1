@@ -26,8 +26,8 @@ function Usar($pasta, $esperado) {
   $programa = (Get-Process -Id $processo).Path
   if ($programa -ne "$pasta\runtime\python.exe") { throw "Rodou com $programa" }
   # O PyMuPDF tem de achar a biblioteca da Microsoft que vai no pacote.
-  $origem = & "$pasta\runtime\python.exe" -c "import ctypes as c, pymupdf; n = c.create_unicode_buffer(999); k = c.WinDLL('kernel32'); k.GetModuleHandleW.restype = c.c_void_p; k.GetModuleFileNameW(c.c_void_p(k.GetModuleHandleW('msvcp140.dll')), n, 999); print(n.value)"
-  if ($origem -ne "$pasta\runtime\msvcp140.dll") { throw "msvcp140.dll veio de $origem" }
+  $origem = & "$pasta\runtime\python.exe" -c "import ctypes as c, os, sys, pymupdf; n = c.create_unicode_buffer(999); k = c.WinDLL('kernel32'); k.GetModuleHandleW.restype = c.c_void_p; k.GetModuleFileNameW(c.c_void_p(k.GetModuleHandleW('msvcp140.dll')), n, 999); print('do pacote' if os.path.dirname(n.value).lower() == sys.prefix.lower() else ascii(n.value))"
+  if ($origem -ne 'do pacote') { throw "msvcp140.dll veio de $origem" }
 }
 
 Write-Output '1. Pasta compactada, em um caminho com espaço e acento'

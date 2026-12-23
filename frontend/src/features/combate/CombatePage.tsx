@@ -270,7 +270,7 @@ function Historico() {
           Anotar
         </Button>
       </form>
-      <ol className="max-h-80 space-y-1 overflow-y-auto text-sm">
+      <ol tabIndex={0} aria-label="Histórico" className="max-h-80 space-y-1 overflow-y-auto text-sm">
         {combate.historico.toReversed().flatMap(({ sequencia, linhas }) =>
           linhas.toReversed().map((linha, index) => (
             <li

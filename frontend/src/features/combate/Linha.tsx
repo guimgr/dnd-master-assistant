@@ -29,7 +29,7 @@ export function Linha({
   return (
     <li
       aria-current={vez ? 'step' : undefined}
-      className={`rounded-lg border bg-painel p-3 ${vez ? 'border-destaque ring-2 ring-destaque' : aberto ? 'border-destaque' : 'border-borda'} ${item.morto ? 'opacity-60' : ''}`}
+      className={`rounded-lg border p-3 ${item.morto ? 'border-dashed bg-fundo' : 'bg-painel'} ${vez ? 'border-destaque ring-2 ring-destaque' : aberto ? 'border-destaque' : 'border-borda'}`}
     >
       <div className="flex items-center gap-3">
         <input

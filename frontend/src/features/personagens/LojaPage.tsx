@@ -122,7 +122,7 @@ function Prateleiras({
               onClick={() => mudar({ secao: nome, tipo: '' })}
               className={`min-h-10 rounded-full border px-4 text-sm ${
                 secao === nome ? 'border-destaque bg-destaque text-sobre-destaque' : 'border-borda bg-painel hover:border-destaque'
-              } ${quantas ? '' : 'opacity-60'}`}
+              } ${quantas ? '' : 'border-dashed'}`}
             >
               {nome} <span className="text-xs">{quantas}</span>
             </button>
