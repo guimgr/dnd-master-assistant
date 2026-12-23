@@ -32,5 +32,5 @@ export function jogar(texto: string, sorteio = rolar): Jogada | null {
   return { expressao: texto.trim(), total: Math.max(0, total), dados };
 }
 
-// "+5 para acertar", "1d6 + 3" e "2d4−1", como os livros e a ficha escrevem.
-export const TRECHO_COM_DADOS = /([+−–-]\d+)(?= para acertar)|(\d+d\d+(?:\s*[+−–-]\s*\d+)?)/g;
+// "+5 para acertar", "Ataque à distância: +5, alcance", "1d6 + 3" e "2d4−1", como os livros e a ficha escrevem.
+export const TRECHO_COM_DADOS = /((?<=Ataque [^:.]{0,40}: )[+−–-]\d+|[+−–-]\d+(?= para acertar))|(\d+d\d+(?:\s*[+−–-]\s*\d+)?)/g;

@@ -102,7 +102,7 @@ Fases 0, 1, 2, 4, 5, 6 e 7 concluídas. Fase 3 pronta para uso, com multiclasse,
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 595 do backend e 78 da interface.
+- Testes de todo o aplicativo: 595 do backend e 79 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**

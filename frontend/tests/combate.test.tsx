@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { lerAcoes } from '@/features/combate/CriaturaForm';
-import { jogar } from '@/features/combate/dados-jogadas';
+import { jogar, TRECHO_COM_DADOS } from '@/features/combate/dados-jogadas';
 import type { CombateDetalhe, Combatente } from '@/types';
 import { mockApi, renderApp } from './preparo';
 
@@ -53,6 +53,16 @@ test('jogadas de dados', () => {
   expect(jogar('1d4 - 1', sempre(1))?.total).toBe(0);
   expect(jogar('doze')).toBeNull();
   expect(jogar('12')).toBeNull();
+});
+
+test('o ataque e o dano viram botões nos dois jeitos de escrever dos livros', () => {
+  const trechos = (texto: string) => [...texto.matchAll(TRECHO_COM_DADOS)].map(([trecho, bonus]) => [trecho, Boolean(bonus)]);
+  expect(trechos('+4 para acertar. 5 (1d4 + 3) Perfurante.')).toEqual([['+4', true], ['1d4 + 3', false]]);
+  expect(trechos('Ataque corpo a corpo ou à distância: +12, alcance 1,5 m. Acerto: 31 (4d12 + 5).')).toEqual([
+    ['+12', true],
+    ['4d12 + 5', false],
+  ]);
+  expect(trechos('Ganha +2 na CA.')).toEqual([]);
 });
 
 test('ações digitadas, uma por linha', () => {
