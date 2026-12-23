@@ -1,9 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { Button, ErrorMessage, Field, Panel, Select } from '@/components/ui';
-import { useEstadoIA } from '@/features/assistente/queries';
+import { FaltaModelo, useIAPronta } from '@/features/assistente/escrita';
 import { EscolherCampanha } from '@/features/mundo/ListaEntidades';
 import { useCriarEntidade, useEditarQualquer } from '@/features/mundo/queries';
 import { api } from '@/services/api';
@@ -14,23 +14,15 @@ const TIPOS: Record<PedidoCriacao['tipo'], string> = {
 };
 
 export function CriarComIA() {
-  const { data: estado } = useEstadoIA();
   const [tipo, setTipo] = useState<PedidoCriacao['tipo']>('pnj');
   const [pedido, setPedido] = useState('');
   const [campanha, setCampanha] = useState('');
   const criar = useMutation({ mutationFn: api.assistente.criar });
-  const pronta = estado?.pronto === true && estado.modelo !== null;
+  const pronta = useIAPronta();
   return (
     <Panel title="Criar com IA">
       <div className="space-y-4">
-        {estado && !pronta && (
-          <p>
-            Falta preparar um modelo de IA neste computador.{' '}
-            <Link to="/configuracoes" className="text-destaque underline">
-              Abrir Configurações
-            </Link>
-          </p>
-        )}
+        {pronta === false && <FaltaModelo />}
         <div className="grid gap-3 sm:grid-cols-2">
           <Select label="O que criar" value={tipo} onChange={(event) => setTipo(event.target.value as PedidoCriacao['tipo'])}>
             {Object.entries(TIPOS).map(([id, nome]) => (

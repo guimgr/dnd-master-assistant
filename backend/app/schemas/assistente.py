@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.ai.perfis import PerfilId
 from app.schemas.biblioteca import Referencia
@@ -81,6 +81,25 @@ class Proposta(BaseModel):
     nome: str
     campos: list[CampoProposto]
     modelo: str
+
+
+class Troca(_Entrada):
+    quem: Literal["grupo", "pnj"]
+    texto: Annotated[str, StringConstraints(max_length=2000)]
+
+
+class Fala(_Entrada):
+    pnj_id: Annotated[str, StringConstraints(max_length=36)]
+    fala: Annotated[Texto, StringConstraints(min_length=1)]
+    conversa: Annotated[list[Troca], Field(max_length=8)] = []
+    # Leva também o segredo e as relações que só o mestre vê.
+    segredos: bool = False
+
+
+class PedidoResumo(_Entrada):
+    """As anotações, como estão na tela. O que não aconteceu não deve vir."""
+
+    texto: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60_000)]
 
 
 class BaixarModelo(_Entrada):

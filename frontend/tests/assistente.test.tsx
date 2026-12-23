@@ -161,3 +161,48 @@ test('a sugestão só é gravada depois de revisada', async () => {
   await waitFor(() => expect(calls.find(({ method }) => method === 'PATCH')?.body).toEqual({ dados: { segredo: 'Teme gansos. E patos.' } }));
   expect(calls.find(({ path }) => path === '/entidades')?.body).toEqual({ campanha_id: 'c1', tipo: 'pnj', nome: 'Broa' });
 });
+
+const datas = { criado_em: '2026-12-22T12:00:00Z', atualizado_em: '2026-12-22T12:00:00Z', excluido_em: null };
+
+test('conversa com o PNJ e guarda no histórico só quando a pessoa quer', async () => {
+  const broa = {
+    id: 'm', campanha_id: 'c1', campanha: 'Costa', tipo: 'pnj', nome: 'Broa', resumo: '', notas_mestre: '',
+    dados: { historico: 'Vendeu pão.' }, visibilidade: 'mestre', relacoes: [], renome: [], lealdade: null, ...datas,
+  };
+  const calls = mockApi({
+    'GET /assistente': estado,
+    'GET /entidades/m': broa,
+    'GET /entidades/campos': { pnj: [{ chave: 'historico', rotulo: 'Histórico de interações', publico: false, linhas: 4, opcoes: [], oculto: false }] },
+    'PATCH /entidades/m': broa,
+    'POST /assistente/pnj': () => linhas({ tipo: 'texto', texto: 'Broa: Ent' }, { ...fim, texto: 'Entrem.' }),
+  });
+  renderApp('/mundo/m');
+  await userEvent.type(await screen.findByLabelText('O que o grupo diz'), 'Olá!{Enter}');
+  expect((await screen.findByRole('list', { name: 'Conversa' })).textContent).toContain('Grupo: Olá!');
+  await userEvent.click(await screen.findByRole('button', { name: 'Guardar no histórico' }));
+  expect(screen.getByLabelText('Histórico de interações')).toHaveProperty('value', 'Vendeu pão.\n\nGrupo: Olá!\nBroa: Entrem.');
+  expect(screen.queryByRole('list', { name: 'Conversa' })).toBeNull();
+  expect(calls.find(({ path }) => path === '/assistente/pnj')?.body).toEqual({ pnj_id: 'm', fala: 'Olá!', conversa: [], segredos: false });
+});
+
+test('resumo da sessão: a sugestão só entra quando é aceita', async () => {
+  const sessao = {
+    id: 's', campanha_id: 'c1', campanha: 'Costa', numero: 1, titulo: '', data: '', situacao: 'planejada', visibilidade: 'mestre',
+    resumo: 'Antes.', notas_mestre: '', anterior: '', ...datas,
+    dados: { objetivos: '', cenas: [], pistas: [], recompensas: [], registro: [{ id: 'r', texto: 'Acharam o pão', em: datas.criado_em }] },
+  };
+  const calls = mockApi({
+    'GET /assistente': estado,
+    'GET /sessoes/s': sessao,
+    'PATCH /sessoes/s': sessao,
+    'POST /assistente/resumo': () => linhas({ ...fim, texto: 'O grupo achou o pão.', avisos: ['Confira: Ana.'] }),
+  });
+  renderApp('/sessoes/s');
+  await userEvent.click(await screen.findByRole('button', { name: 'Escrever com IA' }));
+  const sugestao = await screen.findByRole('region', { name: 'Sugestão de resumo' });
+  expect((await within(sugestao).findByRole('note')).textContent).toBe('Confira: Ana.');
+  expect(screen.getByLabelText('Resumo')).toHaveProperty('value', 'Antes.');
+  await userEvent.click(within(sugestao).getByRole('button', { name: 'Pôr no resumo' }));
+  expect(screen.getByLabelText('Resumo')).toHaveProperty('value', 'Antes.\n\nO grupo achou o pão.');
+  expect(calls.find(({ path }) => path === '/assistente/resumo')?.body).toEqual({ texto: 'Acharam o pão' });
+});

@@ -26,6 +26,7 @@ from app.rules_engine import (
     lugares,
     ordens,
     perseguicao,
+    tatica,
     tesouro,
     viagem,
 )
@@ -720,3 +721,15 @@ def test_table_page_is_where_the_title_is(sorteaveis):
     assert paginas["Traços Definidores"] == 58
     assert paginas["Nomes de Tavernas"] == 59
     assert paginas["Situações de Aventura dos Níveis 1 a 4"] == 107
+
+
+def test_condition_pages_and_effects_used_in_reminders(catalogo):
+    with BOOKS.session() as books:
+        linhas = books.scalars(select(Linha).where(Linha.categoria == "condicao"))
+        condicoes = {item.chave.removeprefix(tatica.CONDICAO): item for item in linhas}
+    for nome, pagina in tatica.PAGINAS.items():
+        assert condicoes[nome].pagina_impressa == pagina, nome
+    for nome, efeito in (tatica.ATAQUES | tatica.CONTRA).items():
+        texto = str(condicoes[nome].blocos)
+        for palavra in ("Vantagem", "Desvantagem", "Crítico"):
+            assert palavra not in efeito or palavra in texto, (nome, palavra)

@@ -1,6 +1,7 @@
 import type {
   ConfiguracaoIA,
   EstadoIA,
+  Fala,
   EventoIA,
   PedidoCriacao,
   Pergunta,
@@ -398,6 +399,8 @@ export const api = {
     liberar: () => request<EstadoIA>('/assistente/liberar', 'POST'),
     criar: (data: PedidoCriacao) => request<Proposta>('/assistente/criar', 'POST', data),
     baixar: (modelo: string, signal: AbortSignal) => events('/assistente/baixar', { modelo }, signal),
+    falar: (data: Fala, signal: AbortSignal) => events('/assistente/pnj', data, signal),
+    resumir: (texto: string, signal: AbortSignal) => events('/assistente/resumo', { texto }, signal),
     perguntar: (data: Pergunta, signal: AbortSignal) => events('/assistente/perguntar', data, signal),
   },
   backups: {

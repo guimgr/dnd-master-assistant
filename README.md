@@ -72,7 +72,7 @@ A IA é opcional. Sem ela, o assistente mostra os trechos dos livros que respond
 1. Instale o [Ollama](https://ollama.com/download) e deixe aberto.
 2. Em **Configurações**, veja o perfil sugerido para o seu computador e clique em **Baixar o modelo**.
 
-Tudo roda no seu computador. Em **Ferramentas do mestre**, a aba **Criar com IA** sugere PNJs, lugares, facções, missões, aventuras e eventos para a campanha. Você revisa e só então guarda.
+Tudo roda no seu computador. Em **Ferramentas do mestre**, a aba **Criar com IA** sugere PNJs, lugares, facções, missões, aventuras e eventos para a campanha. Você revisa e só então guarda. Na página de um PNJ, dá para conversar com ele; na sessão, **Escrever com IA** faz o resumo a partir das anotações.
 
 ## Encerrar e atualizar
 

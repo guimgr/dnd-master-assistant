@@ -2,6 +2,7 @@ import pytest
 
 from app.rules_engine import batalha as motor
 from app.rules_engine.encontro import avaliar
+from app.rules_engine.tatica import lembretes
 from tests.regras_ficticias import montar_catalogo
 from tests.test_personagens import CRIACAO, URL, CatalogoFixo, editar
 
@@ -395,3 +396,69 @@ def test_engine_handles_every_event_the_api_accepts():
 
 def test_fixture_condition_names():
     assert montar_catalogo().nome("phb:condicao:caido") == "Caído"
+
+
+# Lembretes do turno
+
+
+def lembrar(id, *eventos, **mudancas):
+    b, _ = lutar(*eventos)
+    for alvo, campos in mudancas.items():
+        for nome, valor in campos.items():
+            setattr(b.achar(alvo), nome, valor)
+    return [(item.texto, item.ref.pagina) for item in lembretes(b, id)]
+
+
+def condicao(id, nome, titulo):
+    return efeito(id, titulo, chave=f"phb:condicao:{nome}")
+
+
+def test_reminders_of_own_state():
+    """p. 361-370"""
+    assert lembrar("ana") == []
+    caida = condicao("ana", "caido", "Caído")
+    assert lembrar("ana", caida) == [
+        ("Caído: ataca com Desvantagem; levantar-se gasta metade do Deslocamento.", 364)
+    ]
+    presa = lembrar("ana", caida, condicao("ana", "contido", "Contido"), ana={"pv_atual": 1})
+    assert "não consegue se levantar enquanto estiver Contido" in presa[0][0]
+    assert presa[1:] == [("Contido: ataca com Desvantagem.", 365)], "sem Deslocamento não Esquiva"
+    assert [pagina for _, pagina in lembrar("ana", ana={"pv_atual": 10})] == [368]
+    assert lembrar("ana", ana={"pv_atual": 11}) == []
+    assert lembrar("ana", ana={"concentracao": "Bolha"}) == [
+        ("Começar outra magia de Concentração encerra Bolha.", 365)
+    ]
+    assert [p for _, p in lembrar("ana", caida, condicao("ana", "atordoado", "Atordoado"))] == [369]
+
+
+def test_reminders_about_others():
+    """p. 29, 364-377"""
+    acoes = [motor.Acao("Mordida", "4 (1d6) Perfurante e 2 ígneo")]
+    achados = lembrar(
+        "rato",
+        condicao("ana", "paralisado", "Paralisado"),
+        rato={"acoes": acoes},
+        ana={"concentracao": "Bolha", "vulnerabilidades": ["Ígneo", "Gélido"],
+             "resistencias": ["Perfurante"], "imunidades": ["Venenoso"]},
+        sapo={"pv_atual": 0, "falhas_morte": 1},
+    )  # fmt: skip
+    assert [pagina for _, pagina in achados] == [29, 372, 365, 377, 374]
+    assert "Sapo está morrendo (1 de 3 falhas)" in achados[0][0]
+    assert achados[1][0].endswith("Vantagem, e o acerto a até 1,5 m é Crítico.")
+    assert achados[3][0] == "Ana sofre o dobro do dano Ígneo."
+    estavel = lembrar("rato", sapo={"pv_atual": 0, "sucessos_morte": 3})
+    assert estavel == [] and lembrar("sapo", sapo={"morto": True}) == []
+
+
+def test_reminders_reach_the_screen(api):
+    id = api.post(COMBATES, json={"nome": "Lagoa"}).json()["id"]
+    avulsos = [
+        {"dados": {"nome": nome, "pv_maximo": 10}, "lado": lado}
+        for nome, lado in (("Rato", "grupo"), ("Gato", "inimigos"))
+    ]
+    agir(api, id, "adicionar", avulsos=avulsos)
+    combate = api.get(f"{COMBATES}/{id}").json()
+    gato = combate["batalha"]["combatentes"][1]["id"]
+    assert combate["lembretes"] == {}
+    combate = agir(api, id, "concentracao", id=gato, em="Bolha")
+    assert len(combate["lembretes"]) == 2

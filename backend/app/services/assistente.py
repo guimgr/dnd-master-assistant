@@ -3,7 +3,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterator, Sequence
 from pathlib import Path
-from typing import get_args
+from typing import Any, get_args
 
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -200,21 +200,40 @@ class AssistenteService:
             modelo=model,
         )
 
+    # Pedidos de outras telas
+
+    def write(
+        self, instructions: str, message: str, limit: int, temperature: float
+    ) -> tuple[Iterator[str], str]:
+        """Texto aos poucos e o modelo que o escreve."""
+        request = self._request(instructions, message, limit, temperature)
+        return self._provider.gerar(request), request.modelo
+
+    def fill(
+        self, instructions: str, message: str, limit: int, temperature: float, shape: dict[str, Any]
+    ) -> tuple[dict[str, Any], str]:
+        """Resposta no formato pedido e o modelo que a escreveu."""
+        request = self._request(instructions, message, limit, temperature)
+        return self._provider.gerar_estruturado(request, shape), request.modelo
+
+    def _request(self, instructions: str, message: str, limit: int, temperature: float) -> Pedido:
+        profile, model = self._current(self._settings.read())
+        if model is None:
+            raise ConflictError("Para usar a IA, escolha um perfil com modelo em Configurações.")
+        return Pedido(
+            modelo=model,
+            instrucoes=instructions,
+            mensagem=message,
+            contexto=profile.contexto,
+            maximo=limit,
+            temperatura=temperature,
+        )
+
     # Criação
 
     def create(self, data: PedidoCriacao) -> Proposta:
-        profile, model = self._current(self._settings.read())
-        if model is None:
-            raise ConflictError("Para criar com IA, escolha um perfil com modelo em Configurações.")
         fields = [item for item in CAMPOS[data.tipo] if item.chave not in NOT_CREATED]
-        request = Pedido(
-            modelo=model,
-            instrucoes=CREATION,
-            mensagem=build_request(data.tipo, data.pedido, self._campaign_facts(data.campanha_id)),
-            contexto=profile.contexto,
-            maximo=CREATION_TOKENS,
-            temperatura=CREATIVITY,
-        )
+        message = build_request(data.tipo, data.pedido, self._campaign_facts(data.campanha_id))
         names = {
             item.chave: Campo(
                 item.rotulo,
@@ -223,7 +242,10 @@ class AssistenteService:
             )
             for item in fields
         }
-        answer = clean(self._provider.gerar_estruturado(request, build_format(names)), names)
+        filled, model = self.fill(
+            CREATION, message, CREATION_TOKENS, CREATIVITY, build_format(names)
+        )
+        answer = clean(filled, names)
         return Proposta(
             tipo=data.tipo,
             nome=answer.pop("nome")[:120],

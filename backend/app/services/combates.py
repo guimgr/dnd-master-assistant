@@ -13,6 +13,7 @@ from app.rules_engine import batalha as motor
 from app.rules_engine.batalha import Batalha, Combatente
 from app.rules_engine.catalogo import Catalogo
 from app.rules_engine.encontro import Dificuldade, avaliar
+from app.rules_engine.tatica import lembretes
 from app.rules_engine.tipos import Ataque, Calculo, Estado
 from app.schemas.combate import (
     Adicionar,
@@ -329,6 +330,11 @@ class CombateService:
             dificuldade=_difficulty(batalha),
             historico=history,
             avisos=done[-1].avisos if done else [],
+            lembretes={
+                item.id: found
+                for item in batalha.combatentes
+                if (found := lembretes(batalha, item.id))
+            },
             pode_desfazer=not all(_only_numbers(item) for item in active),
             pode_refazer=any(item.situacao == "desfeito" for item in events),
         )

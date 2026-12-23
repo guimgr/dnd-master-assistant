@@ -8,6 +8,12 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 6, durante o jogo**
+
+- Conversar com um PNJ na página dele. A IA só recebe o que ele pode saber, e o segredo só com permissão do mestre (D-41).
+- Resumo da sessão escrito a partir das anotações, como sugestão, com aviso de nomes e números que não estavam nelas (D-41).
+- No combate, o que lembrar no turno de cada um, com a página do livro e sem precisar de IA (D-42).
+
 **Fase 6, assistente de regras e criação com IA**
 
 - Consultor de regras: pergunta em português, resposta com livro e página e o trecho original ao lado. Avisa quando falta citação ou quando um número não está nos trechos (D-38).
@@ -105,6 +111,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | Viagens, perseguições e armadilhas | Tabelas e números comparados com o livro em teste. Uma viagem de dois estágios, uma perseguição até a fuga e uma armadilha criada no Chrome, sem erro no console, em tela larga e de celular |
 | Calendário e geradores | Os quatro geradores usados e guardados no Chrome. Um calendário de Greyhawk criado, com datas, luas e tempo passado, em tela larga e de celular, sem erro no console |
 | Assistente | Modelos executados em Linux, sem placa de vídeo. Perguntas e criação pela tela no Chrome, com o Médio e o Leve; o Alto não foi executado. **Não foi testado em Windows nem em placa AMD** |
+| Conversa com PNJ, resumo e lembretes | Os três usados no Chrome com o modelo do Médio, em tela larga ou de celular, sem erro no console. O Leve foi testado só pela API |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
@@ -117,7 +124,7 @@ Nada.
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
 3. Usar o assistente em um PC com placa de vídeo: a RX 7600 de Gab ainda não foi testada.
-4. Fase 6: interpretar PNJs e resumir sessões; depois, sugestões em combate.
+4. Fase 7: desempenho, acessibilidade, backup automático, instalador e manual.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 

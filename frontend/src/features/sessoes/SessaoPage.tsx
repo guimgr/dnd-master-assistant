@@ -10,6 +10,7 @@ import type { SessaoDetalhe, SessaoEditar } from '@/types';
 import { AMao } from './AMao';
 import { Cenas, ItensMarcaveis } from './Listas';
 import { tituloDaSessao } from './ListaSessoes';
+import { ResumoIA } from './ResumoIA';
 import { useEditarSessao, useExcluirSessao, useProximaSessao, useRestaurarSessao, useSessao } from './queries';
 
 export function SessaoPage() {
@@ -74,6 +75,7 @@ function Editor({ sessao }: { sessao: SessaoDetalhe }) {
     onChange: (event: { target: { value: string } }) => mudar({ [field]: event.target.value }),
   });
   const rascunho = rascunhoDoResumo(form);
+  const juntar = (texto: string) => mudar({ resumo: [form.resumo.trim(), texto].filter(Boolean).join('\n\n') });
 
   const remover = async () => {
     await flush();
@@ -147,10 +149,7 @@ function Editor({ sessao }: { sessao: SessaoDetalhe }) {
                 {...bind('resumo')}
               />
               <div className="flex flex-wrap items-center gap-4">
-                <Button
-                  disabled={!rascunho}
-                  onClick={() => mudar({ resumo: [form.resumo.trim(), rascunho].filter(Boolean).join('\n\n') })}
-                >
+                <Button disabled={!rascunho} onClick={() => juntar(rascunho)}>
                   Juntar o que foi anotado
                 </Button>
                 <label className="flex items-center gap-2 text-sm">
@@ -163,6 +162,7 @@ function Editor({ sessao }: { sessao: SessaoDetalhe }) {
                   Mostrar o resumo aos jogadores
                 </label>
               </div>
+              <ResumoIA anotacoes={rascunho} onUsar={juntar} />
             </div>
           </Panel>
           <Panel title="Notas do mestre">

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { Button, Dialog, ErrorMessage, Field, Panel, Select } from '@/components/ui';
 import { rolar } from '@/features/personagens/dados';
-import { NomeDoLivro, Usos } from '@/features/personagens/partes';
+import { NomeDoLivro, Pagina, Usos } from '@/features/personagens/partes';
 import type { Combatente } from '@/types';
 import { morrendo, useCombateAberto } from './contexto';
 import { TextoComDados, type AoJogar } from './Dados';
@@ -19,6 +19,7 @@ const DEFESAS = [
 export function Painel({ item, onRoll }: { item: Combatente; onRoll: AoJogar }) {
   const { combate, agir } = useCombateAberto();
   const [editando, setEditando] = useState(false);
+  const lembretes = combate.lembretes[item.id] ?? [];
   const encerrado = combate.batalha.situacao === 'encerrado';
   const secoes = [...new Set(item.acoes?.map(({ secao }) => secao ?? 'Ações'))];
   return (
@@ -47,6 +48,18 @@ export function Painel({ item, onRoll }: { item: Combatente; onRoll: AoJogar }) 
         )}
         {morrendo(item) && !encerrado && <Morte item={item} />}
         {!encerrado && <Estado item={item} />}
+        {lembretes.length > 0 && (
+          <section aria-label="O que lembrar">
+            <h3 className="mb-1 text-sm font-semibold text-destaque">O que lembrar neste turno</h3>
+            <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
+              {lembretes.map(({ texto, ref }) => (
+                <li key={texto}>
+                  {texto} <Pagina referencia={ref} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {item.contadores && item.contadores.length > 0 && (
           <ul className="space-y-2">
             {item.contadores.map(({ nome, total, gasto = 0, volta }) => (

@@ -488,6 +488,123 @@
         }
       }
     },
+    "/api/assistente/pnj": {
+      "post": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Speak",
+        "description": "Fala de um PNJ da campanha, só com o que ele sabe.",
+        "operationId": "speak_api_assistente_pnj_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fala"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Um evento em JSON por linha.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/EventoFontes"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoTexto"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoFim"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoProgresso"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoErro"
+                    }
+                  ],
+                  "title": "Response 200 Speak Api Assistente Pnj Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assistente/resumo": {
+      "post": {
+        "tags": [
+          "assistente"
+        ],
+        "summary": "Summarize",
+        "operationId": "summarize_api_assistente_resumo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoResumo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Um evento em JSON por linha.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/EventoFontes"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoTexto"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoFim"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoProgresso"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventoErro"
+                    }
+                  ],
+                  "title": "Response 200 Summarize Api Assistente Resumo Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/bastioes": {
       "get": {
         "tags": [
@@ -9755,6 +9872,16 @@
             "type": "array",
             "title": "Avisos"
           },
+          "lembretes": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/Lembrete"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Lembretes"
+          },
           "pode_desfazer": {
             "type": "boolean",
             "title": "Pode Desfazer"
@@ -9779,6 +9906,7 @@
           "dificuldade",
           "historico",
           "avisos",
+          "lembretes",
           "pode_desfazer",
           "pode_refazer"
         ],
@@ -13409,6 +13537,42 @@
         ],
         "title": "FaixaDano"
       },
+      "Fala": {
+        "properties": {
+          "pnj_id": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Pnj Id"
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Fala"
+          },
+          "conversa": {
+            "items": {
+              "$ref": "#/components/schemas/Troca"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Conversa",
+            "default": []
+          },
+          "segredos": {
+            "type": "boolean",
+            "title": "Segredos",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pnj_id",
+          "fala"
+        ],
+        "title": "Fala"
+      },
       "FaseDaLua": {
         "properties": {
           "nome": {
@@ -15151,6 +15315,23 @@
         ],
         "title": "Lealdade"
       },
+      "Lembrete": {
+        "properties": {
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "texto",
+          "ref"
+        ],
+        "title": "Lembrete"
+      },
       "LinhaTabela": {
         "properties": {
           "faixa": {
@@ -16553,6 +16734,23 @@
           "tipo"
         ],
         "title": "PedidoCriacao"
+      },
+      "PedidoResumo": {
+        "properties": {
+          "texto": {
+            "type": "string",
+            "maxLength": 60000,
+            "minLength": 1,
+            "title": "Texto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "texto"
+        ],
+        "title": "PedidoResumo",
+        "description": "As anotações, como estão na tela. O que não aconteceu não deve vir."
       },
       "Pendencia": {
         "properties": {
@@ -19476,6 +19674,30 @@
           "origem"
         ],
         "title": "Treinamento"
+      },
+      "Troca": {
+        "properties": {
+          "quem": {
+            "type": "string",
+            "enum": [
+              "grupo",
+              "pnj"
+            ],
+            "title": "Quem"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Texto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quem",
+          "texto"
+        ],
+        "title": "Troca"
       },
       "TurnoDePerseguicao": {
         "properties": {

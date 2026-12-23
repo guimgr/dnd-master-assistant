@@ -182,6 +182,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assistente/pnj": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Speak
+         * @description Fala de um PNJ da campanha, só com o que ele sabe.
+         */
+        post: operations["speak_api_assistente_pnj_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistente/resumo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Summarize */
+        post: operations["summarize_api_assistente_resumo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bastioes": {
         parameters: {
             query?: never;
@@ -3085,6 +3122,10 @@ export interface components {
             historico: components["schemas"]["EventoFeito"][];
             /** Avisos */
             avisos: string[];
+            /** Lembretes */
+            lembretes: {
+                [key: string]: components["schemas"]["Lembrete"][];
+            };
             /** Pode Desfazer */
             pode_desfazer: boolean;
             /** Pode Refazer */
@@ -4601,6 +4642,23 @@ export interface components {
             /** Mortal */
             mortal: string;
         };
+        /** Fala */
+        Fala: {
+            /** Pnj Id */
+            pnj_id: string;
+            /** Fala */
+            fala: string;
+            /**
+             * Conversa
+             * @default []
+             */
+            conversa: components["schemas"]["Troca"][];
+            /**
+             * Segredos
+             * @default false
+             */
+            segredos: boolean;
+        };
         /** FaseDaLua */
         FaseDaLua: {
             /** Nome */
@@ -5319,6 +5377,12 @@ export interface components {
              */
             ref: components["schemas"]["Ref"];
         };
+        /** Lembrete */
+        Lembrete: {
+            /** Texto */
+            texto: string;
+            ref: components["schemas"]["Ref"];
+        };
         /** LinhaTabela */
         LinhaTabela: {
             /** Faixa */
@@ -5885,6 +5949,14 @@ export interface components {
             pedido: string;
             /** Campanha Id */
             campanha_id?: string | null;
+        };
+        /**
+         * PedidoResumo
+         * @description As anotações, como estão na tela. O que não aconteceu não deve vir.
+         */
+        PedidoResumo: {
+            /** Texto */
+            texto: string;
         };
         /** Pendencia */
         Pendencia: {
@@ -7051,6 +7123,16 @@ export interface components {
             /** Origem */
             origem: string;
         };
+        /** Troca */
+        Troca: {
+            /**
+             * Quem
+             * @enum {string}
+             */
+            quem: "grupo" | "pnj";
+            /** Texto */
+            texto: string;
+        };
         /** TurnoDePerseguicao */
         TurnoDePerseguicao: {
             /**
@@ -7698,6 +7780,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Proposta"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    speak_api_assistente_pnj_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Fala"];
+            };
+        };
+        responses: {
+            /** @description Um evento em JSON por linha. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventoFontes"] | components["schemas"]["EventoTexto"] | components["schemas"]["EventoFim"] | components["schemas"]["EventoProgresso"] | components["schemas"]["EventoErro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summarize_api_assistente_resumo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PedidoResumo"];
+            };
+        };
+        responses: {
+            /** @description Um evento em JSON por linha. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventoFontes"] | components["schemas"]["EventoTexto"] | components["schemas"]["EventoFim"] | components["schemas"]["EventoProgresso"] | components["schemas"]["EventoErro"];
                 };
             };
             /** @description Validation Error */

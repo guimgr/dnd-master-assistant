@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from app.rules_engine.base import Ref
 from app.rules_engine.batalha import Batalha
 from app.rules_engine.encontro import Dificuldade
+from app.rules_engine.tatica import Lembrete
 from app.schemas.campanha import Nome, TextoCurto
 from app.schemas.personagem import Chave, Modelo
 
@@ -287,6 +288,8 @@ class CombateDetalhe(CombateResumo):
     historico: list[EventoFeito]
     # O que o último evento pede que a mesa resolva.
     avisos: list[str]
+    # O que as regras mudam no turno de cada um, por combatente.
+    lembretes: dict[str, list[Lembrete]]
     pode_desfazer: bool
     pode_refazer: bool
 

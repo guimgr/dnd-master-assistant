@@ -14,6 +14,7 @@
 | `loja.py` | ofertas, categorias, preços e valor de venda |
 | `dinheiro.py` | pagar e receber em moedas, com troco |
 | `batalha.py` | combate por turnos, evento a evento |
+| `tatica.py` | o que lembrar no turno: condições, Concentração, aliado morrendo e tipos de dano (D-42) |
 | `encontro.py` | provisão de XP e dificuldade |
 | `sorteio.py` | jogadas e tabelas de sorteio |
 | `tesouro.py` | tesouro individual e de covil, raridade (Livro do Mestre, p. 120, 217, 218 e 326) |

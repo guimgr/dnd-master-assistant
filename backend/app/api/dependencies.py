@@ -17,6 +17,7 @@ from app.services.combates import CombateService
 from app.services.criaturas import CriaturaService
 from app.services.entidades import EntidadeService
 from app.services.itens_proprios import ItemProprioService
+from app.services.mestre_ia import MestreIAService
 from app.services.perseguicoes import PerseguicaoService
 from app.services.personagens import PersonagemService
 from app.services.sessoes import SessaoService
@@ -139,6 +140,15 @@ def get_armadilhas(
     return ArmadilhaService(session, catalogo)
 
 
+def get_mestre_ia(
+    session: Annotated[Session, Depends(get_session, scope="function")],
+    assistente: Annotated[AssistenteService, Depends(get_assistente)],
+    entidades: Annotated[EntidadeService, Depends(get_entidades)],
+) -> MestreIAService:
+    return MestreIAService(session, assistente, entidades)
+
+
+MestreIA = Annotated[MestreIAService, Depends(get_mestre_ia)]
 Armadilhas = Annotated[ArmadilhaService, Depends(get_armadilhas)]
 Calendarios = Annotated[CalendarioService, Depends(get_calendarios)]
 Viagens = Annotated[ViagemService, Depends(get_viagens)]

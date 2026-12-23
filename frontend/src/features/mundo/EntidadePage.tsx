@@ -8,6 +8,7 @@ import { useConsulta } from '@/features/biblioteca/Consulta';
 import { useAutosave } from '@/hooks/useAutosave';
 import type { Campo, EntidadeDetalhe, EntidadeEditar } from '@/types';
 import { useCampos, useEditarEntidade, useEntidade, useExcluirEntidade, useRestaurarEntidade } from './queries';
+import { Conversar } from './Conversar';
 import { Lealdade } from './Lealdade';
 import { Relacoes } from './Relacoes';
 import { Renome } from './Renome';
@@ -153,6 +154,16 @@ function Editor({ entidade, campos }: { entidade: EntidadeDetalhe; campos: Campo
             <Field label="Notas do mestre" multiline={4} maxLength={100_000} {...bind('notas_mestre')} />
           </div>
         </Panel>
+        {entidade.tipo === 'pnj' && (
+          <Conversar
+            id={entidade.id}
+            nome={nome || entidade.nome}
+            antes={flush}
+            onGuardar={(conversa) =>
+              mudar(PREFIXO + 'historico', [form[PREFIXO + 'historico']?.trim(), conversa].filter(Boolean).join('\n\n'))
+            }
+          />
+        )}
         {entidade.tipo === 'pnj' && <Lealdade entidade={entidade} />}
         {entidade.tipo === 'faccao' && <Renome entidade={entidade} />}
         <Relacoes entidade={entidade} />

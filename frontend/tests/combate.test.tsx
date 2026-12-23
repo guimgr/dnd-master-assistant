@@ -35,7 +35,7 @@ const luta = (batalha: Partial<CombateDetalhe['batalha']> = {}, mais: Partial<Co
     baixa: 50, moderada: 75, alta: 100, xp: 100, classificacao: 'Alta', alertas: [], ref: { livro: 'dmg', pagina: 115 },
   },
   historico: [{ sequencia: 1, tipo: 'comecar', linhas: ['O combate começou. Rodada 1.'], criado_em: '2026-01-01T00:00:00Z' }],
-  avisos: [], pode_desfazer: true, pode_refazer: false,
+  avisos: [], lembretes: {}, pode_desfazer: true, pode_refazer: false,
   ...mais,
 });
 const ROTAS = {
@@ -118,4 +118,12 @@ test('desfazer e aviso do último evento', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
   await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
   expect(calls.some(({ path }) => path === '/combates/c1/desfazer')).toBe(true);
+});
+
+test('mostra o que lembrar no turno, com a página', async () => {
+  const lembretes = { h: [{ texto: 'Pato 1 sofre o dobro do dano Ígneo.', ref: { livro: 'phb', pagina: 377 } }] };
+  mockApi({ ...ROTAS, 'GET /combates/c1': luta({}, { lembretes }) });
+  renderApp('/combate/c1');
+  const lista = await screen.findByRole('region', { name: 'O que lembrar' });
+  expect(lista.textContent).toContain('Ígneo. p. 377');
 });

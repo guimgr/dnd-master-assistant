@@ -245,3 +245,15 @@ O Ollama guarda cada pergunta na memória, até 8 GB. No modelo de 4B são cerca
 O modelo recebe os campos da campanha como formato obrigatório, e nada é gravado até a pessoa revisar e guardar. Espécie e alinhamento só aceitam opções do Livro do Jogador, porque os modelos pequenos inventavam os dois. Blocos de estatísticas, níveis e situação ficam de fora: são regra ou andamento do jogo.
 
 O modelo escreve primeiro uma frase com o pedido do mestre, que é descartada. Sem ela, "uma ferreira" virava jardineira. Cada campo tem limite de tamanho, para não passar de um ou dois minutos sem placa de vídeo.
+
+### D-41. Conversa com PNJ sem o que é do mestre
+
+O modelo não recebe o segredo do PNJ, as relações só do mestre nem as descrições delas, a menos que o mestre marque a permissão naquela conversa. Notas do mestre, estatísticas e páginas ocultas da campanha nunca vão. Pedir ao modelo que guarde um segredo não garante nada; não enviar garante. Motivação, objetivos e medos vão, porque guiam a atitude, e por isso podem aparecer na fala: o mestre lê antes de dizer à mesa.
+
+A conversa só entra no histórico do PNJ quando a pessoa guarda. O resumo da sessão usa apenas o que foi anotado, revelado e entregue, com limite de frases conforme o tamanho das anotações, e aponta nomes e números que não estavam nelas. Ele não percebe outros enfeites do modelo, mais comuns no perfil Leve.
+
+### D-42. Lembretes de combate pelo motor, e não pela IA
+
+As sugestões de turno foram feitas com IA e descartadas. Mesmo presa às ações e aos alvos do combate, ela justificava com regras erradas nos dois modelos testados, como atacar para ganhar movimento e se levantar. Isso contraria a regra 1 e levava cerca de 35 segundos por turno.
+
+No lugar, `rules_engine/tatica.py` lista o que as regras mudam no turno: condições de quem age e dos alvos, Concentração, aliado morrendo e tipos de dano. Cada lembrete traz a página, sai na hora e funciona sem IA. O combate não guarda posições, então o que depende de distância é dito no texto.

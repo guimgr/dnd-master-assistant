@@ -86,14 +86,14 @@ Pronta quando:
 
 Ordem: busca nos livros; consultor de regras; criação; narrativo; combate.
 
-Prontos: busca nos livros, consultor de regras e criação de páginas da campanha. Faltam o narrativo (interpretar um PNJ, resumir a sessão) e as sugestões em combate.
+Prontos: busca nos livros, consultor de regras, criação de páginas da campanha, conversa com PNJ, resumo da sessão e lembretes de combate, estes calculados pelo motor (D-42).
 
 O conjunto de perguntas com resposta e página conhecidas está em `backend/avaliacao/`.
 
 Pronta quando:
 - [x] O trecho correto está entre os 5 primeiros em 90% das perguntas do conjunto.
 - [x] Toda citação aponta para um trecho que existe e foi enviado ao modelo.
-- [ ] Perguntas sem resposta nos livros recebem "não encontrei".
+- [ ] Perguntas sem resposta nos livros recebem "não encontrei". *Na medição, 8 de 8 no perfil Médio e 7 de 8 no Leve.*
 - [x] Nenhuma alteração é gravada sem confirmação.
 - [x] Com o Ollama desligado, o restante do app funciona.
 
