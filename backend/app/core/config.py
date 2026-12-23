@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     port: int = 8765
     log_level: str = "INFO"
     ollama_url: str = "http://127.0.0.1:11434"
+    # Horas entre os backups automáticos. Zero desliga.
+    backup_hours: int = 24
     frontend_dist: Path = ROOT / "frontend" / "dist"
 
     @property

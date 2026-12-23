@@ -1,6 +1,7 @@
-"""Inicia o aplicativo: python -m app [--sem-navegador]"""
+"""Inicia o aplicativo: python -m app [--sem-navegador | --abrir-pasta]"""
 
 import json
+import os
 import socket
 import sys
 import threading
@@ -34,6 +35,12 @@ def _open_when_ready(url: str) -> None:
 def main() -> int:
     settings = get_settings()
     url = f"http://127.0.0.1:{settings.port}"
+    if "--abrir-pasta" in sys.argv:
+        settings.create_directories()
+        print(f"Os dados ficam em {settings.books_dir.parent}")
+        if sys.platform == "win32":
+            os.startfile(settings.books_dir.parent)
+        return 0
     open_browser = "--sem-navegador" not in sys.argv
 
     if _is_running(url):

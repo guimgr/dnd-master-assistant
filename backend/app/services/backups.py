@@ -2,7 +2,7 @@ import logging
 import re
 import sqlite3
 from contextlib import closing
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from threading import Lock
 
@@ -12,7 +12,9 @@ from app.schemas.sistema import Backup, BackupRestaurado, MotivoBackup
 
 logger = logging.getLogger(__name__)
 
-NAME_PATTERN = re.compile(r"campanhas-(\d{8}-\d{6}-\d{6})-(manual|migracao|restauracao)\.db")
+NAME_PATTERN = re.compile(
+    r"campanhas-(\d{8}-\d{6}-\d{6})-(manual|automatico|migracao|restauracao)\.db"
+)
 TIME_FORMAT = "%Y%m%d-%H%M%S-%f"
 
 
@@ -33,6 +35,28 @@ class BackupService:
     def create(self, motivo: MotivoBackup = "manual") -> Backup:
         with self._lock:
             return self._create(motivo)
+
+    def create_if_due(self, interval: timedelta) -> Backup | None:
+        """Backup automático: só quando algo mudou e o último já tem o intervalo pedido.
+
+        Nenhum backup antigo é apagado: sem mudança não há cópia nova, e cada uma é pequena.
+        """
+        with self._lock:
+            last = max((item.criado_em for item in self.list()), default=None)
+            changed = self._changed_at()
+            if changed is None or (
+                last and (changed <= last or datetime.now(UTC) - last < interval)
+            ):
+                return None
+            return self._create("automatico")
+
+    def _changed_at(self) -> datetime | None:
+        """Última gravação, no banco ou no diário que o SQLite ainda não juntou a ele."""
+        path = self._database.path
+        files = [path, path.with_name(f"{path.name}-wal")]
+        times = [item.stat() for item in files if item.is_file()]
+        written = [item.st_mtime for item in times if item.st_size]
+        return datetime.fromtimestamp(max(written), UTC) if written else None
 
     def restore(self, nome: str) -> BackupRestaurado:
         source = self._path(nome)

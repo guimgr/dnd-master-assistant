@@ -2331,7 +2331,7 @@ export interface components {
              * Motivo
              * @enum {string}
              */
-            motivo: "manual" | "migracao" | "restauracao";
+            motivo: "manual" | "automatico" | "migracao" | "restauracao";
             /**
              * Criado Em
              * Format: date-time

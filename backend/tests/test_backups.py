@@ -1,5 +1,8 @@
+import os
 import sqlite3
+import time
 from contextlib import closing
+from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -99,3 +102,40 @@ def test_database_from_newer_version_is_not_opened(settings):
     with pytest.raises(AppError, match="mais nova"):
         with TestClient(create_app(settings), base_url="http://127.0.0.1"):
             pass
+
+
+DAY = timedelta(days=1)
+
+
+def age(path, days):
+    past = time.time() - days * 86_400
+    os.utime(path, (past, past))
+
+
+def test_automatic_backup_only_when_due_and_changed(client, settings):
+    backups = client.app.state.backups
+    assert backups.create_if_due(DAY).motivo == "automatico", "o primeiro sai na hora"
+    client.post("/api/campanhas", json={"nome": "Nova"})
+    assert backups.create_if_due(DAY) is None, "ainda não passou um dia"
+
+    first = next(settings.backup_dir.glob("*.db"))
+    old = first.rename(first.with_name("campanhas-20200101-000000-000000-automatico.db"))
+    assert backups.create_if_due(DAY).motivo == "automatico"
+    assert old.is_file(), "os antigos ficam"
+
+    for path in settings.backup_dir.glob("campanhas-202[1-9]*.db"):
+        path.unlink()
+    for path in settings.database_path.parent.glob("campanhas.db*"):
+        age(path, 365 * 20)
+    assert backups.create_if_due(DAY) is None, "nada mudou desde o último"
+
+
+def test_automatic_backup_runs_when_the_app_opens(settings):
+    app = create_app(settings.model_copy(update={"backup_hours": 24}))
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        for _ in range(50):
+            found = client.get("/api/backups").json()
+            if found:
+                break
+            time.sleep(0.05)
+    assert [item["motivo"] for item in found] == ["automatico"]

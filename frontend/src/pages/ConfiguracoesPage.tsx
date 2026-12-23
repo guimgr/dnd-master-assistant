@@ -16,9 +16,12 @@ const TEMAS: { value: Tema; label: string }[] = [
 
 const MOTIVOS: Record<Backup['motivo'], string> = {
   manual: 'Criado por você',
+  automatico: 'Automático, do dia',
   migracao: 'Automático, antes de atualizar o banco',
   restauracao: 'Automático, antes de uma restauração',
 };
+
+const NA_LISTA = 6;
 
 export function ConfiguracoesPage() {
   return (
@@ -63,6 +66,7 @@ function Aparencia() {
 
 function Backups() {
   const client = useQueryClient();
+  const [todos, setTodos] = useState(false);
   const [selected, setSelected] = useState<Backup | null>(null);
   const { data, error, isPending, refetch } = useQuery({ queryKey: ['backups'], queryFn: api.backups.listar });
   const criar = useMutation({
@@ -81,7 +85,8 @@ function Backups() {
 
   return (
     <Panel title="Backups">
-      <p className="mb-4 text-suave">Cada backup guarda todas as campanhas e o histórico em um arquivo neste computador.</p>
+      <p className="mb-4 text-suave">Cada backup guarda todas as campanhas, fichas e o histórico em um arquivo neste computador. O aplicativo faz um por
+        dia sozinho, quando algo mudou, e não apaga os antigos.</p>
       <Button variant="principal" disabled={criar.isPending} onClick={() => criar.mutate()}>
         Criar backup agora
       </Button>
@@ -92,7 +97,7 @@ function Backups() {
         {error && <ErrorMessage error={error} onRetry={refetch} />}
         {data?.length === 0 && <p>Nenhum backup ainda.</p>}
         <ul className="divide-y divide-borda">
-          {data?.map((backup) => (
+          {(todos ? data : data?.slice(0, NA_LISTA))?.map((backup) => (
             <li key={backup.nome} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div>
                 <p className="font-medium">{formatDate(backup.criado_em)}</p>
@@ -112,6 +117,9 @@ function Backups() {
             </li>
           ))}
         </ul>
+        {data && data.length > NA_LISTA && (
+          <Button onClick={() => setTodos(!todos)}>{todos ? 'Mostrar menos' : `Mostrar todos (${data.length})`}</Button>
+        )}
       </div>
       <ConfirmDialog
         title="Restaurar este backup?"

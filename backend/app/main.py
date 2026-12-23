@@ -1,7 +1,9 @@
+import asyncio
 import logging
 import mimetypes
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
+from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -46,6 +48,7 @@ logger = logging.getLogger(__name__)
 mimetypes.add_type("text/javascript", ".js")
 
 LOCAL_HOSTS = ["127.0.0.1", "localhost"]
+BACKUP_CHECK_SECONDS = 3600
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 
@@ -67,7 +70,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.backups = BackupService(app.state.database, settings.backup_dir)
         app.state.backups.migrate()
         logger.info("Aplicativo %s iniciado", __version__)
+        keeper = asyncio.create_task(_keep_backups(app.state.backups, settings.backup_hours))
         yield
+        keeper.cancel()
+        with suppress(asyncio.CancelledError):
+            await keeper
         app.state.knowledge.close()
         app.state.database.close()
 
@@ -123,6 +130,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(viagens.router, prefix="/api")
     _serve_frontend(app, settings.frontend_dist)
     return app
+
+
+async def _keep_backups(backups: BackupService, hours: int) -> None:
+    """Confere ao abrir e de hora em hora. Uma falha não derruba o aplicativo."""
+    while hours > 0:
+        try:
+            await asyncio.to_thread(backups.create_if_due, timedelta(hours=hours))
+        except Exception:
+            logger.exception("O backup automático falhou")
+        await asyncio.sleep(BACKUP_CHECK_SECONDS)
 
 
 def _serve_frontend(app: FastAPI, dist: Path) -> None:

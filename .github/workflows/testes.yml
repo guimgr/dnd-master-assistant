@@ -35,3 +35,38 @@ jobs:
           Invoke-RestMethod http://127.0.0.1:8765/api/situacao
           $pagina = Invoke-WebRequest http://127.0.0.1:8765/regras
           if ($pagina.Content -notmatch '<div id="root">') { throw 'A interface não abriu.' }
+
+  # O aplicativo com o Python dentro, para quem não tem Python nem Node.
+  pacote:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: python scripts/empacotar.py
+      - name: Montar o instalador
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y | Out-Null }
+          $versao = python -c "import re;print(re.search(r'\d+\.\d+\.\d+', open('backend/app/__init__.py').read())[0])"
+          & $iscc /Qp "/DVersao=$versao" scripts\instalador.iss
+          if ($LASTEXITCODE) { throw 'O instalador não foi montado.' }
+      - name: Usar a pasta compactada e o instalador
+        shell: pwsh
+        run: scripts/testar_pacote.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aplicativo-windows
+          path: |
+            dist/*.zip
+            dist/*-instalador.exe
+          compression-level: 0

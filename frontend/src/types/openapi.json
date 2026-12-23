@@ -7912,6 +7912,7 @@
             "type": "string",
             "enum": [
               "manual",
+              "automatico",
               "migracao",
               "restauracao"
             ],

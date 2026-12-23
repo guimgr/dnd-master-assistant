@@ -7,7 +7,9 @@ from app.main import create_app
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(_env_file=None, data_dir=tmp_path / "data", frontend_dist=tmp_path / "dist")
+    return Settings(
+        _env_file=None, data_dir=tmp_path / "data", frontend_dist=tmp_path / "dist", backup_hours=0
+    )
 
 
 @pytest.fixture

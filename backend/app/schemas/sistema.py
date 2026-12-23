@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-MotivoBackup = Literal["manual", "migracao", "restauracao"]
+MotivoBackup = Literal["manual", "automatico", "migracao", "restauracao"]
 
 
 class Situacao(BaseModel):
