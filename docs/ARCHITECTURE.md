@@ -1,6 +1,6 @@
 # Arquitetura
 
-Status: aprovada em 22/12/2026. Implementado até agora: API, os dois bancos, backup, importação do PHB e a Biblioteca de regras. O que existe de fato está em [PROGRESS.md](PROGRESS.md).
+Status: aprovada em 22/12/2026. O que existe de fato está em [PROGRESS.md](PROGRESS.md).
 As razões de cada escolha estão em [DECISIONS.md](DECISIONS.md); os códigos `D-xx` apontam para lá.
 
 ## Visão geral
@@ -143,7 +143,8 @@ Sem trecho que sustente a resposta, o assistente diz que não encontrou a regra.
 
 - O servidor escuta apenas em `127.0.0.1`, com verificação de `Origin`. Acesso em rede é etapa futura e exigirá autenticação.
 - Chaves de API no Gerenciador de Credenciais do Windows, fora do banco e dos logs.
-- Backup pela API de backup do SQLite, antes de cada migração e em intervalo configurável.
+- Backup pela API de backup do SQLite, antes de cada migração e uma vez por dia de uso (D-43).
+- No Windows, o pacote traz o próprio Python e guarda os dados em `%LOCALAPPDATA%` (D-45).
 - Exclusão lógica com lixeira para entidades importantes.
 
 ## Estrutura de diretórios

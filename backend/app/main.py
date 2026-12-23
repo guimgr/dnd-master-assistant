@@ -151,7 +151,7 @@ def _serve_frontend(app: FastAPI, dist: Path) -> None:
             return JSONResponse({"detail": "Endereço não encontrado."}, status_code=404)
         if not index.is_file():
             return JSONResponse(
-                {"detail": "A interface não foi compilada. Execute instalar.bat outra vez."}, status_code=503
+                {"detail": "Falta a interface. Execute instalar.bat outra vez."}, status_code=503
             )
         requested = (root / path).resolve()
         if path and requested.is_file() and requested.is_relative_to(root):

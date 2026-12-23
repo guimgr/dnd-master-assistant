@@ -4,9 +4,18 @@
 
 ## Situação
 
-Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de encontros, sem o bestiário. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
+Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, prontos o combate e a dificuldade de encontros, sem o bestiário. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
 
 ## Concluído
+
+**Fase 7**
+
+- Backup automático por dia de uso, sem apagar os antigos (D-43).
+- Instalador e pasta compactada para Windows com o Python dentro (D-45).
+- Manual dentro do aplicativo.
+- Acessibilidade: as telas passam no axe, em tema claro e escuro, tela larga e de celular. O foco vai para o conteúdo ao trocar de página, e cada página tem título próprio.
+- Histórico de edições sem repetir o texto a cada pausa (D-44).
+- Roteiro completo da seção 27 da especificação, abaixo.
 
 **Fase 6, durante o jogo**
 
@@ -76,7 +85,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 505 do backend e 65 da interface.
+- Testes de todo o aplicativo: 557 do backend e 74 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -102,6 +111,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | Item | Situação |
 |---|---|
 | Testes automáticos | Passam em Linux e no Windows do GitHub Actions |
+| Instalador e pasta compactada | No Windows do GitHub Actions, sem usar o Python nem o Node da máquina: abrir em caminho com espaço e acento, instalar por cima, atalho, dados mantidos e desinstalação. **O aviso do Windows e os livros não foram testados ali** |
 | `instalar.bat` e `iniciar.bat` | Executados no Windows do GitHub Actions; o servidor abre e entrega a interface |
 | Busca, leitura, correção e conferência no Chrome | Funcionam, sem erros no console |
 | Fichas | 24 personagens (as 12 classes nos níveis 5 e 20) criados pela API e abertos no Chrome sem erro; um Mago criado do início ao fim pela tela. Multiclasse: as 66 duplas de classes completadas pelo motor, o exemplo do livro (p. 45) e um Guardião/Feiticeiro montado, descansado e com nível novo pela tela. Loja: compras, itens de graça, sintonização e venda feitas pela tela, com CA, Força, ataque e troco conferidos. **Não houve comparação com fichas feitas à mão por uma pessoa** |
@@ -115,16 +125,34 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
 | `importar_livros.bat` | Executado no Windows do GitHub Actions sem livro. **A importação do livro só foi feita em Linux** |
 
+### Roteiro da seção 27
+
+Feito em 23/12/2026 no Chrome, em Linux **sem rede**, com pasta de dados vazia e os dois livros importados na hora (41 segundos). Os 15 passos terminaram sem erro no console e sem nenhum pedido para fora do computador.
+
+| Critério | Resultado |
+|---|---|
+| Personagens válidos | Um Mago criado pelas etapas, sem pendência; dano, loja e subida de nível |
+| Campanhas e sessões | Criadas e preenchidas pela tela |
+| Consultar os livros com referência | Jogador e Mestre. **Livro dos Monstros fora do escopo (D-25)** |
+| Encontros com criaturas disponíveis | Provisão de XP e as criaturas dos dois livros ou digitadas. **Sem o bestiário** |
+| Combates | Iniciativa, dano, morte, turno, recarregar no meio e desfazer |
+| Cálculos confiáveis | Testes com referência de página. **Falta comparar com uma ficha da mesa** |
+| Magias, equipamentos e itens mágicos | Listas, loja e inventário |
+| PNJs e aventuras | PNJ gerado e guardado; aventura criada |
+| Bastiões | Fundado por um personagem de nível 5 |
+| IA local | Resposta com página, usando o modelo do perfil Médio |
+| Salvar e restaurar | Backup criado, dado alterado e restaurado |
+| Sem internet | Todo o roteiro |
+
 ## Em desenvolvimento
 
 Nada.
 
 ## Próximas tarefas
 
-1. Usar o aplicativo e a importação em um Windows.
+1. Usar o instalador e importar os livros em um Windows de verdade.
 2. Comparar uma ficha com a de um personagem real da mesa.
 3. Usar o assistente em um PC com placa de vídeo: a RX 7600 de Gab ainda não foi testada.
-4. Fase 7: desempenho, acessibilidade, backup automático, instalador e manual.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -132,8 +160,8 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
 | Problema | Impacto |
 |---|---|
-| Cada pausa ao digitar gera uma linha completa no histórico | O banco cresce mais que o necessário com notas longas. Agrupar edições próximas antes da Fase 5 |
-| Backups não são apagados automaticamente | Ocupam espaço; política de retenção na Fase 7 |
+| Backups não são apagados automaticamente | Ocupam poucos megabytes cada um. A pessoa pode apagar os antigos na pasta `backups` |
+| Instalador sem assinatura digital | O Windows mostra um aviso ao abrir. A assinatura é paga |
 | Duas abas editando a mesma campanha ou ficha | Vale a última gravação em cada campo |
 | Características só em texto | 190 das 416 características de classe, subclasse e espécie não mudam a ficha, e 152 mudam só em parte. A ficha avisa em cada uma |
 | Acerto Crítico com 0 PV | O livro em português manda dobrar o dano (p. 28), e a ficha faz isso. Vale conferir com a edição oficial |
@@ -154,6 +182,6 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
 ## Dependências
 
-- Para usar: Python 3.12+, Node.js 22.12+. O instalador da Fase 7 vai dispensar os dois.
+- Para usar: nada, com o instalador. A partir do código, Python 3.12+ e Node.js 22.12+.
 - Para importar o PHB e o DMG: PyMuPDF, já em `requirements.txt`.
 - Para a IA, opcional: Ollama. Sem ele, o assistente mostra só os trechos.

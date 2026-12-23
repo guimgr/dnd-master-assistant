@@ -8,7 +8,7 @@ from app.models.base import Base, IdMixin, UtcDateTime, utc_now
 
 
 class Historico(IdMixin, Base):
-    """Registro de cada alteração. As linhas nunca são editadas."""
+    """Registro das alterações. Edições seguidas dos mesmos campos dividem uma linha (D-44)."""
 
     __tablename__ = "historico"
     __table_args__ = (Index(None, "entidade", "entidade_id"),)

@@ -146,7 +146,7 @@ Os esquemas são `Viagem` e `Perseguicao`, em `app/rules_engine/` (D-35).
 
 A conversa com o assistente vive só na aba do navegador, e a sugestão da IA só vira registro quando a pessoa guarda, por isso não há tabelas para elas. A escolha de modelo fica em `data/assistente.json`, porque vale para o computador e não para as campanhas.
 
-Planejado: `historico` (entidade, ação, campos antes, campos depois, data; o autor entra com o modo multiplayer).
+`historico` guarda entidade, ação, campos antes, campos depois e data. Edições seguidas dos mesmos campos dividem uma linha (D-44). O autor entra com o modo multiplayer.
 
 ## Migrações e backup
 

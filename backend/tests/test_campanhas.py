@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from fastapi.testclient import TestClient
 
 from app.main import create_app
@@ -71,3 +73,31 @@ def test_history_keeps_previous_values(client):
     assert [row.acao for row in rows] == ["criar", "editar"]
     assert rows[1].antes == {"descricao": "Antes"}
     assert rows[1].depois == {"descricao": "Depois"}
+
+
+def test_typing_does_not_fill_the_history(client):
+    created = create(client, descricao="Antes")
+    url = f"/api/campanhas/{created['id']}"
+    for text in ("U", "Um", "Um farol"):
+        client.patch(url, json={"descricao": text})
+    client.patch(url, json={"nome": "Outro"})
+    client.patch(url, json={"descricao": "Um farol apagado"})
+    session = next(client.app.state.database.session())
+    rows = session.query(Historico).order_by(Historico.criado_em).all()
+    assert [(row.antes, row.depois) for row in rows[1:]] == [
+        ({"descricao": "Antes"}, {"descricao": "Um farol"}),
+        ({"nome": "Costa da Névoa"}, {"nome": "Outro"}),
+        ({"descricao": "Um farol"}, {"descricao": "Um farol apagado"}),
+    ]
+
+
+def test_later_edit_gets_its_own_history(client):
+    created = create(client, descricao="Antes")
+    url = f"/api/campanhas/{created['id']}"
+    client.patch(url, json={"descricao": "Hoje"})
+    session = next(client.app.state.database.session())
+    row = session.query(Historico).filter_by(acao="editar").one()
+    row.criado_em -= timedelta(minutes=6)
+    session.commit()
+    client.patch(url, json={"descricao": "Amanhã"})
+    assert session.query(Historico).filter_by(acao="editar").count() == 2

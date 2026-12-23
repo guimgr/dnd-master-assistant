@@ -1,12 +1,12 @@
-from typing import Any
 
 from sqlalchemy.orm import Session
 
 from app.core.errors import ConflictError, NotFoundError
-from app.models import Campanha, Historico
+from app.models import Campanha
 from app.models.base import utc_now
 from app.repositories.campanhas import CampanhaRepository
 from app.schemas.campanha import CampanhaCriar, CampanhaEditar
+from app.services.registro import record
 
 
 class CampanhaService:
@@ -25,7 +25,7 @@ class CampanhaService:
 
     def create(self, data: CampanhaCriar) -> Campanha:
         campanha = self._campanhas.add(Campanha(**data.model_dump()))
-        self._record(campanha, "criar", {}, data.model_dump())
+        record(self._session, campanha, "criar", {}, data.model_dump())
         return campanha
 
     def update(self, campanha_id: str, data: CampanhaEditar) -> Campanha:
@@ -40,7 +40,7 @@ class CampanhaService:
         before = {field: getattr(campanha, field) for field in changes}
         for field, value in changes.items():
             setattr(campanha, field, value)
-        self._record(campanha, "editar", before, changes)
+        record(self._session, campanha, "editar", before, changes)
         self._session.flush()
         return campanha
 
@@ -48,7 +48,7 @@ class CampanhaService:
         """Move para a lixeira. Nada é apagado do banco."""
         campanha = self._get_active(campanha_id)
         campanha.excluido_em = utc_now()
-        self._record(campanha, "excluir", {}, {})
+        record(self._session, campanha, "excluir", {}, {})
         self._session.flush()
         return campanha
 
@@ -57,7 +57,7 @@ class CampanhaService:
         if campanha.excluido_em is None:
             raise ConflictError("Esta campanha não está na lixeira.")
         campanha.excluido_em = None
-        self._record(campanha, "restaurar", {}, {})
+        record(self._session, campanha, "restaurar", {}, {})
         self._session.flush()
         return campanha
 
@@ -66,16 +66,3 @@ class CampanhaService:
         if campanha.excluido_em is not None:
             raise ConflictError("Esta campanha está na lixeira. Restaure-a antes de alterar.")
         return campanha
-
-    def _record(
-        self, campanha: Campanha, acao: str, antes: dict[str, Any], depois: dict[str, Any]
-    ) -> None:
-        self._session.add(
-            Historico(
-                entidade="campanha",
-                entidade_id=campanha.id,
-                acao=acao,
-                antes=antes,
-                depois=depois,
-            )
-        )

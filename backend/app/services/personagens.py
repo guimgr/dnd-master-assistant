@@ -6,7 +6,7 @@ from pydantic import BaseModel, ValidationError
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError, ConflictError, NotFoundError
-from app.models import Campanha, Historico, Personagem
+from app.models import Campanha, Personagem
 from app.models.base import utc_now
 from app.repositories.personagens import PersonagemRepository
 from app.rules_engine import dinheiro, loja
@@ -33,6 +33,7 @@ from app.schemas.personagem import (
     PersonagemResumo,
     Vender,
 )
+from app.services.registro import record
 
 # Trocar a origem ou a classe descarta as escolhas que dependiam dela. O histórico guarda.
 ESCOLHAS_DEPENDENTES = {
@@ -118,7 +119,7 @@ class PersonagemService:
             personagem.estado = _validated(EstadoDados, state)
         # O histórico cobre a ficha. Gastos de jogo, como PV e espaços, não entram.
         if after:
-            self._record(personagem, "editar", before, after)
+            record(self._session, personagem, "editar", before, after)
         self._session.flush()
         return self._detail(personagem)
 
@@ -150,7 +151,7 @@ class PersonagemService:
         except jogo.DescansoInvalido as error:
             raise ConflictError(str(error)) from error
         personagem.estado = _stored(state, int(sheet.pontos_vida.valor))
-        self._record(personagem, "descansar", before, personagem.estado)
+        record(self._session, personagem, "descansar", before, personagem.estado)
         self._session.flush()
         return self._detail(personagem)
 
@@ -188,7 +189,9 @@ class PersonagemService:
         }
         before = {field: personagem.ficha[field] for field in changes}
         personagem.ficha = personagem.ficha | changes
-        self._record(personagem, "receber_equipamento", {"ficha": before}, {"ficha": changes})
+        record(
+            self._session, personagem, "receber_equipamento", {"ficha": before}, {"ficha": changes}
+        )
         self._session.flush()
         return self._detail(personagem)
 
@@ -259,7 +262,7 @@ class PersonagemService:
         new = _validated(FichaDados, personagem.ficha | sent)
         before = {field: personagem.ficha.get(field) for field in sent}
         personagem.ficha = new
-        self._record(personagem, acao, {"ficha": before}, {"ficha": sent})
+        record(self._session, personagem, acao, {"ficha": before}, {"ficha": sent})
         self._session.flush()
 
     # Bastião
@@ -314,7 +317,7 @@ class PersonagemService:
         """Move para a lixeira. Nada é apagado do banco."""
         personagem = self._get_active(personagem_id)
         personagem.excluido_em = utc_now()
-        self._record(personagem, "excluir", {}, {})
+        record(self._session, personagem, "excluir", {}, {})
         self._session.flush()
         return self._detail(personagem)
 
@@ -323,7 +326,7 @@ class PersonagemService:
         if personagem.excluido_em is None:
             raise ConflictError("Este personagem não está na lixeira.")
         personagem.excluido_em = None
-        self._record(personagem, "restaurar", {}, {})
+        record(self._session, personagem, "restaurar", {}, {})
         self._session.flush()
         return self._detail(personagem)
 
@@ -365,7 +368,7 @@ class PersonagemService:
                 estado=estado.model_dump(mode="json"),
             )
         )
-        self._record(personagem, "criar", {}, {"nome": nome, "ficha": personagem.ficha})
+        record(self._session, personagem, "criar", {}, {"nome": nome, "ficha": personagem.ficha})
         return self._detail(personagem)
 
     def _update_sheet(
@@ -456,19 +459,6 @@ class PersonagemService:
             pendencias=len(sheet.pendencias),
             atualizado_em=personagem.atualizado_em,
             excluido_em=personagem.excluido_em,
-        )
-
-    def _record(
-        self, personagem: Personagem, acao: str, antes: dict[str, Any], depois: dict[str, Any]
-    ) -> None:
-        self._session.add(
-            Historico(
-                entidade="personagem",
-                entidade_id=personagem.id,
-                acao=acao,
-                antes=antes,
-                depois=depois,
-            )
         )
 
 

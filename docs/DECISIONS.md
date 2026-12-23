@@ -257,3 +257,21 @@ A conversa só entra no histórico do PNJ quando a pessoa guarda. O resumo da se
 As sugestões de turno foram feitas com IA e descartadas. Mesmo presa às ações e aos alvos do combate, ela justificava com regras erradas nos dois modelos testados, como atacar para ganhar movimento e se levantar. Isso contraria a regra 1 e levava cerca de 35 segundos por turno.
 
 No lugar, `rules_engine/tatica.py` lista o que as regras mudam no turno: condições de quem age e dos alvos, Concentração, aliado morrendo e tipos de dano. Cada lembrete traz a página, sai na hora e funciona sem IA. O combate não guarda posições, então o que depende de distância é dito no texto.
+
+### D-43. Backup automático que nunca apaga
+
+Ao abrir e a cada hora, o aplicativo faz um backup se algo mudou e o último tem mais de 24 horas (`DND_BACKUP_HOURS`; 0 desliga). Os antigos ficam: a regra 11 proíbe apagar dados sem confirmação, e cada arquivo tem poucos megabytes. A tela de Configurações mostra os seis mais novos e o resto a pedido.
+
+### D-44. Edições seguidas em uma linha do histórico
+
+A tela salva a cada pausa de quem digita, e cada gravação repetia o texto inteiro no histórico. Uma nota de 50 mil letras editada por uma hora podia passar de 100 MB. Agora as edições dos mesmos campos feitas em até 5 minutos dividem uma linha, com o valor de antes da primeira. Compras, descansos, exclusões e correções da biblioteca continuam com uma linha cada.
+
+### D-45. Pacote do Windows com o Python dentro
+
+`scripts/empacotar.py` monta uma pasta com o Python 3.13 do pacote oficial no NuGet, conferido por SHA-256, as bibliotecas do `requirements.txt` e a interface compilada. Foi preferido a PyInstaller porque não empacota o código em um executável que antivírus costumam barrar, e porque dá para montar no Linux. O PyMuPDF precisa de `msvcp140.dll`, que um Windows limpo não tem; ela vem do pacote `msvc-runtime`, só na montagem.
+
+O instalador é feito com Inno Setup, por usuário, sem senha de administrador. Os dados ficam em `%LOCALAPPDATA%\DnD Master Assistant`, fora da pasta do programa, para sobreviver a atualizações e à desinstalação. Uma pasta `data` ao lado do programa tem preferência, para quem usa em pendrive. O instalador não tem assinatura digital, que é paga.
+
+### D-46. Interface sem divisão em partes
+
+O aplicativo inteiro tem 678 kB (194 kB compactados) e vem do próprio computador. Com o processador 6 vezes mais lento, a primeira tela abre em cerca de meio segundo e as outras em um quarto. Dividir o código traria erros ao atualizar com a página aberta, sem ganho perceptível.

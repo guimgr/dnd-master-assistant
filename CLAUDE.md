@@ -2,7 +2,7 @@
 
 Aplicativo local para jogadores e mestres de D&D 5.5e (revisão 2024/2025). React e FastAPI, SQLite, IA opcional via Ollama. Windows primeiro.
 
-**Fase atual:** fichas (3) prontas; da 4, combate e encontros sem o bestiário. Falta a conferência com personagens reais da mesa. Da 5, prontas campanhas, sessões, sorteios, PNJs, tesouros, itens mágicos, bastiões, armadilhas, viagens, perseguições, calendário e geradores. Também as regras da casa. Fase 6 pronta: consultor de regras, criação, conversa com PNJ, resumo de sessão e lembretes de combate. Próximo: Fase 7. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
+**Fase atual:** fichas (3) prontas; da 4, combate e encontros sem o bestiário. Falta a conferência com personagens reais da mesa. Da 5, prontas campanhas, sessões, sorteios, PNJs, tesouros, itens mágicos, bastiões, armadilhas, viagens, perseguições, calendário e geradores. Também as regras da casa. Fase 6 pronta: consultor de regras, criação, conversa com PNJ, resumo de sessão e lembretes de combate. Fase 7 pronta: backup automático, instalador, manual e roteiro completo. O Livro dos Monstros (2C) está fora do escopo por enquanto, por decisão de Gab (D-25): não retome sem pedido. Veja `docs/PROGRESS.md`.
 
 ## Leia antes de trabalhar
 
@@ -67,6 +67,7 @@ Use o Python de `backend/.venv` (`Scripts\python.exe` no Windows, `bin/python` n
 | Testes da interface | em `frontend/`: `npm test` |
 | Tipos e build | em `frontend/`: `npm run build` |
 | Atualizar tipos da API | `python scripts/gerar_tipos.py` |
+| Montar o pacote do Windows | `python scripts/empacotar.py`, depois do build |
 | Nova migração | em `backend/`: `python -m alembic revision --autogenerate -m "descrição"` |
 
 Migração nova é revisada à mão antes de entrar. Nunca edite uma migração já entregue.

@@ -102,8 +102,8 @@ Pronta quando:
 Desempenho, revisão de interface e acessibilidade, backup automático, instalador e manual.
 
 Pronta quando:
-- O instalador funciona em um Windows limpo, sem Python nem Node.
-- Os critérios de sucesso da seção 27 da especificação passam em um roteiro completo.
+- [x] O instalador funciona em um Windows limpo, sem Python nem Node. *Verificado no Windows do GitHub Actions, com os programas da máquina fora do alcance.*
+- [x] Os critérios de sucesso da seção 27 da especificação passam em um roteiro completo. *Sem o Livro dos Monstros (D-25). Ver PROGRESS.md.*
 
 ## Riscos
 
