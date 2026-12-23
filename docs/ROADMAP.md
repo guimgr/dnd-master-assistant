@@ -75,7 +75,7 @@ Pronta quando:
 
 Ordem: campanhas e relações; sessões; PNJs; aventuras; tesouros e itens; bastiões; armadilhas, viagens, perseguições e geradores.
 
-Prontas: campanhas e relações; sessões; PNJs, com gerador e lealdade; cadastro de aventuras; sorteios e tesouros; itens mágicos, com itens próprios; bastiões; armadilhas; viagens; perseguições; calendário; geradores de aventura, assentamento, taverna e masmorra.
+Prontas: campanhas e relações; sessões; PNJs, com gerador e lealdade; cadastro de aventuras; sorteios e tesouros; itens mágicos, com itens próprios; bastiões; armadilhas; viagens; perseguições; calendário; geradores de aventura, assentamento, taverna e masmorra; regras da casa.
 
 Pronta quando:
 - [x] Dados de mestre nunca aparecem na visão de jogador, com teste por tipo de entidade.

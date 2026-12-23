@@ -61,7 +61,7 @@ Em **Bastiões**, funde um para o personagem, dê ordens às instalações e pas
 
 Em **Viagens e perseguições**, monte o caminho por estágios, sorteie o clima, faça os testes e controle comida e água, ou conduza uma perseguição turno a turno. As armadilhas, os perigos e a criação de armadilhas estão em **Ferramentas do mestre**, junto com os geradores de aventura, assentamento, taverna, masmorra, PNJ e tesouro.
 
-Cada campanha tem um **Calendário**: marque datas, passe os dias e veja o que aconteceu no caminho.
+Cada campanha tem um **Calendário**: marque datas, passe os dias e veja o que aconteceu no caminho. As **regras da casa** também ficam na campanha, e a biblioteca avisa quando a mesa mudou uma regra do livro.
 
 ## Encerrar e atualizar
 

@@ -3377,7 +3377,8 @@
                     "localizacao",
                     "missao",
                     "evento",
-                    "aventura"
+                    "aventura",
+                    "regra"
                   ],
                   "type": "string"
                 },
@@ -3492,7 +3493,8 @@
                       "localizacao",
                       "missao",
                       "evento",
-                      "aventura"
+                      "aventura",
+                      "regra"
                     ]
                   },
                   "type": "object",
@@ -8904,6 +8906,11 @@
             "type": "array",
             "title": "Opcoes",
             "default": []
+          },
+          "oculto": {
+            "type": "boolean",
+            "title": "Oculto",
+            "default": false
           }
         },
         "type": "object",
@@ -11416,7 +11423,8 @@
               "localizacao",
               "missao",
               "evento",
-              "aventura"
+              "aventura",
+              "regra"
             ],
             "title": "Tipo"
           },
@@ -11458,7 +11466,8 @@
               "localizacao",
               "missao",
               "evento",
-              "aventura"
+              "aventura",
+              "regra"
             ],
             "title": "Tipo"
           },
@@ -11647,7 +11656,8 @@
               "localizacao",
               "missao",
               "evento",
-              "aventura"
+              "aventura",
+              "regra"
             ],
             "title": "Tipo"
           },
@@ -11732,7 +11742,8 @@
               "localizacao",
               "missao",
               "evento",
-              "aventura"
+              "aventura",
+              "regra"
             ],
             "title": "Tipo"
           },
@@ -16661,7 +16672,8 @@
                   "localizacao",
                   "missao",
                   "evento",
-                  "aventura"
+                  "aventura",
+                  "regra"
                 ]
               },
               {

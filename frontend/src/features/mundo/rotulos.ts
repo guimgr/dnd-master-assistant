@@ -1,4 +1,4 @@
-import { BookMarked, CalendarClock, Flag, MapPin, Scroll, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
+import { BookMarked, CalendarClock, Flag, MapPin, Scale, Scroll, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
 
 import type { RelacaoDetalhe, TipoEntidade } from '@/types';
 
@@ -9,6 +9,7 @@ export const TIPOS: Record<TipoEntidade, { um: string; novo: string; varios: str
   missao: { um: 'Missão', novo: 'Nova missão', varios: 'Missões', icon: Scroll },
   evento: { um: 'Evento', novo: 'Novo evento', varios: 'Eventos', icon: CalendarClock },
   aventura: { um: 'Aventura', novo: 'Nova aventura', varios: 'Aventuras', icon: BookMarked },
+  regra: { um: 'Regra da casa', novo: 'Nova regra da casa', varios: 'Regras da casa', icon: Scale },
 };
 
 export const ORDEM = Object.keys(TIPOS) as TipoEntidade[];

@@ -273,3 +273,20 @@ def test_session_trash_never_repeats_a_number(client, campanha):
     assert nova()["numero"] == 3
     client.post(f"{url}/restaurar")
     assert [s["numero"] for s in client.get("/api/sessoes").json()] == [3, 2, 1]
+
+
+def test_house_rule_shows_the_text_but_not_the_reason(client):
+    campanha = client.post("/api/campanhas", json={"nome": "Lagoa"}).json()["id"]
+    novo = {"campanha_id": campanha, "tipo": "regra", "nome": "Dado no chão"}
+    regra = client.post("/api/entidades", json=novo).json()["id"]
+    dados = {
+        "situacao": "Em teste", "texto": "Joga de novo.", "motivo": "O pato rouba dados.",
+        "registro": "phb:x:y",
+    }  # fmt: skip
+    client.patch(f"/api/entidades/{regra}", json={"dados": dados, "visibilidade": "grupo"})
+    resposta = client.get(f"/api/campanhas/{campanha}/jogadores")
+    (vista,) = resposta.json()["entidades"]
+    assert [campo["texto"] for campo in vista["campos"]] == ["Em teste", "Joga de novo."]
+    assert "pato" not in resposta.text and "phb:x:y" not in resposta.text
+    errada = {"dados": {"situacao": "Talvez"}}
+    assert client.patch(f"/api/entidades/{regra}", json=errada).status_code == 422

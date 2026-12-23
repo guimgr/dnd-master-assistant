@@ -6,6 +6,7 @@ import { Button, ErrorMessage, Loading } from '@/components/ui';
 import type { ResultadoBusca } from '@/types';
 import { Blocos } from './Blocos';
 import { Citation, Pagination, SituationBadge } from './partes';
+import { RegrasDaCasa } from './RegrasDaCasa';
 import { useBusca, useRegistro, useSecao } from './queries';
 import { categoryLabel } from './rotulos';
 
@@ -194,6 +195,7 @@ function RegistroView({ chave, onOpen, onClose }: { chave: string } & LeituraPro
           <SituationBadge situacao={data.situacao} />
         </p>
       </header>
+      <RegrasDaCasa registro={data} onAbrir={onClose} />
       <Blocos blocos={data.blocos} />
       {data.secao_id && <Subsecoes id={String(data.secao_id)} onOpen={onOpen} />}
       <OpenPage to={`/regras/registros/${encodeURIComponent(chave)}`} onClose={onClose} />

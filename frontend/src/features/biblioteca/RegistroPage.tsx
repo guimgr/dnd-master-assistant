@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Button, ErrorMessage, Field, Loading, PageHeader, Panel } from '@/components/ui';
 import type { RegistroDetalhe } from '@/types';
 import { Blocos } from './Blocos';
+import { CriarRegra, RegrasDaCasa } from './RegrasDaCasa';
 import { BookPage, Breadcrumb, Citation, SituationBadge } from './partes';
 import { useCorrigir, useDesfazerCorrecao, useDesfazerRevisao, useRegistro, useRevisar } from './queries';
 import { categoryLabel, fieldLabel, formatValue, SITUACOES } from './rotulos';
@@ -32,9 +33,11 @@ export function RegistroPage() {
         </p>
         {data.pendencias.length > 0 && !reviewed && <Differences registro={data} />}
         {data.correcoes.length > 0 && <Corrections registro={data} />}
+        <RegrasDaCasa registro={data} />
         <Panel>
           <Blocos blocos={data.blocos} />
         </Panel>
+        <CriarRegra registro={data} />
         {data.secao_id && (
           <p>
             <Link to={`/regras/secoes/${data.secao_id}`} className="text-destaque underline">

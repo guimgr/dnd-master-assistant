@@ -98,13 +98,13 @@ Os esquemas estão em `app/schemas/personagem.py` (D-26). Valores derivados, com
 | Tabela | Uso |
 |---|---|
 | `campanha` | nome, descrição, cenário, notas do mestre, exclusão |
-| `entidade` | PNJ, facção, lugar, missão, evento ou aventura: tipo, nome, resumo, `dados` (JSON), `renome` (JSON), `lealdade`, notas, visibilidade |
+| `entidade` | PNJ, facção, lugar, missão, evento, aventura ou regra da casa: tipo, nome, resumo, `dados` (JSON), `renome` (JSON), `lealdade`, notas, visibilidade |
 | `relacao` | entidade de origem, verbo, destino (entidade ou personagem), descrição, visibilidade |
 | `sessao` | número, título, data, situação, `dados` (JSON: objetivos, cenas, pistas, recompensas, registro), resumo, notas, visibilidade |
 
 Os personagens e combates apontam para a campanha. Visibilidade: `mestre` (padrão) ou `grupo`. Os campos de cada tipo e quais deles são públicos ficam em `CAMPOS`, em `app/schemas/entidade.py` (D-32).
 
-Ainda previstos: regras da casa por campanha e o que cada PNJ sabe com grau de certeza.
+Ainda previsto: o que cada PNJ sabe com grau de certeza.
 
 ### Encontros e combate
 

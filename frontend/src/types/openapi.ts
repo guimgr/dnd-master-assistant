@@ -2685,6 +2685,11 @@ export interface components {
              * @default []
              */
             opcoes: string[];
+            /**
+             * Oculto
+             * @default false
+             */
+            oculto: boolean;
         };
         /**
          * CampoDaOrdem
@@ -3808,7 +3813,7 @@ export interface components {
              * Tipo
              * @enum {string}
              */
-            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura" | "regra";
             /** Nome */
             nome: string;
         };
@@ -3824,7 +3829,7 @@ export interface components {
              * Tipo
              * @enum {string}
              */
-            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura" | "regra";
             /** Nome */
             nome: string;
             /** Resumo */
@@ -3911,7 +3916,7 @@ export interface components {
              * Tipo
              * @enum {string}
              */
-            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura" | "regra";
             /** Nome */
             nome: string;
             /** Resumo */
@@ -3948,7 +3953,7 @@ export interface components {
              * Tipo
              * @enum {string}
              */
-            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura";
+            tipo: "pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura" | "regra";
             /** Nome */
             nome: string;
             /** Resumo */
@@ -5932,7 +5937,7 @@ export interface components {
             /** Id */
             id: string;
             /** Tipo */
-            tipo: ("pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura") | "personagem";
+            tipo: ("pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura" | "regra") | "personagem";
             /** Nome */
             nome: string;
         };
@@ -9212,7 +9217,7 @@ export interface operations {
         parameters: {
             query?: {
                 campanha_id?: string | null;
-                tipo?: ("pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura") | null;
+                tipo?: ("pnj" | "faccao" | "localizacao" | "missao" | "evento" | "aventura" | "regra") | null;
                 excluidas?: boolean;
             };
             header?: never;

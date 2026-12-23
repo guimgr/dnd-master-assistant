@@ -1,9 +1,10 @@
-import { Eye } from 'lucide-react';
+import { BookOpen, Eye } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Salvamento } from '@/components/Salvamento';
 import { Button, ConfirmDialog, ErrorMessage, Field, Loading, PageHeader, Panel, Select } from '@/components/ui';
+import { useConsulta } from '@/features/biblioteca/Consulta';
 import { useAutosave } from '@/hooks/useAutosave';
 import type { Campo, EntidadeDetalhe, EntidadeEditar } from '@/types';
 import { useCampos, useEditarEntidade, useEntidade, useExcluirEntidade, useRestaurarEntidade } from './queries';
@@ -63,6 +64,7 @@ function Editor({ entidade, campos }: { entidade: EntidadeDetalhe; campos: Campo
   const { status, change, discard, flush } = useAutosave<Mudancas>((mudancas) => editar(separar(mudancas as Mudancas)));
   const excluir = useExcluirEntidade();
   const navigate = useNavigate();
+  const { abrir } = useConsulta();
   const nome = form.nome!.trim();
 
   const mudar = (field: string, value: string) => {
@@ -91,6 +93,7 @@ function Editor({ entidade, campos }: { entidade: EntidadeDetalhe; campos: Campo
       {lista.filter(({ linhas }) => linhas > 1).map(campo)}
     </>
   );
+  const formulario = campos.filter(({ oculto }) => !oculto);
   const visivel = form.visibilidade === 'grupo';
 
   const remover = async () => {
@@ -112,6 +115,11 @@ function Editor({ entidade, campos }: { entidade: EntidadeDetalhe; campos: Campo
         </Button>
       </PageHeader>
       <Salvamento status={status} onRetry={flush} />
+      {entidade.dados.registro && (
+        <Button className="mb-4" onClick={() => abrir(entidade.dados.registro!)}>
+          <BookOpen aria-hidden className="size-4" /> Ler o que o livro diz
+        </Button>
+      )}
       <div className="space-y-6">
         <Panel title="O que os jogadores podem saber">
           <div className="space-y-4">
@@ -136,12 +144,12 @@ function Editor({ entidade, campos }: { entidade: EntidadeDetalhe; campos: Campo
               {...bind('nome')}
             />
             <Field label="Resumo" multiline={3} maxLength={100_000} {...bind('resumo')} />
-            {grade(campos.filter(({ publico }) => publico))}
+            {grade(formulario.filter(({ publico }) => publico))}
           </div>
         </Panel>
         <Panel title="Só para o mestre">
           <div className="space-y-4">
-            {grade(campos.filter(({ publico }) => !publico))}
+            {grade(formulario.filter(({ publico }) => !publico))}
             <Field label="Notas do mestre" multiline={4} maxLength={100_000} {...bind('notas_mestre')} />
           </div>
         </Panel>

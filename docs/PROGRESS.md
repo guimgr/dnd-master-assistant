@@ -8,6 +8,11 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 
 ## Concluído
 
+**Fase 5, regras da casa**
+
+- Regras da casa por campanha, com situação (em teste, valendo, abandonada), natureza e o que os jogadores leem (D-37).
+- A partir de um registro da biblioteca, cria-se a regra ligada a ele. A biblioteca e a consulta (Ctrl+K) avisam que a mesa mudou aquela regra.
+
 **Fase 5, calendário e geradores**
 
 - Calendário por campanha: o de Greyhawk (Mestre, p. 145-146) ou um comum, com meses, semana, estações e luas que a mesa pode mudar (D-36).
@@ -57,7 +62,7 @@ Fases 0, 1, 2A e 2B concluídas. Da Fase 4, prontos o combate e a dificuldade de
 - Exportar, importar, imprimir, lixeira e histórico.
 - Multiclasse no criador e na subida de nível, com pré-requisitos, vida, proficiências e espaços de magia (D-29).
 - Loja em 13 seções com 574 itens dos dois livros: comprar pelo preço do livro, por outro preço ou de graça, e vender. Itens mágicos com raridade e sintonização; os de bônus fixo mudam a ficha (D-30).
-- Testes de todo o aplicativo: 503 do backend e 64 da interface.
+- Testes de todo o aplicativo: 505 do backend e 65 da interface.
 - Consulta da biblioteca por cima de qualquer tela (Ctrl+K) e páginas de Magias e Equipamentos com filtros.
 
 **Fase 2B**
@@ -102,8 +107,7 @@ Nada.
 
 1. Usar o aplicativo e a importação em um Windows.
 2. Comparar uma ficha com a de um personagem real da mesa.
-3. Regras da casa por campanha.
-4. Fase 6: assistente com IA local, a começar pelo consultor de regras. Precisa saber qual computador vai rodar o Ollama.
+3. Fase 6: assistente com IA local, a começar pelo consultor de regras. Precisa saber qual computador vai rodar o Ollama.
 
 Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 
@@ -121,6 +125,7 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Bastiões combinados (Mestre, p. 334) | Cada bastião tem um dono. Os jogadores que juntam os seus controlam cada um a sua parte |
 | Mapa de masmorra | O gerador descreve as áreas; não desenha o mapa. O livro não traz um método de sorteio |
 | Anos bissextos | O calendário tem sempre o mesmo número de dias por ano |
+| Regras da casa | São texto. Os cálculos da ficha seguem o livro; use Ajustes para mudar um número |
 | Exaustão ganha em perseguição | Aparece no fim, e a pessoa marca na ficha |
 | Montaria em ritmo dobrado (Jogador, p. 20) | A hora com o dobro da distância não é calculada |
 | Efeitos de itens criados pela mesa | Não entram sozinhos na ficha. Use Ajustes |

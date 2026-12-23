@@ -26,7 +26,7 @@ const calendario: CalendarioDetalhe = {
   },
   marcos: [], proximos: [], aconteceu: [], registro: [], luas_cheias: [null], ref: { livro: 'dmg', pagina: 142 },
 };
-const ROTAS = { 'GET /campanhas/c1': campanha, 'GET /entidades?campanha_id=c1&excluidas=false': [] };
+const ROTAS = { 'GET /campanhas/c1': campanha, 'GET /entidades?campanha_id=c1': [] };
 
 test('marca um dia clicando nele e passa o tempo', async () => {
   const calls = mockApi({

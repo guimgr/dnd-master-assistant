@@ -195,3 +195,9 @@ Cada dia é um número contado desde o ano 0, e a data é calculada a partir del
 O calendário comum não vem do livro e aparece assim na tela. Mudar qualquer parte do de Greyhawk também tira dele o selo do livro, menos dizer o dia da lua cheia.
 
 Os geradores juntam tabelas do Livro do Mestre e não completam o que falta. O livro não tem nomes de vilas nem mapa sorteado de masmorra, por isso o nome é escrito pela pessoa e o mapa não é desenhado.
+
+### D-37. Regra da casa é uma entidade da campanha
+
+A regra da casa usa a tabela `entidade`, com o tipo `regra`. Assim já tem lixeira, histórico, relações e o filtro da visão dos jogadores. O campo `registro` guarda a chave do livro que ela muda; o registro continua igual e só ganha um aviso ao lado.
+
+Ela não altera cálculos. Uma regra escrita em texto livre não pode ser aplicada com segurança, e o motor segue o livro.

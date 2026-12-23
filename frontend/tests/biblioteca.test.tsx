@@ -145,3 +145,21 @@ test('o texto do livro nunca vira HTML', () => {
   expect(container.querySelectorAll('em')).toHaveLength(2);
   expect(screen.getByRole('columnheader', { name: 'Custo' })).toBeTruthy();
 });
+
+test('avisa a regra da casa ligada ao registro e esconde a abandonada', async () => {
+  const regra = (id: string, nome: string, situacao: string, chave = registro.chave) => ({
+    id, nome, tipo: 'regra', campanha_id: 'c1', campanha: 'Lagoa', resumo: '', notas_mestre: '', visibilidade: 'mestre',
+    dados: { registro: chave, situacao, texto: `Texto de ${nome}` }, criado_em: '', atualizado_em: '', excluido_em: null,
+  });
+  mockApi({
+    [`GET ${RECORD}`]: registro,
+    'GET /entidades?tipo=regra': [
+      regra('a', 'Chuva de patos', 'Valendo'), regra('b', 'Chuva seca', 'Abandonada'), regra('c', 'Outra', 'Valendo', 'phb:x'),
+    ],
+  });
+  renderApp(PAGE);
+  expect(await screen.findByText('Texto de Chuva de patos')).toBeTruthy();
+  expect(screen.getByText('Regra da casa · Lagoa · valendo')).toBeTruthy();
+  expect(screen.queryByText('Chuva seca')).toBeNull();
+  expect(screen.queryByText('Outra')).toBeNull();
+});

@@ -8,7 +8,7 @@ from app.rules_engine.renome import Renome
 from app.schemas.calendario import CalendarioVisivel
 from app.schemas.campanha import Nome, TextoCurto, TextoLongo
 
-Tipo = Literal["pnj", "faccao", "localizacao", "missao", "evento", "aventura"]
+Tipo = Literal["pnj", "faccao", "localizacao", "missao", "evento", "aventura", "regra"]
 Visibilidade = Literal["mestre", "grupo"]
 Chave = Annotated[str, StringConstraints(min_length=1, max_length=36)]
 Verbo = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
@@ -22,6 +22,8 @@ class Campo(BaseModel):
     publico: bool = False
     linhas: int = 1
     opcoes: list[str] = []
+    # Preenchido pelo aplicativo, fora do formulário.
+    oculto: bool = False
 
 
 def _c(chave: str, rotulo: str, linhas: int = 1, *, publico: bool = False, opcoes=()) -> Campo:
@@ -93,6 +95,27 @@ CAMPOS: dict[Tipo, list[Campo]] = {
         _c("consequencias", "Possíveis consequências", 3),
         _c("desfechos", "Desfechos", 3),
         _c("recompensas", "Recompensas", 3),
+    ],
+    # Livro do Mestre, p. 13: regras novas ou mudadas, propostas como experimento, e as
+    # interpretações que a mesa registrou.
+    "regra": [
+        _c("situacao", "Situação", publico=True, opcoes=("Em teste", "Valendo", "Abandonada")),
+        _c(
+            "natureza",
+            "Natureza",
+            publico=True,
+            opcoes=(
+                "Regra nova",
+                "Mudança de uma regra",
+                "Interpretação",
+                "Regra opcional do livro",
+            ),
+        ),
+        _c("texto", "Como funciona", 5, publico=True),
+        _c("referencia", "Onde está no livro", publico=True),
+        _c("motivo", "Por que a mesa usa", 2),
+        # Chave do registro do livro que ela muda. O registro continua igual.
+        Campo(chave="registro", rotulo="Registro do livro", oculto=True),
     ],
 }
 
