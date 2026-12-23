@@ -4,7 +4,7 @@
 
 ## Situação
 
-Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, prontos o combate e a dificuldade de encontros, sem o bestiário. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Falta usar o aplicativo no Windows de quem vai jogar.
+Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, prontos o combate e a dificuldade de encontros, sem o bestiário. Fase 3 pronta para uso, com multiclasse, loja e inventário por categoria. O Livro dos Monstros saiu do escopo por enquanto (D-25). Gab já usa o aplicativo no próprio Windows.
 
 ## Concluído
 
@@ -132,7 +132,7 @@ Fases 0, 1, 2A, 2B, 5, 6 e 7 concluídas, sem o Livro dos Monstros. Da Fase 4, p
 | Assistente | Modelos executados em Linux, sem placa de vídeo. Perguntas e criação pela tela no Chrome, com o Médio e o Leve; o Alto não foi executado. **Não foi testado em Windows nem em placa AMD** |
 | Conversa com PNJ, resumo e lembretes | Os três usados no Chrome com o modelo do Médio, em tela larga ou de celular, sem erro no console. O Leve foi testado só pela API |
 | Registros contra a página | 50 do PHB e 48 do DMG sorteados, sem número errado; não houve conferência humana |
-| `importar_livros.bat` | No Windows do GitHub Actions, o comando importa dois PDFs falsos com o tamanho dos livros: abrir, ler, gravar e gerar as imagens. **O texto dos livros verdadeiros só foi interpretado em Linux e no PC de Gab, onde o Livro do Jogador foi lido e gravado** |
+| `importar_livros.bat` | No Windows do GitHub Actions, o comando importa dois PDFs falsos com o tamanho dos livros: abrir, ler, gravar e gerar as imagens. Os dois livros verdadeiros foram importados com a 0.1.1 no PC de Gab, em Windows |
 
 ### Roteiro da seção 27
 
@@ -159,7 +159,7 @@ Nada.
 
 ## Próximas tarefas
 
-1. Usar o instalador e importar os livros em um Windows de verdade.
+1. Usar o instalador em um Windows de verdade. A pasta compactada já foi usada por Gab.
 2. Comparar uma ficha com a de um personagem real da mesa.
 3. Usar o assistente em um PC com placa de vídeo: a RX 7600 de Gab ainda não foi testada.
 
@@ -173,7 +173,6 @@ Pausado, até novo pedido de Gab: Fase 2C, Livro dos Monstros.
 | Instalador sem assinatura digital | O Windows mostra um aviso ao abrir. A assinatura é paga |
 | Duas abas editando a mesma campanha ou ficha | Vale a última gravação em cada campo |
 | Características só em texto | 190 das 416 características de classe, subclasse e espécie não mudam a ficha, e 152 mudam só em parte. A ficha avisa em cada uma |
-| Acerto Crítico com 0 PV | O livro em português manda dobrar o dano (p. 28), e a ficha faz isso. Vale conferir com a edição oficial |
 | Baralho das Pluralidades, Idiomas Comuns | Tabelas em formato próprio, fora do sorteio. Continuam na biblioteca |
 | Ações lendárias, Resistência Lendária e recarga | Só o Livro dos Monstros traz as regras. No combate são contadores que a pessoa descreve |
 | Bastiões combinados (Mestre, p. 334) | Cada bastião tem um dono. Os jogadores que juntam os seus controlam cada um a sua parte |

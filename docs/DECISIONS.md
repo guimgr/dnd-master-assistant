@@ -142,7 +142,7 @@ O texto do livro não traz efeitos em forma que a máquina leia. Cada caracterí
 
 ### D-28. O motor segue o livro importado
 
-Quando o texto em português difere do que se conhece da edição em inglês, vale o texto importado, e a diferença vai para PROGRESS.md. Exemplo: Acerto Crítico contra quem está com 0 PV dobra o dano (p. 28).
+Quando o texto em português difere do que se conhece da edição em inglês, vale o texto importado, e a diferença vai para PROGRESS.md. Exemplo: Acerto Crítico contra quem está com 0 PV dobra o dano (p. 28), confirmado por Gab em 23/12/2026.
 
 ### D-29. Multiclasse guarda os níveis de cada classe extra
 
